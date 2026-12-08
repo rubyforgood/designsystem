@@ -55,6 +55,16 @@ const PROFILES = {
     pass: /no violations/,
     fail: /[1-9]\d* distinct violation/,
   },
+  // wcag22-audit.js runs five criteria and, against one static page, four of them examine nothing and
+  // fail the run (its own "examined nothing" guard, working). So this one check is called directly
+  // through a small harness instead of the audit's command line, the way audit-selftest.js uses it.
+  "wcag22-audit.js": {
+    module: { fn: "focusNotObscured" },
+    examined: (out) => (out.match(/(\d+) screens checked/) || [])[1],
+    looked: (out) => (out.match(/(\d+) focusable controls/) || [])[1],
+    pass: /no findings/,
+    fail: /screen\(s\) with findings/,
+  },
   "tooltip-audit.js": {
     examined: (out) => (out.match(/icon-only controls across (\d+) screens/) || [])[1],
     // The pass line also needs at least one control looked at: a page with none would pass.
@@ -90,6 +100,7 @@ const MUTANTS = [
   { audit: "keyboard-audit.js", check: "offscreen-focusable",
     find: "return r.right <= 0 || r.left >= window.innerWidth + document.documentElement.scrollWidth;", replace: "return false;" },
   { audit: "keyboard-audit.js", check: "mouse-only", find: "const mouseOnly = clickTargets()", replace: "const mouseOnly = []" },
+  { audit: "wcag22-audit.js", check: "focus-not-obscured", find: "if (hit) {", replace: "if (false) {" },
   { audit: "tooltip-audit.js", check: "named", find: 'named: Boolean(el.getAttribute("aria-label") || text),', replace: "named: true," },
   { audit: "tooltip-audit.js", check: "agrees", find: 'agrees: !el.dataset.tooltip || el.dataset.tooltip === (el.getAttribute("aria-label") || text)', replace: "agrees: true" },
   { audit: "unsafe-link-audit.js", check: "unsafe-scheme", find: "if (unsafe.includes(proto)) found.push(", replace: "if (false) found.push(" },
@@ -132,6 +143,28 @@ function exec(cmd, args, opts) {
   });
 }
 
+// Calls one exported check of an audit against the one fixture page. The check records through
+// `captureInto`, so what it reports is read directly, without the rest of the audit's run.
+const harness = (audit, fn) => `
+const { chromium } = require("playwright");
+const audit = require("./${audit}");
+const found = [];
+audit.captureInto((criterion, where, detail) => found.push({ criterion, where, detail }));
+(async () => {
+  const page0 = process.env.FIXTURE_PAGE.split(",")[0];
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(process.env.BASE_URL + page0, { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(150);
+  const focusable = await page.evaluate(() => document.querySelectorAll("a[href], button, input, select, textarea, [tabindex]").length);
+  await audit.${fn}(page, page0);
+  await browser.close();
+  console.log("1 screens checked, " + focusable + " focusable controls");
+  found.forEach((f) => console.log("FINDING " + f.criterion + ": " + f.detail));
+  console.log(found.length ? found.length + " screen(s) with findings" : "no findings");
+})();
+`;
+
 const pagesOf = (run) => run.pages || [run.page];
 const checksOf = (f) => f.checks || f.axe.map((x) => "axe:" + x);
 // A fail run says what must be in the report: literal text, or (for axe) a rule id on its own report line.
@@ -146,7 +179,13 @@ async function runAudit(audit, tmp, base, run, srcDir = __dirname) {
   if (!fs.existsSync(src)) return { verdict: "ERROR", detail: `${src} does not exist` };
   fs.copyFileSync(src, path.join(tmp, audit));
   fs.copyFileSync(ADAPTER, path.join(tmp, "targets.js"));
-  const r = await exec("node", [audit, ...(run.args || [])], {
+  // Module mode: call one exported check through a harness, not the audit's whole command line.
+  let entry = audit;
+  if (profile.module) {
+    entry = "harness-" + audit;
+    fs.writeFileSync(path.join(tmp, entry), harness(audit, profile.module.fn));
+  }
+  const r = await exec("node", [entry, ...(run.args || [])], {
     cwd: tmp,
     env: {
       ...process.env,

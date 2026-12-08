@@ -541,6 +541,26 @@
           "expect": "pass"
         }
       ]
+    },
+    {
+      "rules": [
+        "A11Y-014"
+      ],
+      "audit": "wcag22-audit.js",
+      "checks": [
+        "focus-not-obscured"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-014/fail.html",
+          "expect": "fail",
+          "contains": "is completely covered by"
+        },
+        {
+          "page": "A11Y-014/pass.html",
+          "expect": "pass"
+        }
+      ]
     }
   ]
 }

@@ -402,7 +402,7 @@
     },
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-014",
       "status": "Stable",
       "tier": "automated",
@@ -410,7 +410,7 @@
       "verify": [
         {
           "check": "focus-not-obscured",
-          "fixture_tested": false,
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "wcag22-audit.js",
           "run": true,
