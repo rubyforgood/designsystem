@@ -127,7 +127,7 @@ tried to click on them."
 **Rule.** Every status pill contains a text label. The tone (neutral, info, success, warning, danger)
 reinforces the word and is never the only thing that says what the status is.
 **Why.** WCAG 1.4.1 (Use of Color): color cannot be the only means of conveying information. GOV.UK's
-tag guidance says the same: "Do not use colour alone to convey information".
+tag guidance says the same, and asks that a tag keep one color wherever it appears.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/status-pill.js#label-text`
 **Decide.** The tones your product uses and which statuses take which.
