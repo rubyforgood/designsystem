@@ -11,6 +11,15 @@ was left, and what fixing it involves — so picking one up does not start with 
 This is not a wish list. Nothing goes here that has not been confirmed in the code, and anything
 fixed comes out in the same commit as the fix, with a row in [changelog.md](changelog.md).
 
+## No surface-only card primitive
+
+*About this repo, not Human Essentials.* Found 2026-12-08 while writing CMP-023.
+
+The Components chapter says a team should be able to use a card's surface without the full card (CMP-023).
+`components/card.js` does not ship that: the nearest thing is a `<rfg-card>` with no heading, subtitle or
+actions (the `SurfaceOnly` story), which is a workaround, not a primitive. Left unfixed because the name and
+shape of a new public primitive (a CSS class, a token set, a second element) is a design decision.
+
 ## `<rfg-callout>` gives alert and status roles to notices that are present at load: fixed
 
 *About this repo, not Human Essentials.* Found 2026-12-08 while writing CMP-010. **Closed the same day:** a callout now has no live-region role unless the caller sets `role="status"` or `role="alert"`; a behavior check and a mutant pin it. This is a breaking change for any callout that is inserted by script and relied on being announced, so it needs the 0.2.0 minor bump and a notice to adopting apps *before* release (see CONTRIBUTING.md); the version and the notice are not done. The record below is as found.

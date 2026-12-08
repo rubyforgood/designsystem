@@ -75,6 +75,28 @@ const MUTANTS = [
     from: 'if (!this.role || this.role === "none") return nothing;\n    return this.role;',
     to: 'if (this.role === "none") return nothing;\n    if (this.role) return this.role;\n    return this.tone === "warning" || this.tone === "danger" ? "alert" : "status";',
     name: "a warning callout with no role is not a live region (no role attribute at all)" },
+  // Components chapter, third increment (CMP-016 onward).
+  { check: "dt-before-dd", file: "components/stats.js", only: "stats",
+    from: "              <dt>${f.label}</dt>\n              <dd>${f.value}</dd>", to: "              <dd>${f.value}</dd>\n              <dt>${f.label}</dt>",
+    name: "each group puts its <dt> label before its <dd> value" },
+  { check: "not-a-heading", file: "components/stats.js", only: "stats",
+    from: "              <dd>${f.value}</dd>", to: "              <dd><h3>${f.value}</h3></dd>",
+    name: "no figure or title is marked up as a heading" },
+  { check: "no-orphan", file: "components/stats.js", only: "stats",
+    from: '      :host([count="3"]) dl {\n        grid-template-columns: repeat(3, 1fr);', to: '      :host([count="3"]) dl {\n        grid-template-columns: repeat(2, 1fr);',
+    name: "no count of 2 to 6 figures leaves one alone in the last row at any width" },
+  { check: "disc-hidden", file: "components/numbered-step.js", only: "numbered-step",
+    from: '<span class="disc" aria-hidden="true">', to: '<span class="disc">',
+    name: "every disc is hidden from assistive tech" },
+  { check: "tile-hidden", file: "components/icon-tile.js", only: "icon-tile",
+    from: '<span class="tile" aria-hidden="true">', to: '<span class="tile">',
+    name: "tile is hidden from assistive tech" },
+  { check: "avatar-named", file: "components/avatar.js", only: "avatar",
+    from: '      el.setAttribute("aria-label", label);\n      el.setAttribute("role", "img");', to: '      el.removeAttribute("aria-label");\n      el.setAttribute("role", "img");',
+    name: "avatar is announced as an image named after the person" },
+  { check: "back-link", file: "components/page-header.js", only: "page-header",
+    from: '<a class="back" href=${this.backHref}>', to: '<a class="back" href="#">',
+    name: "back link is a real link to back-href, labeled back-label" },
 ];
 
 const run = async (mutant, out) => {

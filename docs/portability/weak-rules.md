@@ -43,7 +43,13 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-013 | Beta | GOV.UK covers page-level placement only; the section-level half is reasoning. | A source for the section half. |
 | CMP-014 | Stable | The three-way split by cause is uncited, and `kind` cannot be audited. | A usability source on the split. |
 | CMP-015 | Beta | No published source; reasoning about clutter. | A source, or drop. |
-
+| CMP-016 | Stable | Neither source names statistics; that the label-first order reads better is reasoning. | Test with a screen reader. |
+| CMP-018 | Beta | No published source. | A source on stating the scope of summary figures. |
+| CMP-019 | Stable | A layout-quality rule with no standard; the check covers 25 combinations only. | Accept, or test more widths. |
+| CMP-020 | Beta | Applies W3C's decorative-image guidance to a numeral by analogy; double announcement not measured. | Measure in a screen reader. |
+| CMP-022 | Beta | No published source; not tested with readers. | A source or a test. |
+| CMP-023 | Beta | No source; and the shipped layer has no surface-only primitive (see `docs/todo.md`). | Ship the primitive, or soften the rule. |
+| CMP-024 | Stable | The destination and no-breadcrumbs parts are GOV.UK's alone, and not checkable here. | A second source. |
 
 ## Not rules, but also unfinished
 

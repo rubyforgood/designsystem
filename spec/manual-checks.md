@@ -385,3 +385,38 @@ line. Remove it. Repeat for the second product or audience.
 **How.** Look at the rest of the screen for a control that does the same job.
 **Pass.** There is only one.
 
+<a id="cmp-018"></a>
+## CMP-018 · Title and scope of a band of figures
+
+**Look at.** Every band of statistics.
+**How.** Read the title and the scope line, then compare them with how the figures are computed: the period, and whether a filter is applied.
+**Pass.** The title names what is counted, the scope says the period, and a filter is mentioned only when one is set.
+
+<a id="cmp-021"></a>
+## CMP-021 · Decorative or identifying
+
+**Look at.** Every icon tile and avatar.
+**How.** For each, ask whether the text beside it already says what it says. Then check its accessible name in the browser's accessibility tree.
+**Pass.** A tile beside text it repeats is hidden. An avatar that identifies a person is named after them, or is hidden where a control already carries the name.
+
+<a id="cmp-022"></a>
+## CMP-022 · Tiles and circles
+
+**Look at.** Every soft-colored tile and every circle with initials.
+**How.** Ask what each stands for.
+**Pass.** Every tile stands for a thing, status or category, and every circle with initials stands for a person.
+
+<a id="cmp-023"></a>
+## CMP-023 · Card surface
+
+**Look at.** The styles and markup of every card-looking surface.
+**How.** Search for repeated surface classes outside the card component, and for card components with no title, subtitle, actions or footer.
+**Pass.** No copied surface styles. Components that need only the surface use the surface.
+
+<a id="cmp-024"></a>
+## CMP-024 · Back links
+
+**Look at.** Every page with a back link.
+**How.** Click the link from a few different routes into the page. Look for breadcrumbs on the same page.
+**Pass.** It goes where the text says, in the state the user left. No page shows both a back link and breadcrumbs.
+

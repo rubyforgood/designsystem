@@ -1029,6 +1029,215 @@
       "wcag": []
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-016",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A figure and its label are a name\u2013value group, label first",
+      "verify": [
+        {
+          "check": "dt-dd-pair",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/stats.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "dt-before-dd",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/stats.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-017",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A figure is data, never a heading",
+      "verify": [
+        {
+          "check": "not-a-heading",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/stats.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-018",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A group of figures is named, and says what it counts and over what",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-018",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-019",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A band of figures never leaves one alone in its last row",
+      "verify": [
+        {
+          "check": "no-orphan",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/stats.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-020",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "The number drawn beside a list item is hidden from assistive technology",
+      "verify": [
+        {
+          "check": "disc-hidden",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/numbered-step.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.1.1",
+        "1.3.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-021",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A decorative visual is hidden; one that identifies a person is named",
+      "verify": [
+        {
+          "check": "tile-hidden",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/icon-tile.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "avatar-named",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/avatar.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-021",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.1.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-022",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Soft tiles mean a thing; circles mean a person",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-022",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-023",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "The card's surface is available without its structure",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-023",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-024",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A back link is a real link to a stated destination",
+      "verify": [
+        {
+          "check": "back-link",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/page-header.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-024",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.4.4"
+      ]
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

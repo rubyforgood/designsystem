@@ -89,9 +89,14 @@ export class RfgStats extends LitElement {
       }
     }
 
+    /* The markup order is dt then dd, as the HTML spec's content model for a description-list group
+       requires. The figure is drawn above its label, so the cell reverses the column; a pair is the
+       only thing reordered, and a screen reader reads the label and then the value. */
     .cell {
       background: white;
       padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column-reverse;
     }
 
     /* A statistic is data, not a heading — no semantic heading tag on the value, regardless of
@@ -135,8 +140,8 @@ export class RfgStats extends LitElement {
         ${this.figures.map(
           (f) => html`
             <div class="cell">
-              <dd>${f.value}</dd>
               <dt>${f.label}</dt>
+              <dd>${f.value}</dd>
             </div>
           `,
         )}

@@ -12,6 +12,7 @@ const check = async () => {
   const out = [];
   const shown = discs.map((d) => (d ? d.textContent.trim() : "?"));
   out.push({ name: "each disc shows its step's number", ok: steps.every((s, i) => shown[i] === s.getAttribute("number")), detail: shown.join(",") });
+  // CHECK disc-hidden
   out.push({ name: "every disc is hidden from assistive tech", ok: discs.every((d) => d && d.getAttribute("aria-hidden") === "true"), detail: discs.map((d) => d && d.getAttribute("aria-hidden")).join(",") });
   out.push({
     name: "step renders as content inside an <li>, not as the list item",

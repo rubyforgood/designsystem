@@ -24,12 +24,14 @@ const check = async () => {
     { name: `${size} avatar is a ${px}px circle`, ok: r.width === px && r.height === px && parseFloat(getComputedStyle(disc).borderTopLeftRadius) >= px / 2, detail: `${r.width}x${r.height}, radius ${getComputedStyle(disc).borderTopLeftRadius}` },
   ];
   if (el.hasAttribute("aria-hidden")) {
+    // CHECK avatar-named
     out.push({
       name: "a host-hidden avatar carries no role or name of its own",
       ok: !disc.hasAttribute("role") && !disc.hasAttribute("aria-label"),
       detail: `role=${disc.getAttribute("role")} aria-label=${disc.getAttribute("aria-label")}`,
     });
   } else {
+    // CHECK avatar-named
     out.push({
       name: "avatar is announced as an image named after the person",
       ok: disc.getAttribute("role") === "img" && disc.getAttribute("aria-label") === name,

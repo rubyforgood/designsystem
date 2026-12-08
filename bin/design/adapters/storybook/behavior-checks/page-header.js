@@ -22,6 +22,7 @@ const check = async () => {
   const href = el.getAttribute("back-href");
   const back = root.querySelector("a.back");
   if (href) {
+    // CHECK back-link
     out.push({
       name: "back link is a real link to back-href, labeled back-label",
       ok: !!back && back.getAttribute("href") === href && back.textContent.trim() === el.getAttribute("back-label"),

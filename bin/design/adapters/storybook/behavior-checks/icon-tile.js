@@ -43,6 +43,7 @@ const check = async () => {
     { name: `${tone} tile's icon is 3:1 or better against its background`, ok: ratio >= 3, detail: ratio.toFixed(2) + ":1" },
     { name: `${tone} tile colors the icon with its tone`, ok: s.color === resolve("color", expected[1]), detail: s.color },
     { name: `${size} tile is ${px}px square`, ok: r.width === px && r.height === px, detail: `${r.width}x${r.height}` },
+    // CHECK tile-hidden
     { name: "tile is hidden from assistive tech", ok: tile.getAttribute("aria-hidden") === "true", detail: String(tile.getAttribute("aria-hidden")) },
   ];
 };

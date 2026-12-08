@@ -319,3 +319,184 @@ state leaves its own out.
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** No published source; this is practice from one product and is reasoning about clutter.
+
+## Stats
+
+A row of figures that summarize a page ("1,284 items distributed", "310 scheduled").
+
+### CMP-016 · A figure and its label are a name–value group, label first
+
+**Rule.** Mark up each figure and the words that say what it counts as one group of a description list: a
+`<dl>` holding, for each figure, a `<dt>` with the label followed by a `<dd>` with the value. The label
+comes first in the source even when the figure is drawn above it.
+**Why.** The HTML specification's content model for a description-list group is "one or more `dt`
+elements followed by one or more `dd` elements", and says name-value groups "may be terms and definitions,
+metadata topics and values". MDN describes the element as the way "to display metadata (a list of
+key-value pairs)". A pair of generic `div`s gives assistive technology no relationship between the value
+and what it counts. A group written value-first is invalid markup, and a screen reader would read the
+number before saying what it is.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/stats.js#dt-dd-pair`
+- audit: `bin/design/adapters/storybook/behavior-checks/stats.js#dt-before-dd`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-stats>` renders `<dl>` with a `<div>` around each `<dt>`/`<dd>` pair and reverses the
+column in CSS so the figure is drawn above its label. Before this rule was written the component put the
+`<dd>` first, which the HTML content model does not allow; no existing audit saw it, and the new
+`dt-before-dd` check does.
+**Refs.** [HTML Standard, the dl element](https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element);
+[MDN, dl](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl); WCAG 1.3.1.
+**Status.** Stable.
+**Evidence.** Neither source names statistics; a figure and its label are name-value data, which is what
+the sources do describe. That the pair reads better with the label first is reasoning, not measured.
+
+### CMP-017 · A figure is data, never a heading
+
+**Rule.** A statistic's value and its label are not marked up as headings, however large the value is
+drawn. Size is a style choice and does not change the tag.
+**Why.** WebAIM's guidance is that headings exist to give a page a nested structure, not for how they look
+(size comes from CSS), and that screen-reader users can move from heading to heading. A figure marked up as
+a heading puts a number in the page's outline, so someone navigating by heading hears figures where they
+expect sections.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/stats.js#not-a-heading`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-stats>` styles `<dd>` large and uses no heading tag. Its optional title is a paragraph,
+so a page that wants the band named in its outline supplies a real heading beside it.
+**Refs.** [WebAIM, Semantic structure](https://webaim.org/techniques/semanticstructure/); WCAG 1.3.1.
+**Status.** Stable.
+
+### CMP-018 · A group of figures is named, and says what it counts and over what
+
+**Rule.** A band of figures has a title that names what it summarizes, and a line that states its scope:
+the period, and any filter in force. Bare numbers with no period read as belonging to whatever is
+printed above them.
+**Why.** Without a stated scope, a reader cannot tell whether "13 donations" is all time, this month, or
+what a filter matched. State a filter only when one is set: a line that says "matching filters" when the
+user has touched nothing claims a filter that is not there.
+**Verify.**
+- manual: [read each band's title and scope against the data](manual-checks.md#cmp-018)
+**Decide.** The wording of the scope line, and the period shown when none is chosen.
+**Default.** `<rfg-stats>` takes an optional `heading` and `subtitle`; what they say is the host's.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** No published source; reasoning, with the filter-wording point taken from one product's
+experience.
+
+### CMP-019 · A band of figures never leaves one alone in its last row
+
+**Rule.** Choose the number of columns from the number of figures, at each width, so that no layout
+ends in a row of one when the others have more. A flat "two columns, then three" rule orphans a figure
+for some counts.
+**Why.** A lone cell in the last row looks like an omission. In a band that separates its cells with a
+hairline gap over a gray backdrop, the empty part of the row shows as a gray block.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/stats.js#no-orphan`
+**Decide.** The column count for each figure count and width.
+**Default.** `<rfg-stats>` for 2 to 6 figures: 2 and 6 take one column below 640px and two from 640px (6 takes
+three from 1024px); 3 takes one column below 640px and three above; 4 takes two from 640px and four from
+1024px; 5 takes one column until 1024px and five above. The check measures all 25 combinations of 2 to 6
+figures and five widths (320, 640, 768, 1024 and 1280px) in Chromium.
+**Refs.** None.
+**Status.** Stable.
+**Evidence.** This is a layout-quality rule with no standard behind it; the check proves the shipped
+layouts do not orphan at the widths tested, not that no other width does.
+
+## Numbered step
+
+### CMP-020 · The number drawn beside a list item is hidden from assistive technology
+
+**Rule.** A step number drawn beside an item of an ordered list is decorative: hide it from assistive
+technology and let the list carry the position.
+**Why.** The list already says which item this is. W3C's guidance on decorative images treats content
+"already fully described by surrounding text" as decorative and says to hide it; announcing the drawn
+number as well would say the position twice.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/numbered-step.js#disc-hidden`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-numbered-step>` draws the number in an `aria-hidden` disc and sits inside the `<li>`
+of an `<ol>`, so the list supplies the semantics.
+**Refs.** [W3C WAI, Decorative images](https://www.w3.org/WAI/tutorials/images/decorative/); WCAG 1.1.1, 1.3.1.
+**Status.** Beta.
+**Evidence.** The source is about images, and this applies it by analogy to a drawn numeral. Whether a
+given screen reader would announce the number twice was not measured.
+
+## Icon tile and avatar
+
+### CMP-021 · A decorative visual is hidden; one that identifies a person is named
+
+**Rule.** An icon tile beside a heading or a figure, which adds nothing the text does not say, is hidden
+from assistive technology. An avatar that identifies a person is exposed as an image named after that
+person, unless it sits inside a control that already announces the name, where it is hidden.
+**Why.** W3C's guidance separates decorative images, which "don't add information to the content of a
+page" (icons beside text, images fully described by surrounding text), from informative ones: an
+image that identifies something is informative. Naming a decorative tile adds noise; leaving an
+identifying avatar unnamed removes the one thing it says.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/icon-tile.js#tile-hidden`
+- audit: `bin/design/adapters/storybook/behavior-checks/avatar.js#avatar-named`
+- manual: [classify each visual as decorative or identifying](manual-checks.md#cmp-021)
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-icon-tile>` is always `aria-hidden`. `<rfg-avatar>` is `role="img"` with the person's
+name as its label by default; a host's `aria-label` wins over `name`, and `aria-hidden` on the host drops
+the role and name.
+**Refs.** [W3C WAI, Decorative images](https://www.w3.org/WAI/tutorials/images/decorative/); WCAG 1.1.1.
+**Status.** Stable.
+
+### CMP-022 · Soft tiles mean a thing; circles mean a person
+
+**Rule.** Keep two visual vocabularies apart and never mix them: a soft-colored rounded tile for a
+figure, a status or a category, and a circle with initials for a person.
+**Why.** A convention that has exceptions stops being a convention. If a circle sometimes means a
+person and sometimes a category, a reader cannot use the shape to tell which.
+**Verify.**
+- manual: [look for a tile used as a person, or a circle used as a thing](manual-checks.md#cmp-022)
+**Decide.** The shapes your product uses for each.
+**Default.** `<rfg-icon-tile>` is a rounded square; `<rfg-avatar>` is a circle. Tile and avatar share the
+28px and 36px sizes, but are separate components.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** No published source; this is a consistency argument and has not been tested with readers.
+A numbered step's disc is also a circle, so the convention is "a circle with initials", not "any circle".
+
+## Card
+
+### CMP-023 · The card's surface is available without its structure
+
+**Rule.** Offer the surface of a card (background, border, radius, elevation) as something a team can use
+without the full card component, as well as the component with its title, subtitle, actions and footer.
+Use the surface alone when only the look is needed, and the component when its structure is.
+**Why.** Forcing every use through the full component either loads it with options nobody wants
+together, or leads teams to copy the surface's utility classes, which then drift when one copy is edited.
+**Verify.**
+- manual: [look for a copied card surface, and for a component used without its structure](manual-checks.md#cmp-023)
+**Decide.** Whether you ship a surface-only primitive, and what it is called.
+**Default.** `<rfg-card>` renders its header and footer only when they have content, so the nearest thing
+to a bare surface is a card with no `heading`, `subtitle` or `actions` (see its `SurfaceOnly` story). A
+separate surface primitive is not shipped yet; it is logged in [`docs/todo.md`](../docs/todo.md).
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** No published source; reasoning about duplication, and the shipped layer does not yet meet
+its own default.
+
+## Page header
+
+### CMP-024 · A back link is a real link to a stated destination
+
+**Rule.** A back link is an anchor with an `href` that goes to the screen the user came from or to the
+parent, in the state they left it, and its text says where it goes when "Back" alone would be unclear.
+It is not drawn when there is no destination. Do not use it on a page that also shows breadcrumbs.
+**Why.** GOV.UK's back-link guidance: it should return users to "the previous page they were on, in the
+state they last saw it", it should work without JavaScript (its examples are a plain anchor with an
+`href`), more specific wording ("Go back to [page]") helps in services with many areas, and it is never to
+be used together with breadcrumbs.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/page-header.js#back-link`
+- manual: [follow each back link and check where it lands](manual-checks.md#cmp-024)
+**Decide.** The wording of the link, and which pages show one.
+**Default.** `<rfg-page-header>` renders `<a class="back" href>` above the `<h1>`, with the text you pass as
+`back-label`, only when `back-href` is set. It owns the page's one `<h1>` (see
+[A11Y-003](accessibility.md#a11y-003--one-h1-per-page-and-no-skipped-heading-levels)).
+**Refs.** [GOV.UK Design System, Back link](https://design-system.service.gov.uk/components/back-link/); WCAG 2.4.4.
+**Status.** Stable.
+**Evidence.** The state-preserving destination and the no-breadcrumbs rule are GOV.UK's; the shipped component
+does not check either, and cannot know where a link leads.
