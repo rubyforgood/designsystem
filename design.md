@@ -20,6 +20,7 @@ names.
 | Audits you can run against your app | [`bin/design/README.md`](bin/design/README.md) |
 | How to run a migration | the `design-system-migration` skill in [`plugin/skills/`](plugin/skills/) |
 | Accessibility rules (WCAG 2.2 AA) and the 55-criterion coverage table | [`spec/accessibility.md`](spec/accessibility.md) |
+| Type, color, spacing, radius, elevation and icon rules | [`spec/foundations.md`](spec/foundations.md) |
 | Hand-checking the criteria automation cannot see | the `wcag-conformance` skill in [`plugin/skills/`](plugin/skills/) |
 | The original spec this is being generalized from (historical) | [the archived original](archive/human-essentials/design.md) |
 
