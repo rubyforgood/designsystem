@@ -100,6 +100,9 @@ jobs:
       - name: Theme tokens resolve in Tailwind
         run: node bin/design/theme-tokens-audit.js
 
+      - name: Plain-CSS tokens resolve
+        run: node bin/design/theme-tokens-audit.js --plain tokens/tokens.css
+
       # Catches a broken story or a config regression (e.g. an addon that fails to load) before
       # it ships. The a11y addon (.storybook/preview.js, a11y.test: "error") runs axe-core against
       # every story on open, but that only fails interactively in the dev server right now — this

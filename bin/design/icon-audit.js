@@ -25,10 +25,28 @@
 const { chromium } = require("playwright");
 const fs = require("fs");
 const nodePath = require("path");
-const { signIn, targets, BASE, RUNS: runs } = require("./targets");
+const adapter = require("./targets");
+const { signIn, targets, BASE, RUNS: runs } = adapter;
+
+// How this app marks a design-system button and a glyph. These were hardcoded to one stack (Tailwind
+// class names for the button, Bootstrap Icons class names for the glyph), so the audit visited a
+// different app's pages and found no buttons. An adapter that is on another stack exports its own:
+//
+//   ICON_SCHEME    { button, glyph, glyphName, disclosure }
+//       button      a CSS selector for a design-system button (menu items and form submits always count)
+//       glyph       a CSS selector for the icon element inside one
+//       glyphName   how a glyph is named: "class:<prefix>" (every class starting with it) or "attr:<name>"
+//       disclosure  glyph names that mean "there is more behind this" and are discounted on a menu trigger
+//   ICON_DIRECTION  { glyphName: "in" | "out" }, for the directional glyphs of its icon set
+//   ICON_LEXICON    an absolute path to its lexicon (default: bin/design/icon-lexicon.json)
+//
+// With none of them it behaves as before.
+const SCHEME = adapter.ICON_SCHEME || {
+  button: ".inline-flex.rounded-lg", glyph: "i", glyphName: "class:bi-", disclosure: ["bi-chevron-down"],
+};
 
 const LIST = process.argv.includes("--list");
-const LEXICON = JSON.parse(fs.readFileSync(nodePath.join(__dirname, "icon-lexicon.json"), "utf8"));
+const LEXICON = JSON.parse(fs.readFileSync(adapter.ICON_LEXICON || nodePath.join(__dirname, "icon-lexicon.json"), "utf8"));
 
 // bin/design/route-targets.rb writes this: every GET route that renders a screen, with a real id.
 // Targets come from the seam, which regenerates the list when it is older than the routes
@@ -39,7 +57,7 @@ const TARGETS = targets();
 // Which arrow a name draws, and which way it points. Read off the glyphs themselves -- rasterised
 // from the font at 80px -- rather than inferred from the name, since the names are the thing that
 // misled the app in the first place.
-const DIRECTION = {
+const DIRECTION = adapter.ICON_DIRECTION || {
   "bi-upload": "out", "bi-download": "in",
   "bi-box-arrow-up": "out", "bi-box-arrow-in-down": "in",
   "bi-box-arrow-right": "out", "bi-box-arrow-in-right": "in",
@@ -56,11 +74,13 @@ async function collect(page, path) {
   if (!res || res.status() >= 400) return [];
   await page.waitForTimeout(80);
 
-  return page.evaluate(() => {
+  return page.evaluate((scheme) => {
     // A design system button is the one carrying BUTTON_BASE. Row actions and the kebab are
     // `size-7` / `size-[2.375rem]` squares built from the same base, so they come along too.
-    const isButton = (el) =>
-      el.classList.contains("inline-flex") && el.classList.contains("rounded-lg");
+    const isButton = (el) => el.matches(scheme.button);
+    const [kind, key] = scheme.glyphName.split(":");
+    const glyphsOf = (el) => [...el.querySelectorAll(scheme.glyph)].flatMap((g) =>
+      kind === "attr" ? [g.getAttribute(key)].filter(Boolean) : [...g.classList].filter((c) => c.startsWith(key)));
 
     // A form's own submit, as opposed to a `button_to` row action -- which is also a submit inside
     // a form, and is not a form action. The difference that holds: a real form has a field in it.
@@ -89,9 +109,7 @@ async function collect(page, path) {
     const out = [];
     for (const el of document.querySelectorAll("a, button, input[type=submit], span[aria-disabled], [role=menuitem]")) {
       if (!isButton(el) && el.getAttribute("role") !== "menuitem" && el.type !== "submit") continue;
-      const icons = [...el.querySelectorAll("i")]
-        .flatMap((i) => [...i.classList])
-        .filter((c) => c.startsWith("bi-"));
+      const icons = glyphsOf(el);
       const clone = el.cloneNode(true);
       clone.querySelectorAll(".sr-only").forEach((n) => n.remove());
       const label = (clone.textContent || el.value || "").replace(/\s+/g, " ").trim();
@@ -105,7 +123,7 @@ async function collect(page, path) {
       });
     }
     return out;
-  });
+  }, SCHEME);
 }
 
 const SKIP_LABEL = /^More actions for /; // named after the row, so every one is unique by design
@@ -120,7 +138,7 @@ const SKIP_LABEL = /^More actions for /; // named after the row, so every one is
   const record = (b, path) => {
     if (!b.label || SKIP_LABEL.test(b.label)) return;
     // A menu trigger's chevron is the disclosure affordance, not the action's glyph.
-    const icons = b.menuTrigger ? b.icons.filter((i) => i !== "bi-chevron-down") : b.icons;
+    const icons = b.menuTrigger ? b.icons.filter((i) => !(SCHEME.disclosure || []).includes(i)) : b.icons;
     const kind = b.place === "submit" ? "submit" : "trigger";
     const key = b.label.toLowerCase() + " :: " + kind;
     if (!seen.has(key)) seen.set(key, { label: b.label, kind, iconOnly: b.iconOnly, variants: new Map() });

@@ -829,19 +829,19 @@
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-009",
       "status": "Stable",
-      "tier": "automated-one-stack",
+      "tier": "automated",
       "title": "Every token reference resolves",
       "verify": [
         {
           "check": "token-references-resolve",
-          "fixture_tested": false,
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "theme-tokens-audit.js",
           "run": true,
-          "stack": "Tailwind v4"
+          "stack": null
         }
       ],
       "wcag": []
@@ -1021,65 +1021,65 @@
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-018",
       "status": "Beta",
-      "tier": "automated-one-stack",
+      "tier": "automated",
       "title": "One glyph, one meaning, from a declared vocabulary",
       "verify": [
         {
           "check": "one-label-one-glyph",
-          "fixture_tested": false,
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "icon-audit.js",
           "run": true,
-          "stack": "Tailwind and Bootstrap Icons"
+          "stack": null
         },
         {
           "check": "glyph-in-lexicon",
-          "fixture_tested": false,
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "icon-audit.js",
           "run": true,
-          "stack": "Tailwind and Bootstrap Icons"
+          "stack": null
         }
       ],
       "wcag": []
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-019",
       "status": "Beta",
-      "tier": "automated-one-stack",
+      "tier": "automated",
       "title": "Directional glyphs share one frame of reference",
       "verify": [
         {
           "check": "direction-matches-word",
-          "fixture_tested": false,
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "icon-audit.js",
           "run": true,
-          "stack": "Tailwind and Bootstrap Icons"
+          "stack": null
         }
       ],
       "wcag": []
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-020",
       "status": "Experimental",
-      "tier": "automated-one-stack",
+      "tier": "automated",
       "title": "A generic form verb carries no glyph",
       "verify": [
         {
           "check": "generic-verb-no-glyph",
-          "fixture_tested": false,
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "icon-audit.js",
           "run": true,
-          "stack": "Tailwind and Bootstrap Icons"
+          "stack": null
         }
       ],
       "wcag": []

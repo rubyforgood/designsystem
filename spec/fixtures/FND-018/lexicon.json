@@ -1,0 +1,19 @@
+{
+  "glyphs": {
+    "create": "ic-plus",
+    "edit": "ic-pencil",
+    "import": "ic-down",
+    "export": "ic-up"
+  },
+  "structural": [
+    "ic-chevron"
+  ],
+  "generic_verbs": {
+    "labels": [
+      "save",
+      "cancel",
+      "submit"
+    ]
+  },
+  "exceptions": []
+}

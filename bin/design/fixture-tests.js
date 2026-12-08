@@ -72,6 +72,21 @@ const PROFILES = {
     pass: /, 0 defects\./,
     fail: /, [1-9]\d* defects\./,
   },
+  // icon-audit.js reads a button's label and glyph, and compares them across every page it visits.
+  // It prints "N pages" (those that had any buttons) and "M distinct label/kind pairs".
+  "icon-audit.js": {
+    examined: (out) => (out.match(/\n(\d+) pages, /) || [])[1],
+    looked: (out) => (out.match(/pages, (\d+) distinct/) || [])[1],
+    pass: /no findings/,
+    fail: /\d+ finding\(s\)/,
+  },
+  // theme-tokens-audit.js checks a CSS file, not a page: the fixture is passed as its last argument.
+  "theme-tokens-audit.js": {
+    fileArg: true,
+    examined: (out) => (out.match(/(\d+) file\(s\) checked/) || [])[1],
+    pass: /all resolve/,
+    fail: /unresolved/,
+  },
   "unsafe-link-audit.js": {
     examined: (out) => (out.match(/(\d+) screens checked/) || [])[1],
     pass: /no unsafe links/,
@@ -103,6 +118,14 @@ const MUTANTS = [
   { audit: "wcag22-audit.js", check: "focus-not-obscured", find: "if (hit) {", replace: "if (false) {" },
   { audit: "tooltip-audit.js", check: "named", find: 'named: Boolean(el.getAttribute("aria-label") || text),', replace: "named: true," },
   { audit: "tooltip-audit.js", check: "agrees", find: 'agrees: !el.dataset.tooltip || el.dataset.tooltip === (el.getAttribute("aria-label") || text)', replace: "agrees: true" },
+  { audit: "theme-tokens-audit.js", check: "token-references-resolve",
+    find: "const missing = refs.filter((r) => !defined.has(r));", replace: "const missing = [];" },
+  { audit: "icon-audit.js", check: "one-label-one-glyph",
+    find: "const split = rows.filter((r) => r.variants.size > 1 && !excused(r.label));", replace: "const split = [];" },
+  { audit: "icon-audit.js", check: "glyph-in-lexicon", find: "if (known.has(icon)) continue;", replace: "continue;" },
+  { audit: "icon-audit.js", check: "direction-matches-word",
+    find: "if (DIRECTION[icon] && DIRECTION[icon] !== word[1]) {", replace: "if (false) {" },
+  { audit: "icon-audit.js", check: "generic-verb-no-glyph", find: "!r.iconOnly && GENERIC.has", replace: "false && GENERIC.has" },
   { audit: "unsafe-link-audit.js", check: "unsafe-scheme", find: "if (unsafe.includes(proto)) found.push(", replace: "if (false) found.push(" },
   { audit: "wcag-manual.js", check: "skip-link", find: "if (ahead > 5) {", replace: "if (false) {" },
   { audit: "wcag-manual.js", check: "skip-link", find: "if (!/main/i.test(landed)) {", replace: "if (false) {" },
@@ -185,14 +208,16 @@ async function runAudit(audit, tmp, base, run, srcDir = __dirname) {
     entry = "harness-" + audit;
     fs.writeFileSync(path.join(tmp, entry), harness(audit, profile.module.fn));
   }
-  const r = await exec("node", [entry, ...(run.args || [])], {
+  const fileArg = profile.fileArg ? [path.join(FIXTURES, pagesOf(run)[0])] : [];
+  const r = await exec("node", [entry, ...(run.args || []), ...fileArg], {
     cwd: tmp,
     env: {
       ...process.env,
       NODE_PATH: path.join(ROOT, "node_modules"),
       BASE_URL: base,
       FIXTURE_PAGE: pagesOf(run).map((x) => "/" + x).join(","),
-      ...(run.env || {}),
+      // "$FIXTURES" in a value stands for the fixtures directory, so a manifest can name a file there.
+      ...Object.fromEntries(Object.entries(run.env || {}).map(([k, v]) => [k, String(v).replace("$FIXTURES", FIXTURES)])),
     },
   });
   const out = r.out;

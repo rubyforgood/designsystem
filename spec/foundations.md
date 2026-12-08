@@ -146,10 +146,11 @@ fallback.
 invalid at computed-value time and quietly falls back to its initial value. One such reference
 rendered every pill and avatar square for several releases.
 **Verify.**
-- audit: `theme-tokens-audit.js#token-references-resolve` [stack: Tailwind v4]
+- audit: `theme-tokens-audit.js#token-references-resolve`
 **Decide.** Nothing: holds as written.
-**Default.** The audit compiles `tokens/theme.css` with the real Tailwind v4 compiler and checks every
-`var()` against what comes out. Plain-CSS adopters need the same check against their own token file.
+**Default.** `--plain <file.css>` checks any token file: every `var()` must name a property that file
+defines, and a fallback does not excuse a miss. With no argument the audit compiles
+`tokens/theme.css` with the Tailwind v4 compiler and checks every `var()` against what comes out.
 **Refs.** n/a.
 **Status.** Stable.
 
@@ -285,12 +286,13 @@ declared before it is used. One glyph serving many labels is allowed, and report
 **Why.** A team can follow every markup rule and still ship the same action wearing three different
 glyphs on three screens. The vocabulary has to be checked, not only the markup.
 **Verify.**
-- audit: `icon-audit.js#one-label-one-glyph` [stack: Tailwind and Bootstrap Icons]
-- audit: `icon-audit.js#glyph-in-lexicon` [stack: Tailwind and Bootstrap Icons]
+- audit: `icon-audit.js#one-label-one-glyph`
+- audit: `icon-audit.js#glyph-in-lexicon`
 **Decide.** The lexicon: which glyph means what, and any documented exceptions with their reasons.
-**Default.** `bin/design/icon-lexicon.json`, a starting vocabulary. The audit finds buttons by
-Tailwind class names and glyphs by Bootstrap Icons class names, so it runs on one stack; elsewhere
-the same comparison is made by hand.
+**Default.** `bin/design/icon-lexicon.json`, a starting vocabulary. The audit finds buttons and
+glyphs through an adapter's `ICON_SCHEME` (a button selector, a glyph selector, and how a glyph is
+named), and falls back to Tailwind class names and Bootstrap Icons class names without one. An
+adapter on another icon set exports its own scheme, directions and lexicon.
 **Refs.** n/a.
 **Status.** Beta.
 
@@ -302,7 +304,7 @@ a server. A row that mixes the two frames inverts half of its glyphs whichever w
 **Why.** An Import button wearing an arrow that leaves a tray, beside an Export that enters it, was
 read by users as the icons being swapped. They were.
 **Verify.**
-- audit: `icon-audit.js#direction-matches-word` [stack: Tailwind and Bootstrap Icons]
+- audit: `icon-audit.js#direction-matches-word`
 **Decide.** The frame, and which words follow it.
 **Default.** Import points in and export points out. A download keeps its own glyph, because the two
 can share a page.
@@ -317,7 +319,7 @@ wherever it appears, including when it is also a submit button.
 **Why.** A form has one filled submit button, so a glyph beside it distinguishes it from nothing. The
 line is between a word that names what happens and a word that only says "commit".
 **Verify.**
-- audit: `icon-audit.js#generic-verb-no-glyph` [stack: Tailwind and Bootstrap Icons]
+- audit: `icon-audit.js#generic-verb-no-glyph`
 **Decide.** The list of generic verbs for your product's language.
 **Default.** The list in `icon-lexicon.json`.
 **Refs.** n/a.

@@ -561,6 +561,142 @@
           "expect": "pass"
         }
       ]
+    },
+    {
+      "rules": [
+        "FND-009"
+      ],
+      "audit": "theme-tokens-audit.js",
+      "checks": [
+        "token-references-resolve"
+      ],
+      "runs": [
+        {
+          "page": "FND-009/fail.css",
+          "args": [
+            "--plain"
+          ],
+          "expect": "fail",
+          "contains": "--color-brnad-600"
+        },
+        {
+          "page": "FND-009/pass.css",
+          "args": [
+            "--plain"
+          ],
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-018"
+      ],
+      "audit": "icon-audit.js",
+      "checks": [
+        "one-label-one-glyph"
+      ],
+      "runs": [
+        {
+          "pages": [
+            "FND-018/fail-a.html",
+            "FND-018/fail-b.html"
+          ],
+          "env": {
+            "ICON_LEXICON": "$FIXTURES/FND-018/lexicon.json"
+          },
+          "expect": "fail",
+          "contains": "-- 1. one label, more than one glyph (1)"
+        },
+        {
+          "pages": [
+            "FND-018/pass-a.html",
+            "FND-018/pass-b.html"
+          ],
+          "env": {
+            "ICON_LEXICON": "$FIXTURES/FND-018/lexicon.json"
+          },
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-018"
+      ],
+      "audit": "icon-audit.js",
+      "checks": [
+        "glyph-in-lexicon"
+      ],
+      "runs": [
+        {
+          "page": "FND-018/unknown.html",
+          "env": {
+            "ICON_LEXICON": "$FIXTURES/FND-018/lexicon.json"
+          },
+          "expect": "fail",
+          "contains": "-- 4. glyph not in the lexicon (1)"
+        },
+        {
+          "page": "FND-018/known.html",
+          "env": {
+            "ICON_LEXICON": "$FIXTURES/FND-018/lexicon.json"
+          },
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-019"
+      ],
+      "audit": "icon-audit.js",
+      "checks": [
+        "direction-matches-word"
+      ],
+      "runs": [
+        {
+          "page": "FND-019/fail.html",
+          "env": {
+            "ICON_LEXICON": "$FIXTURES/FND-018/lexicon.json"
+          },
+          "expect": "fail",
+          "contains": "-- 3. arrow against its word (1)"
+        },
+        {
+          "page": "FND-019/pass.html",
+          "env": {
+            "ICON_LEXICON": "$FIXTURES/FND-018/lexicon.json"
+          },
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-020"
+      ],
+      "audit": "icon-audit.js",
+      "checks": [
+        "generic-verb-no-glyph"
+      ],
+      "runs": [
+        {
+          "page": "FND-020/fail.html",
+          "env": {
+            "ICON_LEXICON": "$FIXTURES/FND-018/lexicon.json"
+          },
+          "expect": "fail",
+          "contains": "-- 2. a generic form verb wearing a glyph (1)"
+        },
+        {
+          "page": "FND-020/pass.html",
+          "env": {
+            "ICON_LEXICON": "$FIXTURES/FND-018/lexicon.json"
+          },
+          "expect": "pass"
+        }
+      ]
     }
   ]
 }

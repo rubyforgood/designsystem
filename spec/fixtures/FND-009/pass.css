@@ -1,0 +1,8 @@
+/* Benign look-alikes: a reference to a token defined LATER in the file, a reference to a token that
+   exists only in a comment of another name, and a chain of references. */
+:root {
+  --color-action: var(--color-brand-600);
+  --color-action-text: var(--color-action);
+  --color-brand-600: #4f46e5;
+  /* --color-ghost: var(--color-missing); */
+}

@@ -40,4 +40,10 @@ async function visit(page, urlPath, { timeout = 30000 } = {}) {
 // as skipped.
 const SIGNED_OUT = [];
 
-module.exports = { SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+// Icon audit: a fixture's buttons are `.btn`, its glyphs `<i class="ic-...">`, and its lexicon is the
+// file a run names in ICON_LEXICON (unset falls back to the audit's own).
+const ICON_SCHEME = { button: ".btn", glyph: "i", glyphName: "class:ic-", disclosure: ["ic-chevron"] };
+const ICON_DIRECTION = { "ic-up": "out", "ic-down": "in" };
+const ICON_LEXICON = process.env.ICON_LEXICON;
+
+module.exports = { ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

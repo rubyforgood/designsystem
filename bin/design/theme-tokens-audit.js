@@ -12,7 +12,28 @@
 // Compiles theme.css with the real Tailwind CLI, `theme(static)` so every variable is emitted,
 // then checks each var() reference against what came out.
 //
-// Usage: node bin/design/theme-tokens-audit.js    (exit 1 on any unresolved reference)
+// Plain-CSS mode: `--plain <file.css>` checks a token file with no Tailwind in sight. Every
+// `var(--x)` in it must name a custom property the same file defines. A reference with a fallback
+// (`var(--x, 0)`) is still a reference: in a token file, a fallback is how a typo stays silent. This
+// is the mode for any adopter that is not on Tailwind v4, and for tokens/tokens.css.
+//
+// Usage: node bin/design/theme-tokens-audit.js              (Tailwind v4; exit 1 on any unresolved reference)
+//        node bin/design/theme-tokens-audit.js --plain <file.css>   (any stack)
+const argv = process.argv.slice(2);
+if (argv[0] === "--plain") {
+  const file = argv[1];
+  if (!file || !require("fs").existsSync(file)) { console.log(`--plain needs a CSS file that exists (got ${file})`); process.exit(1); }
+  const text = require("fs").readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const defined = new Set([...text.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+  const refs = [...new Set([...text.matchAll(/var\(\s*(--[a-z0-9-]+)/gi)].map((m) => m[1]))];
+  // CHECK token-references-resolve
+  const missing = refs.filter((r) => !defined.has(r));
+  if (!defined.size) { console.log("1 file(s) checked. It defines no custom properties: the check is broken or the file is not a token file."); process.exit(1); }
+  missing.forEach((m) => console.log(`${file} references ${m}, which no custom property in it defines`));
+  console.log(`1 file(s) checked, ${defined.size} tokens defined, ${refs.length} references${missing.length ? `, ${missing.length} unresolved` : ", all resolve"}.`);
+  process.exit(missing.length ? 1 : 0);
+}
+
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");

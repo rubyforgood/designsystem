@@ -1,0 +1,6 @@
+/* A token file with a typo. The fallback on the second reference hides it, which is the point. */
+:root {
+  --color-brand-600: #4f46e5;
+  --color-action: var(--color-brnad-600);
+  --color-action-hover: var(--color-brand-700, #4338ca);
+}
