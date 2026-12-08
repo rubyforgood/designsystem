@@ -104,7 +104,20 @@ const inspect = () => {
       if (tag === "dialog") return false;
       if (el.getAttribute("tabindex") !== null) return false;
       const role = el.getAttribute("role");
-      return role !== "button" && role !== "link";
+      if (role === "button" || role === "link") return false;
+      // An item of a composite widget (a listbox option, a menu item, a tab) is operated through its
+      // container: focus stays on the input or the list, and arrow keys and Enter act on the item
+      // (aria-activedescendant, roving focus). Its click listener is the mouse path to the same action.
+      // CHECK composite-item
+      if (["option", "menuitem", "menuitemcheckbox", "menuitemradio", "tab", "treeitem"].includes(role)) return false;
+      // An element that holds a control the keyboard can reach is delegation: Enter or Space on the
+      // control produces a click that bubbles to this listener. Nothing mouse-only is left to find.
+      // Looked up from the element itself rather than from `focusable`, because that list is built
+      // from `document` and cannot see into a shadow root; an element rendered inside one would
+      // otherwise be reported with the real button it wraps sitting right there.
+      // CHECK wrapped-control
+      if ([...el.querySelectorAll(FOCUSABLE)].some((f) => !f.disabled && f.getAttribute("tabindex") !== "-1" && !f.closest("[inert]"))) return false;
+      return true;
     })
     .map((el) => `${el.tagName.toLowerCase()}.${(el.className || "").toString().trim().split(/\s+/)[0]}`);
 

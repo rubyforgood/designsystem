@@ -90,11 +90,29 @@
           "contains": "click handler on a non-focusable element: span"
         },
         {
+          "page": "A11Y-023/fail-wrapper-no-control.html",
+          "expect": "fail",
+          "contains": "click handler on a non-focusable element: div"
+        },
+        {
+          "page": "A11Y-023/fail-wrapper-disabled.html",
+          "expect": "fail",
+          "contains": "click handler on a non-focusable element: div"
+        },
+        {
           "page": "A11Y-023/pass.html",
           "expect": "pass"
         },
         {
           "page": "A11Y-023/pass-generic.html",
+          "expect": "pass"
+        },
+        {
+          "page": "A11Y-023/pass-composite.html",
+          "expect": "pass"
+        },
+        {
+          "page": "A11Y-023/pass-shadow.html",
           "expect": "pass"
         }
       ],

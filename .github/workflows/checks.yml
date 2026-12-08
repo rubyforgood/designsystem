@@ -136,10 +136,9 @@ jobs:
       # reporting "0 screens checked" rather than failing).
       #
       # wcag-audit.js fails this step on a real violation (process.exit(rules.length ? 1 : 0)).
-      # keyboard-audit.js does not gate its exit code on findings at all — same as
-      # responsive-audit.js/route-sweep.js elsewhere in this suite — so this step only guards
-      # against it crashing or silently checking 0 screens again, not against a real keyboard
-      # regression; read its printed output, don't trust a green exit alone.
+      # keyboard-audit.js always exits 0, so this step reads its output instead: it fails if the
+      # audit crashes, silently checks 0 screens, or prints a finding. The component stories are
+      # clean as of 2026-12-08 (113 screens, no findings), so any finding is a regression.
       - name: Run wcag-audit.js and keyboard-audit.js against the component stories
         working-directory: bin/design/adapters/storybook
         env:
@@ -148,9 +147,11 @@ jobs:
           cp ../../wcag-audit.js ../../keyboard-audit.js .
           node wcag-audit.js
           node keyboard-audit.js | tee /tmp/keyboard-audit.out
-          # keyboard-audit.js itself always exits 0 (see the comment above) — this at least fails
-          # on the exact regression this adapter found once already: 0 screens silently checked.
+          # keyboard-audit.js itself always exits 0 (see the comment above). The first grep fails on
+          # the regression this adapter found once already (0 screens silently checked), the second
+          # on any finding.
           grep -qE "^[1-9][0-9]* screens checked" /tmp/keyboard-audit.out
+          grep -q "^no keyboard findings" /tmp/keyboard-audit.out
 
       # Behavior axe and the keyboard audit can't see: <rfg-table>'s cell styles actually apply,
       # and <rfg-filter-bar>'s controls actually submit. Both shipped broken in v0.1.0. Exits 1 on

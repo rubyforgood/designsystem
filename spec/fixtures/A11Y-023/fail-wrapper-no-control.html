@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-023 fail: a wrapper that holds no control</title></head>
+<body>
+  <main>
+    <h1>A click-only wrapper</h1>
+    <div id="card">Open the report <span>(mouse only)</span></div>
+    <script>document.getElementById("card").addEventListener("click", function () {});</script>
+  </main>
+</body>
+</html>

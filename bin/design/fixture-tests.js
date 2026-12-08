@@ -127,6 +127,8 @@ const MUTANTS = [
   { audit: "keyboard-audit.js", check: "offscreen-focusable",
     find: "return r.right <= 0 || r.left >= window.innerWidth + document.documentElement.scrollWidth;", replace: "return false;" },
   { audit: "keyboard-audit.js", check: "mouse-only", find: "const mouseOnly = clickTargets()", replace: "const mouseOnly = []" },
+  { audit: "keyboard-audit.js", check: "mouse-only", find: '"tab", "treeitem"].includes(role)) return false;', replace: '"tab", "treeitem"].includes(role) && false) return false;' },
+  { audit: "keyboard-audit.js", check: "mouse-only", find: 'if ([...el.querySelectorAll(FOCUSABLE)].some((f) => !f.disabled && f.getAttribute("tabindex") !== "-1" && !f.closest("[inert]"))) return false;', replace: "if (false) return false;" },
   { audit: "wcag22-audit.js", check: "focus-not-obscured", find: "if (hit) {", replace: "if (false) {" },
   { audit: "tooltip-audit.js", check: "named", find: 'named: Boolean(el.getAttribute("aria-label") || text),', replace: "named: true," },
   { audit: "tooltip-audit.js", check: "agrees", find: 'agrees: !el.dataset.tooltip || el.dataset.tooltip === (el.getAttribute("aria-label") || text)', replace: "agrees: true" },

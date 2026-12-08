@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-023 fail: a wrapper whose only control is disabled</title></head>
+<body>
+  <main>
+    <h1>A wrapper with nothing reachable inside</h1>
+    <div id="card"><button type="button" disabled>Open</button> Open the report</div>
+    <script>document.getElementById("card").addEventListener("click", function () {});</script>
+  </main>
+</body>
+</html>

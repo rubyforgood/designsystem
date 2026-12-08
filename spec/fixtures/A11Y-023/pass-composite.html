@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-023 pass: a listbox option and a wrapper around a real input</title></head>
+<body>
+  <main>
+    <h1>Composite widgets and delegation</h1>
+    <!-- The wrapper focuses its input on click; the input is the keyboard path. -->
+    <div id="box"><input aria-label="Search" aria-controls="list" aria-activedescendant="o1"></div>
+    <!-- An option is operated from the input with arrow keys and Enter (aria-activedescendant). -->
+    <ul id="list" role="listbox" aria-label="Results"><li id="o1" role="option" aria-selected="false">First</li></ul>
+    <script>
+      document.getElementById("box").addEventListener("click", function () {});
+      document.getElementById("o1").addEventListener("click", function () {});
+    </script>
+  </main>
+</body>
+</html>

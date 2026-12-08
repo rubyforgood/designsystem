@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-023 pass: a wrapper inside a shadow root, around a real button</title></head>
+<body>
+  <main>
+    <h1>A control rendered in a shadow root</h1>
+    <div id="host"></div>
+    <script>
+      const root = document.getElementById("host").attachShadow({ mode: "open" });
+      root.innerHTML = '<div id="wrap"><button type="button">Choose dates</button></div>';
+      root.getElementById("wrap").addEventListener("click", function () {});
+    </script>
+  </main>
+</body>
+</html>
