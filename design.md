@@ -19,16 +19,23 @@ names.
 | Components you can install | [`components/`](components/README.md) |
 | Audits you can run against your app | [`bin/design/README.md`](bin/design/README.md) |
 | How to run a migration | the `design-system-migration` skill in [`plugin/skills/`](plugin/skills/) |
-| WCAG 2.2 conformance | the `wcag-conformance` skill in [`plugin/skills/`](plugin/skills/) |
+| Accessibility rules (WCAG 2.2 AA) and the 55-criterion coverage table | [`spec/accessibility.md`](spec/accessibility.md) |
+| Hand-checking the criteria automation cannot see | the `wcag-conformance` skill in [`plugin/skills/`](plugin/skills/) |
 | The original spec this is being generalized from (historical) | [`archive/human-essentials/design.md`](archive/human-essentials/design.md) |
 
-## Planned chapters
+## Chapters
 
-1. Foundations: typography, color, spacing, radius, elevation, iconography
-2. Accessibility: WCAG 2.2 A/AA, and how each criterion is verified
-3. Components: purpose, when to use, anatomy, states, content, accessibility, status
-4. Copy and content
-5. Responsive behavior
-6. Patterns: forms and validation, tables, filtering, navigation and app shell, empty states
-7. Auditing: how every rule is checked, and how the checks are checked
-8. Adopting: assess, decide, install, adapt, audit, migrate
+Rules are written in the format described in [`spec/README.md`](spec/README.md), each with a stable
+ID. The map from the archived spec to these chapters, section by section, is
+[`docs/portability/rewrite-inventory.md`](docs/portability/rewrite-inventory.md).
+
+| Chapter | Status |
+| --- | --- |
+| [Accessibility](spec/accessibility.md): WCAG 2.2 AA, 19 rules, the coverage table | Written (pilot, awaiting review) |
+| Foundations: typography, color, spacing, radius, elevation, iconography | Planned |
+| Components: purpose, when to use, anatomy, states, content, accessibility, status | Planned |
+| Patterns: forms and validation, tables, filtering, navigation and app shell, empty states | Planned |
+| Copy and content | Planned |
+| Responsive behavior | Planned |
+| Auditing: how every rule is checked, and how the checks are checked | Planned |
+| Adopting: assess, decide, install, adapt, audit, migrate | Planned |
