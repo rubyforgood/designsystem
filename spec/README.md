@@ -41,6 +41,13 @@ principle is required, the value is yours.
 
 More prefixes are added as chapters land, per [ADR 17](../docs/architecture/decisions/0017-archive-the-human-essentials-docs.md).
 
+## Checked in CI
+
+[`bin/design/spec-lint.py`](../bin/design/spec-lint.py) holds every chapter to this format and
+generates [`rules.json`](rules.json) and [`coverage.md`](coverage.md), which lists the rules no audit
+verifies. Run `python3 bin/design/spec-lint.py --write` after changing a rule. The lint checks that
+what a rule names exists, not that the claim is true.
+
 ## Provenance
 
 Each rule is generalized from a rule in the archived original spec, or says it is new. The

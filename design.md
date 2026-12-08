@@ -1,7 +1,7 @@
 # Ruby for Good: Design System
 
-> **Status: being rewritten as a generic spec.** The previous `design.md` described one
-> application, Human Essentials, and has been archived. This file is the placeholder for the
+> **Status: being rewritten as a generic spec.** The previous `design.md` described a single
+> application and has been archived. This file is the placeholder for the
 > generic replacement, which is being written chapter by chapter. See
 > [ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md) for the decision
 > and the plan.
@@ -21,7 +21,7 @@ names.
 | How to run a migration | the `design-system-migration` skill in [`plugin/skills/`](plugin/skills/) |
 | Accessibility rules (WCAG 2.2 AA) and the 55-criterion coverage table | [`spec/accessibility.md`](spec/accessibility.md) |
 | Hand-checking the criteria automation cannot see | the `wcag-conformance` skill in [`plugin/skills/`](plugin/skills/) |
-| The original spec this is being generalized from (historical) | [`archive/human-essentials/design.md`](archive/human-essentials/design.md) |
+| The original spec this is being generalized from (historical) | [the archived original](archive/human-essentials/design.md) |
 
 ## Chapters
 
@@ -31,7 +31,7 @@ ID. The map from the archived spec to these chapters, section by section, is
 
 | Chapter | Status |
 | --- | --- |
-| [Accessibility](spec/accessibility.md): WCAG 2.2 AA, 19 rules, the coverage table | Written (pilot, awaiting review) |
+| [Accessibility](spec/accessibility.md): WCAG 2.2 AA, 24 rules, the coverage table | Written (pilot, awaiting review) |
 | Foundations: typography, color, spacing, radius, elevation, iconography | Planned |
 | Components: purpose, when to use, anatomy, states, content, accessibility, status | Planned |
 | Patterns: forms and validation, tables, filtering, navigation and app shell, empty states | Planned |

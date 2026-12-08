@@ -21,7 +21,7 @@ Leaf sections only (a parent heading's lines are not counted twice).
 
 | Chapter | Sections | Archived lines | Status |
 | --- | --- | --- | --- |
-| Accessibility | 2 | 307 | Pilot written: [spec/accessibility.md](../../spec/accessibility.md) |
+| Accessibility | 2 | 307 | Pilot written (24 rules): [spec/accessibility.md](../../spec/accessibility.md) |
 | Foundations | 5 | 296 | Not started |
 | Components | 23 | 2634 | Not started |
 | Patterns | 20 | 2173 | Not started |
@@ -49,7 +49,7 @@ Of 5948 archived lines in leaf sections, 283 (5%) are dropped outright as specif
 | &nbsp;&nbsp;A value is not a style | 43 | 1 | 1 | Foundations | keep | no inline style except custom properties; stack-neutral |
 | &nbsp;&nbsp;Address fields | 102 | 5 | 3 | Patterns | generalize | autocomplete tokens and 1.3.5 kept; the app's own fields dropped |
 | &nbsp;&nbsp;Iconography | 140 | 11 | 5 | Foundations | generalize | one glyph one meaning, named icons; the lexicon is a slot |
-| &nbsp;&nbsp;Accessibility | 261 | 16 | 7 | Accessibility | keep | DONE in the pilot: A11Y-001 to A11Y-019 and the coverage table |
+| &nbsp;&nbsp;Accessibility | 261 | 16 | 7 | Accessibility | keep | DONE in the pilot: A11Y-001 to A11Y-024 and the coverage table |
 | &nbsp;&nbsp;Buttons | 37 | 2 | 2 | Components | generalize | variant and size axes kept; helper names dropped |
 | &nbsp;&nbsp;Row actions | 848 | 3 | 0 | Components | generalize | collapse rule and tooltip contract kept; measurements are slots |
 | &nbsp;&nbsp;Filters | 514 | 1 | 0 | Patterns | generalize | debounce, no Apply, live region kept; grid widths are slots |
@@ -136,12 +136,13 @@ Of 5948 archived lines in leaf sections, 283 (5%) are dropped outright as specif
 | A11Y-016, A11Y-017 | link cue on hover and focus; permanent cue inside prose |
 | A11Y-018 | 1.4.11 applies to a boundary only when it is the sole signal |
 | A11Y-019 | user-supplied URLs validated and sanitized at render |
+| A11Y-020 to A11Y-024 | the Keyboard section |
 | Coverage table | the 55-criterion table, with the "Verified by" column rewritten for this suite and a column added for the adopter's own applicability |
 | How the checks are checked | "Every check is tested twice"; now a short pointer to the `audit-suite` skill, which already holds the full method |
 
 What was deliberately not carried into the pilot: the helper names, the CSS class names, the exact
 contrast ratios and counts measured against one app (for example how many hand-written link styles
 existed before one shared definition), and the account of the specific injection bug that was found.
-Those stay in the archive as evidence. **Not yet carried:** the Keyboard rules (`inert` for closed
-drawers, no positive `tabindex`, focusable scroll regions) live in the archived Responsive chapter and
-move into this chapter when it is rewritten.
+Those stay in the archive as evidence. The archived Keyboard section (it sits in the Responsive part of the archived spec) is now carried as
+A11Y-020 to A11Y-024: test every layout that behaves differently, `inert` for off-screen content, focusable
+scroll regions, click-only elements are not tab stops, and no positive `tabindex`.

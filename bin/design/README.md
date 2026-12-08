@@ -209,6 +209,20 @@ python3 bin/design/citation-audit.py          # the summary and the risky ones
 python3 bin/design/citation-audit.py --list   # every claim
 ```
 
+`spec-lint.py` holds the generic spec (`spec/*.md`) to the format `spec/README.md` describes: unique,
+gap-free rule IDs, every field present and in order, a valid Status, every audit script and
+component a rule names actually existing, only real WCAG 2.2 Level A and AA criteria, all 55 in the
+coverage table, and no Human Essentials content in normative text (link targets are paths and are
+not scanned; link text is). It also generates `spec/rules.json` and `spec/coverage.md`, the latter
+listing every rule with no automated verifier. **It checks that what a rule names exists, not that
+the claim is true**: a rule saying an audit checks something it does not still passes, so a claim in
+**Verify** is checked by reading the audit, as the first draft's six wrong claims were.
+```bash
+python3 bin/design/spec-lint.py              # check (CI)
+python3 bin/design/spec-lint.py --write      # regenerate rules.json and coverage.md
+python3 bin/design/spec-lint.py --selftest   # the positive and negative controls
+```
+
 It cannot check whether a claim is *true* -- nothing here can browse. It finds claims whose **form
 outruns the checking behind them**: naming an artifact (`OverflowMenu`, `slds-truncate`,
 `<Table sticky />`) is evidence a reader can look up and disagree with; asserting that four systems

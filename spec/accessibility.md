@@ -284,6 +284,78 @@ lives in your stack.
 **Status.** Stable. This is a security rule, listed here because it governs how links are
 rendered.
 
+## Keyboard
+
+### A11Y-020 · Test the keyboard at every layout that behaves differently
+
+**Rule.** Keyboard and focus checks run at every layout where the page behaves differently (a
+breakpoint where a sidebar becomes an off-canvas drawer, say), not at one representative width.
+**Why.** A defect that exists only in one layout is invisible to a check run exclusively in the
+other.
+**Verify.** `keyboard-audit.js`, run once per width (its viewport width is configurable).
+**Decide.** Which widths your layouts change at.
+**Default.** None shipped, because the breakpoints are yours.
+**Refs.** WCAG 2.1.1, 2.4.3.
+**Status.** Stable.
+
+### A11Y-021 · Content hidden by moving it off-screen is still in the tab order unless it is `inert`
+
+**Rule.** Content hidden only by a transform (moved off-screen, not removed from layout) is still
+present for the keyboard and for assistive technology. Mark the hidden subtree `inert` (or use the
+ARIA equivalent), and keep that state in step: set it on close, clear it on open, and recompute it
+on resize, because a panel that is a visible column at a wider layout must not stay inert from its
+last drawer state.
+**Why.** A closed off-canvas panel hidden by a transform leaves every link in it in the tab order, so
+a keyboard user tabs through an entire invisible navigation with no indication of where focus went.
+Removing the element from layout would fix that but breaks a slide transition. `inert` removes the
+subtree from the tab order and the accessibility tree and leaves the transform and the transition
+alone.
+**Verify.** `keyboard-audit.js` (ignores `[inert]` subtrees, and reports focusable elements that sit
+outside the viewport).
+**Decide.** Nothing: holds as written.
+**Default.** n/a.
+**Refs.** WCAG 2.1.1, 2.4.3.
+**Status.** Stable.
+
+### A11Y-022 · An independently scrollable region is reachable by keyboard
+
+**Rule.** A region that scrolls on its own has a tab stop, a name and a role, and shows a visible
+focus ring like anything else that takes focus.
+**Why.** A scroll region can be scrolled with a mouse and by nothing else without a tab stop. It is
+an easy miss when the region happens to contain links, because those give it an incidental way into
+the tab order that masks the region itself not being focusable.
+**Verify.** axe (`scrollable-region-focusable`); `keyboard-audit.js`.
+**Decide.** Nothing: holds as written.
+**Default.** n/a.
+**Refs.** WCAG 2.1.1.
+**Status.** Stable.
+
+### A11Y-023 · A click-only convenience element is not a tab stop
+
+**Rule.** An element that is clickable purely for convenience (a backdrop or scrim that closes an
+overlay) is not a control and needs no tab stop, as long as the same action is available through a
+real control (Escape, a close button).
+**Why.** An unnecessary tab stop on a click-convenience element clutters the tab order for every
+keyboard user and helps no one when the pattern already has a proper keyboard path. A scrim is
+`aria-hidden`, and the actions it triggers are also on Escape and on a real close button.
+**Verify.** `keyboard-audit.js` flags click-only targets, but its selector is a Stimulus `data-action`
+attribute, so on another stack that check examines nothing and this is manual.
+**Decide.** Nothing: holds as written.
+**Default.** `components/modal.js` wraps a native `<dialog>`, which closes on Escape.
+**Refs.** WCAG 2.1.1, 2.4.3.
+**Status.** Stable.
+
+### A11Y-024 · Never use a positive `tabindex`
+
+**Rule.** No element has a `tabindex` greater than 0.
+**Why.** A positive value takes the element out of document order and puts it in front of everything
+without one, so tab order stops following the page.
+**Verify.** `keyboard-audit.js` fails on any.
+**Decide.** Nothing: holds as written.
+**Default.** n/a.
+**Refs.** WCAG 2.4.3, 1.3.2.
+**Status.** Stable.
+
 ## WCAG 2.2 AA coverage
 
 WCAG 2.2 Level A and AA is **55 success criteria**: 31 at A and 24 at AA. WCAG 2.1 had 50, and 2.2

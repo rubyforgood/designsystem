@@ -65,6 +65,17 @@ jobs:
       - name: Citation audit
         run: python3 bin/design/citation-audit.py --check
 
+      # The generic spec's format, held to what spec/README.md says it is: unique and gap-free rule
+      # IDs, every field present, every audit and component a rule names actually exists, valid
+      # WCAG criteria, all 55 in the coverage table, no Human Essentials content in normative text
+      # (ADR 17), and spec/rules.json and spec/coverage.md current. The controls run first: a lint
+      # that has not been shown to fire on a planted defect and stay silent on a benign one has not
+      # earned its green.
+      - name: Spec lint controls
+        run: python3 bin/design/spec-lint.py --selftest
+      - name: Spec lint
+        run: python3 bin/design/spec-lint.py
+
   components-build:
     name: components build, Storybook builds, audits run clean
     runs-on: ubuntu-latest
