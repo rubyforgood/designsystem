@@ -34,6 +34,26 @@ const MUTANTS = [
   { check: "icon-contrast", file: "components/flash-message.js", only: "flash-message",
     from: "color: var(--color-warning-text);", to: "color: var(--color-warning);",
     name: "the warning message's icon is 3:1 or better against its background" },
+  // The Components chapter's checks (CMP-001 to CMP-007).
+  { check: "variant-fill", file: "components/button.js", only: "button",
+    from: "    background: var(--color-brand-600);\n    color: white;", to: "    background: var(--color-brand-700);\n    color: white;",
+    name: "the primary variant has its token fill" },
+  { check: "native-element", file: "components/button.js", only: "button",
+    from: "<button class=\"control\" type=${this.type} ?disabled=${this.disabled}>${icon}${label}</button>",
+    to: "<div class=\"control\" type=${this.type}>${icon}${label}</div>",
+    name: "renders a native <button type=\"button\">" },
+  { check: "submits-form", file: "components/button.js", only: "button",
+    from: "<button class=\"control\" type=${this.type} ?disabled", to: "<button class=\"control\" type=\"button\" ?disabled",
+    name: "a type=\"submit\" button submits its ancestor form" },
+  { check: "not-focusable", file: "components/status-pill.js", only: "status-pill",
+    from: '<span class="pill">', to: '<span class="pill" tabindex="0">',
+    name: "pill is never focusable" },
+  { check: "label-text", file: "components/status-pill.js", only: "status-pill",
+    from: "        <slot></slot>", to: "",
+    name: "the pill carries a text label, not only a tint" },
+  { check: "icon-decorative", file: "components/status-pill.js", only: "status-pill",
+    from: '<span class="icon-slot" aria-hidden="true">', to: '<span class="icon-slot">',
+    name: "icon slot is hidden from assistive tech" },
 ];
 
 const run = async (mutant, out) => {
@@ -45,22 +65,28 @@ const run = async (mutant, out) => {
     try {
       text = execSync(`node component-behavior-audit.js`, { cwd: __dirname, env: { ...process.env, BASE_URL: `http://127.0.0.1:${PORT}`, ONLY: mutant.only }, encoding: "utf8" });
     } catch (e) { text = String(e.stdout || ""); }
-    const line = text.split("\n").find((l) => l.includes(mutant.name));
-    return line ? line.trim().startsWith("ok") ? "pass" : "fail" : "missing";
+    return text;
   } finally { server.kill(); }
+};
+const status = (text, name) => {
+  const line = text.split("\n").find((l) => l.includes(name));
+  return line ? line.trim().startsWith("ok") ? "pass" : "fail" : "missing";
 };
 
 (async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rfg-mutants-"));
   let bad = 0;
+  const baseline = {};
   for (const m of MUTANTS) {
     const file = path.join(ROOT, m.file);
     const original = fs.readFileSync(file, "utf8");
     if (!original.includes(m.from)) { console.log(`FAIL ${m.check}: mutation target not found in ${m.file}`); bad++; continue; }
     try {
-      const before = await run(m, path.join(tmp, "base-" + m.check));
+      // The unmutated build is the same for every mutant of one component, so build and run it once.
+      const baseText = (baseline[m.only] ||= await run(m, path.join(tmp, "base-" + m.only)));
+      const before = status(baseText, m.name);
       fs.writeFileSync(file, original.replace(m.from, m.to));
-      const after = await run(m, path.join(tmp, "mut-" + m.check));
+      const after = status(await run(m, path.join(tmp, "mut-" + m.check)), m.name);
       const ok = before === "pass" && after === "fail";
       console.log(`${ok ? "ok  " : "FAIL"} ${m.check}: unmutated ${before}, mutated ${after}`);
       if (!ok) bad++;

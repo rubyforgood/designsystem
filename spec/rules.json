@@ -661,6 +661,201 @@
       ]
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-001",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Variant is what the action means; size is where it sits",
+      "verify": [
+        {
+          "check": "variant-fill",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-001",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-002",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A link navigates and a button acts",
+      "verify": [
+        {
+          "check": "native-element",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "mouse-only",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "keyboard-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-003",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A control that changes state is never a plain link",
+      "verify": [
+        {
+          "check": "submits-form",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-003",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-004",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Pressing a state-changing control twice does not do the thing twice",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-004",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-005",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A status pill states; it never acts",
+      "verify": [
+        {
+          "check": "not-focusable",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/status-pill.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-005",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-006",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A status pill carries a word; its tone adds, never replaces",
+      "verify": [
+        {
+          "check": "label-text",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/status-pill.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.4.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-007",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "An icon on a pill is decorative, and the pill has to be rare to earn it",
+      "verify": [
+        {
+          "check": "icon-decorative",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/status-pill.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-007",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.1.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": true,
+      "id": "CMP-008",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A status is never an emoji character",
+      "verify": [
+        {
+          "check": "emoji-status",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.4.1"
+      ]
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

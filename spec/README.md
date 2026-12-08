@@ -65,6 +65,7 @@ principle is required, the value is yours.
 | `A11Y` | [Accessibility](accessibility.md) |
 | `FND` | [Foundations](foundations.md) |
 | `COPY` | [Copy and content](copy.md) |
+| `CMP` | [Components](components.md) |
 
 More prefixes are added as chapters land, per [ADR 17](../docs/architecture/decisions/0017-archive-the-human-essentials-docs.md).
 
@@ -89,7 +90,7 @@ register as a mismatch. `--mutants` disables one check at a time in a copy of th
 fixtures to notice, so a fixture that still passes with its check removed is caught. The lint requires a
 mutant for every fixture check, and `coverage.md` marks the checks that have fixtures.
 
-The three component behavior checks a rule names (`button.js`, `field.js`, `disclosure.js` in the Storybook adapter) get the same control from
+The component behavior checks a rule names (in the Storybook adapter's `behavior-checks/`) get the same control from
 [`component-mutants.js`](../bin/design/adapters/storybook/component-mutants.js): it breaks that behavior in the component source, rebuilds
 Storybook, and requires the check to fail, after requiring it to pass unmutated.
 

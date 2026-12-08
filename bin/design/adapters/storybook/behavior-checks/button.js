@@ -30,6 +30,7 @@ const variantCheck = async () => {
     ok: !!control && stray.length === 0 && control.textContent.trim().length > 0,
     detail: control ? `${stray.length} stray node(s), control text ${JSON.stringify(control.textContent.trim())}` : "no control",
   });
+  // CHECK native-element
   out.push({
     name: "renders a native <button type=\"button\">",
     ok: !!control && control.tagName === "BUTTON" && control.type === "button",
@@ -44,6 +45,7 @@ const variantCheck = async () => {
     ghost_danger: { bg: "rgba(0, 0, 0, 0)", border: null },
   }[variant];
   const cs = control && getComputedStyle(control);
+  // CHECK variant-fill
   out.push({
     name: `the ${variant} variant has its token fill`,
     ok: !!want && !!cs && cs.backgroundColor === want.bg && (!want.border || cs.borderTopColor === want.border),
@@ -95,6 +97,7 @@ const runPrimary = async (page) => {
   });
   await page.locator("rfg-button .control").click();
   const by = await page.evaluate(() => window.__rfgSubmit);
+  // CHECK submits-form
   out.push({ name: "a type=\"submit\" button submits its ancestor form", ok: by === "by the control", detail: String(by) });
 
   const warnings = [];
@@ -147,6 +150,7 @@ const runLink = async (page) => {
     const c = document.querySelector("rfg-button .control");
     return { tag: c && c.tagName, href: c && c.getAttribute("href"), host: document.querySelector("rfg-button").getAttribute("href") };
   });
+  // CHECK native-element
   out.push({ name: "href renders a real <a> with that href", ok: info.tag === "A" && info.href === info.host, detail: `${info.tag} href=${info.href}` });
   await page.locator("rfg-button .control").click();
   const hash = await page.evaluate(() => location.hash);

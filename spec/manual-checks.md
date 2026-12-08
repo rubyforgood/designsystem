@@ -307,3 +307,38 @@ tell a missing feature from a mistyped path.
 insane.", run the audit, and confirm it reports the politeness, sensory and ableist findings on that
 line. Remove it. Repeat for the second product or audience.
 **Pass.** The planted line was caught in your file, and each product or audience has been run.
+
+<a id="cmp-001"></a>
+## CMP-001 · Variant matches meaning
+
+**Look at.** Every button on three screens of different kinds.
+**How.** For each, say what the action means (the one the view is for, ordinary, destructive, quiet) and compare with its variant. Then find the same action on another screen and compare.
+**Pass.** Each variant matches its meaning, and the same action has the same variant everywhere.
+
+<a id="cmp-003"></a>
+## CMP-003 · Method of each state-changing control
+
+**Look at.** Every control that creates, changes, approves, deletes or sends something.
+**How.** Open the browser's network panel, press each one, and read the request method. For a link, also read its `href`.
+**Pass.** Each is a `POST`, `PUT`, `PATCH` or `DELETE` from a button or form. None is a `GET` followed from a link.
+
+<a id="cmp-004"></a>
+## CMP-004 · Pressing twice
+
+**Look at.** Every form or control that creates or sends something.
+**How.** Throttle the network to a slow profile, press the control twice quickly, then check the records or messages created.
+**Pass.** One record or message, not two.
+
+<a id="cmp-005"></a>
+## CMP-005 · Pills are not controls
+
+**Look at.** Every status pill on three screens.
+**How.** Tab through the page and hover each pill.
+**Pass.** No pill takes focus, and none changes appearance or shows a pointer cursor on hover.
+
+<a id="cmp-007"></a>
+## CMP-007 · Icons on pills
+
+**Look at.** Each column or list that shows status pills.
+**How.** Count the pills that carry an icon against the pills in the column.
+**Pass.** Where most rows are badged, none carries an icon.

@@ -31,9 +31,10 @@ const { targets, signIn, visit, RUNS, BASE } = adapter;
 //            myInControls: true,        // COPY-010: "my"/"I" is allowed in button, label and legend text
 //            firstPerson: "allow",      // COPY-010/011: the product chose a first-person voice; both checks do nothing
 //            firstPersonPaths: ["^/welcome", ...],  // COPY-011: screens that are letters, where "we" has a sender
-//            allowedFirstPerson: ["^We.ll review"] } // COPY-011: strings where "we" names a party acting for the reader
+//            allowedFirstPerson: ["^We.ll review"], // COPY-011: strings where "we" names a party acting for the reader
+//            allowEmoji: true }         // CMP-008: the product shows user-written text that may hold emoji; the check does nothing
 const COPY = { allowPlease: false, acronyms: [], genericButtons: [], allowLinks: [], myInControls: false, firstPerson: "flag",
-  firstPersonPaths: [], allowedFirstPerson: [], ...(adapter.COPY || {}) };
+  firstPersonPaths: [], allowedFirstPerson: [], allowEmoji: false, ...(adapter.COPY || {}) };
 const GENERIC_BUTTONS = new Set(["submit", ...COPY.genericButtons.map((b) => b.toLowerCase())]);
 const ALLOWED_LINKS = new Set(COPY.allowLinks.map((l) => l.toLowerCase()));
 const FIRST_PERSON_PATHS = COPY.firstPersonPaths.map((p) => new RegExp(p));
@@ -70,6 +71,12 @@ const ABLEIST = /\b(?:crazy|insane|insanely|lame|dumb|idiotic|moronic|psycho|sch
 
 const POLITENESS = /\bplease\b/i;
 
+// CMP-008: a character that renders as an emoji (a status is a pill, or an icon beside a word, never a
+// glyph in the string). \p{Emoji_Presentation} is what draws as a picture by default; a pictographic
+// character followed by the emoji selector U+FE0F is drawn as one too. Text symbols (a check mark
+// U+2713, an arrow, (c)) are not matched.
+const EMOJI = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u;
+
 // Generic only -- deliberately not carrying HE's domain acronyms (NDBN, PDX, FPL...) into a
 // system with no such domain. Extend this per adoption, the same way copy-audit.rb's ACRONYMS
 // list was this project's memory of which shouting was real.
@@ -102,7 +109,9 @@ const CHECKS = {
   // CHECK question-title
   "page title is a question": (t, kind) => kind === "title" && /\?\s*$/.test(t),
   // CHECK first-person-plural
-  "first-person plural": (t) => COPY.firstPerson !== "allow" && (FIRST_PLURAL.test(t) || FIRST_PLURAL_US.test(t)) && !ALLOWED_FIRST_PERSON.some((re) => re.test(t))
+  "first-person plural": (t) => COPY.firstPerson !== "allow" && (FIRST_PLURAL.test(t) || FIRST_PLURAL_US.test(t)) && !ALLOWED_FIRST_PERSON.some((re) => re.test(t)),
+  // CHECK emoji-status
+  "emoji character": (t) => !COPY.allowEmoji && EMOJI.test(t)
 };
 
 // A mixed voice is a property of a screen, not of one string: "my" on a screen that also says "your"
@@ -146,7 +155,13 @@ const PROBES = [
   ["We will email you", "first-person plural", COPY.firstPerson !== "allow" && !ALLOWED_FIRST_PERSON.some((re) => re.test("We will email you"))],
   ["Contact us", "first-person plural", COPY.firstPerson !== "allow"],
   ["Visit the US office", "first-person plural", false],
-  ["Status of usage and the mystery", "first-person plural", false]
+  ["Status of usage and the mystery", "first-person plural", false],
+  ["\u2705 Approved", "emoji character", !COPY.allowEmoji],
+  ["Awaiting review \u{1F557}", "emoji character", !COPY.allowEmoji],
+  ["Warning \u26A0\uFE0F", "emoji character", !COPY.allowEmoji],
+  ["\u2713 Approved", "emoji character", false],
+  ["\u00A9 2026 Example", "emoji character", false],
+  ["Next \u279C", "emoji character", false]
 ];
 
 for (const [text, check, expected, kind, extra] of PROBES) {

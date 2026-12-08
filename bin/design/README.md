@@ -249,7 +249,8 @@ reference app (3 screens) it reports nothing, which is a weak result because the
 at start-up and exits if a check is wrong, and it prints how many text strings it read, because a count of zero
 findings over zero strings is what a broken run looks like. Its house-style decisions are an optional `COPY`
 adapter export: `allowPlease`, `acronyms`, `genericButtons`, `allowLinks`, `myInControls`, `firstPerson`,
-`firstPersonPaths` and `allowedFirstPerson`. It also reads button labels and
+`firstPersonPaths`, `allowedFirstPerson` and `allowEmoji` (CMP-008: it flags any emoji character in rendered text, so a
+product that shows user-written text turns it off). It also reads button labels and
 `h1` text, for COPY-008 and COPY-012, and judges voice per screen (a mixed "my" and "your"), not per string.
 
 `wcag-audit.js` filters out the axe rule ids an adapter lists in an optional `AXE_NOT_APPLICABLE` export and prints

@@ -37,11 +37,19 @@ const check = async () => {
     ok: s.color === resolve("color", expected[1]),
     detail: s.color,
   });
+  // CHECK no-wrap
   out.push({ name: "label doesn't wrap", ok: s.whiteSpace === "nowrap", detail: s.whiteSpace });
+  // CHECK label-text
+  // Read what the pill's default slot renders, not the host's own children: a component that
+  // dropped its default slot would still have the label in its light DOM and show none.
+  const labelSlot = el.shadowRoot.querySelector("slot:not([name])");
+  const label = labelSlot ? labelSlot.assignedNodes({ flatten: true }).map((n) => n.textContent).join("").trim() : "";
+  out.push({ name: "the pill carries a text label, not only a tint", ok: label.length > 0, detail: JSON.stringify(label) });
   const before = document.activeElement;
   el.focus();
   pill.focus();
   const focused = document.activeElement === el || el.shadowRoot.activeElement != null;
+  // CHECK not-focusable
   out.push({ name: "pill is never focusable", ok: !focused && document.activeElement === before, detail: focused ? "took focus" : "no focus" });
   return out;
 };
@@ -56,6 +64,7 @@ const iconCheck = async () => {
   const assigned = slot ? slot.assignedElements() : [];
   return [
     { name: "icon is assigned to the icon slot", ok: assigned.length === 1 && assigned[0].tagName === "svg", detail: assigned.map((a) => a.tagName).join(", ") || "none" },
+    // CHECK icon-decorative
     { name: "icon slot is hidden from assistive tech", ok: !!wrap && wrap.getAttribute("aria-hidden") === "true", detail: String(wrap && wrap.getAttribute("aria-hidden")) },
   ];
 };

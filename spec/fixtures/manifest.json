@@ -1214,6 +1214,33 @@
           "expect": "pass"
         }
       ]
+    },
+    {
+      "rules": [
+        "CMP-008"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "emoji-status"
+      ],
+      "runs": [
+        {
+          "page": "CMP-008/fail.html",
+          "expect": "fail",
+          "contains": "Approved"
+        },
+        {
+          "page": "CMP-008/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "CMP-008/fail.html",
+          "env": {
+            "COPY": "{\"allowEmoji\":true}"
+          },
+          "expect": "pass"
+        }
+      ]
     }
   ]
 }
