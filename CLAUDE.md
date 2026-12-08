@@ -44,7 +44,7 @@ for what generalizes. Do not cite or link the archive from adopter-facing docs.
 - `bin/design/` — the audit suite (~40 scripts: Ruby, JS/Playwright, Python), built on an
   **adapter seam**: a small `targets.js`-shaped file per app implements a nine-export contract
   (`BASE`, `PASSWORD`, `targets()`, `signIn()`, `visit()`, `RUNS`, `SECONDARY`, `ADMIN`, `PRIMARY`,
-  plus optional per-audit exports like `PRIMARY_ALT_EMAIL` or `MODALS`), and most of the JS audits
+  plus optional per-audit exports like `PRIMARY_ALT_EMAIL`, `MODALS` or `TOOLTIP_BEHAVIOR`), and most of the JS audits
   run unmodified against whatever the adapter points at. `bin/design/targets.js` is the original
   Rails/Devise adapter (this suite's origin app); `bin/design/README.md` documents what every
   script checks and why it's built the way it is.

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-006 pass: icon-only controls that name themselves</title></head>
+<body>
+  <main>
+    <h1>Named controls</h1>
+    <button type="button" aria-label="Delete" data-tooltip="Delete"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2z"/></svg></button>
+    <a href="/edit" aria-label="Edit" data-tooltip="Edit"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2z"/></svg></a>
+    <!-- Benign look-alikes: a menu trigger is identified by aria-haspopup, and a chip's dismiss sits inside the label it removes. -->
+    <button type="button" aria-label="More actions" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2z"/></svg></button>
+    <span>Tag <button type="button" aria-label="Remove tag" data-chip-dismiss><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2z"/></svg></button></span>
+    <!-- Has visible text, so it is not icon-only. -->
+    <button type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2z"/></svg> Save</button>
+  </main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 // The adapter for static fixture pages: a fourth worked example of the adapter contract, beside the
 // Rails, reference-app and Storybook adapters. It points a canonical audit at exactly one HTML page
-// served from spec/fixtures/, so a rule's claim ("this audit reports a violation of this shape and
+// served from spec/fixtures/ (or a few, when a check compares pages), so a rule's claim ("this audit reports a violation of this shape and
 // stays silent on this benign shape") can be tested rather than only named.
 //
 // It is not run from here. bin/design/fixture-tests.js copies the canonical audit from bin/design/
@@ -8,7 +8,8 @@
 // script the spec's `// CHECK` marker lives in, not an adapter's older copy of it.
 //
 // Environment:  BASE_URL      where spec/fixtures/ is served (the runner sets it)
-//               FIXTURE_PAGE  the one page to audit, as a path such as /A11Y-024/fail.html
+//               FIXTURE_PAGE  the page to audit, as a path such as /A11Y-024/fail.html; several,
+//                             comma-separated, for a check that compares pages (title uniqueness)
 // One role, no authentication: `signIn` does nothing and `visit` is a plain navigation.
 const BASE = process.env.BASE_URL || "http://127.0.0.1:4310";
 const PASSWORD = process.env.SEED_PASSWORD || "unused";
@@ -16,7 +17,7 @@ const PASSWORD = process.env.SEED_PASSWORD || "unused";
 function targets() {
   const page = process.env.FIXTURE_PAGE;
   if (!page) throw new Error("FIXTURE_PAGE is not set (a path such as /A11Y-024/fail.html)");
-  return [{ path: page, controller: "fixtures", action: page }];
+  return page.split(",").map((p) => ({ path: p, controller: "fixtures", action: p }));
 }
 
 const SECONDARY = () => false;

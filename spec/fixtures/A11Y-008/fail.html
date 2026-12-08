@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-008 fail: the tooltip and the accessible name disagree</title></head>
+<body>
+  <main>
+    <h1>A name that does not match the tooltip</h1>
+    <!-- A speech-input user sees "Remove" and says "click Remove"; the name is "Delete". -->
+    <button type="button" aria-label="Delete" data-tooltip="Remove"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2z"/></svg></button>
+  </main>
+</body>
+</html>

@@ -182,6 +182,14 @@ async function visit(page, urlPath, { timeout = 60000 } = {}) {
   return res;
 }
 
+/**
+ * Optional, for tooltip-audit.js's one behavior check (the bubble appears on keyboard focus, is
+ * aria-hidden, and Escape dismisses it): a screen with a tooltipped control, a selector for that
+ * control, and a selector for the bubble. This app's own values; an adapter without a tooltip
+ * component omits it and the audit prints "skipped" for that section.
+ */
+const TOOLTIP_BEHAVIOR = { path: "/donations", trigger: "main .cell-actions [data-tooltip]", bubble: ".tip-bubble" };
+
 module.exports = {
-  BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY, PRIMARY_ALT_EMAIL, MODALS
+  BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY, PRIMARY_ALT_EMAIL, MODALS, TOOLTIP_BEHAVIOR
 };

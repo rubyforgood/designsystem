@@ -124,6 +124,14 @@
           "stack": null
         },
         {
+          "check": "page-title-unique",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "wcag-manual.js",
+          "run": true,
+          "stack": null
+        },
+        {
           "check": null,
           "kind": "axe",
           "ref": "document-title",
@@ -174,7 +182,7 @@
     },
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-006",
       "status": "Stable",
       "tier": "automated",
@@ -203,7 +211,7 @@
         },
         {
           "check": "named",
-          "fixture_tested": false,
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "tooltip-audit.js",
           "run": true,
@@ -247,7 +255,7 @@
     },
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-008",
       "status": "Stable",
       "tier": "automated",
@@ -255,7 +263,7 @@
       "verify": [
         {
           "check": "agrees",
-          "fixture_tested": false,
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "tooltip-audit.js",
           "run": true,

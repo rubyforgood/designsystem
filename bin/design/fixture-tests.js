@@ -48,6 +48,13 @@ const PROFILES = {
     pass: /no keyboard findings/,
     fail: /screen\(s\) with findings/,
   },
+  "tooltip-audit.js": {
+    examined: (out) => (out.match(/icon-only controls across (\d+) screens/) || [])[1],
+    // The pass line also needs at least one control looked at: a page with none would pass.
+    looked: (out) => (out.match(/(\d+) icon-only controls across/) || [])[1],
+    pass: /, 0 defects\./,
+    fail: /, [1-9]\d* defects\./,
+  },
   "unsafe-link-audit.js": {
     examined: (out) => (out.match(/(\d+) screens checked/) || [])[1],
     pass: /no unsafe links/,
@@ -76,8 +83,12 @@ const MUTANTS = [
   { audit: "keyboard-audit.js", check: "offscreen-focusable",
     find: "return r.right <= 0 || r.left >= window.innerWidth + document.documentElement.scrollWidth;", replace: "return false;" },
   { audit: "keyboard-audit.js", check: "mouse-only", find: "const mouseOnly = clickTargets()", replace: "const mouseOnly = []" },
+  { audit: "tooltip-audit.js", check: "named", find: 'named: Boolean(el.getAttribute("aria-label") || text),', replace: "named: true," },
+  { audit: "tooltip-audit.js", check: "agrees", find: 'agrees: !el.dataset.tooltip || el.dataset.tooltip === (el.getAttribute("aria-label") || text)', replace: "agrees: true" },
   { audit: "unsafe-link-audit.js", check: "unsafe-scheme", find: "if (unsafe.includes(proto)) found.push(", replace: "if (false) found.push(" },
   { audit: "wcag-manual.js", check: "skip-link", find: "if (ahead > 5) {", replace: "if (false) {" },
+  { audit: "wcag-manual.js", check: "skip-link", find: "if (!/main/i.test(landed)) {", replace: "if (false) {" },
+  { audit: "wcag-manual.js", check: "page-title-unique", find: "else if (titles.has(title)) record(", replace: "else if (false) record(" },
   { audit: "wcag-manual.js", check: "page-title", find: "if (!title || title.trim().length < 3) record(", replace: "if (false) record(" },
   { audit: "wcag-manual.js", check: "page-language", find: "if (!lang) record(", replace: "if (false) record(" },
   { audit: "wcag-manual.js", check: "focus-visible", find: "if (!hasOutline && !hasRing) bad.push(", replace: "if (false) bad.push(" },
@@ -114,6 +125,8 @@ function exec(cmd, args, opts) {
   });
 }
 
+const pagesOf = (run) => run.pages || [run.page];
+
 async function runAudit(audit, tmp, base, run, srcDir = __dirname) {
   const profile = PROFILES[audit];
   if (!profile) return { verdict: "ERROR", detail: `no output profile for ${audit}; add one to PROFILES` };
@@ -127,7 +140,7 @@ async function runAudit(audit, tmp, base, run, srcDir = __dirname) {
       ...process.env,
       NODE_PATH: path.join(ROOT, "node_modules"),
       BASE_URL: base,
-      FIXTURE_PAGE: "/" + run.page,
+      FIXTURE_PAGE: pagesOf(run).map((x) => "/" + x).join(","),
       ...(run.env || {}),
     },
   });
@@ -135,7 +148,8 @@ async function runAudit(audit, tmp, base, run, srcDir = __dirname) {
   if (r.error) return { verdict: "ERROR", detail: r.error, out };
   const ex = profile.examined(out, run);
   if (ex === undefined || ex === null) return { verdict: "ERROR", detail: "the audit did not say how many pages it checked", out };
-  if (Number(ex) !== 1) return { verdict: "VACUOUS", detail: `examined ${ex} page(s), expected 1`, out };
+  if (Number(ex) !== pagesOf(run).length) return { verdict: "VACUOUS", detail: `examined ${ex} page(s), expected ${pagesOf(run).length}`, out };
+  if (profile.looked && !(Number(profile.looked(out)) >= 1)) return { verdict: "VACUOUS", detail: "looked at 0 controls", out };
   const failed = profile.fail.test(out);
   const passed = profile.pass.test(out);
   if (failed && !passed) return { verdict: "fail", out };
@@ -158,7 +172,7 @@ async function mutants(manifest, base, tmp) {
     for (const f of mine) for (const run of f.runs) {
       const res = await runAudit(m.audit, tmp, base, run, dir);
       const stillOk = res.verdict === run.expect && !(run.expect === "fail" && run.contains && !res.out.includes(run.contains));
-      if (!stillOk) broke.push(`${run.page}${run.env ? " " + Object.entries(run.env).map(([k, v]) => k + "=" + v).join(" ") : ""}`);
+      if (!stillOk) broke.push(`${pagesOf(run).join("+")}${run.env ? " " + Object.entries(run.env).map(([k, v]) => k + "=" + v).join(" ") : ""}`);
     }
     if (broke.length) lines.push(`  ok  ${m.audit}#${m.check} disabled: noticed by ${broke.join("; ")}`);
     else { lines.push(`FAIL  ${m.audit}#${m.check} disabled: every fixture still behaved as the manifest says, so none of them tests this check`); bad++; }
@@ -192,7 +206,7 @@ async function main() {
       const expect = selftest ? (run.expect === "pass" ? "fail" : "pass") : run.expect;
       const res = await runAudit(f.audit, tmp, base, run);
       const env = run.env ? " " + Object.entries(run.env).map(([k, v]) => `${k}=${v}`).join(" ") : "";
-      const label = `${f.rules.join("+")} ${f.audit}#${f.checks.join(",")} ${run.page}${env}`;
+      const label = `${f.rules.join("+")} ${f.audit}#${f.checks.join(",")} ${pagesOf(run).join("+")}${env}`;
       let ok = res.verdict === expect;
       let why = ok ? "" : ` got ${res.verdict}${res.detail ? " (" + res.detail + ")" : ""}`;
       if (ok && expect === "fail" && run.contains && !selftest && !res.out.includes(run.contains)) {

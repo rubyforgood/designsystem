@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-006 fail: an icon-only control with no name</title></head>
+<body>
+  <main>
+    <h1>An unnamed control</h1>
+    <!-- A lone glyph: no text, no aria-label. A screen reader says only "button". -->
+    <button type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2z"/></svg></button>
+  </main>
+</body>
+</html>

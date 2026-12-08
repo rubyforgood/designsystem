@@ -117,6 +117,11 @@
           "contains": "not a skip link"
         },
         {
+          "page": "A11Y-002/fail-target.html",
+          "expect": "fail",
+          "contains": "skip link moved focus to"
+        },
+        {
           "page": "A11Y-002/pass.html",
           "expect": "pass"
         }
@@ -205,6 +210,72 @@
         },
         {
           "page": "A11Y-019/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-006"
+      ],
+      "audit": "tooltip-audit.js",
+      "checks": [
+        "named"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-006/fail.html",
+          "expect": "fail",
+          "contains": "unnamed control"
+        },
+        {
+          "page": "A11Y-006/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-008"
+      ],
+      "audit": "tooltip-audit.js",
+      "checks": [
+        "agrees"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-008/fail.html",
+          "expect": "fail",
+          "contains": "tooltip says \"Remove\""
+        },
+        {
+          "page": "A11Y-008/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-004"
+      ],
+      "audit": "wcag-manual.js",
+      "checks": [
+        "page-title-unique"
+      ],
+      "runs": [
+        {
+          "pages": [
+            "A11Y-004/dup-a.html",
+            "A11Y-004/dup-b.html"
+          ],
+          "expect": "fail",
+          "contains": "same title as"
+        },
+        {
+          "pages": [
+            "A11Y-004/unique-a.html",
+            "A11Y-004/unique-b.html"
+          ],
           "expect": "pass"
         }
       ]

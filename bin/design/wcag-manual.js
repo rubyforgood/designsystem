@@ -351,6 +351,7 @@ if (require.main === module) {
     // CHECK page-title
     const title = await page.title();
     if (!title || title.trim().length < 3) record("2.4.2 Page titled", label, `title is "${title}"`);
+    // CHECK page-title-unique
     else if (titles.has(title)) record("2.4.2 Page titled", label, `same title as ${titles.get(title)}: "${title}"`);
     else titles.set(title, label);
 

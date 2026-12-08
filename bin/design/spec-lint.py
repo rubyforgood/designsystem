@@ -317,8 +317,9 @@ def lint(files, root=ROOT, check_leak=True):
             for run in runs:
                 if run.get("expect") == "fail" and not run.get("contains"):
                     errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: a fail run must say what the report contains, or it can fail for the wrong reason"))
-                if read_target(files, root, "spec/fixtures/" + run.get("page", "")) is None:
-                    errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: page {run.get('page')!r} does not exist"))
+                for pg in (run.get("pages") or [run.get("page", "")]):
+                    if read_target(files, root, "spec/fixtures/" + pg) is None:
+                        errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: page {pg!r} does not exist"))
     for rule in rules:
         for e in rule["verify"]:
             if e["kind"] == "audit":
@@ -551,6 +552,8 @@ def selftest():
     expect("fixture: page does not exist", manifest(runs=[{"page": "TST-001/nope.html", "expect": "fail", "contains": "x"}, {"page": "TST-001/pass.html", "expect": "pass"}]), "E-FIXTURE")
     expect("fixture: malformed json", {**base, "spec/fixtures/manifest.json": "{not json"}, "E-FIXTURE")
     expect("fixture: check with no mutant", {**manifest(), "bin/design/fixture-tests.js": "const MUTANTS = [];"}, "E-FIXTURE")
+    expect("fixture: a multi-page run with a missing page", manifest(runs=[{"pages": ["TST-001/fail.html", "TST-001/nope.html"], "expect": "fail", "contains": "x"}, {"page": "TST-001/pass.html", "expect": "pass"}]), "E-FIXTURE")
+    expect("fixture: a valid multi-page run", manifest(runs=[{"pages": ["TST-001/fail.html", "TST-001/pass.html"], "expect": "fail", "contains": "x"}, {"page": "TST-001/pass.html", "expect": "pass"}]), None)
     expect("fixture: a valid manifest", manifest(), None)
     expect("fixture: path-qualified audit in Verify matches by name", {**manifest(), "spec/test.md": GOOD.replace("`keyboard-audit.js#positive-tabindex`", "`bin/design/keyboard-audit.js#positive-tabindex`")}, None)
     # negative controls: changed in a way that is NOT a violation; it must stay silent

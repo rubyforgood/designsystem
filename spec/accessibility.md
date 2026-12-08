@@ -33,18 +33,22 @@ entries cannot be told apart.
 
 ### A11Y-002 · A skip link is the first focusable element
 
-**Rule.** The first focusable element is a link that skips to the main content. It is visible when
-focused, and has real contrast. It is not revealed by a technique that changes the page layout as
-focus arrives (such as switching from `position: absolute` to `static`).
+**Rule.** On any page where repeated content (a header, navigation) precedes the main content, the
+first focusable element is a link that skips to the main content. It is visible when focused, and
+has real contrast. It is not revealed by a technique that changes the page layout as focus arrives
+(such as switching from `position: absolute` to `static`). A page with almost nothing ahead of
+`main` has no block to bypass, and a skip link over a few links is noise.
 **Why.** Without it a keyboard user tabs through the whole navigation on every page. A layout-shifting
-reveal makes the page jump as the user tabs into it.
+reveal makes the page jump as the user tabs into it. WCAG 2.4.1 asks for a way past blocks of content
+that repeat across pages, so the requirement scales with what there is to skip.
 **Verify.**
-- audit: `wcag-manual.js#skip-link` (the audit only requires a skip link when more than five controls precede `main`; the rule has no such threshold)
+- audit: `wcag-manual.js#skip-link` (it requires a skip link when more than five controls precede `main`, and that focus lands in `main` when the link is followed)
 - axe: `color-contrast`
 - manual: [confirm it does not shift the layout](manual-checks.md#a11y-002)
-**Decide.** The skip link's look. Its presence and position are not a decision.
+**Decide.** The skip link's look, and the number of controls ahead of `main` below which a page needs
+none.
 **Default.** Dark text on a white background at 15:1 or better, positioned over the page without
-moving it. No token yet.
+moving it; a skip link required when more than five controls precede `main`. No token yet.
 **Refs.** WCAG 2.4.1, 1.4.3, 2.4.7.
 **Status.** Stable.
 
@@ -70,6 +74,7 @@ structure, never for how large it renders.
 list shows. Identical titles make pages indistinguishable.
 **Verify.**
 - audit: `wcag-manual.js#page-title`
+- audit: `wcag-manual.js#page-title-unique`
 - axe: `document-title`
 **Decide.** The title pattern, for example "Page - Section - Product".
 **Default.** None shipped.

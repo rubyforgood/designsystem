@@ -159,3 +159,21 @@ per the `audit-suite` skill) — there's no Rails app in this repo for that harn
 into — it's the closest equivalent this repo can actually run: proof that these documented
 findings haven't silently drifted, in either direction, rather than a one-time snapshot that goes
 stale the moment anyone touches `examples/reference-app` or the copied audits.
+
+## Annotation, 2026-12-08: canonical audits have moved ahead of the adapter copies
+
+The outcomes above were measured against the copies of each audit that live in
+`bin/design/adapters/reference-app/`, and `known-outcomes.js` still runs those copies. Since then the
+canonical audits in `bin/design/` have changed, for the spec's fixture tests (see
+[`spec/README.md`](../../spec/README.md)). The copies were deliberately **not** updated, because doing
+so would change documented outcomes and each such change needs its own measured re-run. The differences:
+
+| Audit | What changed in `bin/design/` | What the adapter copy still does |
+| --- | --- | --- |
+| `tooltip-audit.js` | The behavior section is driven by an optional `TOOLTIP_BEHAVIOR` adapter export and prints "skipped" without one. The unguarded dereference is gone. | Still hardcodes `/donations` and crashes, as documented above. Run against the reference app, the canonical version exits 0 and reports `0 icon-only controls across 3 screens, 0 defects` with the behavior section skipped, which is a vacuous pass. |
+| `keyboard-audit.js` | Finds click-only elements through a wrapped `addEventListener` and `onclick`, not only Stimulus's `data-action`. | Matches only `data-action`. On the reference app both report no findings across 3 screens. |
+| `wcag-manual.js` | Gained `// CHECK` markers only. | Unchanged behavior. |
+| `unsafe-link-audit.js` | New. Not in `known-outcomes.js`. On the reference app it reports `no unsafe links` across 3 screens. | Not applicable. |
+
+Each of those reference-app results is weak for the same reason as the rest of this document: the
+reference app has three screens.

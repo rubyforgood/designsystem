@@ -26,7 +26,14 @@
 // Usage: bin/rails runner bin/design/route-targets.rb > /tmp/targets.json && pw bin/design/tooltip-audit.js
 const { chromium } = require("playwright");
 const fs = require("fs");
-const { signIn, targets, BASE, RUNS } = require("./targets");
+const adapter = require("./targets");
+const { signIn, targets, BASE, RUNS, TOOLTIP_BEHAVIOR } = adapter;
+// TOOLTIP_BEHAVIOR is an optional adapter export: `{ path, trigger, bubble }`, a screen carrying a
+// tooltipped control, a selector for that control, and a selector for the bubble it opens. It was
+// hardcoded here (`/donations`, `main .cell-actions [data-tooltip]`, `.tip-bubble`), which crashed on
+// any app without those, by dereferencing the first match unguarded. An adapter that does not export
+// it gets a printed "skipped", not a crash and not a silent pass -- the same fix `button-audit.js`
+// made for PRIMARY_ALT_EMAIL.
 
 const PASSWORD = process.env.SEED_PASSWORD || "password!";
 
@@ -109,31 +116,40 @@ const COLLECT = () => [...document.querySelectorAll("main a, main button")]
   }
 
   // The behavior `title` cannot do, checked once rather than asserted in prose.
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
-  const page = await ctx.newPage();
-  await signIn(page, RUNS[0][0]);
-  await page.goto(BASE + "/donations", { waitUntil: "networkidle" });
-  const sel = "main .cell-actions [data-tooltip]";
-  await page.evaluate((s) => document.querySelector(s).focus(), sel);
-  await page.waitForTimeout(150);
-  const onFocus = await page.evaluate(() => {
-    const b = document.querySelector(".tip-bubble");
-    return b && { text: b.textContent, ariaHidden: b.getAttribute("aria-hidden") };
-  });
-  await page.keyboard.press("Escape");
-  await page.waitForTimeout(150);
-  const afterEscape = await page.evaluate(() => Boolean(document.querySelector(".tip-bubble")));
-  await ctx.close();
-  await browser.close();
-
   console.log("\nbehavior a `title` cannot manage:");
-  const behavior = [];
-  if (!onFocus) behavior.push("nothing appears on keyboard focus");
-  else if (onFocus.ariaHidden !== "true") behavior.push("the bubble is not aria-hidden, so the action is announced twice");
-  if (afterEscape) behavior.push("Escape does not dismiss it");
-  behavior.forEach((b) => console.log(`  FAIL ${b}`));
-  if (!behavior.length) console.log("  ok   appears on keyboard focus, aria-hidden, dismissed by Escape");
-  defects += behavior.length;
+  if (!TOOLTIP_BEHAVIOR) {
+    console.log("  skipped -- this adapter exports no TOOLTIP_BEHAVIOR ({ path, trigger, bubble }), so appearance on focus, aria-hidden and Escape are not checked here");
+    await browser.close();
+  } else {
+    const { path: bpath, trigger, bubble } = TOOLTIP_BEHAVIOR;
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await ctx.newPage();
+    await signIn(page, RUNS[0][0]);
+    await page.goto(BASE + bpath, { waitUntil: "networkidle" });
+    const behavior = [];
+    if (!(await page.locator(trigger).count())) {
+      // A selector that matches nothing is a finding, not a pass: nothing was checked.
+      behavior.push(`nothing matches ${trigger} on ${bpath}, so the tooltip behavior was not checked`);
+    } else {
+      await page.evaluate((s) => document.querySelector(s).focus(), trigger);
+      await page.waitForTimeout(150);
+      const onFocus = await page.evaluate((b) => {
+        const el = document.querySelector(b);
+        return el && { text: el.textContent, ariaHidden: el.getAttribute("aria-hidden") };
+      }, bubble);
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(150);
+      const afterEscape = await page.evaluate((b) => Boolean(document.querySelector(b)), bubble);
+      if (!onFocus) behavior.push("nothing appears on keyboard focus");
+      else if (onFocus.ariaHidden !== "true") behavior.push("the bubble is not aria-hidden, so the action is announced twice");
+      if (afterEscape) behavior.push("Escape does not dismiss it");
+    }
+    await ctx.close();
+    await browser.close();
+    behavior.forEach((b) => console.log(`  FAIL ${b}`));
+    if (!behavior.length) console.log("  ok   appears on keyboard focus, aria-hidden, dismissed by Escape");
+    defects += behavior.length;
+  }
 
   console.log(`\n${controls} icon-only controls across ${TARGETS.length} screens, ${defects} defects.`);
   process.exit(defects ? 1 : 0);
