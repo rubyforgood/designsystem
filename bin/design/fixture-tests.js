@@ -48,6 +48,11 @@ const PROFILES = {
     pass: /no keyboard findings/,
     fail: /screen\(s\) with findings/,
   },
+  "unsafe-link-audit.js": {
+    examined: (out) => (out.match(/(\d+) screens checked/) || [])[1],
+    pass: /no unsafe links/,
+    fail: /screen\(s\) with findings/,
+  },
   // wcag-manual.js prints two counts: pages put through the expensive checks (only under --all) and
   // pages put through the cheap ones (title, language, skip link). It does gate its exit code, but
   // the printed report is read here for the same reason as the others.
@@ -73,6 +78,7 @@ const MUTANTS = [
   { audit: "keyboard-audit.js", check: "mouse-only",
     find: `const mouseOnly = [...document.querySelectorAll("[data-action*='click->']")]`,
     replace: `const mouseOnly = [...document.querySelectorAll("[data-action*='never-matches']")]` },
+  { audit: "unsafe-link-audit.js", check: "unsafe-scheme", find: "if (unsafe.includes(proto)) found.push(", replace: "if (false) found.push(" },
   { audit: "wcag-manual.js", check: "skip-link", find: "if (ahead > 5) {", replace: "if (false) {" },
   { audit: "wcag-manual.js", check: "page-title", find: "if (!title || title.trim().length < 3) record(", replace: "if (false) record(" },
   { audit: "wcag-manual.js", check: "page-language", find: "if (!lang) record(", replace: "if (false) record(" },

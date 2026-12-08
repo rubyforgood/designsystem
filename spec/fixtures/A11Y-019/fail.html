@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-019 fail: script URLs rendered as links</title></head>
+<body>
+  <main>
+    <h1>Unsafe links</h1>
+    <!-- A user-supplied "website" field rendered straight into an href. -->
+    <p><a href="javascript:alert(document.cookie)">Our website</a></p>
+    <!-- The same, written so a naive substring check misses it. -->
+    <p><a href="JaVaScRiPt:alert(1)">Mixed case</a></p>
+    <p><a href="&#9;javascript:alert(1)">Leading tab (the URL parser strips it)</a></p>
+  </main>
+</body>
+</html>

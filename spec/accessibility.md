@@ -308,7 +308,8 @@ database by a path that skipped validation (an import, a console, a restored bac
 guard is what protects the reader. A dangerous URL renders as plain text, not nothing, so the
 person can still see what the field holds and correct it.
 **Verify.**
-- manual: [static analyzer plus a rendered test of every URL field](manual-checks.md#a11y-019)
+- audit: `unsafe-link-audit.js#unsafe-scheme` (the rendered half only: it sees the screens it visits, not the write-time validation)
+- manual: [static analyzer, and the write-time validation](manual-checks.md#a11y-019)
 **Decide.** Which schemes you accept (a mail or phone link is a real case), and where the guard
 lives in your stack.
 **Default.** `http` and `https` only, with a render-time helper and a write-time validator.

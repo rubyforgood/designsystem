@@ -226,6 +226,12 @@ python3 bin/design/spec-lint.py --write      # regenerate rules.json and coverag
 python3 bin/design/spec-lint.py --selftest   # the positive and negative controls
 ```
 
+`unsafe-link-audit.js` reports any link, form action, `formaction` or iframe on a screen whose URL scheme is
+`javascript:`, `vbscript:` or `data:`, resolved the way a browser resolves it (so `JaVaScRiPt:` and a tab inside
+the scheme are caught, and `https://example.com/javascript:x` and the same text shown as plain text are not).
+It is the rendered half of rule A11Y-019; write-time validation is manual. It exits 1 on a finding. On the
+reference app (3 screens) it reports nothing, which is a weak result because the app is small.
+
 `fixture-tests.js` runs the audit checks the spec names against static pages in `spec/fixtures/`, through
 the `adapters/fixtures/` adapter (the fourth worked example of the adapter contract). For each check it
 needs a fail page and a pass page, and it runs the **canonical** audit from `bin/design/` (copied into a

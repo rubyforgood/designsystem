@@ -490,12 +490,20 @@
     },
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-019",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "User-supplied URLs are validated and sanitized at render time",
       "verify": [
+        {
+          "check": "unsafe-scheme",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "unsafe-link-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",

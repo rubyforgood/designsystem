@@ -82,9 +82,12 @@ padding, or a position, on its border alone.
 **Look at.** Every field that accepts a URL a user supplies, and every place it is rendered as a link.
 **How.** (1) Run your stack's static analyzer for unsafe link rendering. (2) For each field, enter
 `javascript:alert(1)`, `JaVaScRiPt:alert(1)`, and `javascript:alert(1) http://example.com`, in
-every way the value can be written (form, import, console). (3) Render the page that shows it.
+every way the value can be written (form, import, console). (3) Render the page that shows it, and
+run `unsafe-link-audit.js` against it: it reports any `javascript:`, `vbscript:` or `data:` link on
+the screens it visits, which automates the rendered half of this check.
 **Pass.** No script scheme survives as a clickable link. A rejected or sanitized value renders as
-plain text, not nothing. The check is on the rendered page, not only on the form.
+plain text, not nothing. The write-time validation (that a bad value is refused when saved) is what
+remains manual; the audit cannot see a value on a screen it does not load.
 
 <a id="a11y-023"></a>
 ## A11Y-023 · Click-only elements

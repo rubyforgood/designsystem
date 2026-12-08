@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-019 pass: nothing here runs script</title></head>
+<body>
+  <main>
+    <h1>Links that are fine</h1>
+    <p><a href="https://example.com/">An ordinary link</a></p>
+    <p><a href="mailto:hello@example.com">A mail link</a></p>
+    <!-- Benign look-alikes. The text "javascript:" appears, but the URL's scheme is not javascript:. -->
+    <p><a href="https://example.com/javascript:tutorial">A path that contains the word</a></p>
+    <p><a href="/javascript-basics">A relative link</a></p>
+    <!-- What the rule wants for a dangerous value: shown to the reader as plain text, not a link. -->
+    <p>Website on file: <code>javascript:alert(1)</code></p>
+    <!-- A data: URL that is not a navigation. -->
+    <p><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></p>
+  </main>
+</body>
+</html>
