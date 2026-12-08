@@ -97,6 +97,9 @@ Storybook, and requires the check to fail, after requiring it to pass unmutated.
 A green run means: on these pages, this audit reports a violation of this shape and stays silent on this
 benign shape. It does not mean the audit finds every violation of the rule.
 
+Rules that are weaker than the rest (no published source, or one that only partly supports them) are
+listed in [`weak-rules.md`](../docs/portability/weak-rules.md), with what would settle each.
+
 ## Provenance
 
 Each rule is generalized from a rule in the archived original spec, or says it is new. The

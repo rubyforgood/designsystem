@@ -1,0 +1,46 @@
+# Rules to review and update later
+
+A running list of rules in `spec/` that are weaker than the rest: no published source, a source that
+only partly supports them, or practice taken from one product. They are written down and marked
+(Beta or Experimental, usually with an **Evidence** line) so nobody mistakes them for settled. This
+list is where they are tracked until each one is strengthened, changed or removed.
+
+Add a row when a rule is written with a gap, in the same commit. Remove a row when the gap is closed,
+and say how in the commit message. A rule that is still on this list after the chapter is reviewed
+needs a decision: find the source, measure it, or drop it.
+
+| Rule | Status | What is weak | What would settle it |
+| --- | --- | --- | --- |
+| A11Y-007 | Beta | The clause about script-set state has no published source; it comes from one product. | A published source, or a measured demonstration of the failure. |
+| A11Y-011 | Beta | "Disable only when pressing would cost something" is a judgment; no standard states the threshold. | A cited usability study, or recast as a Decide slot. |
+| A11Y-016 | Beta | WCAG 2.2 asks nothing about a hover or focus cue on links; this is house practice. | Keep as practice and say so, or retire. |
+| COPY-005 | Beta | The principle is published (Microsoft); the specific word list is not. | A published list, or the word list moves to the adopter's Decide. |
+| COPY-006 | Beta | Published guides disagree on "please". | Nothing: it stays a slot. Revisit if the guides converge. |
+| COPY-007 | Beta | The screen-reader effect is real but inconsistent (WebAIM, one reported case). | Measure with the current VoiceOver, NVDA and JAWS. |
+| COPY-008 | Beta | Apple and Material back the verb; "generic button label" list is this audit's. | Check the list against more guides. |
+| COPY-009 | Beta | The redundancy argument is reasoning, not a published finding. | A usability source, or a screen-reader reading test. |
+| COPY-010 | Beta | Guides disagree on which voice; only "do not mix" is shared. | Stays a slot. |
+| COPY-011 | Beta | Guides agree on the core and differ on exceptions. | Stays a slot. |
+| COPY-013 | Beta | No published guide states it; from one product's review. | A source, or a test with users. |
+| COPY-014 | Beta | No guide states it directly; Microsoft's "make every word count" is nearest. | A source. |
+| COPY-015 | Experimental | No published guide states it; from one product's review. | A source, or drop. |
+| COPY-016 | Beta | Review practice, not a style rule. | Decide whether it belongs in the spec or in the Adopting chapter. |
+| FND-002 | Beta | Reasoning only; no cited evidence that one-treatment-per-role reduces drift. | Evidence, or accept as design practice. |
+| FND-004 | Beta | One case convention is this system's practice. | As above. |
+| FND-010 | Beta | A spacing scale is conventional; the claim about alignment is not cited. | A source. |
+| FND-017 | Beta | The icon-only-for-repeated-rows claim has no published source; it is reasoning from an example. | Test with users, or a published guide. |
+| FND-018 | Beta | One glyph, one meaning is a consistency argument, not a measured one. | A source. |
+| FND-019 | Beta | No published source; reasoning from an example (Import and Export arrows). | A source. |
+| FND-020 | Experimental | No published source; reasoning about what a glyph on a submit button distinguishes. | A source, or drop. |
+| CMP-001 | Stable | The two-axis split is this system's structure; only the consistency argument supports it. | Compare how other systems divide it. |
+| CMP-004 | Beta | One published system documents the client-side guard, as optional; the server-side requirement is inference. | A source for the server-side half. |
+| CMP-007 | Beta | No published source on when a pill should carry an icon. | A source, or a test. |
+| CMP-008 | Stable | The announcement behavior of emoji varies by platform and was not measured here. | Measure in VoiceOver, NVDA and TalkBack. |
+
+## Not rules, but also unfinished
+
+- `components/` carry unverified claims in their own comments that predate the spec (for example, the
+  Human Essentials-specific measurements cited in `button.js`). They are not normative, but they are
+  read as evidence. Check each against the spec as its component's rules land.
+- The cold read of each chapter has not happened. Foundations, Copy and Components are "Written
+  (awaiting review)".
