@@ -23,7 +23,7 @@ Leaf sections only (a parent heading's lines are not counted twice).
 | --- | --- | --- | --- |
 | Accessibility | 2 | 307 | Pilot written (24 rules): [spec/accessibility.md](../../spec/accessibility.md) |
 | Foundations | 5 | 296 | Written (22 rules): [spec/foundations.md](../../spec/foundations.md) |
-| Components | 23 | 2634 | In progress (Button, Status pill, Callout, Flash message, Empty state, Stats, Numbered step, Icon tile, Avatar, Card, Page header: 24 rules): [spec/components.md](../../spec/components.md) |
+| Components | 23 | 2634 | In progress (Button, Status pill, Callout, Flash message, Empty state, Stats, Numbered step, Icon tile, Avatar, Card, Page header, Tabs, Segmented control, Breadcrumbs, Pagination: 34 rules): [spec/components.md](../../spec/components.md) |
 | Patterns | 20 | 2173 | Not started |
 | Copy | 2 | 113 | Written (17 rules): [spec/copy.md](../../spec/copy.md) |
 | Responsive | 4 | 66 | Not started |

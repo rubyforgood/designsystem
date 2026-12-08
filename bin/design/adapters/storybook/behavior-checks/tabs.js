@@ -39,11 +39,13 @@ const run = async (page) => {
   if (s.count < 3) return [{ name: "story has at least three tabs", ok: false, detail: String(s.count) }];
   const last = s.count - 1;
   out.push({ name: "first tab starts selected, with only its panel shown", ok: agrees(s, 0, false), detail: show(s) });
+  // CHECK tab-semantics
   out.push({ name: "each tab's aria-controls names its own panel, which is labeled by it", ok: s.pairs.every(Boolean), detail: s.pairs.map(Number).join("") });
 
   await page.locator('rfg-tabs [role="tab"]').first().focus();
   await page.keyboard.press("ArrowRight");
   s = await page.evaluate(state);
+  // CHECK tab-keys
   out.push({ name: "ArrowRight selects, focuses and shows the next tab", ok: agrees(s, 1), detail: show(s) });
 
   await page.keyboard.press("Home");
@@ -62,6 +64,19 @@ const run = async (page) => {
   await page.locator('rfg-tabs [role="tab"]').nth(1).click();
   s = await page.evaluate(state);
   out.push({ name: "clicking a tab selects it and shows its panel", ok: agrees(s, 1), detail: show(s) });
+
+  // The strip does not move: selecting each tab leaves the tablist's position and size unchanged.
+  const strip = () => page.evaluate(() => {
+    const r = document.querySelector("rfg-tabs .tablist").getBoundingClientRect();
+    return [Math.round(r.top + window.scrollY), Math.round(r.height)].join(",");
+  });
+  const seen = new Set();
+  for (let i = 0; i < s.count; i++) {
+    await page.locator('rfg-tabs [role="tab"]').nth(i).click();
+    seen.add(await strip());
+  }
+  // CHECK strip-stays-put
+  out.push({ name: "the tab strip keeps its position and height on every tab", ok: seen.size === 1, detail: [...seen].join(" | ") });
   return out;
 };
 

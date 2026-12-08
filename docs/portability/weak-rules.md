@@ -50,6 +50,16 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-022 | Beta | No published source; not tested with readers. | A source or a test. |
 | CMP-023 | Beta | No source; and the shipped layer has no surface-only primitive (see `docs/todo.md`). | Ship the primitive, or soften the rule. |
 | CMP-024 | Stable | The destination and no-breadcrumbs parts are GOV.UK's alone, and not checkable here. | A second source. |
+| CMP-025 | Stable | The activation-on-focus recommendation depends on panel latency, which no check measures. | Nothing to automate; keep as a Decide. |
+| CMP-026 | Stable | Segmented controls are not an Authoring Practices pattern; radio group is the nearest, and published systems are split. | A second authoritative source, or measure screen-reader output. |
+| CMP-027 | Beta | No published source. | A source, or accept as practice. |
+| CMP-028 | Stable | The Authoring Practices page does not say when not to use tabs; this is inference from the pattern. | A source. |
+| CMP-029 | Beta | One product's measurement; no published source. | A source, or a second measurement. |
+| CMP-030 | Stable | `<ol>` is not required by the pattern text. | Accept, or soften to "a list". |
+| CMP-031 | Stable | GOV.UK states only the ellipsis rule in prose; the landmark and `aria-current` come from example markup. | A second source. |
+| CMP-032 | Beta | No published source. | A source on showing totals. |
+| CMP-033 | Stable | Omit-versus-draw differs between systems; the stable-layout argument is not measured. | Measure the click-target shift, or leave it a slot. |
+| CMP-034 | Beta | GOV.UK states the conditions; "grows without limit" is inference. | Nothing more. |
 
 ## Not rules, but also unfinished
 

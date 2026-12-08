@@ -282,12 +282,14 @@ not designed from scratch.
 Slot: default (the segment buttons — real `<button type="button" value="...">` elements, any
 count).
 
-**`role="group"` with independently-focusable `aria-pressed` buttons, not `role="radiogroup"`.**
-The reference implementation's own reasoning, kept unchanged: this toggles a state, it doesn't
-submit a value — `<rfg-tabs>`'s roving-tabindex tablist above is the pattern for navigating
-between panels; this is a different interaction for a different reason, not an inconsistency
-between the two. No arrow-key navigation between segments for the same reason: there's nothing
-here modeled on the ARIA radio-group pattern to begin with.
+**A radio group** (`role="radiogroup"`, with `role="radio"` and `aria-checked` on each segment, one
+Tab stop on the checked segment, and arrow keys that move and check, wrapping at the ends). Changed in
+0.2.0: before that it was `role="group"` with `aria-pressed` buttons, each its own Tab stop and no arrow
+keys. The WAI-ARIA Authoring Practices define a toggle button as a two-state on/off button, and a radio
+group as a set where only one can be checked, which is what choosing one view of several is
+(CMP-026 in `spec/components.md`). To upgrade: a test or style that looked for `aria-pressed="true"`
+should look for `aria-checked="true"`, and keyboard users now arrow between segments instead of
+tabbing through each.
 
 **The component dispatches `rfg-change`; it does not own what the choice means** —
 `<rfg-date-range-picker>`'s own precedent, a plain event the host turns into whatever it needs (a

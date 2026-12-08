@@ -97,6 +97,43 @@ const MUTANTS = [
   { check: "back-link", file: "components/page-header.js", only: "page-header",
     from: '<a class="back" href=${this.backHref}>', to: '<a class="back" href="#">',
     name: "back link is a real link to back-href, labeled back-label" },
+  // Navigation group (CMP-025 onward).
+  { check: "tab-semantics", file: "components/tabs.js", only: "tabs",
+    from: '                aria-controls="${this._idBase()}-panel-${i}"\n', to: "",
+    name: "each tab's aria-controls names its own panel, which is labeled by it" },
+  { check: "tab-keys", file: "components/tabs.js", only: "tabs",
+    from: 'if (e.key === "ArrowRight") this._select(i === last ? 0 : i + 1);', to: 'if (e.key === "ArrowRightX") this._select(i === last ? 0 : i + 1);',
+    name: "ArrowRight selects, focuses and shows the next tab" },
+  { check: "strip-stays-put", file: "components/tabs.js", only: "tabs",
+    from: '  .rfg-tabs .tab[aria-selected="true"] {\n    color: var(--color-brand-700);', to: '  .rfg-tabs .tab[aria-selected="true"] {\n    padding-top: 1rem;\n    color: var(--color-brand-700);',
+    name: "the tab strip keeps its position and height on every tab" },
+  { check: "no-tab-roles", file: "components/page-tabs.js", only: "page-tabs",
+    from: "<nav aria-label=${this.label", to: '<nav role="tablist" aria-label=${this.label',
+    name: "page tabs are links in a nav, with no tab, tablist or tabpanel roles" },
+  { check: "breadcrumb-structure", file: "components/breadcrumbs.js", only: "breadcrumbs",
+    from: '<nav aria-label=${this.label || "Breadcrumb"}>', to: "<nav>",
+    name: 'a nav named by label (default "Breadcrumb") holds an ordered list' },
+  { check: "no-self-link", file: "components/breadcrumbs.js", only: "breadcrumbs",
+    from: 'html`<span class="current" aria-current="page">${item.label}</span>`', to: 'html`<a class="current" aria-current="page" href="#">${item.label}</a>`',
+    name: "linked entries are links; the entry without href is aria-current" },
+  { check: "pager-nav", file: "components/pagination.js", only: "pagination",
+    from: 'aria-current=${current ? "page" : nothing}', to: "",
+    name: "exactly the current page number is aria-current" },
+  { check: "gap-not-link", file: "components/pagination.js", only: "pagination",
+    from: '<span class="gap">…</span>', to: '<a class="gap" href="#">…</a>',
+    name: "each … gap is plain text, not a link" },
+  { check: "range-label", file: "components/pagination.js", only: "pagination",
+    from: "Showing <strong>${start}–${end}</strong> of", to: "Page <strong>${this.page}</strong> of",
+    name: "the range label matches total, page and page-size" },
+  { check: "disabled-not-live", file: "components/pagination.js", only: "pagination",
+    from: 'aria-disabled=${disabled ? "true" : nothing}', to: "",
+    name: "First/Prev are disabled only on page 1" },
+  { check: "radio-semantics", file: "components/segmented-control.js", only: "segmented-control",
+    from: 'button.setAttribute("role", "radio");', to: 'button.setAttribute("role", "button");',
+    name: "the row is a labeled radiogroup of role=radio segments" },
+  { check: "arrow-keys", file: "components/segmented-control.js", only: "segmented-control",
+    from: "{ ArrowRight: 1, ArrowDown: 1,", to: "{ ArrowRight: 0, ArrowDown: 1,",
+    name: "ArrowRight checks and focuses the next segment" },
 ];
 
 const run = async (mutant, out) => {
@@ -111,9 +148,12 @@ const run = async (mutant, out) => {
     return text;
   } finally { server.kill(); }
 };
+// A check can run in several stories (the first and last page both exercise "disabled ends"), and it
+// has failed if it failed in any of them, not only in the first story that names it.
 const status = (text, name) => {
-  const line = text.split("\n").find((l) => l.includes(name));
-  return line ? line.trim().startsWith("ok") ? "pass" : "fail" : "missing";
+  const lines = text.split("\n").filter((l) => l.includes(name));
+  if (!lines.length) return "missing";
+  return lines.every((l) => l.trim().startsWith("ok")) ? "pass" : "fail";
 };
 
 (async () => {

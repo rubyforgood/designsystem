@@ -1,28 +1,25 @@
-// `<rfg-segmented-control>` — a connected row of real `<button>`s that switch between a few
-// views without navigating, ported from a real, in-production Human Essentials pattern
-// (`/distributions/schedule`'s calendar range/layout switches, `essentials_view_toggle_classes`)
-// rather than designed from scratch for this.
+// `<rfg-segmented-control>` — a connected row of real `<button>`s that choose one of a few views
+// without navigating, ported from a real, in-production Human Essentials pattern
+// (`/distributions/schedule`'s calendar range/layout switches) and then corrected against the
+// WAI-ARIA Authoring Practices.
 //
-// That reference implementation already made, and wrote down, the two decisions that matter
-// most here, and this component keeps both unchanged:
+// **It is a radio group** (`role="radiogroup"` with `role="radio"` and `aria-checked` on each
+// segment, a roving tabindex, and arrow keys that move and check). The first version used
+// `role="group"` with `aria-pressed` buttons, reasoning that a view switch "toggles a state rather
+// than submitting a value". But the APG defines a toggle button as "a two-state button that can be
+// either off (not pressed) or on (pressed)", and a radio group as a set where "no more than one of
+// the buttons can be checked at a time". Choosing one of N is the second, whether or not a form reads
+// it later (spec/components.md, CMP-026). Before 0.2.0 this was `aria-pressed`, one Tab stop per
+// segment and no arrow keys.
 //
-//   - **`role="group"` with real, independently-focusable `aria-pressed` buttons, not
-//     `role="radiogroup"` with roving tabindex.** "These toggle a state rather than submit a
-//     value" is the reference's own reasoning — a segmented control changes what's shown, a
-//     radio group commits a choice for a form to read later. No arrow-key navigation between
-//     segments for the same reason: there is nothing here modeled on the WAI-ARIA radio-group
-//     pattern to begin with.
-//   - **The component dispatches a generic event; it does not own what the choice means.**
-//     `<rfg-date-range-picker>`'s own precedent: a `value`/`rfg-change` pair the host turns into
-//     whatever it needs — a URL parameter, in the reference implementation's own case, since
-//     design.md already settled "state lives in the URL, not localStorage" for page tabs and the
-//     same argument applies here (bookmarkable, answers "why does mine look different from
-//     yours").
+// The component dispatches a generic event; it does not own what the choice means. `value` and
+// `rfg-change` are for the host to turn into whatever it needs, such as a URL parameter so the view
+// is linkable (CMP-027).
 //
-// **Renders into light DOM, not a shadow root** — the same `<rfg-button>` fix, for the same
-// reason: this owns the full connected-segments visual treatment (shared border, only the outer
-// corners rounded, a divider between segments), which means moving real button children into one
-// rendered container rather than leaving them to a shadow `<slot>`.
+// **Renders into light DOM, not a shadow root** — the same `<rfg-button>` fix, for the same reason:
+// this owns the full connected-segments visual treatment (shared border, only the outer corners
+// rounded, a divider between segments), which means moving real button children into one rendered
+// container rather than leaving them to a shadow `<slot>`.
 import { LitElement, html, css } from "lit";
 
 const STYLE_ID = "rfg-segmented-control-styles";
@@ -58,7 +55,7 @@ const STYLES = css`
     background: var(--color-neutral-50);
   }
 
-  rfg-segmented-control .rfg-segmented-group > button[aria-pressed="true"] {
+  rfg-segmented-control .rfg-segmented-group > button[aria-checked="true"] {
     background: var(--color-neutral-100);
     color: var(--color-neutral-900);
   }
@@ -102,14 +99,13 @@ function placeInOrder(nodes, marker) {
 }
 
 /**
- * A connected row of real `<button>`s that switch between a few views without navigating —
- * `role="group"` with independently-focusable `aria-pressed` buttons, not a radio group (this
- * toggles a state, it doesn't submit a value). Dispatches `rfg-change`; the host decides what
- * the choice means.
+ * A connected row of real `<button>`s that choose one of a few views without navigating: a radio
+ * group (`role="radiogroup"`, `role="radio"` and `aria-checked` on each segment, one Tab stop, and
+ * arrow keys that move and check). Dispatches `rfg-change`; the host decides what the choice means.
  *
  * @element rfg-segmented-control
  * @slot - The segment buttons — real `<button type="button" value="...">` elements, any count.
- * @fires rfg-change - `{ value }`, dispatched whenever the pressed segment changes.
+ * @fires rfg-change - `{ value }`, dispatched whenever the checked segment changes.
  */
 export class RfgSegmentedControl extends LitElement {
   createRenderRoot() {
@@ -119,7 +115,7 @@ export class RfgSegmentedControl extends LitElement {
   static properties = {
     /** The group's accessible name. */
     label: { type: String },
-    /** The currently pressed segment's `value` — defaults to the first segment's if unset. */
+    /** The currently checked segment's `value` — defaults to the first segment's if unset. */
     value: { type: String, reflect: true },
   };
 
@@ -174,13 +170,32 @@ export class RfgSegmentedControl extends LitElement {
     const marker = this._groupEl.querySelector(".rfg-segmented-position");
     if (marker) placeInOrder(this._buttons, marker);
 
+    if (!this._keysWired) {
+      this._keysWired = true;
+      this._groupEl.addEventListener("keydown", (e) => this._onKeydown(e));
+    }
     for (const button of this._buttons) {
       button.setAttribute("type", "button");
-      button.setAttribute("aria-pressed", String(button.getAttribute("value") === this.value));
+      const checked = button.getAttribute("value") === this.value;
+      button.setAttribute("role", "radio");
+      button.setAttribute("aria-checked", String(checked));
+      // Roving tabindex: the checked segment is the one Tab stop, and arrow keys move among the rest.
+      button.setAttribute("tabindex", checked ? "0" : "-1");
       if (this._wired.has(button)) continue;
       this._wired.add(button);
       button.addEventListener("click", () => this._select(button.getAttribute("value")));
     }
+  }
+
+  _onKeydown(event) {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!step) return;
+    const from = this._buttons.indexOf(event.target.closest("button"));
+    if (from < 0) return;
+    event.preventDefault();
+    const next = this._buttons[(from + step + this._buttons.length) % this._buttons.length];
+    this._select(next.getAttribute("value"));
+    next.focus();
   }
 
   _select(value) {
@@ -191,7 +206,7 @@ export class RfgSegmentedControl extends LitElement {
 
   render() {
     return html`
-      <div class="rfg-segmented-group" role="group" aria-label=${this.label || "View options"}>
+      <div class="rfg-segmented-group" role="radiogroup" aria-label=${this.label || "View options"}>
         <span class="rfg-segmented-position"></span>
       </div>
     `;

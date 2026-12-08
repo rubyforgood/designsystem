@@ -20,6 +20,7 @@ const check = async () => {
   const end = Math.min(page * pageSize, total);
   const noun = total === 1 ? entryName : `${entryName}s`;
   const wantLabel = total === 0 ? `No ${entryName}s` : `Showing ${start}–${end} of ${total} ${noun}`;
+  // CHECK range-label
   out.push({ name: "the range label matches total, page and page-size", ok: text.startsWith(wantLabel), detail: JSON.stringify(text.slice(0, 60)) });
 
   const nav = root.querySelector("nav");
@@ -31,6 +32,7 @@ const check = async () => {
   const byLabel = (re) => links.find((a) => re.test(a.textContent.trim()));
   const numbered = links.filter((a) => /^\d+$/.test(a.textContent.trim()));
   const current = links.filter((a) => a.getAttribute("aria-current") === "page");
+  // CHECK pager-nav
   out.push({
     name: "exactly the current page number is aria-current=\"page\"",
     ok: current.length === 1 && current[0].textContent.trim() === String(page),
@@ -41,6 +43,9 @@ const check = async () => {
   const shown = numbered.map((a) => Number(a.textContent.trim()));
   const gapsWanted = want.filter((p, i) => i > 0 && p - want[i - 1] > 1).length;
   const gaps = (nav.textContent.match(/…/g) || []).length;
+  // CHECK gap-not-link
+  const gapEls = [...nav.querySelectorAll(".gap")];
+  out.push({ name: "each … gap is plain text, not a link", ok: gapEls.length === gaps && gapEls.every((g) => g.tagName !== "A" && !g.closest("a") && !g.hasAttribute("href")), detail: `${gapEls.length} gap element(s)` });
   out.push({
     name: "shows pages 1, last and current ±1, with … for each gap",
     ok: shown.join(",") === want.join(",") && gaps === gapsWanted,
@@ -58,6 +63,7 @@ const check = async () => {
     const isLive = !a.hasAttribute("aria-disabled") && a.hasAttribute("href");
     return disabled ? !isDisabled : !isLive;
   });
+  // CHECK disabled-not-live
   out.push({
     name: "First/Prev are disabled only on page 1, Next/Last only on the last page",
     ok: wrong.length === 0,

@@ -14,6 +14,7 @@ const check = async () => {
   const nav = root.querySelector("nav");
   const lis = [...root.querySelectorAll("nav > ol > li")];
   const out = [];
+  // CHECK breadcrumb-structure
   out.push({
     name: "a nav named by label (default \"Breadcrumb\") holds an ordered list",
     ok: !!nav && nav.getAttribute("aria-label") === (host.label || "Breadcrumb") && lis.length > 0,
@@ -32,6 +33,7 @@ const check = async () => {
     const cur = li.querySelector('[aria-current="page"]');
     return item.href ? !(a && a.getAttribute("href") === item.href && !cur) : !(cur && !a);
   });
+  // CHECK no-self-link
   out.push({
     name: "linked entries are links; the entry without href is aria-current=\"page\", not a link",
     ok: wrong.length === 0,

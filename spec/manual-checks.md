@@ -420,3 +420,24 @@ line. Remove it. Repeat for the second product or audience.
 **How.** Click the link from a few different routes into the page. Look for breadcrumbs on the same page.
 **Pass.** It goes where the text says, in the state the user left. No page shows both a back link and breadcrumbs.
 
+<a id="cmp-027"></a>
+## CMP-027 · Addressable views
+
+**Look at.** Every tab set and every segmented choice.
+**How.** Switch to each view, copy the URL, and open it in a new window. Press Back after switching.
+**Pass.** The new window shows the same view, and Back returns to the previous one.
+
+<a id="cmp-029"></a>
+## CMP-029 · The strip stays put
+
+**Look at.** Every tab set.
+**How.** Switch through every tab while watching the strip, or measure its position on each with the browser's inspector.
+**Pass.** The strip does not move or change height on any tab. Anything specific to one tab sits below it.
+
+<a id="cmp-034"></a>
+## CMP-034 · Lists that grow
+
+**Look at.** Every table or list whose rows grow with use (records, logs, history).
+**How.** Seed it with several hundred rows and open it.
+**Pass.** It has a pager, or its length is bounded for a stated reason.
+

@@ -1238,6 +1238,251 @@
       ]
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-025",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Panel tabs follow the tabs pattern",
+      "verify": [
+        {
+          "check": "tab-semantics",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tabs.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "tab-keys",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tabs.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-028",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A tab that goes to another URL is a link, not an ARIA tab",
+      "verify": [
+        {
+          "check": "no-tab-roles",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/page-tabs.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "page-tabs-nav",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/page-tabs.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-029",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "The tab strip stays where it is",
+      "verify": [
+        {
+          "check": "strip-stays-put",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tabs.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-029",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-027",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A view someone may want to link to has its own address",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-027",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-026",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A control that chooses one of several options is a radio group",
+      "verify": [
+        {
+          "check": "radio-semantics",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/segmented-control.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "arrow-keys",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/segmented-control.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-030",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A breadcrumb trail is a labeled list of links to the page's ancestors",
+      "verify": [
+        {
+          "check": "breadcrumb-structure",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/breadcrumbs.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "no-self-link",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/breadcrumbs.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-031",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Pagination is a named landmark, the current page is marked, skipped pages are not links",
+      "verify": [
+        {
+          "check": "pager-nav",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/pagination.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "gap-not-link",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/pagination.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-032",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Pagination says what is shown and how much there is",
+      "verify": [
+        {
+          "check": "range-label",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/pagination.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-033",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A pagination control that leads nowhere is never left live",
+      "verify": [
+        {
+          "check": "disabled-not-live",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/pagination.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-034",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Break a list into pages when showing it whole would hurt",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-034",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

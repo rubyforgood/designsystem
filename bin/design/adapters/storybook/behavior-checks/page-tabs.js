@@ -28,6 +28,10 @@ const check = async () => {
   const nav = host.shadowRoot && host.shadowRoot.querySelector("nav");
   const slot = nav && nav.querySelector("slot");
   const assigned = slot ? slot.assignedElements() : [];
+  // CHECK no-tab-roles
+  const tabRoles = [...host.querySelectorAll("[role=tab], [role=tablist], [role=tabpanel]"), ...(nav ? nav.querySelectorAll("[role=tab], [role=tablist], [role=tabpanel]") : [])];
+  out.push({ name: "page tabs are links in a nav, with no tab, tablist or tabpanel roles", ok: !!nav && nav.getAttribute("role") !== "tablist" && tabRoles.length === 0, detail: `${tabRoles.length} tab-role element(s)` });
+  // CHECK page-tabs-nav
   out.push({
     name: "every tab link is inside the <nav> landmark",
     ok: !!nav && links.every((a) => assigned.includes(a)),

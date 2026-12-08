@@ -500,3 +500,207 @@ be used together with breadcrumbs.
 **Status.** Stable.
 **Evidence.** The state-preserving destination and the no-breadcrumbs rule are GOV.UK's; the shipped component
 does not check either, and cannot know where a link leads.
+
+## Tabs
+
+Two components share the name "tabs" and are not interchangeable. *Panel tabs* swap content in place at one
+URL. *Page tabs* are links, each to its own URL.
+
+### CMP-025 · Panel tabs follow the tabs pattern
+
+**Rule.** Tabs that show one panel at a time in the same page are a `tablist` of `tab`s, each naming its
+panel with `aria-controls`, each panel a `tabpanel` labeled by its tab, with exactly one tab selected. Tab
+moves focus onto the selected tab and out of the list; Left and Right Arrow move between tabs, wrapping at
+the ends; Home and End jump to the first and last. Only the selected tab is in the tab order.
+**Why.** The WAI-ARIA Authoring Practices describe tabs as "a set of layered sections of content, known as
+tab panels, that display one panel of content at a time", and give this markup and keyboard model. A set
+of styled buttons that looks like tabs but lacks it gives a keyboard or screen-reader user none of the
+behavior the role promises.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tabs.js#tab-semantics`
+- audit: `bin/design/adapters/storybook/behavior-checks/tabs.js#tab-keys`
+**Decide.** Whether a tab activates when it receives focus, or only on Space or Enter.
+**Default.** `<rfg-tabs>` with `<rfg-tab-panel>` children activates on focus (the Authoring Practices
+recommend this "as long as their associated tab panels are displayed without noticeable latency"), with a
+roving tabindex and Home and End.
+**Refs.** [WAI-ARIA Authoring Practices, Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
+**Status.** Stable.
+
+### CMP-028 · A tab that goes to another URL is a link, not an ARIA tab
+
+**Rule.** If activating a "tab" loads another page, make it a plain link inside a `<nav>` and mark the
+current one `aria-current="page"`. Do not give it the `tab`, `tablist` or `tabpanel` roles.
+**Why.** The tab roles promise that activating one swaps a panel in the current document, and the tablist
+takes the arrow keys a list of links would leave alone. When the tab loads a page the promise is false.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/page-tabs.js#no-tab-roles`
+- audit: `bin/design/adapters/storybook/behavior-checks/page-tabs.js#page-tabs-nav`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-page-tabs>` is a labeled `<nav>` around the slotted `<a>` links. It cannot know the
+current URL, so the host sets `aria-current="page"` on the current link.
+**Refs.** [WAI-ARIA Authoring Practices, Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/); WCAG 4.1.2.
+**Status.** Stable.
+**Evidence.** The Authoring Practices page does not say when not to use tabs. This follows from what the
+pattern describes (panels shown and hidden in place) and what the roles tell assistive technology.
+
+### CMP-029 · The tab strip stays where it is
+
+**Rule.** The strip of tabs is in the same place on every tab of a set. Anything that belongs to one tab
+only (a filter bar, say) goes inside the area that changes, below the strip, not above or beside it.
+**Why.** A strip that moves when you switch tabs reads as broken however small the shift. The product this
+rule came from reported it and measured a 54px jump between two tabs, because a filter bar sat above the card
+that held the strip on one tab and not the other.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tabs.js#strip-stays-put`
+- manual: [switch through every tab and watch the strip](manual-checks.md#cmp-029)
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-tabs>` keeps its strip fixed above the panels. The audit proves only that selecting a tab
+does not move or resize the strip inside the component; what a page puts above it is the manual procedure.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** One product's report and measurement. No published source.
+
+### CMP-027 · A view someone may want to link to has its own address
+
+**Rule.** If a view is something a person may want to link to, bookmark, or come back to with the browser's
+Back button, it has its own URL: a page tab rather than a panel tab, and a segmented choice stored in the
+URL rather than in client-side state alone.
+**Why.** A panel swap has no address for a page header, a link or the Back button to point at, and it is the
+one option that cannot answer "why does yours look different from mine" when two people compare screens.
+**Verify.**
+- manual: [for each tab and segment, copy the URL and open it elsewhere](manual-checks.md#cmp-027)
+**Decide.** Which views are addressable, and what the parameter is called.
+**Default.** `<rfg-page-tabs>` for addressable tabs. `<rfg-segmented-control>` dispatches `rfg-change` and
+leaves it to the host to put the value in the URL.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** No published source; reasoning, and one product's experience.
+
+## Segmented control
+
+### CMP-026 · A control that chooses one of several options is a radio group
+
+**Rule.** A row of connected buttons from which exactly one is chosen is a radio group: a labeled
+`radiogroup` of `radio` segments with `aria-checked`, one Tab stop (the checked segment), and arrow keys that
+move to the next or previous segment and check it, wrapping at the ends. It is not a set of `aria-pressed`
+toggle buttons and it is not a tablist.
+**Why.** The Authoring Practices define a toggle button as "a two-state button that can be either off (not
+pressed) or on (pressed)", with no mention of a set where only one is on; and a radio group as a set where
+"no more than one of the buttons can be checked at a time", with the keyboard model above. Choosing one of
+several is the second, whether the choice changes a view or is read by a form later. A tablist is for
+panels, which CMP-025 covers.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/segmented-control.js#radio-semantics`
+- audit: `bin/design/adapters/storybook/behavior-checks/segmented-control.js#arrow-keys`
+**Decide.** What each choice means, and whether it is stored in the URL (CMP-027).
+**Default.** `<rfg-segmented-control>` is a radio group and dispatches `rfg-change` with `{ value }`. Until
+0.2.0 it was `role="group"` with `aria-pressed` buttons, each its own Tab stop and with no arrow keys; checking it against the
+Authoring Practices while writing this rule showed that it did not match.
+**Refs.** [WAI-ARIA Authoring Practices, Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/);
+[Button (toggle button)](https://www.w3.org/WAI/ARIA/apg/patterns/button/); WCAG 4.1.2.
+**Status.** Stable.
+**Evidence.** Segmented controls are not a pattern the Authoring Practices name. Radio group is the
+documented one-of-several pattern, and published design systems and issue trackers lean the same way but
+not unanimously: some ship `aria-pressed` for a view switch, and some keep a single Tab stop per segment.
+
+## Breadcrumbs
+
+### CMP-030 · A breadcrumb trail is a labeled list of links to the page's ancestors
+
+**Rule.** A breadcrumb trail is a navigation landmark with a name, holding an ordered list of the page's
+ancestors, nearest the root first. Each ancestor is a link. The current page is last, marked
+`aria-current="page"`, and is not a link to itself. The separator between entries adds no text to the
+accessibility tree.
+**Why.** The Authoring Practices pattern: the trail is "contained within a navigation landmark region",
+labeled with `aria-label` or `aria-labelledby`, a list of links to the parent pages "in hierarchical
+order", and the link to the current page has `aria-current` set to `page` (optional where the current page
+is not a link). An ordered list says the order carries meaning.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/breadcrumbs.js#breadcrumb-structure`
+- audit: `bin/design/adapters/storybook/behavior-checks/breadcrumbs.js#no-self-link`
+**Decide.** The separator, and whether the current page is shown as text or as a link.
+**Default.** `<rfg-breadcrumbs>`: a `<nav aria-label="Breadcrumb">` around an `<ol>`; an item with no `href` is
+the current page, drawn as text with `aria-current="page"`. The separator is an empty CSS pseudo-element
+with a mask, so no text reaches the accessibility tree (checked in Chromium's accessibility tree). Do not
+use it beside a back link (CMP-024).
+**Refs.** [WAI-ARIA Authoring Practices, Breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/); WCAG 1.3.1.
+**Status.** Stable.
+**Evidence.** The pattern text says "list" and does not require an ordered one; `<ol>` is this system's
+choice, on the reasoning above.
+
+## Pagination
+
+### CMP-031 · Pagination is a named landmark, the current page is marked, skipped pages are not links
+
+**Rule.** The page controls are in a navigation landmark with a name. The current page is marked
+`aria-current="page"`. Where page numbers are skipped, the gap is plain text ("…"), never a link.
+**Why.** GOV.UK's pagination component wraps the controls in a `<nav>` named "Pagination", marks the
+current page with `aria-current="page"`, and tells you to "use ellipses (…) to replace any skipped pages",
+drawn as an item with no link. A "…" that goes nowhere should not be a tab stop that announces as a link.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/pagination.js#pager-nav`
+- audit: `bin/design/adapters/storybook/behavior-checks/pagination.js#gap-not-link`
+**Decide.** Which pages are shown around the current one.
+**Default.** `<rfg-pagination>`: `<nav aria-label="Pagination">`; shows the first page, the last page and
+the current page plus or minus one, with "…" for each gap.
+**Refs.** [GOV.UK Design System, Pagination](https://design-system.service.gov.uk/components/pagination/); WCAG 4.1.2.
+**Status.** Stable.
+**Evidence.** GOV.UK states the ellipsis rule in prose and the landmark and `aria-current` only in its example
+markup. The page window (current plus or minus one) is this system's choice.
+
+### CMP-032 · Pagination says what is shown and how much there is
+
+**Rule.** State the range shown and the total ("Showing 31–45 of 272 projects"), not only a page number.
+Show it for every non-empty collection, including one that fits on a single page; the page controls appear
+only when there is more than one page.
+**Why.** A page number is a stand-in whose meaning changes with the page size. The question a filter
+raises is how many results there are, and the total answers it. A component whose shape depends on how much
+data it happens to hold has no fixed shape, so the count stays even when the controls do not.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/pagination.js#range-label`
+**Decide.** The noun, and the wording.
+**Default.** `<rfg-pagination>` renders "Showing 31–45 of 272 projects", "No projects" for an empty
+collection, and the controls only when there is more than one page.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** No published source. GOV.UK's pagination page does not mention showing a total, and
+recommends putting the page number in the page title for screen-reader users (see
+[A11Y-004](accessibility.md#a11y-004--every-page-has-a-unique-descriptive-title)); this rule is reasoning.
+
+### CMP-033 · A pagination control that leads nowhere is never left live
+
+**Rule.** A control for a page that does not exist (Previous on the first page, Next on the last) is either
+not drawn, or drawn inert: no `href`, so it is not a link that goes anywhere, and marked `aria-disabled`.
+**Why.** An anchor has no disabled state (see
+[A11Y-010](accessibility.md#a11y-010--a-link-cannot-be-disabled)): left as a styled `<a href>` it stays
+focusable and works. Whether to omit or draw it is a choice, and published guidance differs: GOV.UK says "do
+not show the previous page link on the first page". The choice made here is to draw it disabled, so the row
+does not change width as you page and the target under a repeating click does not move.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/pagination.js#disabled-not-live`
+**Decide.** Omit the unavailable controls, or draw them disabled.
+**Default.** `<rfg-pagination>` draws First and Prev disabled on the first page and Next and Last disabled
+on the last, as `<a aria-disabled="true">` with no `href`.
+**Refs.** [GOV.UK Design System, Pagination](https://design-system.service.gov.uk/components/pagination/); WCAG 4.1.2.
+**Status.** Stable.
+**Evidence.** The inert-not-live half follows from A11Y-010. The stable-layout argument for drawing them is
+reasoning, not measured.
+
+### CMP-034 · Break a list into pages when showing it whole would hurt
+
+**Rule.** Paginate a collection that grows with use when showing all of it would make the page slow or hard
+to use. Do not use infinite scroll in its place.
+**Why.** GOV.UK: consider pagination when "showing all the content on a single page makes the page take too
+long to load" or when most users only need the first pages, and break content up only if it "improves the
+performance or usability of your service". It warns that infinite scroll harms keyboard users. A table
+whose row count grows with use and has no pager gets longer without limit.
+**Verify.**
+- manual: [find the lists that grow with use and check each has a pager](manual-checks.md#cmp-034)
+**Decide.** The page size for each list, and the threshold at which a list is paged.
+**Default.** `<rfg-pagination>` is the pager. It does not choose a page size, which depends on how tall a row
+is; that belongs with the table.
+**Refs.** [GOV.UK Design System, Pagination](https://design-system.service.gov.uk/components/pagination/).
+**Status.** Beta.
+**Evidence.** GOV.UK states the conditions; "a list that grows without limit will eventually need one" is
+the inference. How to choose a page size and keep an export separate from the current page are
+table rules and belong with the Patterns chapter.
