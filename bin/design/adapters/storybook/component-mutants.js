@@ -23,6 +23,17 @@ const MUTANTS = [
   { check: "aria-expanded-tracks", file: "components/disclosure.js", only: "disclosure",
     from: "aria-expanded=${this.open}", to: 'aria-expanded="false"',
     name: "clicking shows the content and sets aria-expanded true" },
+  // The warning tone's icon at its fill step (the defect these checks were added for), and, for the
+  // callout, whose 6% tint is gentle enough that the fill step barely passes, a plainly pale color.
+  { check: "icon-contrast", file: "components/icon-tile.js", only: "icon-tile",
+    from: "color: var(--color-warning-text);", to: "color: var(--color-warning);",
+    name: "warning tile's icon is 3:1 or better against its background" },
+  { check: "icon-contrast", file: "components/callout.js", only: "callout",
+    from: "color: var(--color-warning-text);", to: "color: var(--color-neutral-200);",
+    name: "warning callout's icon is 3:1 or better against its background" },
+  { check: "icon-contrast", file: "components/flash-message.js", only: "flash-message",
+    from: "color: var(--color-warning-text);", to: "color: var(--color-warning);",
+    name: "the warning message's icon is 3:1 or better against its background" },
 ];
 
 const run = async (mutant, out) => {

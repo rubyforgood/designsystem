@@ -113,15 +113,14 @@ four tones from one scale, one that passes as text and three that do not.
 - axe: `color-contrast`
 - manual: [measure the pairs axe cannot see](manual-checks.md#fnd-006)
 **Decide.** The surfaces your product uses, and the text step allowed on each.
-**Default.** The shipped tone tokens are the 600 step of each hue, and as text on white they measure
-`--color-success` 3.67:1, `--color-warning` 3.19:1, `--color-info` 4.02:1 and `--color-danger` 4.51:1
-(computed from the token values). Only danger clears 4.5:1, and by a hair. All four clear 3:1, which is enough
-for an icon, a border or a large-text heading, and none of them is safe as small text on white, nor as the
-background under white small text. The 700 step of the same hues (Tailwind's palette, not shipped as tokens)
-measures 5.37, 5.06, 5.85 and 6.06:1, so use it for tone-colored text. There are no text-tone tokens yet.
-On a tinted surface the margin shrinks: measured in Chromium, the warning tone is 2.76:1 on a 15% tint of
-itself (as in `components/icon-tile.js`) and 2.95:1 on an 8% tint (`components/flash-message.js`), below
-the 3:1 an icon that carries meaning needs. See the open finding in [`docs/todo.md`](../docs/todo.md).
+**Default.** Each tone has two tokens. `--color-success`, `--color-warning`, `--color-info` and
+`--color-danger` are the 600 step, for borders and fills. As text on white they measure 3.67:1, 3.19:1,
+4.02:1 and 4.51:1 (computed from the token values), so only danger clears 4.5:1, and by a hair. The
+`-text` companions (`--color-success-text` and the rest) are the 700 step, for anything that has to be
+read or recognized, and measure 5.37:1, 5.06:1, 5.85:1 and 6.06:1 on white. On a tint of the tone the
+600 step falls further: measured in Chromium, warning was 2.76:1 on a 15% tint and 2.95:1 on an 8% tint,
+below the 3:1 an icon that carries meaning needs. The components now color their icons with the `-text`
+tokens, at 4.34:1 to 5.56:1 on their own tints (see FND-022).
 **Refs.** WCAG 1.4.3, 1.4.11.
 **Status.** Stable.
 
@@ -381,8 +380,13 @@ tone that is safe as an icon at 3:1 can fail as the text beside it at 4.5:1, so 
 colors both can pass for one and fail for the other. Inheriting the color means the check on the
 text covers the icon.
 **Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/icon-tile.js#icon-contrast`
+- audit: `bin/design/adapters/storybook/behavior-checks/callout.js#icon-contrast`
+- audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#icon-contrast`
 - manual: [measure icon and text separately](manual-checks.md#fnd-022)
 **Decide.** Nothing: holds as written.
-**Default.** n/a.
+**Default.** `components/icon-tile.js`, `callout.js` and `flash-message.js` color the icon with the tone's
+`-text` token. Their Storybook behavior checks measure the painted icon against its background for every
+tone, because axe does not evaluate icon fills.
 **Refs.** WCAG 1.4.11. See [A11Y-018](accessibility.md#a11y-018--non-text-contrast-applies-to-a-boundary-only-when-it-is-the-sole-signal).
 **Status.** Stable.

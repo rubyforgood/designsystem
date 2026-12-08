@@ -37,6 +37,19 @@ const check = async () => {
     detail: s.borderTopColor,
   });
   out.push({ name: "icon slot is hidden from assistive tech", ok: root.querySelector(".icon-slot")?.getAttribute("aria-hidden") === "true", detail: String(root.querySelector(".icon-slot")?.getAttribute("aria-hidden")) });
+  // WCAG 1.4.11: an icon that carries meaning needs 3:1 against what is behind it. axe does not
+  // evaluate icon fills, so this measures the painted colors directly.
+  const contrast = (fg, bg) => {
+    const cv = document.createElement("canvas").getContext("2d");
+    const rgb = (s) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#fff"; cv.fillStyle = s; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+    const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const a = lum(rgb(fg)), b = lum(rgb(bg));
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  };
+  const slot = root.querySelector(".icon-slot");
+  const ratio = slot ? contrast(getComputedStyle(slot).color, s.backgroundColor) : 0;
+  // CHECK icon-contrast
+  out.push({ name: `${tone} callout's icon is 3:1 or better against its background`, ok: ratio >= 3, detail: ratio.toFixed(2) + ":1" });
   const h = root.querySelector(".heading");
   out.push({
     name: el.heading ? "heading shows when set" : "no heading without one",

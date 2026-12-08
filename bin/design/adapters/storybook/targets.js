@@ -53,4 +53,10 @@ async function visit(page, urlPath, { timeout = 30000 } = {}) {
   return res;
 }
 
-module.exports = { BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+// axe's page-level rules cannot apply to an isolated component story, which is a fragment with no page
+// around it: every story reports a missing main landmark, a missing h1 and content outside a landmark,
+// and none of it is about the component. The page-level rules are exercised against whole pages by the
+// other adapters. A component's own accessibility is covered by the rest of the rule set.
+const AXE_NOT_APPLICABLE = ["landmark-one-main", "page-has-heading-one", "region"];
+
+module.exports = { AXE_NOT_APPLICABLE, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

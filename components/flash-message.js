@@ -96,28 +96,28 @@ export class RfgFlashMessage extends LitElement {
     }
     :host([tone="info"]) .icon-slot ::slotted(*),
     :host(:not([tone])) .icon-slot ::slotted(*) {
-      color: var(--color-info);
+      color: var(--color-info-text);
     }
     :host([tone="success"]) .flash {
       background: color-mix(in oklch, var(--color-success) 8%, white);
       border-left-color: var(--color-success);
     }
     :host([tone="success"]) .icon-slot ::slotted(*) {
-      color: var(--color-success);
+      color: var(--color-success-text);
     }
     :host([tone="warning"]) .flash {
       background: color-mix(in oklch, var(--color-warning) 8%, white);
       border-left-color: var(--color-warning);
     }
     :host([tone="warning"]) .icon-slot ::slotted(*) {
-      color: var(--color-warning);
+      color: var(--color-warning-text);
     }
     :host([tone="danger"]) .flash {
       background: color-mix(in oklch, var(--color-danger) 8%, white);
       border-left-color: var(--color-danger);
     }
     :host([tone="danger"]) .icon-slot ::slotted(*) {
-      color: var(--color-danger);
+      color: var(--color-danger-text);
     }
   `;
 

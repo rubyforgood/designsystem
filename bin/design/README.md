@@ -252,6 +252,11 @@ adapter export: `allowPlease`, `acronyms`, `genericButtons`, `allowLinks`, `myIn
 `firstPersonPaths` and `allowedFirstPerson`. It also reads button labels and
 `h1` text, for COPY-008 and COPY-012, and judges voice per screen (a mixed "my" and "your"), not per string.
 
+`wcag-audit.js` filters out the axe rule ids an adapter lists in an optional `AXE_NOT_APPLICABLE` export and prints
+them, so the omission is visible. The Storybook adapter lists the page-level rules (`landmark-one-main`,
+`page-has-heading-one`, `region`), which report on every isolated component story and say nothing about the
+component.
+
 `foundations-audit.js` reads the rendered page for the rules in `spec/foundations.md`: inline `style`
 declarations that are not custom properties (FND-013), more than one typeface and any font or stylesheet
 requested from another origin (FND-001, the foreign request is aborted so the audit never fetches a third

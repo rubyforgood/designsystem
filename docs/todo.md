@@ -11,9 +11,9 @@ was left, and what fixing it involves — so picking one up does not start with 
 This is not a wish list. Nothing goes here that has not been confirmed in the code, and anything
 fixed comes out in the same commit as the fix, with a row in [changelog.md](changelog.md).
 
-## Warning-tone icons fall below 3:1 on their tinted surfaces
+## Warning-tone icons fall below 3:1 on their tinted surfaces: fixed
 
-*About this repo, not Human Essentials.* Found 2026-12-08 while checking spec claims against the tokens.
+*About this repo, not Human Essentials.* Found 2026-12-08 while checking spec claims against the tokens. **Closed the same day:** added `--color-*-text` tokens (the 700 step) and moved the icon color in `icon-tile.js`, `callout.js` and `flash-message.js` onto them, with a measured behavior check per component and a mutant for each. The record below is as found.
 
 Measured in Chromium against `tokens/tokens.css`: the warning tone (`--color-warning`) is 2.76:1 against a 15%
 tint of itself, which is what `components/icon-tile.js` paints behind a warning icon, and 2.95:1 against an 8%

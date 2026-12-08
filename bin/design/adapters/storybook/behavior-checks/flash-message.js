@@ -32,6 +32,23 @@ const check = async () => {
     ok: parseFloat(cs.borderLeftWidth) >= 2 && cs.borderLeftColor === toneColor,
     detail: `${cs.borderLeftWidth} ${cs.borderLeftColor} (token ${toneColor})`,
   });
+  // WCAG 1.4.11: an icon that carries meaning needs 3:1 against what is behind it. axe does not
+  // evaluate icon fills, so this measures the painted colors directly.
+  const contrast = (fg, bg) => {
+    const cv = document.createElement("canvas").getContext("2d");
+    const rgb = (s) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#fff"; cv.fillStyle = s; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+    const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const a = lum(rgb(fg)), b = lum(rgb(bg));
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  };
+  // Most stories slot no icon, so give it one for the measurement and take it away again.
+  let icon = host.querySelector('[slot="icon"]');
+  const added = !icon;
+  if (added) { icon = document.createElement("span"); icon.slot = "icon"; icon.textContent = "i"; host.append(icon); await host.updateComplete; }
+  const ratio = contrast(getComputedStyle(icon).color, cs.backgroundColor);
+  if (added) icon.remove();
+  // CHECK icon-contrast
+  out.push({ name: `the ${tone} message's icon is 3:1 or better against its background`, ok: ratio >= 3, detail: ratio.toFixed(2) + ":1" });
   const dismiss = host.shadowRoot.querySelector("button.dismiss");
   out.push({
     name: "a close button is shown exactly when dismissible",

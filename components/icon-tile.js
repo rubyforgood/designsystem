@@ -68,19 +68,19 @@ export class RfgIconTile extends LitElement {
     }
     :host([tone="info"]) .tile {
       background: color-mix(in oklch, var(--color-info) 15%, white);
-      color: var(--color-info);
+      color: var(--color-info-text);
     }
     :host([tone="success"]) .tile {
       background: color-mix(in oklch, var(--color-success) 15%, white);
-      color: var(--color-success);
+      color: var(--color-success-text);
     }
     :host([tone="warning"]) .tile {
       background: color-mix(in oklch, var(--color-warning) 15%, white);
-      color: var(--color-warning);
+      color: var(--color-warning-text);
     }
     :host([tone="danger"]) .tile {
       background: color-mix(in oklch, var(--color-danger) 15%, white);
-      color: var(--color-danger);
+      color: var(--color-danger-text);
     }
   `;
 

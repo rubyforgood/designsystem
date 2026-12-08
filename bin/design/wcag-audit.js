@@ -25,6 +25,11 @@ const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 // these, so a tag set that never ran them let the spec claim checks this suite could not make.
 const EXTRA_TAGS = ["best-practice", "wcag22aa"];
 const TAGS = process.env.WCAG_ONLY ? WCAG_TAGS : [...WCAG_TAGS, ...EXTRA_TAGS];
+// Rules an adapter declares cannot apply to what it points at, by id. An isolated component story is a
+// fragment with no page around it, so axe's page-level rules (one main landmark, an h1, content inside
+// landmarks) report on every one of them and say nothing about the component. Filtered after the run,
+// and printed, so the omission is visible rather than silent.
+const NOT_APPLICABLE = adapter.AXE_NOT_APPLICABLE || [];
 
 // Pages reached without signing in. An adapter can export its own SIGNED_OUT list (`[label, path]`
 // pairs); this default is the Rails/Devise origin app's, so an adapter for any other app should.
@@ -41,14 +46,14 @@ async function audit(page, label, path) {
   if (!res || res.status() >= 400) return { label, path, status: res && res.status() };
 
   await page.addScriptTag({ path: AXE });
-  const result = await page.evaluate(async ([tags, wcagTags]) => {
+  const result = await page.evaluate(async ([tags, wcagTags, notApplicable]) => {
     // rack-mini-profiler injects its own markup into every development page. It is dev-only
     // chrome, not app output, so auditing it reports defects that cannot ship.
     const run = await axe.run(
       { exclude: [[".profiler-results"], [".profiler-result"], ["#rack-mini-profiler"]] },
       { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] }
     );
-    return { axeVersion: axe.version, violations: run.violations.map((v) => ({
+    return { axeVersion: axe.version, violations: run.violations.filter((v) => !notApplicable.includes(v.id)).map((v) => ({
       id: v.id,
       impact: v.impact,
       help: v.help,
@@ -58,7 +63,7 @@ async function audit(page, label, path) {
       example: v.nodes[0] && v.nodes[0].html.slice(0, 150),
       target: v.nodes[0] && v.nodes[0].target.join(" ")
     })) };
-  }, [TAGS, WCAG_TAGS]);
+  }, [TAGS, WCAG_TAGS, NOT_APPLICABLE]);
 
   return { label, path, violations: result.violations, axeVersion: result.axeVersion };
 }
@@ -137,6 +142,7 @@ async function audit(page, label, path) {
   const rules = [...byRule.values()].sort((a, b) => b.totalNodes - a.totalNodes);
   const axeVersion = (all.find((r) => r.axeVersion) || {}).axeVersion || "?";
   console.log(`axe-core ${axeVersion} · ${process.env.WCAG_ONLY ? "WCAG 2.1 A/AA only" : "WCAG 2.1 A/AA, best practice and WCAG 2.2"} · ${audited} pages audited\n`);
+  if (NOT_APPLICABLE.length) console.log(`not applicable to this adapter, so not reported: ${NOT_APPLICABLE.join(", ")}\n`);
   if (rules.length === 0) console.log("no violations");
   const show = (r) => {
     console.log(`${(r.impact || "?").toUpperCase().padEnd(8)} ${r.id}`);

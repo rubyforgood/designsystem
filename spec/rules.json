@@ -1531,9 +1531,33 @@
       "fixture_tested": false,
       "id": "FND-022",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "Icon contrast is checked with the text beside it",
       "verify": [
+        {
+          "check": "icon-contrast",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/icon-tile.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "icon-contrast",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/callout.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "icon-contrast",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/flash-message.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",

@@ -36,6 +36,15 @@
   --color-danger:  var(--color-rose-600);
   --color-info:    var(--color-sky-600);
 
+  /* Tone ink: the same four hues at the 700 step, for text and for icons that carry meaning, on white
+     or on a tint of the tone. Measured on white: 5.37, 5.06, 5.85 and 6.06:1 (success, warning, info,
+     danger), against 3.67, 3.19, 4.02 and 4.51:1 for the 600 step above. Use the 600 step for borders
+     and fills; use these for anything that has to be read or recognized. */
+  --color-success-text: var(--color-emerald-700);
+  --color-warning-text: var(--color-amber-700);
+  --color-info-text:    var(--color-sky-700);
+  --color-danger-text:  var(--color-rose-700);
+
   /* Typography. One typeface, self-hosted, no CDN request — that's the rule. Figtree is the
      default face. */
   --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

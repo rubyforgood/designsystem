@@ -21,6 +21,13 @@ changes, regenerate `tokens.css` the same way (`@import "tailwindcss"; @import "
 through `@tailwindcss/cli`, forcing every role utility class into scope with a throwaway
 `@source` file so nothing gets tree-shaken) rather than hand-editing it to match a guess.
 
+## Tone ink tokens
+
+Each semantic tone has a `-text` companion (`--color-success-text`, `-warning-text`, `-info-text`,
+`-danger-text`): the 700 step of the same hue, for text and for icons that carry meaning. The tone token
+itself is the 600 step, for borders and fills. See FND-006 in [`spec/foundations.md`](../spec/foundations.md)
+for the measurements. `tokens.css` carries the resolved values, read off the Tailwind v4 compiler.
+
 ## Type and layout tokens
 
 `theme.css` and `tokens.css` carry six type roles (`--text-title`, `-heading`, `-subheading`, `-body`,
@@ -55,7 +62,8 @@ Both are Beta. The `tokens.css` values were checked against what the Tailwind v4
 **Local (this default's answer):**
 - Brand hue: indigo. Neutral: Tailwind's slate. Semantic hues: emerald/amber/rose/sky.
 - Measured for the shipped tone tokens (the 600 step) as text on white: success 3.67:1, warning 3.19:1,
-  info 4.02:1, danger 4.51:1. Only danger clears 4.5:1, so use the 700 step for tone-colored text. These
+  info 4.02:1, danger 4.51:1. Only danger clears 4.5:1, so use the `-text` tokens (`--color-success-text` and
+  the rest, the 700 step: 5.37, 5.06, 5.85 and 6.06:1) for tone-colored text and icons. These
   are evidence for *that* pairing, not numbers to cite for a different one — see `evidence-discipline`.
 
 ### Typography

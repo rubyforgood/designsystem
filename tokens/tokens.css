@@ -33,6 +33,12 @@
   --color-danger: oklch(58.6% 0.253 17.585);
   --color-info: oklch(58.8% 0.158 241.966);
 
+  /* Tone ink: the 700 step of the same hues, for text and for icons that carry meaning. */
+  --color-success-text: oklch(50.8% 0.118 165.612);
+  --color-warning-text: oklch(55.5% 0.163 48.998);
+  --color-info-text: oklch(50% 0.134 242.749);
+  --color-danger-text: oklch(51.4% 0.222 16.935);
+
   /* Typography — one self-hosted typeface, no CDN request. */
   --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 

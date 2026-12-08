@@ -77,28 +77,28 @@ export class RfgCallout extends LitElement {
     }
     :host([tone="info"]) .icon-slot,
     :host(:not([tone])) .icon-slot {
-      color: var(--color-info);
+      color: var(--color-info-text);
     }
     :host([tone="success"]) .callout {
       background: color-mix(in oklch, var(--color-success) 6%, white);
       border-color: color-mix(in oklch, var(--color-success) 30%, white);
     }
     :host([tone="success"]) .icon-slot {
-      color: var(--color-success);
+      color: var(--color-success-text);
     }
     :host([tone="warning"]) .callout {
       background: color-mix(in oklch, var(--color-warning) 6%, white);
       border-color: color-mix(in oklch, var(--color-warning) 30%, white);
     }
     :host([tone="warning"]) .icon-slot {
-      color: var(--color-warning);
+      color: var(--color-warning-text);
     }
     :host([tone="danger"]) .callout {
       background: color-mix(in oklch, var(--color-danger) 6%, white);
       border-color: color-mix(in oklch, var(--color-danger) 30%, white);
     }
     :host([tone="danger"]) .icon-slot {
-      color: var(--color-danger);
+      color: var(--color-danger-text);
     }
   `;
 
