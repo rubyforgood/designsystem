@@ -93,7 +93,9 @@ remains manual; the audit cannot see a value on a screen it does not load.
 ## A11Y-023 · Click-only elements
 
 **Look at.** Anything that responds to a click but is not a link, button or other native control.
-**How.** Click it, then try to do the same thing from the keyboard.
+**How.** Click it, then try to do the same thing from the keyboard. This is the half the audit cannot
+see: it reports elements with a direct `click` listener or `onclick`, so a handler delegated from an
+ancestor needs this check.
 **Pass.** If it is a control, it is reachable and operable from the keyboard. If it is a backdrop or
 scrim, the same action is available through a real control (Escape, a close button), and the scrim
 is not a tab stop.

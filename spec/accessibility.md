@@ -375,7 +375,7 @@ real control (Escape, a close button).
 keyboard user and helps no one when the pattern already has a proper keyboard path. A scrim is
 `aria-hidden`, and the actions it triggers are also on Escape and on a real close button.
 **Verify.**
-- audit: `keyboard-audit.js#mouse-only` [stack: Stimulus]
+- audit: `keyboard-audit.js#mouse-only` (direct `click` listeners and `onclick`, on any stack; a handler delegated from an ancestor, such as a listener on `document` that inspects `event.target`, is invisible to it)
 - manual: [click it, then do the same by keyboard](manual-checks.md#a11y-023)
 **Decide.** Nothing: holds as written.
 **Default.** `components/modal.js` wraps a native `<dialog>`, which closes on Escape.

@@ -31,6 +31,20 @@ const VIEWPORT = { width: WIDTH, height: 900 };
 const TARGETS = targets().filter((t) => !ONLY || ONLY.includes(t.path));
 
 
+// Records every element that is given a `click` listener, whatever framework added it. It has to be
+// installed before any page script runs (`addInitScript`), because a listener added earlier cannot be
+// seen afterwards. This is what makes the click-only check work on any stack: it does not depend on
+// Stimulus's `data-action` attribute. What it cannot see is a handler *delegated* from an ancestor (a
+// listener on `document` or a root that inspects `event.target`), which is invisible by construction.
+const RECORD_CLICK_LISTENERS = () => {
+  const seen = (window.__clickTargets = new Set());
+  const original = EventTarget.prototype.addEventListener;
+  EventTarget.prototype.addEventListener = function (type, ...rest) {
+    if (type === "click" && this instanceof Element) seen.add(this);
+    return original.call(this, type, ...rest);
+  };
+};
+
 const inspect = () => {
   const FOCUSABLE = "a[href], button, input:not([type=hidden]), select, textarea, [tabindex], " +
                     "[contenteditable=true], summary, details";
@@ -67,13 +81,21 @@ const inspect = () => {
   // A scrim or backdrop is decoration that happens to be clickable: it is aria-hidden, it has no
   // name, and the thing it does -- close the overlay -- is also on Escape and on a real close
   // button. Requiring it to be focusable would put an unnamed stop in the tab order.
+  const clickTargets = () => {
+    const set = new Set(document.querySelectorAll("[data-action*='click->']"));
+    for (const el of window.__clickTargets || []) if (el.isConnected) set.add(el);
+    for (const el of document.querySelectorAll("*")) if (typeof el.onclick === "function") set.add(el);
+    return [...set];
+  };
   // CHECK mouse-only
-  const mouseOnly = [...document.querySelectorAll("[data-action*='click->']")]
+  const mouseOnly = clickTargets()
     .filter((el) => !inProfiler(el))
     .filter((el) => el.getAttribute("aria-hidden") !== "true")
     .filter((el) => {
       const tag = el.tagName.toLowerCase();
-      if (["a", "button", "input", "select", "textarea", "summary"].includes(tag)) return false;
+      // Native controls and the document itself: a click listener on <body> is delegation, and a
+      // <label> activates its control with the keyboard natively.
+      if (["a", "button", "input", "select", "textarea", "summary", "label", "option", "html", "body"].includes(tag)) return false;
       // A <dialog>'s own click handler is backdrop dismissal -- a click landing on the element
       // itself rather than on anything inside it. The keyboard equivalent is Escape, which the
       // browser provides for a modal dialog and which overlay-audit checks on every one.
@@ -137,6 +159,7 @@ const roleFor = (c) => (c.startsWith("partners/") ? "partner" : c.startsWith("ad
     // moved out of sight with a transform is still in the tab order unless something says
     // otherwise -- which is exactly the bug this check exists for, and it is invisible at 1280.
     let page = await browser.newPage({ viewport: VIEWPORT });
+    await page.addInitScript(RECORD_CLICK_LISTENERS);
     page.on("dialog", (d) => d.accept().catch(() => {}));
     await signIn(page, email).catch(() => {});
     for (const t of TARGETS) {
@@ -153,6 +176,7 @@ const roleFor = (c) => (c.startsWith("partners/") ? "partner" : c.startsWith("ad
       } catch {
         try { await page.close(); } catch {}
         page = await browser.newPage({ viewport: VIEWPORT });
+        await page.addInitScript(RECORD_CLICK_LISTENERS);
         page.on("dialog", (d) => d.accept().catch(() => {}));
         await signIn(page, email).catch(() => {});
         continue;

@@ -226,6 +226,11 @@ python3 bin/design/spec-lint.py --write      # regenerate rules.json and coverag
 python3 bin/design/spec-lint.py --selftest   # the positive and negative controls
 ```
 
+`keyboard-audit.js`'s click-only check finds elements with a `click` listener by wrapping `addEventListener` before
+the page's scripts run (and reading `onclick`), so it works on any stack. It cannot see a handler delegated from
+an ancestor. The adapters' own copies of `keyboard-audit.js` (`adapters/reference-app/`, `adapters/storybook/`)
+predate this and still match only Stimulus's `data-action`.
+
 `unsafe-link-audit.js` reports any link, form action, `formaction` or iframe on a screen whose URL scheme is
 `javascript:`, `vbscript:` or `data:`, resolved the way a browser resolves it (so `JaVaScRiPt:` and a tab inside
 the scheme are caught, and `https://example.com/javascript:x` and the same text shown as plain text are not).

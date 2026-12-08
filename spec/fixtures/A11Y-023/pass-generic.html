@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-023 pass: click listeners that are fine, on any stack</title></head>
+<body>
+  <main>
+    <h1>Click handlers that are fine</h1>
+    <button type="button" id="b">Native button</button>
+    <div role="button" tabindex="0" id="r">A custom control with a role and a tab stop</div>
+    <!-- A scrim is decoration: aria-hidden, and its action is also on the real button above. -->
+    <div id="scrim" aria-hidden="true"></div>
+    <label id="l" for="b">A label</label>
+    <script>
+      for (const id of ["b", "r", "scrim", "l"]) document.getElementById(id).addEventListener("click", function () {});
+      // Benign look-alike: delegation from the body. It is not a control, and the audit must not report it.
+      document.body.addEventListener("click", function () {});
+    </script>
+  </main>
+</body>
+</html>

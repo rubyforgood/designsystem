@@ -80,7 +80,21 @@
           "contains": "click handler on a non-focusable element"
         },
         {
+          "page": "A11Y-023/fail-listener.html",
+          "expect": "fail",
+          "contains": "click handler on a non-focusable element: div"
+        },
+        {
+          "page": "A11Y-023/fail-onclick.html",
+          "expect": "fail",
+          "contains": "click handler on a non-focusable element: span"
+        },
+        {
           "page": "A11Y-023/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "A11Y-023/pass-generic.html",
           "expect": "pass"
         }
       ],

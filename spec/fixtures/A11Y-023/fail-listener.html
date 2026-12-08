@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-023 fail: a click listener on a div (no framework)</title></head>
+<body>
+  <main>
+    <h1>A click-only control, added with addEventListener</h1>
+    <div id="menu">Menu</div>
+    <script>document.getElementById("menu").addEventListener("click", function () {});</script>
+  </main>
+</body>
+</html>

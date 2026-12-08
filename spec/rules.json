@@ -591,7 +591,7 @@
       "fixture_tested": true,
       "id": "A11Y-023",
       "status": "Stable",
-      "tier": "automated-one-stack",
+      "tier": "automated",
       "title": "A click-only convenience element is not a tab stop",
       "verify": [
         {
@@ -600,7 +600,7 @@
           "kind": "audit",
           "ref": "keyboard-audit.js",
           "run": true,
-          "stack": "Stimulus"
+          "stack": null
         },
         {
           "check": null,
