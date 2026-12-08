@@ -251,21 +251,25 @@ name is not its `title`.
 ## COPY-010 · One voice
 
 **Look at.** Copy across screens, notifications and emails.
-**How.** Search for "my", "our", "we", "us", "your" and count each by kind of text.
-**Pass.** One voice except for the kinds COPY-011 allows, and every remaining possessive earns its place.
+**How.** Search for "my", "me", "I", "your" and "you" and count each by kind of text. The audit
+finds the mixing on a rendered screen; this finds it in emails and in text the audit does not visit.
+**Pass.** One voice, except first-person singular in controls if your product allows it, and every
+remaining possessive earns its place ("Favorites" says what "Your Favorites" says).
 
 <a id="copy-011"></a>
 ## COPY-011 · "We" and a sender
 
-**Look at.** Every use of "we" and "our".
-**How.** For each, ask whether a reader would expect a sender.
-**Pass.** Only letters, legal text and brand pages have one. Notifications state the news.
+**Look at.** Every use of "we", "our" and "us", including in emails.
+**How.** For each, ask whether an identifiable party is speaking or acting for the reader.
+**Pass.** Only letters, legal and privacy text, and a person acting for the reader have one.
+Notifications state the news.
 
 <a id="copy-012"></a>
 ## COPY-012 · Page titles
 
 **Look at.** The `h1` of every page type, and the nav link to it.
-**Pass.** Each is a phrase, none is a question, and the feature has the same name in both places.
+**Pass.** Each is a phrase and none is a question, except a single-question form page whose `h1` is
+the input's label or legend. The feature has the same name in the page and in the navigation.
 
 <a id="copy-013"></a>
 ## COPY-013 · Instructions cover the whole control

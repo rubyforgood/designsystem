@@ -19,6 +19,7 @@ its ID, marked `Status: Retired`, with a pointer to what replaced it.
 **Default.**   what this system ships or recommends for that decision, and where it lives.
 **Refs.**      WCAG criteria and other sources.
 **Status.**    Stable | Beta | Experimental | Retired.
+**Evidence.**  (optional) where the rule has no published equivalent, says so.
 ```
 
 | Field | Why it exists |

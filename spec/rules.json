@@ -666,7 +666,7 @@
       "id": "COPY-001",
       "status": "Stable",
       "tier": "automated",
-      "title": "A link says where it goes, on its own",
+      "title": "A link's purpose can be determined from its text and its context",
       "verify": [
         {
           "check": "vague-link",
@@ -746,7 +746,7 @@
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-005",
-      "status": "Stable",
+      "status": "Beta",
       "tier": "automated",
       "title": "No ableist wording",
       "verify": [
@@ -784,7 +784,7 @@
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-007",
-      "status": "Stable",
+      "status": "Beta",
       "tier": "automated",
       "title": "Emphasis is styled, never typed in capitals",
       "verify": [
@@ -856,7 +856,7 @@
       "title": "One voice, chosen on purpose",
       "verify": [
         {
-          "check": "first-person",
+          "check": "mixed-voice",
           "fixture_tested": true,
           "kind": "audit",
           "ref": "copy-audit.js",
@@ -882,7 +882,7 @@
       "title": "\"We\" needs a real sender",
       "verify": [
         {
-          "check": "first-person",
+          "check": "first-person-plural",
           "fixture_tested": true,
           "kind": "audit",
           "ref": "copy-audit.js",
@@ -903,7 +903,7 @@
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-012",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "A page title is a phrase, not a question",
       "verify": [

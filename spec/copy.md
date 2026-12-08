@@ -15,18 +15,25 @@ is checked against the rendered type.
 
 ## Mechanical rules
 
-### COPY-001 · A link says where it goes, on its own
+### COPY-001 · A link's purpose can be determined from its text and its context
 
-**Rule.** A link's text names its destination or purpose without relying on the sentence around it.
-"Click here", "here", "this link", "read more", "more", "details" and "continue" are not link text.
-**Why.** A screen reader can list every link on a page, and out of context those say nothing. Link text
-that is read in a list has to carry its own meaning. The rule is about links: a heading that is
-correctly titled "Details" is not a vague link.
+**Rule.** A link's purpose is clear from its text, or from its text together with context that software
+can determine: the same sentence, list item or table cell, or an `aria-describedby`. Self-describing
+text is preferred. "Click here", "here", "this link", "read more", "more", "details" and "continue" say
+nothing on their own, so each needs that context.
+**Why.** A screen reader can list every link on a page, and out of context those say nothing. WCAG 2.4.4
+accepts link text plus programmatic context, and says to provide self-describing text "whenever
+possible"; only the stricter Level AAA criterion (2.4.9) requires the text alone. The rule is about
+links: a heading correctly titled "Details" is not a vague link.
 **Verify.**
 - audit: `copy-audit.js#vague-link`
-**Decide.** Nothing: holds as written. The list of vague phrases is the audit's and can be extended.
-**Default.** n/a.
-**Refs.** WCAG 2.4.4.
+**Decide.** Which short link texts are acceptable in your product (for example "Learn more" inside a
+labeled card).
+**Default.** The audit is a heuristic, stricter than WCAG 2.4.4. It flags a link whose whole text is on
+its list of vague phrases, unless the link has an `aria-describedby`, or an `aria-label` that is not
+itself vague. It cannot see context from the surrounding sentence, so an adapter lists what it accepts
+with `COPY = { allowLinks: ["learn more"] }`.
+**Refs.** WCAG 2.4.4. The stricter Level AAA criterion is Link Purpose (Link Only).
 **Status.** Stable.
 
 ### COPY-002 · A longer accessible name extends the visible words, never replaces them
@@ -60,15 +67,19 @@ and is fine.
 
 ### COPY-004 · No gendered wording where a neutral word exists
 
-**Rule.** Copy uses neutral wording for people ("they", "chair", "workforce") and does not use a
-gendered pair or job title as a default ("he/she", "chairman", "manpower").
+**Rule.** Copy uses neutral wording for people ("they", "chair", "workforce"), and does not use a
+gendered pair or job title as a default ("he/she", "his or her", "chairman", "manpower").
 **Why.** A check stays clean as new copy is added by people who never read this document, which a
-convention in prose does not.
+convention in prose does not. Microsoft's style guide gives the same substitutions (chair for
+chairman, workforce or staff for manpower, sales representative for salesman) and says not to use
+"he/she" or "s/he". It also allows gendered pronouns for a real person who uses them, so the audit
+looks for the generic constructions only.
 **Verify.**
 - audit: `copy-audit.js#gendered-wording`
 **Decide.** Nothing: holds as written.
-**Default.** n/a.
-**Refs.** n/a.
+**Default.** The audit's list is those terms plus a few more of the same kind (`man-hours`, `guys`),
+which are this system's addition and not from that guide.
+**Refs.** Microsoft Writing Style Guide, bias-free communication.
 **Status.** Stable.
 
 ### COPY-005 · No ableist wording
@@ -76,63 +87,74 @@ convention in prose does not.
 **Rule.** Copy does not use disability terms as insults or intensifiers ("crazy", "insane", "lame",
 "sanity check", "falls on deaf ears").
 **Why.** The words carry a meaning for the readers they name, and a plain word is always available.
-Checking mechanically is what keeps it true as copy is added.
+Published guides support the principle (Microsoft: "Focus on people, not disabilities", and do not use
+words that imply pity), but none that I checked names this list, so the list is this system's own.
 **Verify.**
 - audit: `copy-audit.js#ableist-wording`
 **Decide.** Nothing: holds as written. A literal use (a product named for a word) is a reviewed
 exception.
-**Default.** n/a.
-**Refs.** n/a.
-**Status.** Stable.
+**Default.** The word list in the audit, which an adopter can extend.
+**Refs.** Microsoft Writing Style Guide, bias-free communication.
+**Status.** Beta.
 
 ### COPY-006 · A house style on "please" is chosen and enforced
 
 **Rule.** The product decides whether interface copy says "please", and the choice is checked. Without
 a deliberate choice, copy drifts between the two.
-**Why.** Practice, not the particular choice, is what transfers. Many style guides drop "please" from
-instructions because it adds length to every one of them; others keep it. A mixed product reads as
-written by different people.
+**Why.** The published guides disagree, which is why this is a slot. GOV.UK: "There's usually no need
+to say 'please'". Microsoft: avoid it "except in situations where the customer is asked to do something
+inconvenient or the application or site is to blame", and its Windows guidelines add that "please" can
+make a required action read as optional. Material and Apple are silent. A product that mixes the two
+reads as written by different people.
 **Verify.**
 - audit: `copy-audit.js#politeness-filler`
-**Decide.** Whether the house style keeps "please".
-**Default.** Omit it, and the audit flags it. An adapter whose style keeps it exports
-`COPY = { allowPlease: true }`, and the check then does nothing.
-**Refs.** n/a.
+**Decide.** Whether the house style keeps "please", and whether it keeps Microsoft's exception for an
+inconvenient task or the product's own fault.
+**Default.** Omit it, and the audit flags it. This is stricter than Microsoft's guide. An adapter whose
+style keeps it exports `COPY = { allowPlease: true }`, and the check then does nothing.
+**Refs.** GOV.UK style guide, Microsoft Writing Style Guide.
 **Status.** Beta.
 
 ### COPY-007 · Emphasis is styled, never typed in capitals
 
 **Rule.** An all-capital word is not used for emphasis. Emphasis is a style, and an acronym is the
 exception, kept on an explicit list.
-**Why.** Some screen readers spell an all-capital word out letter by letter, and capitals read as
-shouting. A real styling mechanism does the same job without either.
+**Why.** Capitals read as shouting, and a style does the same job without changing the text. Some
+assistive technology is also said to spell out short all-capital words letter by letter. I have not
+verified that against a current screen reader, so treat it as a possible effect, not the reason.
 **Verify.**
 - audit: `copy-audit.js#shouting`
 **Decide.** The acronyms your product actually uses.
 **Default.** A short generic list (CSV, PDF, URL, ID, FAQ and similar). An adapter adds its own with
 `COPY = { acronyms: ["..."] }`.
 **Refs.** Related: [FND-004](foundations.md#fnd-004--one-case-convention-enforced-on-what-the-reader-sees).
-**Status.** Stable.
+**Status.** Beta.
 
 ## Judgment rules
 
 ### COPY-008 · A button label is the verb that will happen
 
 **Rule.** A button's label names what pressing it does: a verb and its object, usually two or three
-words ("Invite user", "Import locations"). A create action follows one pattern across the product
-(`New <thing>`). A generic acknowledgement ("OK", "Submit") names nothing and is not a label. A form's
-own commit and abandon may use the short standard verbs your product has chosen.
-**Why.** The label is what a user reads, and what a speech-input user says. A label that names the
-wrong action ("Calculate totals" when nothing is calculated on press) is a defect even if it reads well.
+words ("Invite user", "Import locations"). The same action has the same verb everywhere ("Remove", not
+"Remove" here and "Delete" there). A label that names no action ("Submit") is not a label. A form's own
+commit and abandon may use the short standard verbs your product has chosen.
+**Why.** The label is what a user reads, and what a speech-input user says. Apple's guidance is that
+"it's almost always best to use a verb" for buttons and links, and Material says to "use verbs in a
+consistent manner across the description of an action". A label that names the wrong action
+("Calculate totals" when nothing is calculated on press) is a defect even if it reads well. The guides
+differ on acknowledgement words: Material lists OK, Done and Got it as standard labels, so that list is
+yours to set.
 **Verify.**
 - audit: `copy-audit.js#generic-button-label`
 - manual: [read every button against what it does](manual-checks.md#copy-008)
-**Decide.** The create-action pattern, and the standard verbs for a form's commit and abandon.
-**Default.** `New <thing>` for creating; "Save" and "Cancel" for a form. The audit flags a button
-whose whole label is "OK" or "Submit" (a match on the whole label, so "Submit report" passes), and an
-adapter adds more with `COPY = { genericButtons: ["..."] }`. Whether a label names the action that
-actually happens stays a manual check.
-**Refs.** WCAG 2.4.6. See [FND-020](foundations.md#fnd-020--a-generic-form-verb-carries-no-glyph).
+**Decide.** The create-action pattern, the standard verbs for a form's commit and abandon, and which
+acknowledgement labels you accept.
+**Default.** The create pattern `New <thing>` is this system's house style, not an industry one. "Save"
+and "Cancel" for a form. The audit flags a button whose whole label is "Submit" (so "Submit report"
+passes), and an adapter adds more with `COPY = { genericButtons: ["ok"] }`. Whether a label names the
+action that actually happens stays manual.
+**Refs.** WCAG 2.4.6. See [FND-020](foundations.md#fnd-020--a-generic-form-verb-carries-no-glyph) and
+[FND-021](foundations.md#fnd-021--a-label-that-means-two-things-is-a-labeling-fault).
 **Status.** Beta.
 
 ### COPY-009 · A label does not repeat what is already on screen
@@ -153,56 +175,70 @@ organization spends three of its words saying what the page already said twice.
 ### COPY-010 · One voice, chosen on purpose
 
 **Rule.** The product chooses a voice (who "speaks" and to whom) and uses it everywhere. Mixing "my"
-and "your" in one product is the failure. Where a possessive adds nothing, drop it ("Edit profile").
-Where it distinguishes one party's figures from another's, keep "your". Where it stands for the
-product or its maintainers, name the party or drop it.
-**Why.** A reader moves between screens written by different people and should not feel a change of
-speaker. The rule that transfers is to decide and apply it; "always second person" is one answer, not
-the only one.
+and "your" on one screen is the failure. Where a possessive adds nothing, drop it ("Favorites", not
+"Your Favorites"). Where it distinguishes one party's content from another's, keep it.
+**Why.** Material: "Avoid mixing 'me'/'my' with 'you'/'your'", and Apple says to pick a perspective and
+not switch. The guides do not agree on which voice. Microsoft and Material default to second person,
+and both allow first-person singular where it shows the user's control or ownership: "Remember my
+password" in a checkbox, "I agree to the terms", or "My Account" in navigation. Atlassian prefers
+"Your projects" over "My projects". A reader moves between screens written by different people and
+should not feel a change of speaker.
 **Verify.**
-- audit: `copy-audit.js#first-person`
+- audit: `copy-audit.js#mixed-voice`
 - manual: [count the voices in use](manual-checks.md#copy-010)
-**Decide.** The voice, and which kinds of text are allowed another (see COPY-011).
-**Default.** Second person, with no first person except where COPY-011 allows it. The audit flags
-"my", "we", "our" and a lowercase "us" (so the country code US is not one). A product that chose a
-first-person voice exports `COPY = { firstPerson: "allow" }`. Whether a remaining "your" earns its
-place is manual.
-**Refs.** n/a.
+**Decide.** The voice, and whether first-person singular is allowed in controls.
+**Default.** Second person. The audit flags a screen with both "my/me/I" and "you/your". An adapter that
+follows Microsoft in allowing "my" inside button, label and legend text exports
+`COPY = { myInControls: true }`, and one that chose a first-person voice exports
+`COPY = { firstPerson: "allow" }`. Whether a remaining possessive earns its place is manual.
+**Refs.** Material Design writing, Microsoft Writing Style Guide (Person), Apple HIG (Writing),
+Atlassian language and grammar.
 **Status.** Beta.
 
 ### COPY-011 · "We" needs a real sender
 
-**Rule.** First-person "we" is used only where the communication has a genuine sender a reader would
-expect one from: a letter, correspondence, a legal document stating a commitment, brand copy on a
-public page. A notification has no sender and states its news.
-**Why.** In an interface, "we" is usually filler in front of the news: "We are contacting you to say
-your password has changed" is "Your password has changed" with extra words. The test generalizes, the
-list does not: does a reader expect a sender?
+**Rule.** First-person plural ("we", "our", "us") is used only where an identifiable party is speaking
+or acting: a letter, correspondence, a legal or privacy statement, or a person acting for the reader
+("We'll review your appeal"). It is not filler in front of the news.
+**Why.** The guides agree on the core and differ on the exceptions. Microsoft: "we" can feel like "a
+daunting corporate presence", and "That didn't work. Try again." beats "We weren't able to run the
+Solution Checker." Apple says to avoid it altogether, because it may be unclear who "we" is. GOV.UK
+allows it only if it is clear which organization is meant. Material allows it where a person acts on
+the user's behalf, and Microsoft in privacy and security text. Atlassian goes the other way and
+approves "We couldn't load your page", so a product may reasonably decide otherwise.
 **Verify.**
-- audit: `copy-audit.js#first-person`
+- audit: `copy-audit.js#first-person-plural`
 - manual: [classify each use of "we"](manual-checks.md#copy-011)
-**Decide.** Which messages are letters rather than notifications.
-**Default.** Notifications and interface text have no "we". A welcome message, a legal page and a
-marketing page may, and an adapter lists those screens with `COPY = { firstPersonPaths: ["^/welcome"] }`
-(regular expressions on the path), so the audit skips them. Rendered screens only: an email is not
+**Decide.** Which messages are letters rather than notifications, and which phrases name a party acting
+for the reader.
+**Default.** Interface text and notifications have no "we". An adapter lists letter screens with
+`COPY = { firstPersonPaths: ["^/welcome"] }` (regular expressions on the path) and acting-party strings
+with `COPY = { allowedFirstPerson: ["^We.ll review"] }`. Rendered screens only: an email is not
 visited, so its copy is reviewed by hand.
-**Refs.** n/a.
+**Refs.** Microsoft Writing Style Guide (Person), Material Design writing, Apple HIG (Writing), GOV.UK
+style guide, Atlassian language and grammar.
 **Status.** Beta.
 
 ### COPY-012 · A page title is a phrase, not a question
 
 **Rule.** A page title is a noun or verb phrase naming the page. A question belongs in a prompt that
 asks something, not in a title that names a destination. The same feature has one name everywhere.
-**Why.** Two shapes for equivalent things produce two names for one thing: a page titled "Need help?"
-beside a nav link called "Help". A question is right in a prompt, such as a "Still need help?" card.
+The exception is a page that asks a single question, where the question is the input's label or
+legend and is also the page heading, so a screen reader announces it once.
+**Why.** GOV.UK: page titles should "not be questions". Atlassian: "Reconsider using question marks.
+Preferably rephrase the heading so it's a statement." Two shapes for equivalent things produce two
+names for one thing: a page titled "Need help?" beside a nav link called "Help". GOV.UK's
+question-pages pattern allows "Page headings can be questions or statements" and puts the label or
+legend in the `h1` of a single-question page for that reason.
 **Verify.**
 - audit: `copy-audit.js#question-title`
 - manual: [list the page titles](manual-checks.md#copy-012)
 **Decide.** Nothing: holds as written.
-**Default.** The audit flags an `h1` that ends in a question mark. Whether the same feature has one name
-in the page and in the navigation is manual.
-**Refs.** WCAG 2.4.2, 2.4.6.
-**Status.** Beta.
+**Default.** The audit flags an `h1` that ends in a question mark, and skips one that is or contains a
+`label` or `legend`. Whether the same feature has one name in the page and in the navigation is manual.
+**Refs.** GOV.UK style guide and question-pages pattern, Atlassian language and grammar, WCAG 2.4.2,
+2.4.6.
+**Status.** Stable.
 
 ### COPY-013 · Instructional copy describes the whole control under it
 
@@ -216,6 +252,7 @@ reads as though the items were already chosen.
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** WCAG 3.3.2.
+**Evidence.** No published guide I checked states this one; it comes from one product's review.
 **Status.** Beta.
 
 ### COPY-014 · Supporting text says something the title does not
@@ -231,6 +268,7 @@ places saying overlapping things is worse than either alone.
 **Default.** An index says what to do here, in a verb-led sentence. A detail page says which record it
 is. A new or edit page says what submitting will do.
 **Refs.** n/a.
+**Evidence.** No published guide states this directly. Microsoft's "make every word count" and "remove words that don't add substance" are the nearest.
 **Status.** Beta.
 
 ### COPY-015 · Domain vocabulary is explained where it is used
@@ -245,6 +283,7 @@ where they meet it.
 **Decide.** Which terms are domain vocabulary for your readers.
 **Default.** n/a.
 **Refs.** n/a. The related WCAG criterion for unusual words is Level AAA, a goal rather than a requirement here.
+**Evidence.** No published guide I checked states this one; it comes from one product's review.
 **Status.** Experimental.
 
 ### COPY-016 · Every claim about behavior is true of the implementation
@@ -259,6 +298,7 @@ of absence: a mistyped file path and a missing feature print the same nothing.
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** n/a.
+**Evidence.** No published guide states this; it is a review practice, not a style rule.
 **Status.** Stable.
 
 ## Review

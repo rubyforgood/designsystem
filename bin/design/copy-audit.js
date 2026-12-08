@@ -26,15 +26,25 @@ const { targets, signIn, visit, RUNS, BASE } = adapter;
 // Without it the audit behaves as it always has.
 //   COPY = { allowPlease: true,         // COPY-006: the house style keeps "please"; the check does nothing
 //            acronyms: ["NDBN", ...],   // COPY-007: real all-caps acronyms, beyond the generic list
-//            genericButtons: ["go"],    // COPY-008: more button labels that name no action, beyond OK/Submit
-//            firstPerson: "allow",      // COPY-010: "allow" if the product chose a first-person voice
-//            firstPersonPaths: ["^/welcome", ...] } // COPY-011: screens that are letters, where "we" has a sender
-const COPY = { allowPlease: false, acronyms: [], genericButtons: [], firstPerson: "flag", firstPersonPaths: [], ...(adapter.COPY || {}) };
-const GENERIC_BUTTONS = new Set(["ok", "okay", "submit", ...COPY.genericButtons.map((b) => b.toLowerCase())]);
+//            genericButtons: ["ok"],    // COPY-008: button labels that name no action (default: "submit" only)
+//            allowLinks: ["learn more"],// COPY-001: link texts that are acceptable in this product
+//            myInControls: true,        // COPY-010: "my"/"I" is allowed in button, label and legend text
+//            firstPerson: "allow",      // COPY-010/011: the product chose a first-person voice; both checks do nothing
+//            firstPersonPaths: ["^/welcome", ...],  // COPY-011: screens that are letters, where "we" has a sender
+//            allowedFirstPerson: ["^We.ll review"] } // COPY-011: strings where "we" names a party acting for the reader
+const COPY = { allowPlease: false, acronyms: [], genericButtons: [], allowLinks: [], myInControls: false, firstPerson: "flag",
+  firstPersonPaths: [], allowedFirstPerson: [], ...(adapter.COPY || {}) };
+const GENERIC_BUTTONS = new Set(["submit", ...COPY.genericButtons.map((b) => b.toLowerCase())]);
+const ALLOWED_LINKS = new Set(COPY.allowLinks.map((l) => l.toLowerCase()));
 const FIRST_PERSON_PATHS = COPY.firstPersonPaths.map((p) => new RegExp(p));
-// A first-person pronoun. "us" is matched lowercase only, so the country code US is not one.
-const FIRST_PERSON = /\b(?:my|we|we're|we've|we'll|our|ours)\b/i;
-const FIRST_PERSON_US = /\bus\b/;
+const ALLOWED_FIRST_PERSON = COPY.allowedFirstPerson.map((p) => new RegExp(p, "i"));
+// First-person plural. "us" is matched lowercase only, so the country code US is not one.
+const FIRST_PLURAL = /\b(?:we|we're|we've|we'll|our|ours)\b/i;
+const FIRST_PLURAL_US = /\bus\b/;
+// First-person singular, and the second person it must not be mixed with (COPY-010).
+const FIRST_SINGULAR = { test: (t) => /\b(?:my|me|mine)\b/i.test(t) || /\bI\b/.test(t) };
+const SECOND = /\b(?:you|your|yours)\b/i;
+const CONTROL_TAGS = new Set(["button", "label", "legend", "option", "summary"]);
 
 const VERBOSE = process.argv.includes("--verbose");
 
@@ -73,7 +83,10 @@ function shouting(text) {
 
 const CHECKS = {
   // CHECK vague-link
-  "link text (WCAG 2.4.4)": (t, kind) => kind === "link" && VAGUE_LINK.test(t),
+  // A vague link is excused by an aria-label that is not itself vague, by an aria-describedby (the
+  // programmatic context WCAG 2.4.4 counts), and by an adapter's allowLinks.
+  "link text (WCAG 2.4.4)": (t, kind, x = {}) => kind === "link" && VAGUE_LINK.test(t) && !ALLOWED_LINKS.has(t.toLowerCase().replace(/[\s"'.,!)]+$/g, "")) &&
+    !x.described && !(x.named && !VAGUE_LINK.test(x.named)),
   // CHECK sensory-instruction
   "sensory instruction (WCAG 1.3.3)": (t) => SENSORY.test(t),
   // CHECK gendered-wording
@@ -88,9 +101,20 @@ const CHECKS = {
   "generic button label": (t, kind) => kind === "button" && GENERIC_BUTTONS.has(t.toLowerCase().replace(/[.!\s]+$/g, "")),
   // CHECK question-title
   "page title is a question": (t, kind) => kind === "title" && /\?\s*$/.test(t),
-  // CHECK first-person
-  "first-person voice": (t) => COPY.firstPerson !== "allow" && (FIRST_PERSON.test(t) || FIRST_PERSON_US.test(t))
+  // CHECK first-person-plural
+  "first-person plural": (t) => COPY.firstPerson !== "allow" && (FIRST_PLURAL.test(t) || FIRST_PLURAL_US.test(t)) && !ALLOWED_FIRST_PERSON.some((re) => re.test(t))
 };
+
+// A mixed voice is a property of a screen, not of one string: "my" on a screen that also says "your"
+// (Material: "Avoid mixing me/my with you/your"; Apple: do not switch perspective). Returns the pair,
+// or null. With controlsOk, "my" inside a button, label or legend does not count (Microsoft allows
+// it there, to show the user's control).
+// CHECK mixed-voice
+function mixedVoice(items, controlsOk) {
+  const mine = items.find((i) => i.kind !== "title" && FIRST_SINGULAR.test(i.text) && !(controlsOk && (i.kind === "button" || CONTROL_TAGS.has(i.tag))));
+  const yours = items.find((i) => i.kind !== "title" && SECOND.test(i.text));
+  return mine && yours ? `"${mine.text.slice(0, 40)}" beside "${yours.text.slice(0, 40)}"` : null;
+}
 
 // Proof before trust, same discipline as copy-audit.rb's PROBES and page-audit.rb's detector
 // tables. A check that has never been shown to fire might be correct or might be inert.
@@ -101,6 +125,9 @@ const PROBES = [
   ["click here", "link text (WCAG 2.4.4)", true, "link"],
   ["Add another item", "link text (WCAG 2.4.4)", false, "link"],
   ["Details", "link text (WCAG 2.4.4)", false, "copy"],
+  ["Read more", "link text (WCAG 2.4.4)", false, "link", { named: "Read more about the August report" }],
+  ["Read more", "link text (WCAG 2.4.4)", false, "link", { described: true }],
+  ["Read more", "link text (WCAG 2.4.4)", true, "link", { named: "More" }],
   ["Ask him/her to confirm", "gendered wording", true],
   ["The other bank", "gendered wording", false],
   ["That would be crazy", "ableist wording", true],
@@ -109,25 +136,44 @@ const PROBES = [
   ["Pleasant Valley", "politeness filler", false],
   ["SAVE CHANGES", "shouting", true],
   ["Export to CSV", "shouting", false],
-  ["OK", "generic button label", true, "button"],
+  ["Submit", "generic button label", true, "button"],
   ["Submit.", "generic button label", true, "button"],
   ["Submit report", "generic button label", false, "button"],
-  ["OK", "generic button label", false, "copy"],
+  ["Submit", "generic button label", false, "copy"],
   ["Need help?", "page title is a question", true, "title"],
   ["Help", "page title is a question", false, "title"],
   ["Still need help?", "page title is a question", false, "copy"],
-  ["We will email you", "first-person voice", !(COPY.firstPerson === "allow")],
-  ["Contact us", "first-person voice", !(COPY.firstPerson === "allow")],
-  ["Edit my profile", "first-person voice", !(COPY.firstPerson === "allow")],
-  ["Visit the US office", "first-person voice", false],
-  ["Status of usage and the mystery", "first-person voice", false]
+  ["We will email you", "first-person plural", COPY.firstPerson !== "allow" && !ALLOWED_FIRST_PERSON.some((re) => re.test("We will email you"))],
+  ["Contact us", "first-person plural", COPY.firstPerson !== "allow"],
+  ["Visit the US office", "first-person plural", false],
+  ["Status of usage and the mystery", "first-person plural", false]
 ];
 
-for (const [text, check, expected, kind] of PROBES) {
-  const actual = CHECKS[check](text, kind || "copy");
+for (const [text, check, expected, kind, extra] of PROBES) {
+  const actual = CHECKS[check](text, kind || "copy", extra);
   if (actual !== expected) {
     console.error(`copy-audit.js: the ${JSON.stringify(check)} check is wrong.`);
     console.error(`  ${JSON.stringify(text)} (${kind || "copy"}) => ${actual}, expected ${expected}`);
+    process.exit(2);
+  }
+}
+
+// The same discipline for the one check that reads a whole screen.
+const item = (text, kind = "copy", tag = "p") => ({ text, kind, tag });
+const PAGE_PROBES = [
+  [[item("Edit my profile"), item("Your report is ready")], false, true],
+  [[item("Your profile"), item("Your report is ready")], false, false],
+  [[item("My account"), item("Account")], false, false],
+  [[item("Remember my password", "button", "button"), item("Change your settings")], false, true],
+  [[item("Remember my password", "button", "button"), item("Change your settings")], true, false],
+  [[item("My account", "copy", "h2"), item("Change your settings")], true, true],
+  [[item("Help"), item("Need your help?", "title", "h1"), item("Me and my team", "title", "h1")], false, false]
+];
+for (const [items, controlsOk, expected] of PAGE_PROBES) {
+  const got = mixedVoice(items, controlsOk) !== null;
+  if (got !== expected) {
+    console.error("copy-audit.js: the \"mixed voice\" check is wrong.");
+    console.error(`  ${JSON.stringify(items.map((i) => i.text))} (controlsOk ${controlsOk}) => ${got}, expected ${expected}`);
     process.exit(2);
   }
 }
@@ -156,11 +202,14 @@ const EXTRACT = () => {
   }
   for (const h of document.querySelectorAll("h1")) {
     const text = (h.textContent || "").replace(/\s+/g, " ").trim();
+    // A single-question form page makes its label or legend the h1 (GOV.UK's question-pages pattern,
+    // so a screen reader announces the question once). That h1 is a prompt, not a page title.
+    if (h.closest("label, legend") || h.querySelector("label, legend")) continue;
     if (text) out.push({ tag: "h1", text, kind: "title" });
   }
   for (const a of document.querySelectorAll("a")) {
     const text = (a.textContent || "").replace(/\s+/g, " ").trim();
-    if (text) out.push({ tag: "a", text, kind: "link" });
+    if (text) out.push({ tag: "a", text, kind: "link", named: (a.getAttribute("aria-label") || "").trim(), described: a.hasAttribute("aria-describedby") });
   }
   for (const el of document.querySelectorAll("[aria-label]")) {
     const text = (el.getAttribute("aria-label") || "").trim();
@@ -173,7 +222,7 @@ const EXTRACT = () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   const findings = {};
-  for (const name of Object.keys(CHECKS)) findings[name] = [];
+  for (const name of [...Object.keys(CHECKS), "mixed voice"]) findings[name] = [];
   const seen = new Set();
   let pagesChecked = 0, read = 0;
 
@@ -185,11 +234,15 @@ const EXTRACT = () => {
       pagesChecked += 1;
       const items = await page.evaluate(EXTRACT);
       read += items.length;
-      for (const { text, kind } of items) {
+      if (COPY.firstPerson !== "allow") {
+        const mixed = mixedVoice(items.filter((i) => i.text.length <= 400), COPY.myInControls);
+        if (mixed) findings["mixed voice"].push({ path: t.path, text: mixed });
+      }
+      for (const { text, kind, named, described } of items) {
         if (text.length > 400) continue;
         for (const [name, test] of Object.entries(CHECKS)) {
-          if (name === "first-person voice" && FIRST_PERSON_PATHS.some((re) => re.test(t.path))) continue;
-          if (!test(text, kind)) continue;
+          if (name === "first-person plural" && FIRST_PERSON_PATHS.some((re) => re.test(t.path))) continue;
+          if (!test(text, kind, { named, described })) continue;
           const key = `${name}|${t.path}|${text}`;
           if (seen.has(key)) continue;
           seen.add(key);

@@ -893,6 +893,26 @@
         {
           "page": "COPY-001/pass.html",
           "expect": "pass"
+        },
+        {
+          "page": "COPY-001/named.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-001/described.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-001/learn.html",
+          "expect": "fail",
+          "contains": "Learn more"
+        },
+        {
+          "page": "COPY-001/learn.html",
+          "env": {
+            "COPY": "{\"allowLinks\":[\"learn more\"]}"
+          },
+          "expect": "pass"
         }
       ]
     },
@@ -1027,11 +1047,23 @@
         {
           "page": "COPY-008/fail.html",
           "expect": "fail",
-          "contains": "OK"
+          "contains": "Submit"
         },
         {
           "page": "COPY-008/pass.html",
           "expect": "pass"
+        },
+        {
+          "page": "COPY-008/ok.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-008/ok.html",
+          "env": {
+            "COPY": "{\"genericButtons\":[\"ok\"]}"
+          },
+          "expect": "fail",
+          "contains": "OK"
         },
         {
           "page": "COPY-008/extra.html",
@@ -1064,30 +1096,76 @@
         {
           "page": "COPY-012/pass.html",
           "expect": "pass"
+        },
+        {
+          "page": "COPY-012/question-label.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-012/question-legend.html",
+          "expect": "pass"
         }
       ]
     },
     {
       "rules": [
-        "COPY-010",
-        "COPY-011"
+        "COPY-010"
       ],
       "audit": "copy-audit.js",
       "checks": [
-        "first-person"
+        "mixed-voice"
       ],
       "runs": [
         {
           "page": "COPY-010/fail.html",
           "expect": "fail",
-          "contains": "We will email you."
+          "contains": "\"Edit my profile\" beside \"Your report is ready.\""
         },
         {
           "page": "COPY-010/pass.html",
           "expect": "pass"
         },
         {
+          "page": "COPY-010/controls.html",
+          "expect": "fail",
+          "contains": "Remember my password"
+        },
+        {
+          "page": "COPY-010/controls.html",
+          "env": {
+            "COPY": "{\"myInControls\":true}"
+          },
+          "expect": "pass"
+        },
+        {
           "page": "COPY-010/fail.html",
+          "env": {
+            "COPY": "{\"firstPerson\":\"allow\"}"
+          },
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "COPY-011"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "first-person-plural"
+      ],
+      "runs": [
+        {
+          "page": "COPY-011/fail.html",
+          "expect": "fail",
+          "contains": "We will email you."
+        },
+        {
+          "page": "COPY-011/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-011/fail.html",
           "env": {
             "COPY": "{\"firstPerson\":\"allow\"}"
           },
@@ -1102,6 +1180,18 @@
           "page": "COPY-011/letter.html",
           "env": {
             "COPY": "{\"firstPersonPaths\":[\"^/COPY-011/\"]}"
+          },
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-011/acting.html",
+          "expect": "fail",
+          "contains": "We'll review your appeal"
+        },
+        {
+          "page": "COPY-011/acting.html",
+          "env": {
+            "COPY": "{\"allowedFirstPerson\":[\"^We.ll review\"]}"
           },
           "expect": "pass"
         }
