@@ -48,6 +48,13 @@ const PROFILES = {
     pass: /no keyboard findings/,
     fail: /screen\(s\) with findings/,
   },
+  // wcag-audit.js runs axe over the page. Its last line always prints a violation count, so the
+  // failing pattern needs a non-zero one.
+  "wcag-audit.js": {
+    examined: (out) => (out.match(/(\d+) pages audited/) || [])[1],
+    pass: /no violations/,
+    fail: /[1-9]\d* distinct violation/,
+  },
   "tooltip-audit.js": {
     examined: (out) => (out.match(/icon-only controls across (\d+) screens/) || [])[1],
     // The pass line also needs at least one control looked at: a page with none would pass.
@@ -126,6 +133,11 @@ function exec(cmd, args, opts) {
 }
 
 const pagesOf = (run) => run.pages || [run.page];
+const checksOf = (f) => f.checks || f.axe.map((x) => "axe:" + x);
+// A fail run says what must be in the report: literal text, or (for axe) a rule id on its own report line.
+const reported = (run, out) => run.axeRule
+  ? new RegExp("^[A-Z?]+\\s+" + run.axeRule.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "m").test(out)
+  : !run.contains || out.includes(run.contains);
 
 async function runAudit(audit, tmp, base, run, srcDir = __dirname) {
   const profile = PROFILES[audit];
@@ -157,28 +169,37 @@ async function runAudit(audit, tmp, base, run, srcDir = __dirname) {
   return { verdict: "ERROR", detail: "could not tell pass from fail in the output", out };
 }
 
+// One mutant per axe rule a fixture covers: the suite's own axe.run call, with that single rule
+// disabled. It shows each fixture depends on the rule being run by this suite, not on axe working.
+const AXE_RUN = '{ runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] }';
+const axeMutants = (manifest) => manifest.fixtures.filter((f) => f.axe).flatMap((f) => f.axe.map((id) => ({
+  audit: f.audit, check: "axe:" + id, find: AXE_RUN,
+  replace: `{ runOnly: { type: "tag", values: tags }, rules: { ${JSON.stringify(id)}: { enabled: false } }, resultTypes: ["violations"] }`,
+})));
+
 async function mutants(manifest, base, tmp) {
   const lines = [];
   let bad = 0;
-  for (const m of MUTANTS) {
+  const ALL = [...MUTANTS, ...axeMutants(manifest)];
+  for (const m of ALL) {
     const src = fs.readFileSync(path.join(__dirname, m.audit), "utf8");
     const n = src.split(m.find).length - 1;
     if (n !== 1) { lines.push(`FAIL  ${m.audit}#${m.check}: the code to mutate occurs ${n} times (want exactly 1)`); bad++; continue; }
     const dir = fs.mkdtempSync(path.join(tmp, "mutant-"));
     fs.writeFileSync(path.join(dir, m.audit), src.replace(m.find, m.replace));
-    const mine = manifest.fixtures.filter((f) => f.audit === m.audit && f.checks.includes(m.check));
+    const mine = manifest.fixtures.filter((f) => f.audit === m.audit && checksOf(f).includes(m.check));
     if (!mine.length) { lines.push(`FAIL  ${m.audit}#${m.check}: no fixture lists this check`); bad++; continue; }
     const broke = [];
     for (const f of mine) for (const run of f.runs) {
       const res = await runAudit(m.audit, tmp, base, run, dir);
-      const stillOk = res.verdict === run.expect && !(run.expect === "fail" && run.contains && !res.out.includes(run.contains));
+      const stillOk = res.verdict === run.expect && !(run.expect === "fail" && !reported(run, res.out));
       if (!stillOk) broke.push(`${pagesOf(run).join("+")}${run.env ? " " + Object.entries(run.env).map(([k, v]) => k + "=" + v).join(" ") : ""}`);
     }
     if (broke.length) lines.push(`  ok  ${m.audit}#${m.check} disabled: noticed by ${broke.join("; ")}`);
     else { lines.push(`FAIL  ${m.audit}#${m.check} disabled: every fixture still behaved as the manifest says, so none of them tests this check`); bad++; }
   }
   console.log(lines.join("\n"));
-  console.log(bad ? `\n${bad}/${MUTANTS.length} mutants were NOT noticed` : `\nall ${MUTANTS.length} mutants were noticed by their fixtures`);
+  console.log(bad ? `\n${bad}/${ALL.length} mutants were NOT noticed` : `\nall ${ALL.length} mutants were noticed by their fixtures`);
   return bad;
 }
 
@@ -206,12 +227,12 @@ async function main() {
       const expect = selftest ? (run.expect === "pass" ? "fail" : "pass") : run.expect;
       const res = await runAudit(f.audit, tmp, base, run);
       const env = run.env ? " " + Object.entries(run.env).map(([k, v]) => `${k}=${v}`).join(" ") : "";
-      const label = `${f.rules.join("+")} ${f.audit}#${f.checks.join(",")} ${pagesOf(run).join("+")}${env}`;
+      const label = `${f.rules.join("+")} ${f.audit}#${checksOf(f).join(",")} ${pagesOf(run).join("+")}${env}`;
       let ok = res.verdict === expect;
       let why = ok ? "" : ` got ${res.verdict}${res.detail ? " (" + res.detail + ")" : ""}`;
-      if (ok && expect === "fail" && run.contains && !selftest && !res.out.includes(run.contains)) {
+      if (ok && expect === "fail" && !selftest && !reported(run, res.out)) {
         ok = false;
-        why = ` failed, but not for the stated reason: the report does not contain ${JSON.stringify(run.contains)}`;
+        why = ` failed, but not for the stated reason: the report does not contain ${JSON.stringify(run.axeRule || run.contains)}`;
       }
       if (selftest) {
         // In the selftest a mismatch is the success condition.

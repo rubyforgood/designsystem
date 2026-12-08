@@ -113,8 +113,13 @@ def load_axe(root):
 def suite_axe_tags(root):
     """The tag set this suite's own axe runs execute, read from wcag-audit.js."""
     p = os.path.join(root, "bin/design/wcag-audit.js")
-    m = re.search(r"WCAG_TAGS\s*=\s*\[([^\]]*)\]", open(p).read()) if os.path.exists(p) else None
-    return set(re.findall(r"\"([a-z0-9]+)\"", m.group(1))) if m else set()
+    src = open(p).read() if os.path.exists(p) else ""
+    tags = set()
+    for name in ("WCAG_TAGS", "EXTRA_TAGS"):
+        m = re.search(name + r"\s*=\s*\[([^\]]*)\]", src)
+        if m:
+            tags |= set(re.findall(r"\"([a-z0-9-]+)\"", m.group(1)))
+    return tags
 
 
 def read_target(files, root, rel):
@@ -293,17 +298,23 @@ def lint(files, root=ROOT, check_leak=True):
             errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"cannot read the manifest: {ex}"))
         for fx in fixtures:
             audit = os.path.basename(fx.get("audit", ""))
-            where = f"{fx.get('rules')} {audit}#{fx.get('checks')}"
+            where = f"{fx.get('rules')} {audit}#{fx.get('checks') or fx.get('axe')}"
             runs = fx.get("runs", [])
-            if not (fx.get("rules") and audit and fx.get("checks") and runs):
-                errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: needs rules, audit, checks and runs"))
+            if not (fx.get("rules") and audit and (fx.get("checks") or fx.get("axe")) and runs):
+                errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: needs rules, audit, checks (or axe) and runs"))
                 continue
             for rid in fx["rules"]:
                 rule = by_id.get(rid)
                 if not rule:
                     errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: rule {rid} does not exist"))
                     continue
-                for chk in fx["checks"]:
+                for ax in fx.get("axe", []):
+                    hit = [e for e in rule["verify"] if e["kind"] == "axe" and e["ref"] == ax]
+                    if not hit:
+                        errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{rid}: Verify does not list `axe: {ax}`, so a fixture cannot claim it"))
+                    for e in hit:
+                        e["fixture_tested"] = True
+                for chk in fx.get("checks", []):
                     hit = [e for e in rule["verify"] if e["kind"] == "audit" and os.path.basename(e["ref"]) == audit and e["check"] == chk]
                     if not hit:
                         errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{rid}: Verify does not list `{audit}#{chk}`, so a fixture cannot claim it"))
@@ -315,14 +326,14 @@ def lint(files, root=ROOT, check_leak=True):
             if not {"pass", "fail"} <= kinds:
                 errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: needs at least one fail run and one pass run"))
             for run in runs:
-                if run.get("expect") == "fail" and not run.get("contains"):
+                if run.get("expect") == "fail" and not (run.get("contains") or run.get("axeRule")):
                     errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: a fail run must say what the report contains, or it can fail for the wrong reason"))
                 for pg in (run.get("pages") or [run.get("page", "")]):
                     if read_target(files, root, "spec/fixtures/" + pg) is None:
                         errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: page {pg!r} does not exist"))
     for rule in rules:
         for e in rule["verify"]:
-            if e["kind"] == "audit":
+            if e["kind"] in ("audit", "axe"):
                 e.setdefault("fixture_tested", False)
         rule["fixture_tested"] = any(e.get("fixture_tested") for e in rule["verify"])
     # gaps: IDs are never reused and never deleted
@@ -376,7 +387,7 @@ def generate(rules):
     n = len(rules)
     tiers = {t: [r for r in rules if r["tier"] == t] for t in ("automated", "automated-one-stack", "manual", "none")}
     notrun = sorted({e["ref"] for r in rules for e in r["verify"] if e["kind"] == "axe" and not e["run"]})
-    aud = [e for r in rules for e in r["verify"] if e["kind"] == "audit"]
+    aud = [e for r in rules for e in r["verify"] if e["kind"] == "audit" or (e["kind"] == "axe" and e["run"])]
     total_audit = len({(e["ref"], e["check"]) for e in aud})
     tested = len({(e["ref"], e["check"]) for e in aud if e.get("fixture_tested")})
     o = ["# Rule coverage", "",
@@ -388,8 +399,8 @@ def generate(rules):
          f"| Manual, with a procedure | {len(tiers['manual'])} | Nothing fails when it is broken; a written procedure says how to check |",
          f"| None | {len(tiers['none'])} | No verifier (the lint rejects this) |", "",
          f"**Fixture-tested:** {sum(1 for r in rules if r['fixture_tested'])} of {n} rules have at least one "
-         f"audit check with a fail page, a pass page and a mutant defined for it ({tested} of {total_audit} named "
-         "audit checks). The lint confirms those exist; CI runs them (`node bin/design/fixture-tests.js`, "
+         f"check with a fail page, a pass page and a mutant ({tested} of {total_audit} named audit checks "
+         "and axe rules this suite runs). The lint confirms those exist; CI runs them (`node bin/design/fixture-tests.js`, "
          "with `--selftest` and `--mutants`). The rest name a check that exists, which the lint confirms, "
          "but nothing has shown that it fires.", "",
          "## Manual, with a procedure", ""]
@@ -397,10 +408,9 @@ def generate(rules):
     o += ["", "## Automated on one stack only", ""]
     o += [f"- `{r['id']}` {r['title']} ({', '.join(sorted({e['stack'] for e in r['verify'] if e['stack']}))})" for r in tiers["automated-one-stack"]] or ["None."]
     o += ["", "## Axe rules named but not run by this suite", "",
-          "Axe tags these `best-practice`, or `wcag22aa`; `wcag-audit.js` runs only the `wcag2a`, `wcag2aa`, "
-          "`wcag21a` and `wcag21aa` tags, so they are listed as available and not counted as verifying "
-          "anything here. Adding the tags to both `wcag-audit.js` files would run them, and could change "
-          "the documented outcomes.", ""]
+          "Rules whose axe tags are outside the set `wcag-audit.js` runs (`WCAG_TAGS` and `EXTRA_TAGS`: the "
+          "WCAG 2.1 A/AA tags, `best-practice` and `wcag22aa`), such as AAA or experimental rules. They are "
+          "listed as available and are not counted as verifying anything here.", ""]
     o += [f"- `{x}`" for x in notrun] or ["None."]
     o += ["", "## Rule to verifier", "", "| Rule | Tier | Verified by |", "| --- | --- | --- |"]
     for r in rules:
@@ -409,7 +419,7 @@ def generate(rules):
             if e["kind"] == "audit":
                 parts.append(f"`{e['ref'].split('/')[-1]}#{e['check']}`" + (f" ({e['stack']} only)" if e["stack"] else "") + (" [fixture-tested]" if e.get("fixture_tested") else ""))
             elif e["kind"] == "axe":
-                parts.append(f"axe `{e['ref']}`" + ("" if e["run"] else " (not run here)"))
+                parts.append(f"axe `{e['ref']}`" + ("" if e["run"] else " (not run here)") + (" [fixture-tested]" if e.get("fixture_tested") else ""))
             else:
                 parts.append("manual procedure")
         o.append(f"| `{r['id']}` {r['title']} | {r['tier']} | {'; '.join(parts)} |")
@@ -535,7 +545,7 @@ def selftest():
     expect("manual with no link", with_verify(["- manual: just check it by hand"]), "E-PROC")
     expect("manual link to a missing anchor", with_verify(["- manual: [procedure](manual-checks.md#nope)"]), "E-PROC")
     expect("manual link to a missing file", with_verify(["- manual: [procedure](nowhere.md#tst-001)"]), "E-PROC")
-    expect("only an axe rule this suite does not run", with_verify(["- axe: `landmark-unique`"]), "E-NOTRUN")
+    expect("only an axe rule this suite does not run (AAA, outside the tag set)", with_verify(["- axe: `color-contrast-enhanced`"]), "E-NOTRUN")
     # fixture manifest controls
     pages = {"spec/fixtures/TST-001/fail.html": "x", "spec/fixtures/TST-001/pass.html": "x"}
     def manifest(**o):
@@ -554,12 +564,18 @@ def selftest():
     expect("fixture: check with no mutant", {**manifest(), "bin/design/fixture-tests.js": "const MUTANTS = [];"}, "E-FIXTURE")
     expect("fixture: a multi-page run with a missing page", manifest(runs=[{"pages": ["TST-001/fail.html", "TST-001/nope.html"], "expect": "fail", "contains": "x"}, {"page": "TST-001/pass.html", "expect": "pass"}]), "E-FIXTURE")
     expect("fixture: a valid multi-page run", manifest(runs=[{"pages": ["TST-001/fail.html", "TST-001/pass.html"], "expect": "fail", "contains": "x"}, {"page": "TST-001/pass.html", "expect": "pass"}]), None)
+    axe_fx = {"rules": ["TST-001"], "audit": "wcag-audit.js", "axe": ["label"],
+              "runs": [{"page": "TST-001/fail.html", "expect": "fail", "axeRule": "label"}, {"page": "TST-001/pass.html", "expect": "pass"}]}
+    expect("fixture: an axe fixture for a rule the Verify lists", {**base, **pages, "spec/fixtures/manifest.json": json.dumps({"fixtures": [axe_fx]})}, None)
+    expect("fixture: an axe fixture for a rule the Verify does not list", {**base, **pages, "spec/fixtures/manifest.json": json.dumps({"fixtures": [{**axe_fx, "axe": ["button-name"]}]})}, "E-FIXTURE")
+    expect("fixture: an axe fail run that names no rule", {**base, **pages, "spec/fixtures/manifest.json": json.dumps({"fixtures": [{**axe_fx, "runs": [{"page": "TST-001/fail.html", "expect": "fail"}, {"page": "TST-001/pass.html", "expect": "pass"}]}]})}, "E-FIXTURE")
     expect("fixture: a valid manifest", manifest(), None)
     expect("fixture: path-qualified audit in Verify matches by name", {**manifest(), "spec/test.md": GOOD.replace("`keyboard-audit.js#positive-tabindex`", "`bin/design/keyboard-audit.js#positive-tabindex`")}, None)
     # negative controls: changed in a way that is NOT a violation; it must stay silent
     expect("manual only, with a procedure", with_verify(["- manual: [procedure](manual-checks.md#tst-001)"]), None)
     expect("an axe rule this suite runs", with_verify(["- axe: `label`"]), None)
-    expect("best-practice axe rule beside a manual procedure", with_verify(["- axe: `landmark-unique`", "- manual: [procedure](manual-checks.md#tst-001)"]), None)
+    expect("a best-practice axe rule this suite now runs", with_verify(["- axe: `landmark-unique`"]), None)
+    expect("an axe rule this suite does not run, beside a manual procedure", with_verify(["- axe: `color-contrast-enhanced`", "- manual: [procedure](manual-checks.md#tst-001)"]), None)
     expect("stack-annotated audit", with_verify(["- audit: `keyboard-audit.js#mouse-only` [stack: Stimulus]"]), None)
     expect("path-qualified audit", with_verify(["- audit: `bin/design/keyboard-audit.js#positive-tabindex`"]), None)
     expect("trailing explanation on an entry", with_verify(["- audit: `keyboard-audit.js#viewport-width` (a width option; run once per layout)"]), None)

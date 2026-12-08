@@ -2,24 +2,26 @@
   "rules": [
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-001",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "One landmark of each kind, uniquely named",
       "verify": [
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "landmark-unique",
-          "run": false,
+          "run": true,
           "stack": null
         },
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "landmark-one-main",
-          "run": false,
+          "run": true,
           "stack": null
         },
         {
@@ -53,6 +55,7 @@
         },
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "color-contrast",
           "run": true,
@@ -74,24 +77,26 @@
     },
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-003",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "One `h1` per page, and no skipped heading levels",
       "verify": [
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "heading-order",
-          "run": false,
+          "run": true,
           "stack": null
         },
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "page-has-heading-one",
-          "run": false,
+          "run": true,
           "stack": null
         },
         {
@@ -133,6 +138,7 @@
         },
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "document-title",
           "run": true,
@@ -161,6 +167,7 @@
         },
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "html-has-lang",
           "run": true,
@@ -168,6 +175,7 @@
         },
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "meta-viewport",
           "run": true,
@@ -190,6 +198,7 @@
       "verify": [
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "label",
           "run": true,
@@ -197,6 +206,7 @@
         },
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "button-name",
           "run": true,
@@ -204,6 +214,7 @@
         },
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "link-name",
           "run": true,
@@ -226,7 +237,7 @@
     },
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-007",
       "status": "Stable",
       "tier": "automated",
@@ -234,6 +245,7 @@
       "verify": [
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "label",
           "run": true,
@@ -431,7 +443,7 @@
     },
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-016",
       "status": "Stable",
       "tier": "automated",
@@ -439,6 +451,7 @@
       "verify": [
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "link-in-text-block",
           "run": true,
@@ -458,7 +471,7 @@
     },
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-017",
       "status": "Stable",
       "tier": "automated",
@@ -466,6 +479,7 @@
       "verify": [
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "link-in-text-block",
           "run": true,
@@ -576,7 +590,7 @@
     },
     {
       "file": "spec/accessibility.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "A11Y-022",
       "status": "Stable",
       "tier": "automated",
@@ -584,6 +598,7 @@
       "verify": [
         {
           "check": null,
+          "fixture_tested": true,
           "kind": "axe",
           "ref": "scrollable-region-focusable",
           "run": true,

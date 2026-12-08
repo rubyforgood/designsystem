@@ -217,6 +217,11 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      # wcag-audit.js reads axe from this path. Pinned to the version bin/design/axe-rules.json was
+      # generated from, so the fixtures do not change meaning when axe-core releases.
+      - name: Install axe-core at the path wcag-audit.js expects
+        run: npm install --no-save --prefix /tmp/axe axe-core@4.14.1
+
       # spec-lint.py confirms a rule's `audit: script#check` names something that exists. This is
       # the other half: it runs the canonical audit against a fail page and a pass page for each
       # check and requires it to report the first and stay silent on the second (see

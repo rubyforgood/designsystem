@@ -35,4 +35,9 @@ async function visit(page, urlPath, { timeout = 30000 } = {}) {
   return res;
 }
 
-module.exports = { BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+// wcag-audit.js visits a default list of signed-out pages (a Rails app's sign-in and error pages)
+// unless the adapter exports its own. A fixture has none, so none are visited and none are reported
+// as skipped.
+const SIGNED_OUT = [];
+
+module.exports = { SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

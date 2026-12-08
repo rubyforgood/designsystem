@@ -172,6 +172,7 @@ so would change documented outcomes and each such change needs its own measured 
 | --- | --- | --- |
 | `tooltip-audit.js` | The behavior section is driven by an optional `TOOLTIP_BEHAVIOR` adapter export and prints "skipped" without one. The unguarded dereference is gone. | Still hardcodes `/donations` and crashes, as documented above. Run against the reference app, the canonical version exits 0 and reports `0 icon-only controls across 3 screens, 0 defects` with the behavior section skipped, which is a vacuous pass. |
 | `keyboard-audit.js` | Finds click-only elements through a wrapped `addEventListener` and `onclick`, not only Stimulus's `data-action`. | Matches only `data-action`. On the reference app both report no findings across 3 screens. |
+| `wcag-audit.js` | Also runs axe's `best-practice` and `wcag22aa` rules, in a separate group that fails the run (`WCAG_ONLY=1` restores the old behavior); prints the real axe version. | Runs the four 2.1 tags only. On the reference app the canonical version reports no violations in either mode (3 screens). |
 | `wcag-manual.js` | Gained `// CHECK` markers only. | Unchanged behavior. |
 | `unsafe-link-audit.js` | New. Not in `known-outcomes.js`. On the reference app it reports `no unsafe links` across 3 screens. | Not applicable. |
 

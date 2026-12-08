@@ -231,6 +231,14 @@ the page's scripts run (and reading `onclick`), so it works on any stack. It can
 an ancestor. The adapters' own copies of `keyboard-audit.js` (`adapters/reference-app/`, `adapters/storybook/`)
 predate this and still match only Stimulus's `data-action`.
 
+`wcag-audit.js` runs axe over every screen. Since 2026-12-08 it also runs axe's `best-practice` rules and the
+WCAG 2.2-only `wcag22aa` rules (`EXTRA_TAGS`), reported in their own group and failing the run, because
+`spec/accessibility.md` names several of them (`landmark-unique`, `heading-order`, `target-size`) and a tag set that
+never ran them let the spec claim checks the suite could not make. `WCAG_ONLY=1` runs the 2.1 tags alone, as before.
+It prints the installed axe version (it used to print a hardcoded `4.13.0`), and the axe path can be set with
+`AXE_PATH`. On the reference app it reports no violations in either mode. The adapters' own copies of
+`wcag-audit.js` are older and still run only the 2.1 tags.
+
 `unsafe-link-audit.js` reports any link, form action, `formaction` or iframe on a screen whose URL scheme is
 `javascript:`, `vbscript:` or `data:`, resolved the way a browser resolves it (so `JaVaScRiPt:` and a tab inside
 the scheme are caught, and `https://example.com/javascript:x` and the same text shown as plain text are not).

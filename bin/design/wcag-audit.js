@@ -1,5 +1,8 @@
 // AUDIT-READS: RENDER
-// WCAG 2.1 A/AA audit of every significant page, using axe-core in a real browser.
+// WCAG 2.1 A/AA audit of every significant page, using axe-core in a real browser. It also runs
+// axe's best-practice rules and the WCAG 2.2-only rules, reported in their own group below the 2.1
+// findings so a real failure is never hidden among opinions. Both groups fail the run; set
+// WCAG_ONLY=1 to run the 2.1 tags alone, as this audit did before 2026-12-08.
 //
 // axe-core is the industry-standard engine and finds roughly a third to a half of WCAG issues --
 // the machine-checkable ones. It does not judge whether alt text is *good*, whether a heading
@@ -12,12 +15,16 @@ const fs = require("fs");
 const adapter = require("./targets");
 const { signIn, targets: allTargets, BASE, RUNS, PRIMARY, SECONDARY, ADMIN } = adapter;
 
-const AXE = "/tmp/axe/node_modules/axe-core/axe.min.js";
+const AXE = process.env.AXE_PATH || "/tmp/axe/node_modules/axe-core/axe.min.js";
 const JSON_OUT = process.argv.includes("--json");
 
-// WCAG 2.1 A and AA only. Best-practice rules are reported separately so a real failure is
-// never hidden among opinions.
+// The WCAG 2.1 A and AA tags: the findings that are failures against the standard.
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
+// Also run, and reported separately: axe's `best-practice` rules (landmarks, heading order, a single
+// h1) and the rules tagged only for WCAG 2.2 (target size). spec/accessibility.md names several of
+// these, so a tag set that never ran them let the spec claim checks this suite could not make.
+const EXTRA_TAGS = ["best-practice", "wcag22aa"];
+const TAGS = process.env.WCAG_ONLY ? WCAG_TAGS : [...WCAG_TAGS, ...EXTRA_TAGS];
 
 // Pages reached without signing in. An adapter can export its own SIGNED_OUT list (`[label, path]`
 // pairs); this default is the Rails/Devise origin app's, so an adapter for any other app should.
@@ -34,25 +41,26 @@ async function audit(page, label, path) {
   if (!res || res.status() >= 400) return { label, path, status: res && res.status() };
 
   await page.addScriptTag({ path: AXE });
-  const result = await page.evaluate(async (tags) => {
+  const result = await page.evaluate(async ([tags, wcagTags]) => {
     // rack-mini-profiler injects its own markup into every development page. It is dev-only
     // chrome, not app output, so auditing it reports defects that cannot ship.
     const run = await axe.run(
       { exclude: [[".profiler-results"], [".profiler-result"], ["#rack-mini-profiler"]] },
       { runOnly: { type: "tag", values: tags }, resultTypes: ["violations"] }
     );
-    return run.violations.map((v) => ({
+    return { axeVersion: axe.version, violations: run.violations.map((v) => ({
       id: v.id,
       impact: v.impact,
       help: v.help,
-      tags: v.tags.filter((t) => /^wcag/.test(t)),
+      tags: v.tags.filter((t) => /^wcag|^best-practice$/.test(t)),
+      group: v.tags.some((t) => wcagTags.includes(t)) ? "wcag" : "extra",
       nodes: v.nodes.length,
       example: v.nodes[0] && v.nodes[0].html.slice(0, 150),
       target: v.nodes[0] && v.nodes[0].target.join(" ")
-    }));
-  }, WCAG_TAGS);
+    })) };
+  }, [TAGS, WCAG_TAGS]);
 
-  return { label, path, violations: result };
+  return { label, path, violations: result.violations, axeVersion: result.axeVersion };
 }
 
 (async () => {
@@ -127,9 +135,10 @@ async function audit(page, label, path) {
   }
 
   const rules = [...byRule.values()].sort((a, b) => b.totalNodes - a.totalNodes);
-  console.log(`axe-core ${"4.13.0"} · WCAG 2.1 A/AA · ${audited} pages audited\n`);
+  const axeVersion = (all.find((r) => r.axeVersion) || {}).axeVersion || "?";
+  console.log(`axe-core ${axeVersion} · ${process.env.WCAG_ONLY ? "WCAG 2.1 A/AA only" : "WCAG 2.1 A/AA, best practice and WCAG 2.2"} · ${audited} pages audited\n`);
   if (rules.length === 0) console.log("no violations");
-  for (const r of rules) {
+  const show = (r) => {
     console.log(`${(r.impact || "?").toUpperCase().padEnd(8)} ${r.id}`);
     console.log(`         ${r.help}`);
     console.log(`         ${r.tags.join(", ")}`);
@@ -137,6 +146,12 @@ async function audit(page, label, path) {
     console.log(`         e.g. ${r.target}`);
     console.log(`              ${r.example}`);
     console.log();
+  };
+  rules.filter((r) => r.group === "wcag").forEach(show);
+  const extra = rules.filter((r) => r.group === "extra");
+  if (extra.length) {
+    console.log("--- best practice and WCAG 2.2 (not in the 2.1 set above) ---\n");
+    extra.forEach(show);
   }
   if (skipped.length) console.log(`skipped: ${skipped.join(", ")}`);
   const total = rules.reduce((n, r) => n + r.totalNodes, 0);

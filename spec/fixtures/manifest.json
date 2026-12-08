@@ -279,6 +279,268 @@
           "expect": "pass"
         }
       ]
+    },
+    {
+      "rules": [
+        "A11Y-006",
+        "A11Y-007"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "label"
+      ],
+      "runs": [
+        {
+          "page": "axe/label/fail.html",
+          "expect": "fail",
+          "axeRule": "label"
+        },
+        {
+          "page": "axe/label/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-006"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "button-name"
+      ],
+      "runs": [
+        {
+          "page": "axe/button-name/fail.html",
+          "expect": "fail",
+          "axeRule": "button-name"
+        },
+        {
+          "page": "axe/button-name/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-006"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "link-name"
+      ],
+      "runs": [
+        {
+          "page": "axe/link-name/fail.html",
+          "expect": "fail",
+          "axeRule": "link-name"
+        },
+        {
+          "page": "axe/link-name/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-005"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "html-has-lang"
+      ],
+      "runs": [
+        {
+          "page": "axe/html-has-lang/fail.html",
+          "expect": "fail",
+          "axeRule": "html-has-lang"
+        },
+        {
+          "page": "axe/html-has-lang/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-005"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "meta-viewport"
+      ],
+      "runs": [
+        {
+          "page": "axe/meta-viewport/fail.html",
+          "expect": "fail",
+          "axeRule": "meta-viewport"
+        },
+        {
+          "page": "axe/meta-viewport/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-004"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "document-title"
+      ],
+      "runs": [
+        {
+          "page": "axe/document-title/fail.html",
+          "expect": "fail",
+          "axeRule": "document-title"
+        },
+        {
+          "page": "axe/document-title/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-022"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "scrollable-region-focusable"
+      ],
+      "runs": [
+        {
+          "page": "axe/scrollable-region-focusable/fail.html",
+          "expect": "fail",
+          "axeRule": "scrollable-region-focusable"
+        },
+        {
+          "page": "axe/scrollable-region-focusable/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-016",
+        "A11Y-017"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "link-in-text-block"
+      ],
+      "runs": [
+        {
+          "page": "axe/link-in-text-block/fail.html",
+          "expect": "fail",
+          "axeRule": "link-in-text-block"
+        },
+        {
+          "page": "axe/link-in-text-block/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-002"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "color-contrast"
+      ],
+      "runs": [
+        {
+          "page": "axe/color-contrast/fail.html",
+          "expect": "fail",
+          "axeRule": "color-contrast"
+        },
+        {
+          "page": "axe/color-contrast/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-001"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "landmark-unique"
+      ],
+      "runs": [
+        {
+          "page": "axe/landmark-unique/fail.html",
+          "expect": "fail",
+          "axeRule": "landmark-unique"
+        },
+        {
+          "page": "axe/landmark-unique/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-001"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "landmark-one-main"
+      ],
+      "runs": [
+        {
+          "page": "axe/landmark-one-main/fail.html",
+          "expect": "fail",
+          "axeRule": "landmark-one-main"
+        },
+        {
+          "page": "axe/landmark-one-main/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-003"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "heading-order"
+      ],
+      "runs": [
+        {
+          "page": "axe/heading-order/fail.html",
+          "expect": "fail",
+          "axeRule": "heading-order"
+        },
+        {
+          "page": "axe/heading-order/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-003"
+      ],
+      "audit": "wcag-audit.js",
+      "axe": [
+        "page-has-heading-one"
+      ],
+      "runs": [
+        {
+          "page": "axe/page-has-heading-one/fail.html",
+          "expect": "fail",
+          "axeRule": "page-has-heading-one"
+        },
+        {
+          "page": "axe/page-has-heading-one/pass.html",
+          "expect": "pass"
+        }
+      ]
     }
   ]
 }
