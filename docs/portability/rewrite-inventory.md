@@ -22,7 +22,7 @@ Leaf sections only (a parent heading's lines are not counted twice).
 | Chapter | Sections | Archived lines | Status |
 | --- | --- | --- | --- |
 | Accessibility | 2 | 307 | Pilot written (24 rules): [spec/accessibility.md](../../spec/accessibility.md) |
-| Foundations | 5 | 296 | Not started |
+| Foundations | 5 | 296 | Written (22 rules): [spec/foundations.md](../../spec/foundations.md) |
 | Components | 23 | 2634 | Not started |
 | Patterns | 20 | 2173 | Not started |
 | Copy | 2 | 113 | Not started |

@@ -164,6 +164,7 @@ const SKIP_LABEL = /^More actions for /; // named after the row, so every one is
   const excused = (label) => (LEXICON.exceptions || []).find((e) => e.label === label);
 
   // 1. One label, one glyph -- triggers against triggers.
+  // CHECK one-label-one-glyph
   const split = rows.filter((r) => r.variants.size > 1 && !excused(r.label));
 
   // 2. A generic form verb carries no glyph.
@@ -173,10 +174,12 @@ const SKIP_LABEL = /^More actions for /; // named after the row, so every one is
   // real action and both of which share their glyph with the same action elsewhere. The line is
   // between a word that names what happens and a word that only says "commit this form".
   const GENERIC = new Set(LEXICON.generic_verbs.labels);
+  // CHECK generic-verb-no-glyph
   const decorated = rows.filter((r) => !r.iconOnly && GENERIC.has(r.label.toLowerCase()) &&
     [...r.variants].some(([k]) => k !== "(none)") && !excused(r.label));
 
   // 3. An arrow pointing against its own word.
+  // CHECK direction-matches-word
   const contradictions = [];
   for (const r of rows) {
     const word = WORD.find(([re]) => re.test(r.label));
@@ -191,6 +194,7 @@ const SKIP_LABEL = /^More actions for /; // named after the row, so every one is
   }
 
   // 4. Every glyph in use is in the lexicon.
+  // CHECK glyph-in-lexicon
   const known = new Set(Object.values(LEXICON.glyphs).concat(LEXICON.structural || []));
   const unknown = new Map();
   for (const r of rows) {

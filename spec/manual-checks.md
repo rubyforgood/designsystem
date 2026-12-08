@@ -99,3 +99,129 @@ ancestor needs this check.
 **Pass.** If it is a control, it is reachable and operable from the keyboard. If it is a backdrop or
 scrim, the same action is available through a real control (Escape, a close button), and the scrim
 is not a tab stop.
+
+<a id="fnd-001"></a>
+## FND-001 · One typeface, self-hosted
+
+**Look at.** The network panel while a page loads, and the computed `font-family` of a heading, body
+text, a button and an input.
+**Pass.** Every font file comes from your own origin, and every role resolves to the same family.
+
+<a id="fnd-002"></a>
+## FND-002 · Text role treatments
+
+**Look at.** The size, weight and color of each text role across several screens.
+**How.** For each role (page title, section title, body, secondary, meta, field label), collect the
+computed treatment from five or more screens.
+**Pass.** Each role has one treatment, wherever it appears.
+
+<a id="fnd-004"></a>
+## FND-004 · Case convention
+
+**Look at.** Rendered headings, buttons, labels, table headers, navigation items and messages, and
+the computed `text-transform` on each.
+**How.** Read the rendered text, not the source, and search the stylesheets for `text-transform`.
+**Pass.** Every item follows the convention except the listed proper nouns and acronyms, and no
+`uppercase` or `capitalize` is in effect on interface text.
+
+<a id="fnd-005"></a>
+## FND-005 · Semantic tones
+
+**Look at.** Every place a semantic tone is used.
+**How.** Search for each tone's token and list what it is applied to.
+**Pass.** Each tone has one meaning, none is used for brand emphasis or decoration, and there is no
+unrecorded fifth tone.
+
+<a id="fnd-006"></a>
+## FND-006 · Contrast pairs the scanner cannot see
+
+**Look at.** Text over images or gradients, text on tinted surfaces, icons, and any state that axe
+reports as "incomplete".
+**How.** Measure the foreground against the painted background for each.
+**Pass.** Text meets 4.5:1 (3:1 if large), and an icon that carries meaning meets 3:1.
+
+<a id="fnd-007"></a>
+## FND-007 · Dark-scheme styles
+
+**Look at.** Every `prefers-color-scheme: dark` rule and every `dark:` utility in the source.
+**How.** Search for both, then load the pages that use them with the operating system, or the
+browser's rendering emulation, set to dark, and measure the painted pixels.
+**Pass.** Each one clears its contrast minimum as painted, or there are none and `color-scheme` is
+declared.
+
+<a id="fnd-008"></a>
+## FND-008 · Raw values in components
+
+**Look at.** Component and page source.
+**How.** Search for hex codes, `rgb(`, `oklch(`, palette names and literal lengths outside the token
+file.
+**Pass.** Every match is a token definition, or an exception recorded with its reason.
+
+<a id="fnd-010"></a>
+## FND-010 · Spacing scale
+
+**Look at.** The gaps and paddings in use.
+**How.** Collect the distinct computed `gap`, `padding` and `margin` values from a few screens.
+**Pass.** Every value is on the scale, and the exceptions are recorded.
+
+<a id="fnd-011"></a>
+## FND-011 · Elevation
+
+**Look at.** Every `box-shadow` in the stylesheets and on rendered elements.
+**Pass.** Each is one of the named elevations, and a card's edge is a border, not a shadow.
+
+<a id="fnd-012"></a>
+## FND-012 · Radius
+
+**Look at.** The computed `border-radius` of surfaces, controls and pills.
+**Pass.** Each kind of element uses one value from the named set.
+
+<a id="fnd-013"></a>
+## FND-013 · Inline declarations
+
+**Look at.** Every `style` attribute in the rendered DOM.
+**How.** Query `[style]` on a page and inspect each attribute's declarations.
+**Pass.** Every declaration is a custom property (`--name: value`). Any other declaration is a
+defect, whether or not it was computed, and the property it feeds has a fallback that fails safe.
+
+<a id="fnd-014"></a>
+## FND-014 · One icon set
+
+**Look at.** The network panel, and the source for icon classes or imports.
+**Pass.** One set, served from your own origin, and no reference to a set you have removed.
+
+<a id="fnd-015"></a>
+## FND-015 · Decorative or named icons
+
+**Look at.** Each icon pattern: beside a label, alone in a control, and inside a banner.
+**How.** Inspect the accessibility tree, or listen with a screen reader.
+**Pass.** An icon beside a label is absent from the tree. An icon-only control has a name, and the
+name is not its `title`.
+
+<a id="fnd-016"></a>
+## FND-016 · Icon-only controls are buttons
+
+**Look at.** Each distinct icon-only control.
+**How.** Tab to it, then press Space, then Enter.
+**Pass.** Both keys activate it. Its element is a `<button>`, with an explicit `type` inside a form.
+
+<a id="fnd-017"></a>
+## FND-017 · Icon-only is for repetition
+
+**Look at.** Every icon-only control.
+**How.** Mark each as one of a repeating set or a single action.
+**Pass.** Every single, non-repeated action has a visible word.
+
+<a id="fnd-021"></a>
+## FND-021 · One label, one meaning
+
+**Look at.** Every distinct action label in the product.
+**How.** Search for the label, and read what each use does.
+**Pass.** Each label has one meaning everywhere it appears.
+
+<a id="fnd-022"></a>
+## FND-022 · Icon and adjacent text contrast
+
+**Look at.** Icons inside banners, alerts, callouts and pills.
+**How.** Measure the icon against its background and the text beside it against the same background.
+**Pass.** The icon meets 3:1, the text meets 4.5:1, and an icon in a banner inherits the text color.

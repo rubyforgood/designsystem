@@ -1,0 +1,353 @@
+# Foundations
+
+The decisions every component inherits: type, color, spacing, radius, elevation, and icons. Rule IDs
+are `FND-nnn`; see [how a rule is written](README.md).
+
+Most of the *values* here are slots. The principle is required and the value is yours: a rule says
+"one typeface", never "this typeface". Each rule's **Default** names what this system ships in
+[`tokens/`](../tokens/README.md) so a team can adopt without deciding everything first. Where the
+shipped tokens have no entry yet, the Default says so.
+
+Accessibility rules that touch these decisions (never color alone, non-color link cues, non-text
+contrast) live in [Accessibility](accessibility.md) and are not repeated here.
+
+## Typography
+
+### FND-001 · One typeface, self-hosted
+
+**Rule.** The product uses one typeface family for interface text, served from the product's own
+origin. Rendering text does not require a request to a third party.
+**Why.** A second family doubles the font payload and makes hierarchy a matter of which face was
+picked, not which role the text has. A third-party font request adds a network dependency, a privacy
+disclosure, and a failure mode (text that renders late or in the wrong face) to every page.
+**Verify.**
+- manual: [load a page and read the network panel](manual-checks.md#fnd-001)
+**Decide.** Which family, and the fallback stack that is acceptable while it loads.
+**Default.** `--font-sans` in [`tokens/tokens.css`](../tokens/tokens.css): Figtree, with a system
+fallback stack. Ship the font files yourself.
+**Refs.** n/a.
+**Status.** Stable.
+
+### FND-002 · Each text role has one treatment, defined once
+
+**Rule.** Text roles (page title, section title, body, secondary, meta, field label) each have exactly
+one size, weight, and color treatment, defined in one place and applied by a component or class. A
+page does not choose its own.
+**Why.** When every page decides, the same role drifts into five slightly different sizes and nobody
+can say which is correct. A role defined once can be changed once.
+**Verify.**
+- manual: [list the treatments in use per role](manual-checks.md#fnd-002)
+**Decide.** The roles your product needs, and the size, weight, and color of each.
+**Default.** None yet: [`tokens/`](../tokens/README.md) ships a typeface but no type-scale tokens.
+**Refs.** n/a.
+**Status.** Beta.
+
+### FND-003 · Heading level is structure, not size
+
+**Rule.** A heading's level (`h1` to `h6`) says where it sits in the document outline. Its size is set
+separately, by a class or token. A heading is never given a different level because it should look
+smaller.
+**Why.** Assistive technology navigates by the outline. A heading dropped two levels for its looks
+breaks it, and a screen reader user hears a structure that does not match what the page means.
+**Verify.**
+- axe: `heading-order`
+- manual: [read the heading outline](manual-checks.md#a11y-003)
+**Decide.** Nothing: holds as written.
+**Default.** n/a.
+**Refs.** WCAG 1.3.1. See [A11Y-003](accessibility.md#a11y-003--one-h1-per-page-and-no-skipped-heading-levels).
+**Status.** Stable.
+
+### FND-004 · One case convention, enforced on what the reader sees
+
+**Rule.** Interface text follows one case convention (for example sentence case) across headings,
+buttons, labels, table headers, navigation, and messages, with a short list of exceptions for proper
+nouns and acronyms. The convention is checked against the *rendered* text, so a `text-transform`
+cannot quietly reintroduce what the source avoided. Machine-readable output, such as the header row of
+an export, is not interface text and may follow its consumers' needs instead.
+**Why.** A convention that is checked only on headings survives everywhere else. Capitals applied by
+CSS read exactly as capitals typed, whatever the source says.
+**Verify.**
+- manual: [scan rendered labels and computed `text-transform`](manual-checks.md#fnd-004)
+**Decide.** The convention, and the proper-noun and acronym exceptions.
+**Default.** Sentence case, with `text-transform: none` set explicitly wherever a library would
+otherwise apply one. No token: this is a content convention.
+**Refs.** n/a.
+**Status.** Beta.
+
+## Color
+
+### FND-005 · Semantic tones carry exactly one meaning each
+
+**Rule.** A fixed, small set of semantic tones (success, warning, danger, info) each means one thing
+everywhere. A tone is never used for decoration or brand emphasis, and a fifth tone is a recorded
+decision, not a default.
+**Why.** Once green sometimes means "healthy" and sometimes means "category B", color stops carrying
+information at all. The count stays small so each tone stays learnable.
+**Verify.**
+- manual: [list where each tone is used](manual-checks.md#fnd-005)
+**Decide.** The tones you need, the one meaning of each, and the hue of each.
+**Default.** Four tones, `--color-success`, `--color-warning`, `--color-danger`, `--color-info` in
+[`tokens/tokens.css`](../tokens/tokens.css).
+**Refs.** See [A11Y-015](accessibility.md#a11y-015--color-is-never-the-only-signal) for the
+requirement that a tone is never the only signal.
+**Status.** Stable.
+
+### FND-006 · Text and icon color is measured against its own background
+
+**Rule.** Every text and icon color is measured against the surface it sits on and meets the WCAG
+contrast minimum (4.5:1 for text, 3:1 for large text and for icons that carry meaning). A step
+that passes on one surface is not assumed to pass on another.
+**Why.** Contrast is a property of a pair. A hue that clears 4.5:1 on white can fail on a tinted
+surface, and a step that is safe for an icon can fail as the text beside it.
+**Verify.**
+- axe: `color-contrast`
+- manual: [measure the pairs axe cannot see](manual-checks.md#fnd-006)
+**Decide.** The surfaces your product uses, and the text step allowed on each.
+**Default.** Text tones use the 700 step of their scale. A tone's 600 step is used only as a border
+or as a fill with white text on it, because it narrowly passes on white and fails on tinted surfaces.
+These are measurements of the shipped palette, not a number to quote for another.
+**Refs.** WCAG 1.4.3, 1.4.11.
+**Status.** Stable.
+
+### FND-007 · A dark-scheme style is live whether or not there is a dark mode
+
+**Rule.** Any style that applies under `prefers-color-scheme: dark` (including a framework's `dark:`
+variant) is live for every visitor whose operating system is set to dark, whether or not the product
+ships a toggle. Each one is verified against the colors actually painted in that scheme.
+**Why.** "We have not built dark mode" does not mean no dark style can render. One stray variant,
+added for a single component and forgotten, can fail contrast for every dark-mode visitor, and a
+declared value is not evidence of the painted one.
+**Verify.**
+- manual: [search for dark-scheme styles and measure the pixels](manual-checks.md#fnd-007)
+**Decide.** Whether the product supports a dark scheme, and if not, whether it declares
+`color-scheme: light` so the browser does not partly apply one.
+**Default.** Light only. The shipped tokens define no dark values.
+**Refs.** WCAG 1.4.3.
+**Status.** Stable.
+
+### FND-008 · Components reference roles, never raw values
+
+**Rule.** A component or page names a color, size, radius, or shadow by its token (`brand-600`,
+`--color-success`), never by a hex code, a palette name, or a literal length.
+**Why.** A role resolves in one file, so retheming is one edit. A raw value is a decision hidden in
+a component that no later change will find.
+**Verify.**
+- manual: [search the source for literal color values](manual-checks.md#fnd-008)
+**Decide.** Nothing: holds as written.
+**Default.** [`components/`](../components/README.md) consumes `tokens/tokens.css` only.
+**Refs.** n/a.
+**Status.** Stable.
+
+### FND-009 · Every token reference resolves
+
+**Rule.** Each token a stylesheet refers to is defined. An undefined reference is a failure, not a
+fallback.
+**Why.** A reference to a variable that does not exist is not an error anywhere: the property is
+invalid at computed-value time and quietly falls back to its initial value. One such reference
+rendered every pill and avatar square for several releases.
+**Verify.**
+- audit: `theme-tokens-audit.js#token-references-resolve` [stack: Tailwind v4]
+**Decide.** Nothing: holds as written.
+**Default.** The audit compiles `tokens/theme.css` with the real Tailwind v4 compiler and checks every
+`var()` against what comes out. Plain-CSS adopters need the same check against their own token file.
+**Refs.** n/a.
+**Status.** Stable.
+
+## Spacing, radius, and elevation
+
+### FND-010 · One spacing scale
+
+**Rule.** Spacing (gaps, padding, margins) comes from one scale. A component does not invent a
+one-off length for a gap.
+**Why.** A scale makes alignment a consequence of the system. Ad hoc values produce a page where
+nothing quite lines up and nobody knows which value to copy.
+**Verify.**
+- manual: [list the distinct gaps in use](manual-checks.md#fnd-010)
+**Decide.** The scale, and the specific values for page gutter, gap between cards, card and cell
+padding, and field spacing.
+**Default.** A 4px base scale. No spacing tokens yet: the scale is the framework's.
+**Refs.** n/a.
+**Status.** Beta.
+
+### FND-011 · Elevation is a small named set, and the edge is a border
+
+**Rule.** Elevation is a small, named set (for example surface and overlay), and each name means one
+thing. A card's edge is a 1px border in a slightly darker neutral; a shadow, where used, only hints
+that something is raised.
+**Why.** An open-ended shadow scale stops saying anything. A border defines an edge on every display
+and in forced-colors modes, where a shadow vanishes.
+**Verify.**
+- manual: [list the shadows in use](manual-checks.md#fnd-011)
+**Decide.** The named elevations and what each is for.
+**Default.** Two: `--shadow-surface` for cards and `--shadow-overlay` for dialogs and menus. Nothing
+else has a shadow.
+**Refs.** n/a.
+**Status.** Stable.
+
+### FND-012 · Radius is a small named set
+
+**Rule.** Corner radius comes from a small named set keyed to the kind of thing (surface, control,
+pill), not chosen per component.
+**Why.** Mixed radii read as unfinished. Keying radius to the kind of element keeps a control the
+same shape wherever it appears.
+**Verify.**
+- manual: [list the radii in use](manual-checks.md#fnd-012)
+**Decide.** The set, and which kind of element takes which.
+**Default.** `--radius-surface` (cards and dialogs), `--radius-control` (buttons, inputs, menus),
+`--radius-pill` (pills and avatars).
+**Refs.** n/a.
+**Status.** Stable.
+
+## A value is not a style
+
+### FND-013 · Markup carries a value, never a declaration
+
+**Rule.** Presentation lives in a class or a stylesheet. Markup may carry a *value* the server alone
+knows, as a CSS custom property (`style="--fill: 37.2%"`), and a stylesheet rule picks it up. An
+inline declaration (`style="width: 37.2%"`) is a defect whether or not it was computed. Give the
+property a fallback that fails safe: a missing figure should draw an empty bar, not a full one.
+**Why.** A custom property styles nothing by itself, so the exception is narrow and checkable. The
+alternative is a class interpolated at runtime, which a build step that scans source for class names
+cannot see. The test is what the attribute does, not how the string was assembled.
+**Verify.**
+- manual: [find inline declarations in the rendered DOM](manual-checks.md#fnd-013)
+**Decide.** Nothing: holds as written.
+**Default.** n/a.
+**Refs.** n/a.
+**Status.** Stable.
+
+## Iconography
+
+### FND-014 · One icon set, self-hosted
+
+**Rule.** The product uses one icon set, served from its own origin, with no third-party request at
+render time. Removing or replacing a set is paired with a build-time check for stale references.
+**Why.** Two sets mix stroke weights and metaphors. A removed icon class does not error: it renders
+an empty element, which is a silent gap in the interface.
+**Verify.**
+- manual: [network panel and a search for stale classes](manual-checks.md#fnd-014)
+**Decide.** Which set.
+**Default.** None shipped in `tokens/`. [`components/`](../components/README.md) inline their own
+SVG.
+**Refs.** n/a.
+**Status.** Stable.
+
+### FND-015 · An icon is either decorative or it carries the name
+
+**Rule.** An icon beside its own visible label is decorative and hidden from assistive technology. A
+control with only an icon carries its own accessible name. There is no third state.
+**Why.** An icon that is neither hidden nor named is announced as nothing, or as its file name. An
+icon-rendering helper that hides every glyph by default is right for the first case and leaves the
+second with no name at all, so check what yours does.
+**Verify.**
+- axe: `button-name`
+- axe: `link-name`
+- audit: `tooltip-audit.js#named`
+- manual: [inspect the accessibility tree for each icon pattern](manual-checks.md#fnd-015)
+**Decide.** Nothing: holds as written.
+**Default.** n/a.
+**Refs.** WCAG 1.1.1, 4.1.2. See [A11Y-006](accessibility.md#a11y-006--every-control-has-an-accessible-name).
+**Status.** Stable.
+
+### FND-016 · An icon-only control is a real button
+
+**Rule.** A control that does something and shows only an icon is a native `<button>`, never a link
+styled as one. Inside a form it has an explicit `type`, since a bare button submits.
+**Why.** An anchor activates on Enter and ignores Space, and a control that announces itself as a
+button and then ignores Space fails WCAG 4.1.2. A scanner reads markup, not behavior, so it cannot
+see this.
+**Verify.**
+- manual: [press Space on each icon-only control](manual-checks.md#fnd-016)
+**Decide.** Nothing: holds as written.
+**Default.** [`<rfg-button>`](../components/README.md) renders a native button.
+**Refs.** WCAG 4.1.2.
+**Status.** Stable.
+
+### FND-017 · Icon-only is for a repeated row action, not a one-off
+
+**Rule.** An icon-only control belongs to a repeating set, such as an action on each row, where
+repetition and the item beside it supply the context a label would. A single, non-repeated action
+gets a visible word.
+**Why.** Many identical "remove" icons down a column read as a column of removes. A lone destructive
+icon in a page header reads as nothing.
+**Verify.**
+- manual: [classify each icon-only control as repeated or single](manual-checks.md#fnd-017)
+**Decide.** Nothing: holds as written.
+**Default.** n/a.
+**Refs.** n/a.
+**Status.** Beta.
+
+### FND-018 · One glyph, one meaning, from a declared vocabulary
+
+**Rule.** A product keeps a lexicon mapping each meaning to one glyph, read by both people and a
+check. A label has one glyph wherever it appears, across every screen that renders it. A new glyph is
+declared before it is used. One glyph serving many labels is allowed, and reported rather than failed.
+**Why.** A team can follow every markup rule and still ship the same action wearing three different
+glyphs on three screens. The vocabulary has to be checked, not only the markup.
+**Verify.**
+- audit: `icon-audit.js#one-label-one-glyph` [stack: Tailwind and Bootstrap Icons]
+- audit: `icon-audit.js#glyph-in-lexicon` [stack: Tailwind and Bootstrap Icons]
+**Decide.** The lexicon: which glyph means what, and any documented exceptions with their reasons.
+**Default.** `bin/design/icon-lexicon.json`, a starting vocabulary. The audit finds buttons by
+Tailwind class names and glyphs by Bootstrap Icons class names, so it runs on one stack; elsewhere
+the same comparison is made by hand.
+**Refs.** n/a.
+**Status.** Beta.
+
+### FND-019 · Directional glyphs share one frame of reference
+
+**Rule.** For a set of directional glyphs, the product picks one frame of reference and holds it.
+Import and export are movements in and out of the app; upload and download are movements to and from
+a server. A row that mixes the two frames inverts half of its glyphs whichever way the reader looks.
+**Why.** An Import button wearing an arrow that leaves a tray, beside an Export that enters it, was
+read by users as the icons being swapped. They were.
+**Verify.**
+- audit: `icon-audit.js#direction-matches-word` [stack: Tailwind and Bootstrap Icons]
+**Decide.** The frame, and which words follow it.
+**Default.** Import points in and export points out. A download keeps its own glyph, because the two
+can share a page.
+**Refs.** n/a.
+**Status.** Beta.
+
+### FND-020 · A generic form verb carries no glyph
+
+**Rule.** A word that only means "commit this form" or "abandon it" (Save, Cancel, Submit, Continue,
+Close, Update, a wizard's Next) carries no glyph. A word that names a specific action keeps its glyph
+wherever it appears, including when it is also a submit button.
+**Why.** A form has one filled submit button, so a glyph beside it distinguishes it from nothing. The
+line is between a word that names what happens and a word that only says "commit".
+**Verify.**
+- audit: `icon-audit.js#generic-verb-no-glyph` [stack: Tailwind and Bootstrap Icons]
+**Decide.** The list of generic verbs for your product's language.
+**Default.** The list in `icon-lexicon.json`.
+**Refs.** n/a.
+**Status.** Experimental.
+
+### FND-021 · A label that means two things is a labeling fault
+
+**Rule.** One label means one thing across the product. A glyph cannot fix a label that means "abandon
+this form" on one screen and "destroy this record" on another; the label has to change.
+**Why.** The word is what the user reads first, and a glyph beside it is read as confirmation of
+whichever meaning they already assumed.
+**Verify.**
+- manual: [list every use of each action label](manual-checks.md#fnd-021)
+**Decide.** Nothing: holds as written.
+**Default.** n/a.
+**Refs.** n/a.
+**Status.** Stable.
+
+### FND-022 · Icon contrast is checked with the text beside it
+
+**Rule.** An icon that carries meaning meets 3:1 against its background. Inside a banner, alert, or
+callout, the icon inherits the surrounding text's color (`currentColor`) instead of setting its own.
+Where a wrapper colors an icon and its adjacent text as one unit, both are measured.
+**Why.** General-purpose scanners are built around text and do not reliably evaluate icon fills. A
+tone that is safe as an icon at 3:1 can fail as the text beside it at 4.5:1, so a wrapper that
+colors both can pass for one and fail for the other. Inheriting the color means the check on the
+text covers the icon.
+**Verify.**
+- manual: [measure icon and text separately](manual-checks.md#fnd-022)
+**Decide.** Nothing: holds as written.
+**Default.** n/a.
+**Refs.** WCAG 1.4.11. See [A11Y-018](accessibility.md#a11y-018--non-text-contrast-applies-to-a-boundary-only-when-it-is-the-sole-signal).
+**Status.** Stable.

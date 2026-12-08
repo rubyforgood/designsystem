@@ -28,6 +28,7 @@ const css = execFileSync(cli, ["-i", input], { cwd: ROOT, encoding: "utf8", stdi
 const defined = new Set([...css.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
 const source = fs.readFileSync(THEME, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const refs = [...source.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]);
+// CHECK token-references-resolve
 const missing = [...new Set(refs)].filter((r) => !defined.has(r));
 // The tokens theme.css itself defines must come out too, or the check above proves nothing.
 const own = [...source.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm)].map((m) => m[1]);

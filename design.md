@@ -32,7 +32,7 @@ ID. The map from the archived spec to these chapters, section by section, is
 | Chapter | Status |
 | --- | --- |
 | [Accessibility](spec/accessibility.md): WCAG 2.2 AA, 24 rules, the coverage table | Written (pilot, awaiting review) |
-| Foundations: typography, color, spacing, radius, elevation, iconography | Planned |
+| [Foundations](spec/foundations.md): typography, color, spacing, radius, elevation, iconography, 22 rules | Written (awaiting review) |
 | Components: purpose, when to use, anatomy, states, content, accessibility, status | Planned |
 | Patterns: forms and validation, tables, filtering, navigation and app shell, empty states | Planned |
 | Copy and content | Planned |
