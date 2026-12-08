@@ -8,7 +8,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const ROOT = path.resolve(__dirname, "../../../../storybook-static");
+const ROOT = process.env.STORYBOOK_DIR || path.resolve(__dirname, "../../../../storybook-static");
 const PORT = Number(process.argv[2] || process.env.PORT || 4300);
 
 const TYPES = {

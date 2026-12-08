@@ -158,6 +158,11 @@ jobs:
           BASE_URL: http://127.0.0.1:4300
         run: node component-behavior-audit.js
 
+      # Negative controls for the three behavior checks a spec rule names: break one behavior in the
+      # component source, rebuild Storybook, and require that check to fail (and pass unmutated).
+      - name: Run component-mutants.js
+        run: node bin/design/adapters/storybook/component-mutants.js
+
   reference-app-control-harness:
     name: reference-app audits match their documented outcome
     runs-on: ubuntu-latest

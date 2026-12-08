@@ -86,6 +86,10 @@ register as a mismatch. `--mutants` disables one check at a time in a copy of th
 fixtures to notice, so a fixture that still passes with its check removed is caught. The lint requires a
 mutant for every fixture check, and `coverage.md` marks the checks that have fixtures.
 
+The three component behavior checks a rule names (`button.js`, `field.js`, `disclosure.js` in the Storybook adapter) get the same control from
+[`component-mutants.js`](../bin/design/adapters/storybook/component-mutants.js): it breaks that behavior in the component source, rebuilds
+Storybook, and requires the check to fail, after requiring it to pass unmutated.
+
 A green run means: on these pages, this audit reports a violation of this shape and stays silent on this
 benign shape. It does not mean the audit finds every violation of the rule.
 

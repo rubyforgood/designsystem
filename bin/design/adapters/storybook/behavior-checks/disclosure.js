@@ -36,13 +36,13 @@ const run = async (page) => {
   await prepare(page);
   let s = await state(page);
   const closedName = s.name;
-  // CHECK aria-expanded-tracks
   out.push({ name: "starts closed: content hidden, aria-expanded false", ok: !s.shown && s.expanded === "false", detail: `shown=${s.shown} aria-expanded=${s.expanded}` });
 
   // Playwright's CSS locators pierce open shadow roots, so this is a real mouse click.
   await page.locator("rfg-disclosure button").click();
   await page.waitForTimeout(50);
   s = await state(page);
+  // CHECK aria-expanded-tracks
   out.push({ name: "clicking shows the content and sets aria-expanded true", ok: s.shown && s.expanded === "true", detail: `shown=${s.shown} aria-expanded=${s.expanded}` });
   out.push({ name: "`open` reflects to the attribute", ok: s.openAttr, detail: `open attribute=${s.openAttr}` });
   out.push({ name: "the trigger's label stays the same when open", ok: s.name === closedName && s.name === "More filters", detail: `closed "${closedName}", open "${s.name}"` });
