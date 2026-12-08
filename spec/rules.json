@@ -662,12 +662,28 @@
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-001",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "One typeface, self-hosted",
       "verify": [
+        {
+          "check": "one-typeface",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "foundations-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "font-origin",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "foundations-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",
@@ -726,12 +742,20 @@
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-004",
       "status": "Beta",
-      "tier": "manual",
+      "tier": "automated",
       "title": "One case convention, enforced on what the reader sees",
       "verify": [
+        {
+          "check": "text-transform",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "foundations-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",
@@ -791,12 +815,28 @@
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-007",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "A dark-scheme style is live whether or not there is a dark mode",
       "verify": [
+        {
+          "check": "dark-scheme-live",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "foundations-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "dark-scheme-contrast",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "foundations-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",
@@ -866,12 +906,20 @@
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-011",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "Elevation is a small named set, and the edge is a border",
       "verify": [
+        {
+          "check": "elevation-set",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "foundations-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",
@@ -884,12 +932,20 @@
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-012",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "Radius is a small named set",
       "verify": [
+        {
+          "check": "radius-set",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "foundations-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",
@@ -902,12 +958,20 @@
     },
     {
       "file": "spec/foundations.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "FND-013",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "Markup carries a value, never a declaration",
       "verify": [
+        {
+          "check": "inline-declaration",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "foundations-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",

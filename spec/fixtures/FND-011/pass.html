@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FND-011 pass: two shadows, reused, plus an invisible one</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 16px; }
+.a{box-shadow:0 1px 2px #0003;padding:8px}.b{box-shadow:0 12px 24px #0003;padding:8px}.n{box-shadow:0 0 rgba(0,0,0,0);padding:8px}
+</style></head>
+<body>
+<main>
+<h1>FND-011 pass: two shadows, reused, plus an invisible one</h1>
+<div class="a">A</div><div class="a">A again</div><div class="b">B</div><div class="n">No shadow drawn</div>
+</main>
+</body>
+</html>

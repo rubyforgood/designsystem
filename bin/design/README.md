@@ -245,12 +245,28 @@ the scheme are caught, and `https://example.com/javascript:x` and the same text 
 It is the rendered half of rule A11Y-019; write-time validation is manual. It exits 1 on a finding. On the
 reference app (3 screens) it reports nothing, which is a weak result because the app is small.
 
+`foundations-audit.js` reads the rendered page for the rules in `spec/foundations.md`: inline `style`
+declarations that are not custom properties (FND-013), more than one typeface and any font or stylesheet
+requested from another origin (FND-001, the foreign request is aborted so the audit never fetches a third
+party), text uppercased or capitalized by CSS (FND-004), styles that change under `prefers-color-scheme: dark`
+or fail contrast there (FND-007), and, once an adapter declares the decision, more distinct shadows or radii
+than the named set (FND-011, FND-012). Decisions come from an optional `FOUNDATIONS` adapter export
+(`maxShadows`, `maxRadii`, `darkScheme`, `allowedFonts`, `allowTransform`); a check that needs one prints
+"skipped" rather than guessing a threshold. On the reference app (3 screens) it reports one real finding: its
+buttons render in `arial` while the rest of the page is `sans-serif`, because a button does not inherit the
+page font unless told to. It exits 1 on a finding.
+
+`theme-tokens-audit.js --plain <file.css>` checks a token file with no Tailwind: every `var()` must name a
+property the file defines, and a fallback does not excuse a miss. `icon-audit.js` finds buttons and glyphs
+through an adapter's `ICON_SCHEME`, `ICON_DIRECTION` and `ICON_LEXICON` exports, and falls back to the
+original Tailwind and Bootstrap Icons class names without them.
+
 `fixture-tests.js` runs the audit checks the spec names against static pages in `spec/fixtures/`, through
 the `adapters/fixtures/` adapter (the fourth worked example of the adapter contract). For each check it
 needs a fail page and a pass page, and it runs the **canonical** audit from `bin/design/` (copied into a
 temporary directory beside the adapter), not an adapter's older copy, so the bytes tested are the ones the
-spec's `// CHECK` marker is in. `--selftest` and `--mutants` are its controls. It covers `keyboard-audit.js`
-and `wcag-manual.js`; adding an audit means adding an output profile to `PROFILES` in the runner. Run it from
+spec's `// CHECK` marker is in. `--selftest` and `--mutants` are its controls. It covers `keyboard-audit.js`,
+`wcag-manual.js`, `foundations-audit.js` and others, listed in its `PROFILES`; adding an audit means adding an output profile to `PROFILES` in the runner. Run it from
 the repository root after `npm ci`.
 ```bash
 node bin/design/fixture-tests.js             # every fixture

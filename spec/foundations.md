@@ -21,6 +21,8 @@ origin. Rendering text does not require a request to a third party.
 picked, not which role the text has. A third-party font request adds a network dependency, a privacy
 disclosure, and a failure mode (text that renders late or in the wrong face) to every page.
 **Verify.**
+- audit: `foundations-audit.js#one-typeface`
+- audit: `foundations-audit.js#font-origin`
 - manual: [load a page and read the network panel](manual-checks.md#fnd-001)
 **Decide.** Which family, and the fallback stack that is acceptable while it loads.
 **Default.** `--font-sans` in [`tokens/tokens.css`](../tokens/tokens.css): Figtree, with a system
@@ -67,10 +69,13 @@ an export, is not interface text and may follow its consumers' needs instead.
 **Why.** A convention that is checked only on headings survives everywhere else. Capitals applied by
 CSS read exactly as capitals typed, whatever the source says.
 **Verify.**
+- audit: `foundations-audit.js#text-transform`
 - manual: [scan rendered labels and computed `text-transform`](manual-checks.md#fnd-004)
 **Decide.** The convention, and the proper-noun and acronym exceptions.
 **Default.** Sentence case, with `text-transform: none` set explicitly wherever a library would
-otherwise apply one. No token: this is a content convention.
+otherwise apply one. No token: this is a content convention. The audit sees only what CSS
+transforms (a typed capital is source text, and stays a manual check); the adapter's
+`FOUNDATIONS.allowTransform` names text that may be uppercase.
 **Refs.** n/a.
 **Status.** Beta.
 
@@ -118,10 +123,14 @@ ships a toggle. Each one is verified against the colors actually painted in that
 added for a single component and forgotten, can fail contrast for every dark-mode visitor, and a
 declared value is not evidence of the painted one.
 **Verify.**
+- audit: `foundations-audit.js#dark-scheme-live`
+- audit: `foundations-audit.js#dark-scheme-contrast`
 - manual: [search for dark-scheme styles and measure the pixels](manual-checks.md#fnd-007)
 **Decide.** Whether the product supports a dark scheme, and if not, whether it declares
 `color-scheme: light` so the browser does not partly apply one.
-**Default.** Light only. The shipped tokens define no dark values.
+**Default.** Light only. The shipped tokens define no dark values. The audit reads an adapter's
+`FOUNDATIONS.darkScheme`: false (the default) fails any style that changes under the dark scheme;
+true runs the contrast rule under it.
 **Refs.** WCAG 1.4.3.
 **Status.** Stable.
 
@@ -178,10 +187,12 @@ that something is raised.
 **Why.** An open-ended shadow scale stops saying anything. A border defines an edge on every display
 and in forced-colors modes, where a shadow vanishes.
 **Verify.**
+- audit: `foundations-audit.js#elevation-set`
 - manual: [list the shadows in use](manual-checks.md#fnd-011)
 **Decide.** The named elevations and what each is for.
 **Default.** Two: `--shadow-surface` for cards and `--shadow-overlay` for dialogs and menus. Nothing
-else has a shadow.
+else has a shadow. The audit counts distinct drawn shadows against the adapter's
+`FOUNDATIONS.maxShadows` and does nothing until it is declared.
 **Refs.** n/a.
 **Status.** Stable.
 
@@ -192,10 +203,12 @@ pill), not chosen per component.
 **Why.** Mixed radii read as unfinished. Keying radius to the kind of element keeps a control the
 same shape wherever it appears.
 **Verify.**
+- audit: `foundations-audit.js#radius-set`
 - manual: [list the radii in use](manual-checks.md#fnd-012)
 **Decide.** The set, and which kind of element takes which.
 **Default.** `--radius-surface` (cards and dialogs), `--radius-control` (buttons, inputs, menus),
-`--radius-pill` (pills and avatars).
+`--radius-pill` (pills and avatars). The audit counts distinct radii against
+`FOUNDATIONS.maxRadii`, and does nothing until it is declared.
 **Refs.** n/a.
 **Status.** Stable.
 
@@ -211,6 +224,7 @@ property a fallback that fails safe: a missing figure should draw an empty bar, 
 alternative is a class interpolated at runtime, which a build step that scans source for class names
 cannot see. The test is what the attribute does, not how the string was assembled.
 **Verify.**
+- audit: `foundations-audit.js#inline-declaration`
 - manual: [find inline declarations in the rendered DOM](manual-checks.md#fnd-013)
 **Decide.** Nothing: holds as written.
 **Default.** n/a.

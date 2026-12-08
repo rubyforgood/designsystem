@@ -46,4 +46,7 @@ const ICON_SCHEME = { button: ".btn", glyph: "i", glyphName: "class:ic-", disclo
 const ICON_DIRECTION = { "ic-up": "out", "ic-down": "in" };
 const ICON_LEXICON = process.env.ICON_LEXICON;
 
-module.exports = { ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+// Foundations audit: a run declares its decisions as JSON in FOUNDATIONS (unset: none declared).
+const FOUNDATIONS = process.env.FOUNDATIONS ? JSON.parse(process.env.FOUNDATIONS) : undefined;
+
+module.exports = { FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

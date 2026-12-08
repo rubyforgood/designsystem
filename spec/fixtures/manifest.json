@@ -697,6 +697,184 @@
           "expect": "pass"
         }
       ]
+    },
+    {
+      "rules": [
+        "FND-013"
+      ],
+      "audit": "foundations-audit.js",
+      "checks": [
+        "inline-declaration"
+      ],
+      "runs": [
+        {
+          "page": "FND-013/fail.html",
+          "expect": "fail",
+          "contains": "FND-013 inline declaration"
+        },
+        {
+          "page": "FND-013/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-001"
+      ],
+      "audit": "foundations-audit.js",
+      "checks": [
+        "one-typeface"
+      ],
+      "runs": [
+        {
+          "page": "FND-001/fail-family.html",
+          "expect": "fail",
+          "contains": "FND-001 more than one typeface"
+        },
+        {
+          "page": "FND-001/pass-family.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-001"
+      ],
+      "audit": "foundations-audit.js",
+      "checks": [
+        "font-origin"
+      ],
+      "runs": [
+        {
+          "page": "FND-001/fail-origin.html",
+          "expect": "fail",
+          "contains": "FND-001 third-party request: stylesheet from https://fonts.googleapis.com"
+        },
+        {
+          "page": "FND-001/pass-origin.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-004"
+      ],
+      "audit": "foundations-audit.js",
+      "checks": [
+        "text-transform"
+      ],
+      "runs": [
+        {
+          "page": "FND-004/fail.html",
+          "expect": "fail",
+          "contains": "FND-004 text-transform"
+        },
+        {
+          "page": "FND-004/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-011"
+      ],
+      "audit": "foundations-audit.js",
+      "checks": [
+        "elevation-set"
+      ],
+      "runs": [
+        {
+          "page": "FND-011/fail.html",
+          "env": {
+            "FOUNDATIONS": "{\"maxShadows\":2}"
+          },
+          "expect": "fail",
+          "contains": "FND-011 3 shadows"
+        },
+        {
+          "page": "FND-011/pass.html",
+          "env": {
+            "FOUNDATIONS": "{\"maxShadows\":2}"
+          },
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-012"
+      ],
+      "audit": "foundations-audit.js",
+      "checks": [
+        "radius-set"
+      ],
+      "runs": [
+        {
+          "page": "FND-012/fail.html",
+          "env": {
+            "FOUNDATIONS": "{\"maxRadii\":3}"
+          },
+          "expect": "fail",
+          "contains": "FND-012 4 corner radii"
+        },
+        {
+          "page": "FND-012/pass.html",
+          "env": {
+            "FOUNDATIONS": "{\"maxRadii\":3}"
+          },
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-007"
+      ],
+      "audit": "foundations-audit.js",
+      "checks": [
+        "dark-scheme-live"
+      ],
+      "runs": [
+        {
+          "page": "FND-007/fail-live.html",
+          "expect": "fail",
+          "contains": "change under prefers-color-scheme: dark"
+        },
+        {
+          "page": "FND-007/pass-live.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "FND-007"
+      ],
+      "audit": "foundations-audit.js",
+      "checks": [
+        "dark-scheme-contrast"
+      ],
+      "runs": [
+        {
+          "page": "FND-007/fail-contrast.html",
+          "env": {
+            "FOUNDATIONS": "{\"darkScheme\":true}"
+          },
+          "expect": "fail",
+          "contains": "contrast failure(s) in the dark scheme"
+        },
+        {
+          "page": "FND-007/pass-contrast.html",
+          "env": {
+            "FOUNDATIONS": "{\"darkScheme\":true}"
+          },
+          "expect": "pass"
+        }
+      ]
     }
   ]
 }
