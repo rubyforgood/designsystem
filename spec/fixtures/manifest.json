@@ -1014,6 +1014,98 @@
           "contains": "Reported to NDBN yesterday."
         }
       ]
+    },
+    {
+      "rules": [
+        "COPY-008"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "generic-button-label"
+      ],
+      "runs": [
+        {
+          "page": "COPY-008/fail.html",
+          "expect": "fail",
+          "contains": "OK"
+        },
+        {
+          "page": "COPY-008/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-008/extra.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-008/extra.html",
+          "env": {
+            "COPY": "{\"genericButtons\":[\"proceed\"]}"
+          },
+          "expect": "fail",
+          "contains": "Proceed"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "COPY-012"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "question-title"
+      ],
+      "runs": [
+        {
+          "page": "COPY-012/fail.html",
+          "expect": "fail",
+          "contains": "Need help?"
+        },
+        {
+          "page": "COPY-012/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "COPY-010",
+        "COPY-011"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "first-person"
+      ],
+      "runs": [
+        {
+          "page": "COPY-010/fail.html",
+          "expect": "fail",
+          "contains": "We will email you."
+        },
+        {
+          "page": "COPY-010/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-010/fail.html",
+          "env": {
+            "COPY": "{\"firstPerson\":\"allow\"}"
+          },
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-011/letter.html",
+          "expect": "fail",
+          "contains": "We are delighted to welcome you."
+        },
+        {
+          "page": "COPY-011/letter.html",
+          "env": {
+            "COPY": "{\"firstPersonPaths\":[\"^/COPY-011/\"]}"
+          },
+          "expect": "pass"
+        }
+      ]
     }
   ]
 }

@@ -125,9 +125,13 @@ own commit and abandon may use the short standard verbs your product has chosen.
 **Why.** The label is what a user reads, and what a speech-input user says. A label that names the
 wrong action ("Calculate totals" when nothing is calculated on press) is a defect even if it reads well.
 **Verify.**
+- audit: `copy-audit.js#generic-button-label`
 - manual: [read every button against what it does](manual-checks.md#copy-008)
 **Decide.** The create-action pattern, and the standard verbs for a form's commit and abandon.
-**Default.** `New <thing>` for creating; "Save" and "Cancel" for a form.
+**Default.** `New <thing>` for creating; "Save" and "Cancel" for a form. The audit flags a button
+whose whole label is "OK" or "Submit" (a match on the whole label, so "Submit report" passes), and an
+adapter adds more with `COPY = { genericButtons: ["..."] }`. Whether a label names the action that
+actually happens stays a manual check.
 **Refs.** WCAG 2.4.6. See [FND-020](foundations.md#fnd-020--a-generic-form-verb-carries-no-glyph).
 **Status.** Beta.
 
@@ -156,9 +160,13 @@ product or its maintainers, name the party or drop it.
 speaker. The rule that transfers is to decide and apply it; "always second person" is one answer, not
 the only one.
 **Verify.**
+- audit: `copy-audit.js#first-person`
 - manual: [count the voices in use](manual-checks.md#copy-010)
 **Decide.** The voice, and which kinds of text are allowed another (see COPY-011).
-**Default.** Second person, with no first person except where COPY-011 allows it.
+**Default.** Second person, with no first person except where COPY-011 allows it. The audit flags
+"my", "we", "our" and a lowercase "us" (so the country code US is not one). A product that chose a
+first-person voice exports `COPY = { firstPerson: "allow" }`. Whether a remaining "your" earns its
+place is manual.
 **Refs.** n/a.
 **Status.** Beta.
 
@@ -171,10 +179,13 @@ public page. A notification has no sender and states its news.
 your password has changed" is "Your password has changed" with extra words. The test generalizes, the
 list does not: does a reader expect a sender?
 **Verify.**
+- audit: `copy-audit.js#first-person`
 - manual: [classify each use of "we"](manual-checks.md#copy-011)
 **Decide.** Which messages are letters rather than notifications.
 **Default.** Notifications and interface text have no "we". A welcome message, a legal page and a
-marketing page may.
+marketing page may, and an adapter lists those screens with `COPY = { firstPersonPaths: ["^/welcome"] }`
+(regular expressions on the path), so the audit skips them. Rendered screens only: an email is not
+visited, so its copy is reviewed by hand.
 **Refs.** n/a.
 **Status.** Beta.
 
@@ -185,9 +196,11 @@ asks something, not in a title that names a destination. The same feature has on
 **Why.** Two shapes for equivalent things produce two names for one thing: a page titled "Need help?"
 beside a nav link called "Help". A question is right in a prompt, such as a "Still need help?" card.
 **Verify.**
+- audit: `copy-audit.js#question-title`
 - manual: [list the page titles](manual-checks.md#copy-012)
 **Decide.** Nothing: holds as written.
-**Default.** n/a.
+**Default.** The audit flags an `h1` that ends in a question mark. Whether the same feature has one name
+in the page and in the navigation is manual.
 **Refs.** WCAG 2.4.2, 2.4.6.
 **Status.** Beta.
 

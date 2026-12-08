@@ -245,10 +245,12 @@ the scheme are caught, and `https://example.com/javascript:x` and the same text 
 It is the rendered half of rule A11Y-019; write-time validation is manual. It exits 1 on a finding. On the
 reference app (3 screens) it reports nothing, which is a weak result because the app is small.
 
-`copy-audit.js` reads the rendered text of every screen (rules COPY-001 to COPY-007). It checks its own probe table
+`copy-audit.js` reads the rendered text of every screen (rules COPY-001 to COPY-008, 010, 011 and 012). It checks its own probe table
 at start-up and exits if a check is wrong, and it prints how many text strings it read, because a count of zero
-findings over zero strings is what a broken run looks like. Two house-style decisions are an optional `COPY`
-adapter export: `allowPlease` and extra `acronyms`.
+findings over zero strings is what a broken run looks like. Its house-style decisions are an optional `COPY`
+adapter export: `allowPlease`, extra `acronyms` and `genericButtons`, `firstPerson` (`"allow"` for a
+first-person voice) and `firstPersonPaths` (screens where "we" has a sender). It also reads button labels and
+`h1` text, for COPY-008 and COPY-012.
 
 `foundations-audit.js` reads the rendered page for the rules in `spec/foundations.md`: inline `style`
 declarations that are not custom properties (FND-013), more than one typeface and any font or stylesheet

@@ -801,12 +801,20 @@
     },
     {
       "file": "spec/copy.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "COPY-008",
       "status": "Beta",
-      "tier": "manual",
+      "tier": "automated",
       "title": "A button label is the verb that will happen",
       "verify": [
+        {
+          "check": "generic-button-label",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",
@@ -841,12 +849,20 @@
     },
     {
       "file": "spec/copy.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "COPY-010",
       "status": "Beta",
-      "tier": "manual",
+      "tier": "automated",
       "title": "One voice, chosen on purpose",
       "verify": [
+        {
+          "check": "first-person",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",
@@ -859,12 +875,20 @@
     },
     {
       "file": "spec/copy.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "COPY-011",
       "status": "Beta",
-      "tier": "manual",
+      "tier": "automated",
       "title": "\"We\" needs a real sender",
       "verify": [
+        {
+          "check": "first-person",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",
@@ -877,12 +901,20 @@
     },
     {
       "file": "spec/copy.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "COPY-012",
       "status": "Beta",
-      "tier": "manual",
+      "tier": "automated",
       "title": "A page title is a phrase, not a question",
       "verify": [
+        {
+          "check": "question-title",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",

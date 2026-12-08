@@ -22,11 +22,19 @@ const { chromium } = require("playwright");
 const adapter = require("./targets");
 const { targets, signIn, visit, RUNS, BASE } = adapter;
 
-// Two house-style decisions, as an optional adapter export (rules COPY-006 and COPY-007 leave them to
-// the adopting team). Without it the audit behaves as it always has.
-//   COPY = { allowPlease: true,        // the house style keeps "please": the politeness check does nothing
-//            acronyms: ["NDBN", ...] } // all-caps words that are real acronyms, beyond the generic list
-const COPY = { allowPlease: false, acronyms: [], ...(adapter.COPY || {}) };
+// House-style decisions, as an optional adapter export (the rules leave them to the adopting team).
+// Without it the audit behaves as it always has.
+//   COPY = { allowPlease: true,         // COPY-006: the house style keeps "please"; the check does nothing
+//            acronyms: ["NDBN", ...],   // COPY-007: real all-caps acronyms, beyond the generic list
+//            genericButtons: ["go"],    // COPY-008: more button labels that name no action, beyond OK/Submit
+//            firstPerson: "allow",      // COPY-010: "allow" if the product chose a first-person voice
+//            firstPersonPaths: ["^/welcome", ...] } // COPY-011: screens that are letters, where "we" has a sender
+const COPY = { allowPlease: false, acronyms: [], genericButtons: [], firstPerson: "flag", firstPersonPaths: [], ...(adapter.COPY || {}) };
+const GENERIC_BUTTONS = new Set(["ok", "okay", "submit", ...COPY.genericButtons.map((b) => b.toLowerCase())]);
+const FIRST_PERSON_PATHS = COPY.firstPersonPaths.map((p) => new RegExp(p));
+// A first-person pronoun. "us" is matched lowercase only, so the country code US is not one.
+const FIRST_PERSON = /\b(?:my|we|we're|we've|we'll|our|ours)\b/i;
+const FIRST_PERSON_US = /\bus\b/;
 
 const VERBOSE = process.argv.includes("--verbose");
 
@@ -75,7 +83,13 @@ const CHECKS = {
   // CHECK politeness-filler
   "politeness filler": (t) => !COPY.allowPlease && POLITENESS.test(t),
   // CHECK shouting
-  "shouting": (t) => shouting(t).length > 0
+  "shouting": (t) => shouting(t).length > 0,
+  // CHECK generic-button-label
+  "generic button label": (t, kind) => kind === "button" && GENERIC_BUTTONS.has(t.toLowerCase().replace(/[.!\s]+$/g, "")),
+  // CHECK question-title
+  "page title is a question": (t, kind) => kind === "title" && /\?\s*$/.test(t),
+  // CHECK first-person
+  "first-person voice": (t) => COPY.firstPerson !== "allow" && (FIRST_PERSON.test(t) || FIRST_PERSON_US.test(t))
 };
 
 // Proof before trust, same discipline as copy-audit.rb's PROBES and page-audit.rb's detector
@@ -94,7 +108,19 @@ const PROBES = [
   ["Please try again", "politeness filler", !COPY.allowPlease],
   ["Pleasant Valley", "politeness filler", false],
   ["SAVE CHANGES", "shouting", true],
-  ["Export to CSV", "shouting", false]
+  ["Export to CSV", "shouting", false],
+  ["OK", "generic button label", true, "button"],
+  ["Submit.", "generic button label", true, "button"],
+  ["Submit report", "generic button label", false, "button"],
+  ["OK", "generic button label", false, "copy"],
+  ["Need help?", "page title is a question", true, "title"],
+  ["Help", "page title is a question", false, "title"],
+  ["Still need help?", "page title is a question", false, "copy"],
+  ["We will email you", "first-person voice", !(COPY.firstPerson === "allow")],
+  ["Contact us", "first-person voice", !(COPY.firstPerson === "allow")],
+  ["Edit my profile", "first-person voice", !(COPY.firstPerson === "allow")],
+  ["Visit the US office", "first-person voice", false],
+  ["Status of usage and the mystery", "first-person voice", false]
 ];
 
 for (const [text, check, expected, kind] of PROBES) {
@@ -123,6 +149,14 @@ const EXTRACT = () => {
       .replace(/\s+/g, " ")
       .trim();
     if (direct) out.push({ tag: node.tagName.toLowerCase(), text: direct, kind: "copy" });
+  }
+  for (const b of document.querySelectorAll("button, input[type=submit], input[type=button], [role=button]")) {
+    const text = ((b.tagName === "INPUT" ? b.value : b.textContent) || "").replace(/\s+/g, " ").trim();
+    if (text) out.push({ tag: b.tagName.toLowerCase(), text, kind: "button" });
+  }
+  for (const h of document.querySelectorAll("h1")) {
+    const text = (h.textContent || "").replace(/\s+/g, " ").trim();
+    if (text) out.push({ tag: "h1", text, kind: "title" });
   }
   for (const a of document.querySelectorAll("a")) {
     const text = (a.textContent || "").replace(/\s+/g, " ").trim();
@@ -154,6 +188,7 @@ const EXTRACT = () => {
       for (const { text, kind } of items) {
         if (text.length > 400) continue;
         for (const [name, test] of Object.entries(CHECKS)) {
+          if (name === "first-person voice" && FIRST_PERSON_PATHS.some((re) => re.test(t.path))) continue;
           if (!test(text, kind)) continue;
           const key = `${name}|${t.path}|${text}`;
           if (seen.has(key)) continue;
