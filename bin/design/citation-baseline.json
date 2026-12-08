@@ -1,4 +1,4 @@
 {
-  "outstanding": 1,
-  "note": "Claims asserting agreement across 4+ systems with no artifact named. The one that remains (design.md, \"a tab keeps the rail honest\") is the proximity test's known limit -- an absolute about this app's own active_on config sitting next to a system's name, not a claim about the named systems. See design.md, \"Citing another system\"."
+  "outstanding": 0,
+  "note": "Claims asserting agreement across 4+ systems with no artifact named. The baseline was 1 until 2026-12-08, when the one claim it tracked (\"a tab keeps the rail honest\") moved with the archived design.md to archive/human-essentials/design.md (ADR 17). It was the proximity test's known limit, not a claim about the named systems. The audit does not scan the archive; the new spec's chapters are added to DOCS as they are written."
 }

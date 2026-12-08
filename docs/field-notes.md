@@ -14,8 +14,8 @@ Five documents record the Human Essentials migration this design system was extr
 | --- | --- |
 | [`design-decisions.md`](design-decisions.md) | Every UI judgment call not already settled by `design.md` — decision, rationale, alternatives rejected. ~10,000 lines. |
 | [`changelog.md`](changelog.md) | What changed, in order, with the commit that carries it. |
-| [`migration-map.md`](migration-map.md) | What replaced the pre-migration Bootstrap/AdminLTE markup, and how to verify a page against it. |
-| [`table-audit.md`](table-audit.md) | Measured findings on row-action weight and badge usage, re-run over time. |
+| [`migration-map.md`](../archive/human-essentials/docs/migration-map.md) | What replaced the pre-migration Bootstrap/AdminLTE markup, and how to verify a page against it. |
+| [`table-audit.md`](../archive/human-essentials/docs/table-audit.md) | Measured findings on row-action weight and badge usage, re-run over time. |
 | [`todo.md`](todo.md) | Gaps found, verified, and deliberately left unfixed at the time, with why. |
 
 None of these were written for this repo. They're carried over intact from the source project
@@ -43,7 +43,7 @@ Concretely:
 - `migration-map.md` and `todo.md` are specific to a migration that has already happened and a
   backlog that is specific to the app that accumulated it. An adopter with no legacy framework to
   retire has no equivalent migration map to write; an adopter starting fresh has their own empty
-  backlog, not this one's — the same point `design.md`'s own [Backlog](../design.md#backlog)
+  backlog, not this one's — the same point `design.md`'s own [Backlog](../archive/human-essentials/design.md#backlog)
   section makes about itself.
 
 If you're adopting this design system and want to cite one of these numbers as evidence for a
@@ -91,8 +91,8 @@ Two more documents in `docs/` describe the Human Essentials *application* rather
 migration — useful for understanding the worked examples throughout `design.md`, not part of the
 evidence trail above:
 
-- [`onboarding.md`](onboarding.md) — what the app does, for a contributor or a user.
-- [`domain-model.md`](domain-model.md) — how its records relate.
+- [`onboarding.md`](../archive/human-essentials/docs/onboarding.md) — what the app does, for a contributor or a user.
+- [`domain-model.md`](../archive/human-essentials/docs/domain-model.md) — how its records relate.
 
 ## The genericization work itself
 

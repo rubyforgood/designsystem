@@ -3,7 +3,7 @@
 This is Human Essentials' own onboarding doc, carried over as reference material: it's the app
 this design system was built inside, measured against, and the one `bin/design/targets.js`'s
 adapter still points at. It is not onboarding for this repository itself — for that, see
-[`CLAUDE.md`](../CLAUDE.md) and [`README.md`](../README.md). Two halves, depending on why you are
+[`CLAUDE.md`](../../../CLAUDE.md) and [`README.md`](../README.md). Two halves, depending on why you are
 here.
 
 - **[Part 1 — Maintaining the app](#part-1--maintaining-the-app)**: the domain, the code, how to
@@ -307,7 +307,7 @@ time and had no `<h1>`.
 it is fine. All the others ask whether anything from the old system is still present; this one asks
 whether the page is built the way the new system builds things. A page can have a proper header, a
 proper card, no Bootstrap class and no console error, and still hold a body nobody converted. Read
-the narrowings in [bin/design/README.md](../bin/design/README.md) before adding a check to it --
+the narrowings in [bin/design/README.md](../../../bin/design/README.md) before adding a check to it --
 four of its eight were false-positive factories first, and the reasons are the useful part.
 
 **Two dev-only overlays will fool a DOM-reading audit.** rack-mini-profiler and the `bullet` gem
@@ -337,7 +337,7 @@ border and the browser cuts a gap for it, so the rule starts where the legend te
 
 `dead-code.rb` is the mirror of `dead-routes.rb` and reports 118 findings today — six controllers
 no route reaches, 24 helper methods nothing calls, 81 files in `public/` nothing links to. They
-are documented rather than deleted; read [design-decisions.md](design-decisions.md) before acting
+are documented rather than deleted; read [design-decisions.md](../../../docs/design-decisions.md) before acting
 on any of them, and read the exemptions at the top of the script before adding a check. Every one
 of them is a false positive that was believed once.
 

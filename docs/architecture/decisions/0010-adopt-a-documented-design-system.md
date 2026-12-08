@@ -43,7 +43,7 @@ gap a documented design system closes.
 
 ## Decision
 
-1. Adopt [`design.md`](../../../design.md) at the repository root as the approved design system for
+1. Adopt [`design.md`](../../../archive/human-essentials/design.md) at the repository root as the approved design system for
    Human Essentials, and treat it as normative for UI work: the component patterns, the Bootstrap 4
    CSS / Bootstrap 5 JS dialect split, the Title Case copy convention, the semantic color mapping,
    the `UiHelper` button rules, and WCAG 2.1 AA as the accessibility bar for new work.

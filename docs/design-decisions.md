@@ -8,7 +8,7 @@
 > without checking it still holds.
 
 Running log of UI decisions taken while bringing Human Essentials in line with
-[`design.md`](../design.md). One entry per decision that **was not already answered by
+[`design.md`](../archive/human-essentials/design.md). One entry per decision that **was not already answered by
 `design.md`** — where the system was silent, the entry records what was chosen, what industry
 practice it follows, and what was rejected.
 
@@ -473,7 +473,7 @@ wonders. Naming a thing you chose not to do is cheaper than either.
 ## 2026-08-18 · One weight for every row action, including destructive ones
 
 Audited all 27 index tables: 17 use `:ghost` throughout, 7 mix weights.
-[table-audit.md](table-audit.md) has the measurements.
+[table-audit.md](../archive/human-essentials/docs/table-audit.md) has the measurements.
 
 The rejected alternative was the intuitive one — emphasize the most important action in each
 row. It does not survive contact with a real table. On the partner list "Review profile" is
@@ -3191,7 +3191,7 @@ beside the field where previously there was nothing at all.
 render them — donation, purchase, distribution, transfer, adjustment, audit, kit.
 
 **Decision.** Option C of three offered in
-[`docs/mockups/line-item-row-options.html`](mockups/line-item-row-options.html): one scan bar per
+[`docs/mockups/line-item-row-options.html`](../archive/human-essentials/docs/mockups/line-item-row-options.html): one scan bar per
 card, column headings once in a heading row, an icon-only remove at the end of the row, and a
 running total in the footer. All seven forms render one shared partial instead of assembling the
 card body by hand.
@@ -3320,7 +3320,7 @@ uses `e.currentTarget` and the region's own input now.
 **Area.** `line_items/_line_item_table`, `design.md` &sect; Forms.
 
 **Decision.** Option A of
-[`docs/mockups/scan-field-width-options.html`](mockups/scan-field-width-options.html): the scan
+[`docs/mockups/scan-field-width-options.html`](../archive/human-essentials/docs/mockups/scan-field-width-options.html): the scan
 bar sits on the same `gap-x-5 sm:grid-cols-2 lg:grid-cols-3` grid as the two cards above it and
 takes column one. Its left and right edges land on the storage location select's at every width.
 
@@ -3483,7 +3483,7 @@ screen reader's *list of links*, where fourteen inert "Add another item" entries
 `line_items/_line_item_table`, `line_item_total_controller`, `design.md`.
 
 **Decision.** Option C of
-[`remove-control-and-empty-state.html`](mockups/remove-control-and-empty-state.html) for the
+[`remove-control-and-empty-state.html`](../archive/human-essentials/docs/mockups/remove-control-and-empty-state.html) for the
 control and option B for the empty state. `ghost_danger` becomes **`slate-600` at rest**, rose on
 hover and focus.
 
@@ -3541,7 +3541,7 @@ doing one job is what the tab-actions pass removed.
 
 **Area.** `.data-table .notes`, 16 columns across 15 views, `design.md`.
 
-**Decision.** Option B of [`long-text-in-tables.html`](mockups/long-text-in-tables.html): a
+**Decision.** Option B of [`long-text-in-tables.html`](../archive/human-essentials/docs/mockups/long-text-in-tables.html): a
 `.notes` column class, one line, clipped at **16rem**, beside the existing `.numeric`, `.quantity`
 and `.date`. The app already types its columns; free text of unbounded length is the fourth kind.
 
@@ -3592,7 +3592,7 @@ reverted rather than left in as dead CSS.
 
 **Area.** `clipped_text_controller`, `.tip-bubble`, `design.md`.
 
-**Decision.** Option C of [`clipped-cell-tooltip.html`](mockups/clipped-cell-tooltip.html): a real
+**Decision.** Option C of [`clipped-cell-tooltip.html`](../archive/human-essentials/docs/mockups/clipped-cell-tooltip.html): a real
 tooltip on hover **and** focus, only on cells whose text is actually clipped.
 
 **Why this reverses three earlier refusals without contradicting them.** I argued against a
@@ -3641,8 +3641,8 @@ fights the row. The detail page remains the answer there, which is what it alrea
 
 **Area.** `.data-table td`, `.wrap`, `.name`, `.pin-col`, `clipped_text_controller`, `design.md`.
 
-**Decision.** Option C of [`table-row-height-options.html`](mockups/table-row-height-options.html)
-plus C2 and C3 of [`long-names-in-tables.html`](mockups/long-names-in-tables.html): cells do not
+**Decision.** Option C of [`table-row-height-options.html`](../archive/human-essentials/docs/mockups/table-row-height-options.html)
+plus C2 and C3 of [`long-names-in-tables.html`](../archive/human-essentials/docs/mockups/long-names-in-tables.html): cells do not
 wrap, a name column is capped at 18rem, the identifying column is pinned, and anything clipped is
 revealed on hover and focus.
 
@@ -3704,7 +3704,7 @@ the one above it while claiming to demonstrate pinning. The shipped version uses
 **Area.** `shared/essentials/_row_actions`, `popover_controller`, `overlay-audit.js`, four row
 partials, `design.md`.
 
-**Decision.** Option C of [`row-action-menus.html`](mockups/row-action-menus.html): three or more
+**Decision.** Option C of [`row-action-menus.html`](../archive/human-essentials/docs/mockups/row-action-menus.html): three or more
 row actions collapse behind a kebab, with a visible primary **only** where the row does not already
 link to its record.
 
@@ -3775,7 +3775,7 @@ untested. Recorded rather than glossed.
 **Area.** `table_scroll_controller`, `.table-scroll`, `design.md`.
 
 **Decision.** Option D of
-[`table-scroll-affordance.html`](mockups/table-scroll-affordance.html): a directional fade at
+[`table-scroll-affordance.html`](../archive/human-essentials/docs/mockups/table-scroll-affordance.html): a directional fade at
 whichever edge has content behind it, plus scrollbar styling where the platform honors it.
 
 **The defect, measured.** `/distributions` hid **486px of columns**, the scrollbar was an overlay
@@ -4146,7 +4146,7 @@ not the caller, so every future caller gets it right — the caller cannot know 
 conditional items will survive.
 
 **It collapses to the menu's label, not the item's.** "Export", not "Requests as CSV". Safe only
-because a menu here is [named after its contents](../design.md#menu-button), so its name fits any one of them,
+because a menu here is [named after its contents](../archive/human-essentials/design.md#menu-button), so its name fits any one of them,
 and it is the one that is a verb — design.md requires a button's label to say what will happen.
 GitHub's Download menu behaves the same way.
 
@@ -4725,7 +4725,7 @@ experience from two unrelated causes.
 | Google Calendar, Outlook, Apple Calendar, Notion | Keep Today **always enabled**; pressing it on today is a no-op. |
 
 So "industry standard" does not settle it. What does settle it is that the app already has a rule:
-[pagination's ends](../design.md#pagination) stay **drawn and disabled**, explicitly because a
+[pagination's ends](../archive/human-essentials/design.md#pagination) stay **drawn and disabled**, explicitly because a
 control set that changes width moves a target out from under the cursor. Today flips on *every* Prev
 and Next rather than only at the ends, so hiding it — the "Clear all" precedent, which was the other
 candidate — would shift its neighbors constantly.
@@ -5230,7 +5230,7 @@ already places the rail.
 
 The hairline that returns with it is an **inset shadow, not a border**. Under `box-sizing:
 border-box` a 1px border is drawn inside the box, which would take the track from 24px to 23 and put
-[2.5.8](../design.md#tap-targets) a pixel short in precisely the state where the control is hardest
+[2.5.8](../archive/human-essentials/design.md#tap-targets) a pixel short in precisely the state where the control is hardest
 to hit — a moving target over a moving table. A shadow paints without occupying.
 
 **Alternatives rejected.** *Never float* removes the complaint completely and was offered, but it
@@ -10029,7 +10029,7 @@ shipped. Listing every message SkillRx could show also found duplicates ("Langua
 "Language can't be blank" for one field) and a column name ("Password digest can't be blank").
 
 **Decision:** a portable wording rule in `design.md`
-([`#error-message-wording`](../design.md#error-message-wording)), following GOV.UK's error message
+([`#error-message-wording`](../archive/human-essentials/design.md#error-message-wording)), following GOV.UK's error message
 guidance, which the US Web Design System also uses: an instruction in the form's words, one per
 problem, the same text at the field and in the summary, in the form's order. SkillRx applied it to
 every model (its `decisions.md`, 2026-11-27, has the before and after for each message).

@@ -184,6 +184,8 @@ before assuming one that hasn't been tested against a second adapter will just w
 
 ## Status
 
+**Docs in transition (2026-12-08).** The spec that described Human Essentials specifically has been archived to [`archive/human-essentials/`](archive/human-essentials/README.md), and [`design.md`](design.md) is being rewritten as a generic spec, chapter by chapter ([ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md)). Tokens, components, audits and the plugin are unaffected.
+
 Early. `design.md` has been fully passed over once for the Portable/Local split; the audit suite
 has real, measured portability evidence for 22 of ~40 scripts (see
 [`docs/portability/adapter-reference-app.md`](docs/portability/adapter-reference-app.md)) and

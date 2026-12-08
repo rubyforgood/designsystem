@@ -15,12 +15,12 @@
 #   bin/design/serve-mockup request-units
 #   bin/design/serve-mockup            # lists what is available
 #
-# The tracked copy is always the one in docs/mockups/. The copy in public/ is gitignored.
+# The tracked copy is always the one in archive/human-essentials/docs/mockups/. The copy in public/ is gitignored.
 
 require "fileutils"
 
 ROOT = File.expand_path("../..", __dir__)
-SRC = File.join(ROOT, "docs/mockups")
+SRC = File.join(ROOT, "archive/human-essentials/docs/mockups")
 DEST = File.join(ROOT, "public")
 PORT = ENV.fetch("PORT", "3000")
 

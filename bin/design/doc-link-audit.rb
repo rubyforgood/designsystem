@@ -24,7 +24,7 @@ Dir.chdir(ROOT)
 
 # Recurses into subdirectories -- docs/portability/*.md would be invisible to a bare `docs/*.md`
 # glob, and a doc-link checker that cannot see its own working notes is a strange thing to ship.
-DOCS = ["design.md", *Dir["docs/**/*.md"]].select { |f| File.exist?(f) }
+DOCS = ["design.md", *Dir["docs/**/*.md"], *Dir["archive/**/*.md"]].select { |f| File.exist?(f) }
 
 def slugs_in(path)
   text = File.read(path)

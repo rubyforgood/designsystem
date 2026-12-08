@@ -22,10 +22,22 @@ it: normative, and kept current in the same change that touches the UI it descri
 contributor who introduces a pattern updates `design.md` in the same pull request; anyone who finds
 a documented pattern wrong corrects it there rather than letting drift accumulate.
 
+**Status, 2026-12-08:** `design.md` is mid-rewrite. The version that described Human Essentials
+specifically was archived to [`archive/human-essentials/`](archive/human-essentials/README.md)
+(tag `he-design-md-final`), and the root `design.md` is a placeholder index while a generic spec
+with stable rule IDs is written chapter by chapter in `spec/`. See
+[ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md) for the decision
+and plan. Until a chapter lands, the archived spec's Portable/Local tags are the source of truth
+for what generalizes. Do not cite or link the archive from adopter-facing docs.
+
 ## Layout
 
 - `design.md` — the design system itself: components, patterns, copy conventions, accessibility
   rules, backlog. Fully passed over once for the Portable/Local split.
+- `archive/human-essentials/` — **historical, not normative.** The Human Essentials-specific
+  `design.md`, onboarding, domain model, migration map, table audit and 68 mockups, mirrored at
+  their original paths. Kept as evidence and as the input to the generic rewrite; never the place
+  to learn how to adopt this system. Excluded from the npm package and the plugin. See its README.
 - `tokens/` — design tokens as a Tailwind v4 `@theme` block (color, type, spacing, radius,
   elevation), with the Portable rule and the Local default value stated separately for each. See
   `tokens/README.md`.
@@ -78,13 +90,11 @@ a documented pattern wrong corrects it there rather than letting drift accumulat
   harness (there's no Rails app here for `audit-selftest.js`'s mutation-injection approach to run
   against) and is what `.github/workflows/checks.yml` actually runs in CI, alongside syntax checks
   and a doc-link audit.
-- `docs/` — supporting reference material: `onboarding.md`, `domain-model.md`, `migration-map.md`,
-  `changelog.md`, `design-decisions.md`, `table-audit.md`, `todo.md`, `field-notes.md` (the
+- `docs/` — supporting reference material: `changelog.md`, `design-decisions.md`, `todo.md`, `field-notes.md` (the
   evidence index), `architecture/decisions/` (ADRs — 0010, 0011, and 0013 are this repo's own
   load-bearing decisions about the design system itself; 0001–0009 and 0012 are Human Essentials'
   own historical app-architecture ADRs, carried over only because `design.md` or other docs link to
-  them, not because this repo's own direction depends on them), and the mockup set under
-  `mockups/`.
+  them, not because this repo's own direction depends on them). The Human Essentials-only docs and the mockup set moved to `archive/`.
 - `videos/` — before/after reference material (e.g. a pre-migration recording of a sibling app).
 - `plugin/` — the Claude Code plugin adopters install (`/plugin marketplace add` the raw
   URL of `.claude-plugin/marketplace.json`, then `/plugin install design-system@rubyforgood`; the marketplace

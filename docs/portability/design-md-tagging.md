@@ -1,5 +1,7 @@
 # design.md: Portable/Local tagging pass
 
+> **Annotation, 2026-12-08.** The `design.md` this inventory describes was archived to [`archive/human-essentials/design.md`](../../archive/human-essentials/design.md) ([ADR 17](../architecture/decisions/0017-archive-the-human-essentials-docs.md)). This note is now the input to the generic rewrite: Portable rules are kept or generalized, Local ones become decision slots with a shipped default. The section table below still names the archived file's sections.
+
 Phase 0 of the genericization plan. Tagging convention from
 `.claude/skills/design-system-migration/reference/writing-rules.md`: **Portable** holds on any
 app (WCAG, semantics, audit discipline); **Local** is a decision this project made — the rule or

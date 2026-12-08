@@ -3,16 +3,16 @@
 > **Historical record, Human Essentials migration, 2026.** Describes one specific migration in
 > one specific Rails app. A generic adopter of this design system with no legacy framework to
 > retire has no equivalent document to write — see
-> [`design-system-migration`'s guidance on when this applies](../.claude/skills/design-system-migration/reference/retiring-a-legacy-system.md)
-> and [`docs/field-notes.md`](field-notes.md) for context on this file's role.
+> [`design-system-migration`'s guidance on when this applies](../../../.claude/skills/design-system-migration/reference/retiring-a-legacy-system.md)
+> and [`docs/field-notes.md`](../../../docs/field-notes.md) for context on this file's role.
 
 Where everything went, what replaced what, and what to do when you meet the leftovers.
 
 Companion documents: [design.md](../design.md) is the specification for the system that
-replaced it; [changelog.md](changelog.md) is the ordered record of what changed and when;
-[design-decisions.md](design-decisions.md) is the running log of judgment calls;
+replaced it; [changelog.md](../../../docs/changelog.md) is the ordered record of what changed and when;
+[design-decisions.md](../../../docs/design-decisions.md) is the running log of judgment calls;
 [onboarding.md](onboarding.md) is the way in for a new contributor or user; and
-[ADR 0011](architecture/decisions/0011-adopt-the-ruby-for-good-design-system.md) is the
+[ADR 0011](../../../docs/architecture/decisions/0011-adopt-the-ruby-for-good-design-system.md) is the
 decision itself.
 
 ## Status
@@ -276,7 +276,7 @@ specs ran — those had never been run during the migration and were failing 298
 | The manufacturers CSV import was rebuilt on the new modal, and nothing was ever behind it | No `Importable`, no `Manufacturer.import_csv`, no `public/manufacturers.csv`: the button raised. It predates this branch — the same modal is on the pre-migration view — which is the point. A faithful rewrite asks whether a screen looks right, and a broken feature looks fine. Removed in August 2026 along with its route. |
 | `WIDE_ENOUGH_FOR_A_GRID = 992` in `calendar_controller` | **992 is Bootstrap's `lg`**, and it is the only place in `app/` that number survives. This app is on Tailwind's scale — 640, 768, 1024, 1280 — which is why `responsive-audit` probes 639/641, 767/769 and 1023/1025 and **straddles no boundary near 992**. A view-switching bug that only appeared below 992 was therefore invisible to the audit at every one of its ten widths. Found in August 2026, while fixing that bug. |
 
-The lesson is recorded in [design-decisions.md](design-decisions.md): a static sweep catches
+The lesson is recorded in [design-decisions.md](../../../docs/design-decisions.md): a static sweep catches
 what renders wrongly, and the system specs catch what renders fine but cannot be used. Neither
 alone was enough.
 
@@ -345,9 +345,9 @@ console errors, and is rendering in Figtree.
    `nested-fields`, `partner-served-areas` and similar are read by JavaScript or by specs —
    leave it. Confirm with `grep -rn "the-class" app/javascript spec`.
 3. If it is a Bootstrap class with no equivalent, ask what it was doing and build the design
-   system's version. Record the choice in [design-decisions.md](design-decisions.md).
+   system's version. Record the choice in [design-decisions.md](../../../docs/design-decisions.md).
 4. Re-run the sweep and the system specs for the area.
-5. Add a row to [changelog.md](changelog.md) in the same change.
+5. Add a row to [changelog.md](../../../docs/changelog.md) in the same change.
 
 A glyph is now checked, not chosen. `bin/design/icon-lexicon.json` is the table of meanings, and
 both `bin/design/icon-audit.js` and `spec/system/button_icons_system_spec.rb` read it, so a glyph the
