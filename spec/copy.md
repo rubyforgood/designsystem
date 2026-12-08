@@ -119,15 +119,19 @@ style keeps it exports `COPY = { allowPlease: true }`, and the check then does n
 
 **Rule.** An all-capital word is not used for emphasis. Emphasis is a style, and an acronym is the
 exception, kept on an explicit list.
-**Why.** Capitals read as shouting, and a style does the same job without changing the text. Some
-assistive technology is also said to spell out short all-capital words letter by letter. I have not
-verified that against a current screen reader, so treat it as a possible effect, not the reason.
+**Why.** Capitals read as shouting, and a style does the same job without changing the text. The
+screen-reader effect is real but inconsistent. WebAIM: "Screen readers may also misinterpret fully
+capitalized words, reading them letter by letter instead of as whole words." Ben Myers found it is
+"usually" fine, but VoiceOver read a button labeled "ADD" as the acronym A.D.D., and only after
+`text-transform: uppercase` was applied. It varies by screen reader, browser, word and user settings, so
+test yours. That is also why CSS capitals count: [FND-004](foundations.md#fnd-004--one-case-convention-enforced-on-what-the-reader-sees)
+checks computed `text-transform`, which this check cannot see.
 **Verify.**
 - audit: `copy-audit.js#shouting`
 **Decide.** The acronyms your product actually uses.
 **Default.** A short generic list (CSV, PDF, URL, ID, FAQ and similar). An adapter adds its own with
 `COPY = { acronyms: ["..."] }`.
-**Refs.** Related: [FND-004](foundations.md#fnd-004--one-case-convention-enforced-on-what-the-reader-sees).
+**Refs.** WebAIM newsletter, February 2025; Ben Myers, "CSS can influence screenreaders". Related: FND-004.
 **Status.** Beta.
 
 ## Judgment rules
