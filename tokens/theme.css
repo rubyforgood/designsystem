@@ -28,8 +28,9 @@
   --color-neutral-900: var(--color-slate-900);
 
   /* Semantic tones — one meaning each, portable rule; these four hues are this default's answer.
-     Text/icon usage sits at the -700 step (or equivalent ≥4.5:1-on-white step in a different
-     palette) — see tokens/README.md's contrast note before changing a hue. */
+     These are the 600 step. As text on white they measure 3.67, 3.19, 4.02 and 4.51:1 (success,
+     warning, info, danger), so only danger reaches 4.5:1. They suit icons and borders; for tone-colored
+     text use the 700 step. See tokens/README.md's contrast note before changing a hue. */
   --color-success: var(--color-emerald-600);
   --color-warning: var(--color-amber-600);
   --color-danger:  var(--color-rose-600);

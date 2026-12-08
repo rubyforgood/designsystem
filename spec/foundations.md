@@ -107,14 +107,21 @@ requirement that a tone is never the only signal.
 contrast minimum (4.5:1 for text, 3:1 for large text and for icons that carry meaning). A step
 that passes on one surface is not assumed to pass on another.
 **Why.** Contrast is a property of a pair. A hue that clears 4.5:1 on white can fail on a tinted
-surface, and a step that is safe for an icon can fail as the text beside it.
+surface, and a step that is safe for an icon can fail as the text beside it. The shipped tokens show it:
+four tones from one scale, one that passes as text and three that do not.
 **Verify.**
 - axe: `color-contrast`
 - manual: [measure the pairs axe cannot see](manual-checks.md#fnd-006)
 **Decide.** The surfaces your product uses, and the text step allowed on each.
-**Default.** Text tones use the 700 step of their scale. A tone's 600 step is used only as a border
-or as a fill with white text on it, because it narrowly passes on white and fails on tinted surfaces.
-These are measurements of the shipped palette, not a number to quote for another.
+**Default.** The shipped tone tokens are the 600 step of each hue, and as text on white they measure
+`--color-success` 3.67:1, `--color-warning` 3.19:1, `--color-info` 4.02:1 and `--color-danger` 4.51:1
+(computed from the token values). Only danger clears 4.5:1, and by a hair. All four clear 3:1, which is enough
+for an icon, a border or a large-text heading, and none of them is safe as small text on white, nor as the
+background under white small text. The 700 step of the same hues (Tailwind's palette, not shipped as tokens)
+measures 5.37, 5.06, 5.85 and 6.06:1, so use it for tone-colored text. There are no text-tone tokens yet.
+On a tinted surface the margin shrinks: measured in Chromium, the warning tone is 2.76:1 on a 15% tint of
+itself (as in `components/icon-tile.js`) and 2.95:1 on an 8% tint (`components/flash-message.js`), below
+the 3:1 an icon that carries meaning needs. See the open finding in [`docs/todo.md`](../docs/todo.md).
 **Refs.** WCAG 1.4.3, 1.4.11.
 **Status.** Stable.
 
@@ -123,9 +130,11 @@ These are measurements of the shipped palette, not a number to quote for another
 **Rule.** Any style that applies under `prefers-color-scheme: dark` (including a framework's `dark:`
 variant) is live for every visitor whose operating system is set to dark, whether or not the product
 ships a toggle. Each one is verified against the colors actually painted in that scheme.
-**Why.** "We have not built dark mode" does not mean no dark style can render. One stray variant,
-added for a single component and forgotten, can fail contrast for every dark-mode visitor, and a
-declared value is not evidence of the painted one.
+**Why.** "We have not built dark mode" does not mean no dark style can render. Tailwind 4.3.5 compiles
+`dark:` to `@media (prefers-color-scheme: dark)`, so one stray variant fires for every visitor whose
+operating system is dark. Contrast is then a property of what is painted: `slate-400` text is 6.79:1 on
+`slate-900` and 2.51:1 on `slate-50`, so the same variant passes or fails depending on whether the surface
+beneath it also changed.
 **Verify.**
 - audit: `foundations-audit.js#dark-scheme-live`
 - audit: `foundations-audit.js#dark-scheme-contrast`
@@ -193,7 +202,8 @@ framework's.
 thing. A card's edge is a 1px border in a slightly darker neutral; a shadow, where used, only hints
 that something is raised.
 **Why.** An open-ended shadow scale stops saying anything. A border defines an edge on every display
-and in forced-colors modes, where a shadow vanishes.
+and in forced-colors mode: in Chromium 153 with forced colors active, a card's computed `box-shadow` was
+`none` and its border stayed solid.
 **Verify.**
 - audit: `foundations-audit.js#elevation-set`
 - manual: [list the shadows in use](manual-checks.md#fnd-011)
@@ -277,7 +287,8 @@ second with no name at all, so check what yours does.
 **Rule.** A control that does something and shows only an icon is a native `<button>`, never a link
 styled as one. Inside a form it has an explicit `type`, since a bare button submits.
 **Why.** An anchor activates on Enter and ignores Space, and a control that announces itself as a
-button and then ignores Space fails WCAG 4.1.2. A scanner reads markup, not behavior, so it cannot
+button and then ignores Space fails WCAG 4.1.2. Checked in Chromium 153: on a focused link, Enter
+fired a click and Space did not; on a button, Space did. A scanner reads markup, not behavior, so it cannot
 see this.
 **Verify.**
 - manual: [press Space on each icon-only control](manual-checks.md#fnd-016)
@@ -323,8 +334,8 @@ adapter on another icon set exports its own scheme, directions and lexicon.
 **Rule.** For a set of directional glyphs, the product picks one frame of reference and holds it.
 Import and export are movements in and out of the app; upload and download are movements to and from
 a server. A row that mixes the two frames inverts half of its glyphs whichever way the reader looks.
-**Why.** An Import button wearing an arrow that leaves a tray, beside an Export that enters it, was
-read by users as the icons being swapped. They were.
+**Why.** An Import button wearing an arrow that leaves a tray, beside an Export that enters it, contradicts
+its own word whichever frame the reader assumes. Fixing a mixed row means choosing the frame once.
 **Verify.**
 - audit: `icon-audit.js#direction-matches-word`
 **Decide.** The frame, and which words follow it.

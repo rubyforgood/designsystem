@@ -48,16 +48,15 @@ Both are Beta. The `tokens.css` values were checked against what the Tailwind v4
   toggle.** Under Tailwind v4, `dark:` compiles to a real `@media (prefers-color-scheme: dark)`
   query — it fires on any visitor whose OS is set to dark mode, unconditionally, independent of
   any in-app setting. "We haven't built dark mode" is not the same claim as "no `dark:` utility
-  can currently render," and treating the two as equivalent is exactly the gap that let one Ruby
-  for Good project ship a `dark:text-slate-400` believed to be 6.99:1 while it actually rendered
-  2.45:1 — a real AA failure, live in production, for every OS-dark-mode visitor, discovered only
-  because someone measured the painted pixels rather than trusting the class name. A single
-  stray `dark:` utility, added once for one component and forgotten, is enough.
+  can currently render." Measured with Tailwind 4.3.5: `dark:text-slate-400` is 6.79:1 on `slate-900`
+  but 2.51:1 on `slate-50`, so the same variant fails when the surface under it did not also go dark.
+  A single stray `dark:` utility, added once for one component and forgotten, is enough.
 
 **Local (this default's answer):**
 - Brand hue: indigo. Neutral: Tailwind's slate. Semantic hues: emerald/amber/rose/sky.
-- The exact contrast ratio Human Essentials measured (rose-600 at 4.51:1 on white) is evidence
-  for *that* pairing, not a number to cite for a different one — see `evidence-discipline`.
+- Measured for the shipped tone tokens (the 600 step) as text on white: success 3.67:1, warning 3.19:1,
+  info 4.02:1, danger 4.51:1. Only danger clears 4.5:1, so use the 700 step for tone-colored text. These
+  are evidence for *that* pairing, not numbers to cite for a different one — see `evidence-discipline`.
 
 ### Typography
 

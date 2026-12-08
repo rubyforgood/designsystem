@@ -11,6 +11,18 @@ was left, and what fixing it involves — so picking one up does not start with 
 This is not a wish list. Nothing goes here that has not been confirmed in the code, and anything
 fixed comes out in the same commit as the fix, with a row in [changelog.md](changelog.md).
 
+## Warning-tone icons fall below 3:1 on their tinted surfaces
+
+*About this repo, not Human Essentials.* Found 2026-12-08 while checking spec claims against the tokens.
+
+Measured in Chromium against `tokens/tokens.css`: the warning tone (`--color-warning`) is 2.76:1 against a 15%
+tint of itself, which is what `components/icon-tile.js` paints behind a warning icon, and 2.95:1 against an 8%
+tint (`components/flash-message.js`). WCAG 1.4.11 asks 3:1 of an icon that carries meaning. `components/callout.js`
+passes at 3.01:1 on a 6% tint, barely. The other tones measure 3.09:1 or higher on the same tints. axe does not
+evaluate icon fills, so no check here reported it. Left unfixed because the fix changes shipped visuals: either a
+darker warning icon (the 700 step measures 5.06:1 on white) or a lighter tint. Fixing it means adding text-tone
+tokens (see FND-006) and a story that measures the icon.
+
 ## README intro: rewritten
 
 *About this repo, not Human Essentials.* Added and closed 2026-11-23.

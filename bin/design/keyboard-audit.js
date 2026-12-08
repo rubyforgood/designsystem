@@ -6,14 +6,16 @@
  *   ONLY=/items pw bin/design/keyboard-audit.js
  *
  * axe finds a great deal but it is a static analysis of one rendered state: it cannot tell you
- * that tabbing walks into an off-canvas drawer, that a control only responds to a mouse, or that
- * the focus ring is invisible against the surface it sits on. Those are what this checks.
+ * that tabbing walks into an off-canvas drawer, or that a control only responds to a mouse. Those
+ * are what this checks, per screen:
  *
- *   2.1.1 Keyboard            everything that does something can be reached and operated
- *   2.1.2 No keyboard trap    and can be left again
- *   2.4.3 Focus order         tab order follows the order things appear in
- *   2.4.7 Focus visible       the focused thing is visibly focused
- *   4.1.2 Name, Role, Value   a div that handles clicks is not a button
+ *   2.4.3 Focus order         no positive tabindex, and nothing focusable that is off screen
+ *   2.1.1 Keyboard            nothing responds to a click without being reachable (direct listeners
+ *                             and onclick only; a delegated handler is invisible to it)
+ *
+ * It does not walk the tab order, so it does not check 2.1.2 No keyboard trap, 2.4.7 Focus visible
+ * or 3.2.1 On focus. The header used to list those, and a `walk()` function that was meant to, but
+ * nothing ever called it; both were removed rather than left to read as coverage.
  */
 const { chromium } = require("playwright");
 const { execSync } = require("child_process");
@@ -113,33 +115,6 @@ const inspect = () => {
     offscreenCount: offscreen.length,
     mouseOnly: [...new Set(mouseOnly)].slice(0, 3),
   };
-};
-
-// Tab through the page and check the ring is actually drawn, and that focus keeps moving.
-const walk = async (page, limit = 40) => {
-  return page.evaluate(async (limit) => {
-    const seen = [];
-    let stuck = null;
-    document.body.focus();
-    for (let i = 0; i < limit; i++) {
-      const before = document.activeElement;
-      // Synthetic Tab is not available from script; walk the focusable list instead and check
-      // each one can hold focus and shows a ring when it does.
-      const FOCUSABLE = "a[href], button, input:not([type=hidden]), select, textarea, [tabindex]:not([tabindex='-1']), summary";
-      const all = [...document.querySelectorAll(FOCUSABLE)]
-        .filter((e) => !e.closest(".profiler-results, #rack-mini-profiler") && !e.disabled)
-        .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
-      const el = all[i];
-      if (!el) break;
-      el.focus();
-      if (document.activeElement !== el) { stuck = el.tagName.toLowerCase(); break; }
-      const cs = getComputedStyle(el);
-      const ring = cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0;
-      const shadow = cs.boxShadow && cs.boxShadow !== "none";
-      seen.push({ tag: el.tagName.toLowerCase(), ring: ring || shadow });
-    }
-    return { walked: seen.length, unfocusable: stuck, noRing: seen.filter((s) => !s.ring).length };
-  }, limit);
 };
 
 const roleFor = (c) => (c.startsWith("partners/") ? "partner" : c.startsWith("admin") ? "super" : "bank");

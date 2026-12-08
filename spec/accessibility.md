@@ -87,7 +87,8 @@ list shows. Identical titles make pages indistinguishable.
 language, not hardcoded. The viewport meta tag never disables zoom (`user-scalable=no`) or caps
 it (`maximum-scale` below 2).
 **Why.** A wrong `lang` makes a screen reader pronounce the page in the wrong voice. Locking zoom
-defeats text resizing for low-vision users.
+defeats text resizing for low-vision users. The `maximum-scale` threshold is axe's: its `meta-viewport`
+rule fails a value below 2, since WCAG 1.4.4 asks for 200% resizing.
 **Verify.**
 - audit: `wcag-manual.js#page-language`
 - axe: `html-has-lang`
@@ -133,7 +134,8 @@ disagreeing about what is checked.
 **Default.** `components/field.js` renders its label into light DOM so `<label for>` can reach the
 input, and `components/button.js` sets `aria-label` on its inner control.
 **Refs.** WCAG 4.1.2, 3.3.2.
-**Status.** Stable.
+**Evidence.** The first sentence is HTML behavior. The second, and the rule's clause about script-set state, come from one product's experience and have no published source I could find.
+**Status.** Beta.
 
 ### A11Y-008 · The accessible name contains the visible label
 
@@ -214,7 +216,8 @@ dedicated focus token yet.
 fall back to `currentColor`, so `focus-visible:ring-2` alone can render a ring the same color as the
 text beside it, effectively invisible depending on what is inherited.
 **Why.** Something this load-bearing for accessibility must not depend on an implicit default that
-changes with context.
+changes with context. Checked against Tailwind 4.3.5: `ring-2` compiles to
+`var(--tw-ring-color, currentcolor)`.
 **Verify.**
 - audit: `wcag-manual.js#focus-visible`
 - manual: [look at the ring against what surrounds it](manual-checks.md#a11y-013)
@@ -229,14 +232,15 @@ layer with a context-dependent default.)
 **Rule.** A page with fixed or sticky chrome (a bottom bar, frozen table columns, a sticky header)
 compensates for the browser's focus scrolling with `scroll-padding` sized to that chrome, so a
 focused control never lands completely hidden under it.
-**Why.** The browser scrolls a newly focused element only to the edge of the viewport, which is
-exactly where fixed chrome sits. `scroll-padding` is the remedy WCAG's own Understanding document
-names.
+**Why.** Focus scrolling brings the focused element into view, and nothing in it knows about fixed
+chrome, which is why a focused control can land under a bar. WCAG's Understanding document for 2.4.11
+lists "C43: Using CSS scroll-padding to un-obscure content" as a sufficient technique, and failure F110
+covers a sticky footer or header that completely hides a focused element.
 **Verify.**
 - audit: `wcag22-audit.js#focus-not-obscured`
 **Decide.** The padding value, which follows the size of your own chrome.
 **Default.** None shipped, because the value depends on your chrome.
-**Refs.** WCAG 2.4.11.
+**Refs.** WCAG 2.4.11, technique C43, failure F110.
 **Status.** Stable.
 
 ## Color, contrast and links
@@ -258,17 +262,19 @@ status indicator carries its label as text.
 **Rule.** A link carries a cue other than color on hover and on `:focus-visible`, typically an
 underline. Do not hand-write link color utilities at each call site: use one shared definition, so
 the color and the cue cannot drift apart.
-**Why.** When color is the only thing marking a link, WCAG technique G183 requires a 3:1 contrast
-ratio against the surrounding text. A brand color that is easy to read on white can still be
-nearly identical to the prose around it, so the link is readable but not identifiable.
+**Why.** When color is the only thing marking an inline link, WCAG technique G183 asks for 3:1
+contrast between the link text and the surrounding text. A brand color that is easy to read on white
+can still be nearly identical to the prose around it, so the link is readable but not identifiable.
+WCAG 2.2 itself asks nothing about hover or focus here: the non-color cue on hover and focus is this
+system's practice (technique C15 is advisory), not a requirement.
 **Verify.**
 - axe: `link-in-text-block`
 - manual: [measure the link against the surrounding text](manual-checks.md#a11y-016)
 **Decide.** The cue, and where link weight comes from (it belongs to the context: a table cell
 already carries weight, a list of names should not be medium on every line).
 **Default.** Underline on hover and on `:focus-visible`, defined once. No link token yet.
-**Refs.** WCAG 1.4.1, G183.
-**Status.** Stable.
+**Refs.** WCAG 1.4.1, techniques G183 and G182, C15 (advisory).
+**Status.** Beta.
 
 ### A11Y-017 · A link inside running text has a permanent cue
 
@@ -354,16 +360,19 @@ alone.
 - audit: `keyboard-audit.js#offscreen-focusable`
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
-**Refs.** WCAG 2.1.1, 2.4.3.
+**Refs.** WCAG 2.1.1, 2.4.3. MDN: an `inert` element and its descendants are removed from the tab order and the accessibility tree.
 **Status.** Stable.
 
 ### A11Y-022 · An independently scrollable region is reachable by keyboard
 
 **Rule.** A region that scrolls on its own has a tab stop, a name and a role, and shows a visible
 focus ring like anything else that takes focus.
-**Why.** A scroll region can be scrolled with a mouse and by nothing else without a tab stop. It is
-an easy miss when the region happens to contain links, because those give it an incidental way into
-the tab order that masks the region itself not being focusable.
+**Why.** A scroll region that can be scrolled with a mouse needs a keyboard way in. Whether it has one
+without help depends on the browser. Chromium makes a scroller with no focusable content keyboard
+focusable by default (Chrome says from version 130; Tab reached one in Chromium 153), and I have not
+verified Firefox or Safari. Where a region contains links, those give it an incidental way into the tab
+order that masks the region itself not being focusable in a browser that does not do this. Set the tab
+stop explicitly (`tabindex="0"`, a name and a role) so it does not depend on the browser.
 **Verify.**
 - axe: `scrollable-region-focusable`
 **Decide.** Nothing: holds as written.
@@ -414,7 +423,7 @@ ever having looked.
 | 1.1.1 Non-text content | A | axe · `tooltip-audit.js` (icon-only controls named) | |
 | 1.2.1 to 1.2.5 Media | A/AA | Manual | N/A only if the app has no `<video>` or `<audio>` |
 | 1.3.1 Info and relationships | A | axe | |
-| 1.3.2 Meaningful sequence | A | axe · `keyboard-audit.js` | |
+| 1.3.2 Meaningful sequence | A | A11Y-024 (no positive tabindex) · manual | |
 | 1.3.3 Sensory characteristics | A | `copy-audit.js` (no "click the button on the right") · COPY-003 | |
 | 1.3.4 Orientation | AA | Manual | N/A if nothing locks orientation |
 | 1.3.5 Identify input purpose | AA | `address-audit.js` · `form-validation-audit.js` | |
@@ -426,33 +435,33 @@ ever having looked.
 | 1.4.10 Reflow | AA | `wcag-manual.js` (320px) · `responsive-audit.js` | |
 | 1.4.11 Non-text contrast | AA | A11Y-018 · axe in part | |
 | 1.4.12 Text spacing | AA | `wcag-manual.js` (what is clipped only after spacing is applied) | |
-| 1.4.13 Content on hover or focus | AA | `tooltip-audit.js` (hoverable, dismissible, persistent) | |
-| 2.1.1 Keyboard | A | `wcag-manual.js` · `keyboard-audit.js` | |
-| 2.1.2 No keyboard trap | A | `keyboard-audit.js` | |
+| 1.4.13 Content on hover or focus | AA | `tooltip-audit.js` (shown on focus, dismissed by Escape) · hoverable and persistent are manual | |
+| 2.1.1 Keyboard | A | `wcag-manual.js` · A11Y-023 (a click-only element) | |
+| 2.1.2 No keyboard trap | A | Manual | |
 | 2.1.4 Character key shortcuts | A | Manual | N/A if no single-character shortcuts |
 | 2.2.1 Timing adjustable | A | Manual | Exempt for limits over 20 hours |
 | 2.2.2 Pause, stop, hide | A | Manual | N/A if nothing moves or auto-updates |
 | 2.3.1 Three flashes | A | Manual | N/A if nothing flashes |
 | 2.4.1 Bypass blocks | A | `wcag-manual.js` · A11Y-002 | |
 | 2.4.2 Page titled | A | `wcag-manual.js` · A11Y-004 | |
-| 2.4.3 Focus order | A | `keyboard-audit.js` | |
+| 2.4.3 Focus order | A | `keyboard-audit.js` (positive tabindex, off-screen focusable) · order against the layout is manual | |
 | 2.4.4 Link purpose (in context) | A | `copy-audit.js` (no "click here") · COPY-001 | |
-| 2.4.5 Multiple ways | AA | `wayfinding-audit.js` | |
-| 2.4.6 Headings and labels | AA | axe · `copy-audit.js` | |
-| 2.4.7 Focus visible | AA | `wcag-manual.js` · `keyboard-audit.js` · A11Y-012 | |
+| 2.4.5 Multiple ways | AA | `wayfinding-audit.js` (every screen is a navigation root or has a breadcrumb) · other ways, such as search, are manual | |
+| 2.4.6 Headings and labels | AA | axe (empty headings, labels) · whether they describe their topic is manual (COPY-008, COPY-012) | |
+| 2.4.7 Focus visible | AA | `wcag-manual.js` · A11Y-012 | |
 | 2.4.11 Focus not obscured (minimum) **new** | AA | `wcag22-audit.js` · A11Y-014 | |
-| 2.5.1 Pointer gestures | A | `wcag22-audit.js` (via its 2.5.7 check: a drag has a click alternative) | |
+| 2.5.1 Pointer gestures | A | Manual (`wcag22-audit.js`'s drag check covers only an element that is dragged) | |
 | 2.5.2 Pointer cancellation | A | Manual | |
 | 2.5.3 Label in name | A | `tooltip-audit.js` · A11Y-008 | |
 | 2.5.4 Motion actuation | A | Manual | N/A if nothing is operated by motion |
 | 2.5.7 Dragging movements **new** | AA | `wcag22-audit.js` | |
-| 2.5.8 Target size (minimum) **new** | AA | Design rule: 24px minimum, measured per component | |
+| 2.5.8 Target size (minimum) **new** | AA | axe `target-size` · `wcag22-audit.js` | |
 | 3.1.1 Language of page | A | `wcag-manual.js` · A11Y-005 | |
 | 3.1.2 Language of parts | AA | Manual | N/A if one language per document |
-| 3.2.1 On focus | A | `keyboard-audit.js` | |
+| 3.2.1 On focus | A | Manual | |
 | 3.2.2 On input | A | Manual | |
-| 3.2.3 Consistent navigation | AA | `wayfinding-audit.js` | |
-| 3.2.4 Consistent identification | AA | `icon-audit.js` (one meaning per glyph) | |
+| 3.2.3 Consistent navigation | AA | Manual (`wayfinding-audit.js` checks that a screen can be left, not that navigation repeats in the same order) | |
+| 3.2.4 Consistent identification | AA | `icon-audit.js` (one glyph per label) · same function, same label is manual (FND-021) | |
 | 3.2.6 Consistent help **new** | A | `wcag22-audit.js` | |
 | 3.3.1 Error identification | A | `form-validation-audit.js` | |
 | 3.3.2 Labels or instructions | AA | axe · `form-validation-audit.js` | |
@@ -460,7 +469,7 @@ ever having looked.
 | 3.3.4 Error prevention | AA | `confirm-audit.js` | |
 | 3.3.7 Redundant entry **new** | A | `wcag22-audit.js` | |
 | 3.3.8 Accessible authentication **new** | AA | `wcag22-audit.js` (paste not blocked, autocomplete tokens present) | |
-| 4.1.2 Name, role, value | A | axe · `tooltip-audit.js` · `disclosure-audit.js` | |
+| 4.1.2 Name, role, value | A | axe · `tooltip-audit.js#named` · A11Y-009 and A11Y-010 behavior checks | |
 | 4.1.3 Status messages | AA | Manual (live regions) | |
 
 4.1.1 Parsing is not listed: WCAG 2.2 removed it.

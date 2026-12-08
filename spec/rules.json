@@ -239,7 +239,7 @@
       "file": "spec/accessibility.md",
       "fixture_tested": true,
       "id": "A11Y-007",
-      "status": "Stable",
+      "status": "Beta",
       "tier": "automated",
       "title": "Native label association is not enough on custom controls",
       "verify": [
@@ -445,7 +445,7 @@
       "file": "spec/accessibility.md",
       "fixture_tested": true,
       "id": "A11Y-016",
-      "status": "Stable",
+      "status": "Beta",
       "tier": "automated",
       "title": "A link needs a non-color cue on hover and focus",
       "verify": [
