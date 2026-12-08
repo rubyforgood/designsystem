@@ -54,6 +54,22 @@ const MUTANTS = [
   { check: "icon-decorative", file: "components/status-pill.js", only: "status-pill",
     from: '<span class="icon-slot" aria-hidden="true">', to: '<span class="icon-slot">',
     name: "icon slot is hidden from assistive tech" },
+  // Components chapter, second increment (CMP-009 to CMP-015).
+  { check: "live-role", file: "components/flash-message.js", only: "flash-message",
+    from: 'role=${assertive ? "alert" : "status"}', to: 'role="status"',
+    name: 'a warning message is role="alert", assertive' },
+  { check: "no-default-timer", file: "components/flash-message.js", only: "flash-message",
+    from: "this.dismissAfter = undefined;", to: "this.dismissAfter = 8000;",
+    name: "a message with no dismiss-after arms no timer" },
+  { check: "pause-on-hover", file: "components/flash-message.js", only: "flash-message",
+    from: "        @mouseenter=${this._pause}\n", to: "",
+    name: "hovering pauses the auto-dismiss timer" },
+  { check: "pause-on-focus", file: "components/flash-message.js", only: "flash-message",
+    from: "        @focusin=${this._pause}\n", to: "",
+    name: "focusing pauses the auto-dismiss timer" },
+  { check: "message-shown", file: "components/empty-state.js", only: "empty-state",
+    from: '${this.heading ? html`<p class="heading">${this.heading}</p>` : null}', to: "",
+    name: "heading shows" },
 ];
 
 const run = async (mutant, out) => {

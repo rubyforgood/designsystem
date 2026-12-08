@@ -342,3 +342,46 @@ line. Remove it. Repeat for the second product or audience.
 **Look at.** Each column or list that shows status pills.
 **How.** Count the pills that carry an icon against the pills in the column.
 **Pass.** Where most rows are badged, none carries an icon.
+
+<a id="cmp-009"></a>
+## CMP-009 · Event or state
+
+**Look at.** Every notice, banner and message in the product.
+**How.** For each, ask whether it is about something that just happened or about how the page or record stands now.
+**Pass.** Events are flash messages and states are callouts. No standing condition is a message that goes away, and no confirmation stays on the page.
+
+<a id="cmp-010"></a>
+## CMP-010 · Roles on notices present at load
+
+**Look at.** Each page that shows a callout or banner as soon as it loads.
+**How.** Inspect the notice and read its `role` and `aria-live`.
+**Pass.** None carries `role="alert"` unless the page deliberately moves focus to it.
+
+<a id="cmp-011"></a>
+## CMP-011 · What happens if it is missed
+
+**Look at.** Every message that dismisses itself on a timer.
+**How.** Ask: if the reader misses this, can they get the same information another way?
+**Pass.** Where they cannot, the message has no timer, or lets the user turn it off, adjust it or extend it.
+
+<a id="cmp-013"></a>
+## CMP-013 · Where the callout sits
+
+**Look at.** Each callout.
+**How.** Say what it is about: the whole page, or one section. Then look at where it is.
+**Pass.** A page-wide callout comes before the content it qualifies. A section callout is at its section.
+
+<a id="cmp-014"></a>
+## CMP-014 · Cause and next step
+
+**Look at.** Every list, table or collection that can be empty, in each way it can be empty.
+**How.** Empty each one (no data, a filter that matches nothing, nothing to do) and read the screen.
+**Pass.** None is bare chrome. Each says why it is empty and offers the next step that fits.
+
+<a id="cmp-015"></a>
+## CMP-015 · A second control
+
+**Look at.** Each empty state that offers an action.
+**How.** Look at the rest of the screen for a control that does the same job.
+**Pass.** There is only one.
+

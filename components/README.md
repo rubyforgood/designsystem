@@ -204,7 +204,8 @@ default slot with no `heading`/`subtitle`/`actions` in the meantime (see the `Su
 
 Implements "Flash messages": severity decides the ARIA role (`warning`/`danger` → `role="alert"`,
 interrupts; `info`/`success` → `role="status"`, announces politely), and an optional auto-dismiss
-timer pauses on hover and on focus (WCAG 2.2.1 Timing Adjustable).
+timer pauses on hover and on focus, so a reader still reading is not cut off. That pause is a courtesy and
+not a WCAG 2.2.1 mechanism. A message that is the only copy of its information has to meet 2.2.1 some other way (turn the limit off, adjust it, or let the user extend it); the simplest is to not set a timer (see the judgment call below).
 
 | Attribute | Values | Default | Notes |
 | --- | --- | --- | --- |

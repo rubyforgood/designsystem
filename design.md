@@ -35,7 +35,7 @@ ID. The map from the archived spec to these chapters, section by section, is
 | --- | --- |
 | [Accessibility](spec/accessibility.md): WCAG 2.2 AA, 24 rules, the coverage table | Written (pilot, awaiting review) |
 | [Foundations](spec/foundations.md): typography, color, spacing, radius, elevation, iconography, 22 rules | Written (awaiting review) |
-| [Components](spec/components.md): Button and Status pill so far, 8 rules; the rest are being written in groups | In progress |
+| [Components](spec/components.md): Button, Status pill, Callout, Flash message and Empty state so far, 15 rules; the rest are being written in groups | In progress |
 | Patterns: forms and validation, tables, filtering, navigation and app shell, empty states | Planned |
 | [Copy and content](spec/copy.md): links, labels, voice, supporting text, review, 17 rules | Written (awaiting review) |
 | Responsive behavior | Planned |

@@ -175,3 +175,146 @@ WCAG 1.4.1.
 **Status.** Stable.
 **Evidence.** The announcement behavior varies by platform and screen reader and was not measured
 here; the sources are guidance and an accessibility issue report, not a standard.
+
+## Callout and flash message
+
+Both put a notice in front of the reader. They differ in how long it lasts. A *flash message* belongs to
+one event ("Saved"); a *callout* belongs to the page or record and shows every time it loads, for as long
+as the condition holds ("This project is archived").
+
+### CMP-009 · A notice about an event and a notice about a state are different components
+
+**Rule.** A notice about something that just happened is a flash message: it arrives once and goes away.
+A notice about the standing state of a page or record is a callout: it is there on every load while the
+condition is true. Do not use one for the other.
+**Why.** Using a flash for a standing condition makes a warning vanish while it still applies; using a
+callout for an event leaves a confirmation on screen after it has stopped being true. GOV.UK's
+notification banner draws the same line by purpose: an "important" banner for problems that affect the
+whole service or things happening elsewhere, and a "success" banner for confirming "the outcome of
+something the user just did", which is removed when the user moves to a new page.
+**Verify.**
+- manual: [classify every notice by what it is about](manual-checks.md#cmp-009)
+**Decide.** Which of your notices are events and which are states.
+**Default.** `components/flash-message.js` for events (it can be dismissed, and can time out);
+`components/callout.js` for states (it never times out and has no dismiss button).
+**Refs.** [GOV.UK Design System, Notification banner](https://design-system.service.gov.uk/components/notification-banner/).
+**Status.** Beta.
+**Evidence.** GOV.UK separates its banner by purpose in this way. The persistent-versus-transient framing
+is this system's own.
+
+### CMP-010 · A live-region role is for what appears after the page has loaded
+
+**Rule.** Give a notice a live-region role only when it appears or changes after the page has loaded:
+`status` (polite) for information and success, `alert` (assertive) for something that needs immediate
+attention, and `alert` sparingly. A notice that is already on the page at load does not get `alert`,
+unless the page deliberately moves focus to it.
+**Why.** MDN: the alert role "is for content that is dynamically displayed, not for content that appears
+on page load", and "if a page loads with multiple visible alerts scattered throughout, the alert role
+should not be used". Alerts are assertive and "must be used sparingly and only in situations where the
+user's immediate attention is required"; less urgent updates should use `status` or `aria-live="polite"`.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#live-role`
+- manual: [load each page and read the roles on notices already present](manual-checks.md#cmp-010)
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-flash-message>` follows it: `info` and `success` are `role="status"` (polite),
+`warning` and `danger` are `role="alert"` (assertive). `<rfg-callout>` does **not** yet: it gives the same
+roles to a callout that is present at load. Set `role="none"` on such a callout; changing the default is
+logged in [`docs/todo.md`](../docs/todo.md).
+**Refs.** [MDN, ARIA alert role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role); WCAG 4.1.3.
+**Status.** Stable.
+**Evidence.** GOV.UK gives its success banner `role="alert"` at page load on purpose, so that focus moves
+to it. That is the exception the rule allows. Screen-reader announcement of live regions was not measured here.
+
+### CMP-011 · A message that is the only copy of its information does not time out
+
+**Rule.** Whether a flash message may disappear on a timer depends on whether the reader needs its
+content afterwards, not on its tone. A message that carries information the reader cannot get another
+way stays until dismissed, or lets the user turn the limit off, adjust it or extend it.
+**Why.** WCAG 2.2.1 (Timing Adjustable) applies to a time limit the user does not control. Its
+Understanding document says a temporary message needs no adjustment where users can get the same
+information another way (its example is an email notification, whose disappearance does not stop anyone
+learning that mail has arrived), and that a message with no other route must meet the criterion: turn
+off, adjust, or extend, unless the limit is essential or longer than 20 hours. A "success" message can
+carry a one-time credential that exists nowhere else, so tone is the wrong test.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#no-default-timer`
+- manual: [ask of each timed message what happens if it is missed](manual-checks.md#cmp-011)
+**Decide.** Which messages may time out, and for how long.
+**Default.** `<rfg-flash-message>` arms no timer unless `dismiss-after` is set. Setting it is the host's
+decision, made per message.
+**Refs.** WCAG 2.2.1; [Understanding 2.2.1](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html).
+**Status.** Stable.
+**Evidence.** The audit proves the shipped component has no default timer. Whether a given message
+may time out is a judgment the manual procedure records.
+
+### CMP-012 · A message on a timer pauses while it is hovered or focused
+
+**Rule.** A flash message that dismisses itself pauses its timer while the pointer is over it or focus is
+inside it, and resumes with the time that was left.
+**Why.** A reader who is still reading, or a keyboard user who has moved into the message to reach its
+close button, should not have it taken away mid-read. This is a courtesy and a mitigation, not a way of
+meeting WCAG 2.2.1: that criterion lists turn off, adjust and extend, and its Understanding document does
+not mention pausing on hover or focus. CMP-011 is what decides whether a message may time out at all.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#pause-on-hover`
+- audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#pause-on-focus`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-flash-message>` pauses on `mouseenter` and `focusin`, and resumes on `mouseleave` and
+`focusout`.
+**Refs.** WCAG 2.2.1 (for what it does and does not require).
+**Status.** Beta.
+**Evidence.** No published standard or guide I checked requires a pause on hover or focus. The previous
+statement of this rule cited WCAG 2.2.1 as its reason; reading the criterion showed it does not.
+
+### CMP-013 · A callout sits where its scope begins
+
+**Rule.** A callout about the whole page or task comes before the content it qualifies, at the top. A
+callout about one section sits directly at that section, not gathered elsewhere on the page. Position
+alone does not decide whether a callout is misplaced: what it is about does.
+**Why.** A warning that arrives after the reader has already done the thing it warns about does not
+function as a warning, however well it is worded. GOV.UK's guidance for its notification banner is to
+position it "immediately before the page h1" and to show only one per page, combining messages where it can.
+**Verify.**
+- manual: [check each callout against what it is about](manual-checks.md#cmp-013)
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-callout>` does not position itself and sets no margin; the page places it.
+**Refs.** [GOV.UK Design System, Notification banner](https://design-system.service.gov.uk/components/notification-banner/).
+**Status.** Beta.
+**Evidence.** GOV.UK covers the page-level half. The section-level half, and the claim that a late warning
+fails as a warning, are reasoning.
+
+## Empty state
+
+### CMP-014 · An empty collection says why it is empty and what to do next
+
+**Rule.** Never show a collection's bare chrome (a table with headers and no rows, an empty list). Say that
+it is empty, say why, and offer the next step that fits the cause.
+**Why.** Nielsen Norman Group's empty-state guidance has three points: communicate system status (a blank
+area leaves users unsure whether the system is working, failed or has nothing to show), provide a
+learning cue (say what will appear and how to fill it), and provide a direct pathway for the key task
+(link to the steps that populate it).
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/empty-state.js#message-shown`
+- manual: [for each empty state, name the cause and the next step](manual-checks.md#cmp-014)
+**Decide.** The causes your product distinguishes, and the action for each.
+**Default.** `<rfg-empty-state>` takes a `kind` of `cold-start` (nothing exists yet: offer to create),
+`no-results` (a filter matched nothing: offer to clear it) or `all-clear` (nothing to do: reassure, no
+action), a heading and a body, and an optional slotted action.
+**Refs.** [Nielsen Norman Group, Designing empty states](https://www.nngroup.com/articles/empty-state-interface-design/).
+**Status.** Stable.
+**Evidence.** The three-way split by cause is this system's. The guidance supports explaining why and
+offering a path, not that particular split. `kind` changes nothing in rendering, so no audit can check
+that a given empty state has the right action for its kind.
+
+### CMP-015 · An empty state does not repeat an action that is already on screen
+
+**Rule.** If an equivalent action is already visible nearby (a card's own footer button, say), the empty
+state leaves its own out.
+**Why.** Two controls doing one job read as clutter, not as a safeguard.
+**Verify.**
+- manual: [look for a second control doing the same job](manual-checks.md#cmp-015)
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-empty-state>`'s action slot is optional; leave it empty.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** No published source; this is practice from one product and is reasoning about clutter.

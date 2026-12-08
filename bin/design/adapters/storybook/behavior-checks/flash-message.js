@@ -4,7 +4,8 @@
 // (role="alert", assertive), info/success announce politely (role="status"); the tone shows in the
 // left border; the close button dispatches `rfg-dismiss` with `{ reason: "manual" }`;
 // `dismiss-after` dispatches `{ reason: "auto" }`, and hovering or focusing pauses that timer
-// (WCAG 2.2.1 Timing Adjustable); an unknown tone logs a console warning.
+// (a mitigation for a reader still reading, not a WCAG 2.2.1 mechanism: see CMP-012); an unknown tone
+// logs a console warning. A message with no `dismiss-after` arms no timer (CMP-011).
 
 const check = async () => {
   const host = document.querySelector("rfg-flash-message");
@@ -20,6 +21,7 @@ const check = async () => {
   if (!box) return [{ name: "the message box renders", ok: false, detail: "no .flash" }];
   const assertive = tone === "warning" || tone === "danger";
   const out = [];
+  // CHECK live-role
   out.push({
     name: `a ${tone} message is ${assertive ? 'role="alert", assertive' : 'role="status", polite'}`,
     ok: box.getAttribute("role") === (assertive ? "alert" : "status") &&
@@ -49,6 +51,8 @@ const check = async () => {
   if (added) icon.remove();
   // CHECK icon-contrast
   out.push({ name: `the ${tone} message's icon is 3:1 or better against its background`, ok: ratio >= 3, detail: ratio.toFixed(2) + ":1" });
+  // CHECK no-default-timer
+  out.push({ name: "a message with no dismiss-after arms no timer", ok: host.dismissAfter === undefined && !host._timerHandle, detail: `dismissAfter=${host.dismissAfter} timer=${!!host._timerHandle}` });
   const dismiss = host.shadowRoot.querySelector("button.dismiss");
   out.push({
     name: "a close button is shown exactly when dismissible",
@@ -99,12 +103,26 @@ const runAuto = async (page) => {
   await page.locator("rfg-flash-message").hover();
   await page.waitForTimeout(ms + 500);
   let got = await dismissals(page);
+  // CHECK pause-on-hover
   out.push({ name: "hovering pauses the auto-dismiss timer", ok: got.length === 0, detail: `${got.length} dismissal(s) after ${ms + 500}ms hovered` });
   await page.mouse.move(0, 0);
   await page.waitForFunction(() => window.__rfgDismiss.length > 0, null, { timeout: ms + 1000 }).catch(() => {});
   got = await dismissals(page);
   out.push({ name: "after the pointer leaves, the timer fires rfg-dismiss with reason \"auto\"", ok: got.length === 1 && got[0] === "auto", detail: JSON.stringify(got) });
   return out;
+};
+
+// Focus pauses it too: a keyboard user inside the message is not cut off either.
+const runAutoFocus = async (page) => {
+  await page.evaluate(() => document.querySelector("rfg-flash-message").updateComplete);
+  await listen(page);
+  const ms = await page.evaluate(() => document.querySelector("rfg-flash-message").dismissAfter);
+  if (!ms) return [{ name: "story sets dismiss-after", ok: false, detail: String(ms) }];
+  await page.locator("rfg-flash-message button.dismiss").focus();
+  await page.waitForTimeout(ms + 500);
+  const got = await dismissals(page);
+  // CHECK pause-on-focus
+  return [{ name: "focusing pauses the auto-dismiss timer", ok: got.length === 0, detail: `${got.length} dismissal(s) after ${ms + 500}ms focused` }];
 };
 
 module.exports = [
@@ -114,4 +132,5 @@ module.exports = [
   { id: "components-flash-message--danger", tag: "rfg-flash-message", check },
   { id: "components-flash-message--not-dismissible", tag: "rfg-flash-message", check },
   { id: "components-flash-message--auto-dismiss", tag: "rfg-flash-message", run: runAuto },
+  { id: "components-flash-message--auto-dismiss", tag: "rfg-flash-message", run: runAutoFocus },
 ];

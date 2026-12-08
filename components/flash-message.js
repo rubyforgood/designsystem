@@ -1,6 +1,8 @@
 // `<rfg-flash-message>` — implements design.md's "Flash messages" section: severity decides the
 // ARIA role (info announces politely, warning/danger interrupt), and an auto-dismiss timer, if
-// used at all, pauses on hover and on focus (WCAG 2.2.1 Timing Adjustable).
+// used at all, pauses on hover and on focus. That pause is a courtesy to a reader still reading, not
+// one of WCAG 2.2.1's mechanisms (turn off, adjust, extend); whether a message may time out at all is
+// the host's call (see CMP-011 in spec/components.md).
 //
 // Judgment call the host must make, not this component: design.md's own rule is that whether a
 // message may auto-dismiss depends on whether its *content* stays needed for as long as the timer
@@ -15,8 +17,8 @@ const TONES = new Set(["info", "success", "warning", "danger"]);
 
 /**
  * A one-time, per-event notice ("that worked") — design.md's "Flash messages" section.
- * Severity decides the ARIA role; an auto-dismiss timer, if used, pauses on hover/focus
- * (WCAG 2.2.1 Timing Adjustable).
+ * Severity decides the ARIA role; an auto-dismiss timer, if used, pauses on hover/focus (a courtesy
+ * to a reader still reading, not a WCAG 2.2.1 mechanism).
  *
  * @element rfg-flash-message
  * @slot icon - Optional decorative icon content.
@@ -157,7 +159,7 @@ export class RfgFlashMessage extends LitElement {
     this._timerHandle = null;
   }
 
-  // Pauses on hover and on focus (within the message), per WCAG 2.2.1 — resumes with whatever
+  // Pauses on hover and on focus (within the message) — resumes with whatever
   // time was left, not a fresh full duration.
   _pause() {
     if (!this._timerHandle || !this.dismissAfter) return;

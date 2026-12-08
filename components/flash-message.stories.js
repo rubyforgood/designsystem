@@ -24,7 +24,7 @@ export default {
           "**Accessibility**",
           "- `info` and `success` messages are announced politely (`role=\"status\"`). `warning` and `danger` messages interrupt (`role=\"alert\"`).",
           "- The close button is labeled \"Dismiss\". Listen for `rfg-dismiss` and remove the message.",
-          "- An auto-dismiss timer (`dismiss-after`) pauses while the message is hovered or focused (WCAG 2.2.1 Timing Adjustable).",
+          "- An auto-dismiss timer (`dismiss-after`) pauses while the message is hovered or focused, so a reader still reading is not cut off. That is a courtesy, not what WCAG 2.2.1 asks of a timed message that is the only copy of its information (turn it off, adjust it, or let the user extend it): decide that per message.",
           "- Only auto-dismiss a message the user won't need once the timer runs out. Decide per message, not per tone. A success message holding a one-time code must stay.",
           "",
           "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#flash-messages)",

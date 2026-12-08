@@ -13,6 +13,7 @@ const check = async () => {
   out.push({ name: "kind is reflected as an attribute", ok: !!el.kind && el.getAttribute("kind") === el.kind, detail: `${el.kind} / ${el.getAttribute("kind")}` });
   const h = root.querySelector(".heading");
   const b = root.querySelector(".body");
+  // CHECK message-shown
   out.push({ name: "heading shows", ok: !!h && h.textContent.trim() === el.heading && h.getBoundingClientRect().height > 0, detail: h ? h.textContent.trim() : "none" });
   out.push({ name: "body shows", ok: !!b && b.textContent.trim() === el.body && b.getBoundingClientRect().height > 0, detail: b ? b.textContent.trim() : "none" });
   out.push({ name: "message is centered", ok: getComputedStyle(root.querySelector(".empty")).textAlign === "center", detail: getComputedStyle(root.querySelector(".empty")).textAlign });

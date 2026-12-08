@@ -11,6 +11,19 @@ was left, and what fixing it involves — so picking one up does not start with 
 This is not a wish list. Nothing goes here that has not been confirmed in the code, and anything
 fixed comes out in the same commit as the fix, with a row in [changelog.md](changelog.md).
 
+## `<rfg-callout>` gives alert and status roles to notices that are present at load
+
+*About this repo, not Human Essentials.* Found 2026-12-08 while writing CMP-010.
+
+`components/callout.js` sets `role="alert"` for warning and danger and `role="status"` otherwise, on every
+callout, including one that is already on the page when it loads. MDN says the alert role "is for content
+that is dynamically displayed, not for content that appears on page load" and that a page with several
+visible alerts should not use it. The component's behavior check (`callout.js` in the Storybook adapter)
+asserts the current roles, so it would need to change too. Left unfixed because it changes a shipped default:
+the options are no live-region role by default (with an opt-in for a callout inserted after load), or keep
+the default and document `role="none"`. CMP-010 says what is right and names this as the divergence.
+Fixing it means a minor version bump per CONTRIBUTING.md's 0.x policy and a note to adopting apps.
+
 ## Warning-tone icons fall below 3:1 on their tinted surfaces: fixed
 
 *About this repo, not Human Essentials.* Found 2026-12-08 while checking spec claims against the tokens. **Closed the same day:** added `--color-*-text` tokens (the 700 step) and moved the icon color in `icon-tile.js`, `callout.js` and `flash-message.js` onto them, with a measured behavior check per component and a mutant for each. The record below is as found.

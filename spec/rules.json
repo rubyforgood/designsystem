@@ -856,6 +856,171 @@
       ]
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-009",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A notice about an event and a notice about a state are different components",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-009",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-010",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A live-region role is for what appears after the page has loaded",
+      "verify": [
+        {
+          "check": "live-role",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/flash-message.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-010",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.3"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-011",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A message that is the only copy of its information does not time out",
+      "verify": [
+        {
+          "check": "no-default-timer",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/flash-message.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-011",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.2.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-012",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A message on a timer pauses while it is hovered or focused",
+      "verify": [
+        {
+          "check": "pause-on-hover",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/flash-message.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "pause-on-focus",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/flash-message.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.2.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-013",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A callout sits where its scope begins",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-013",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-014",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "An empty collection says why it is empty and what to do next",
+      "verify": [
+        {
+          "check": "message-shown",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/empty-state.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-014",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-015",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "An empty state does not repeat an action that is already on screen",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-015",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",
