@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-024 pass: tabindex 0 and -1 only</title></head>
+<body>
+  <main>
+    <h1>Tabindex that is allowed</h1>
+    <!-- Benign look-alikes: tabindex is present, but none of it is positive. -->
+    <div tabindex="0" role="group" aria-label="A scrollable region">A focusable region</div>
+    <button type="button" tabindex="-1">Programmatic focus only</button>
+    <button type="button">Plain</button>
+  </main>
+</body>
+</html>

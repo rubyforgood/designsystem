@@ -226,6 +226,19 @@ python3 bin/design/spec-lint.py --write      # regenerate rules.json and coverag
 python3 bin/design/spec-lint.py --selftest   # the positive and negative controls
 ```
 
+`fixture-tests.js` runs the audit checks the spec names against static pages in `spec/fixtures/`, through
+the `adapters/fixtures/` adapter (the fourth worked example of the adapter contract). For each check it
+needs a fail page and a pass page, and it runs the **canonical** audit from `bin/design/` (copied into a
+temporary directory beside the adapter), not an adapter's older copy, so the bytes tested are the ones the
+spec's `// CHECK` marker is in. `--selftest` and `--mutants` are its controls. It covers `keyboard-audit.js`
+and `wcag-manual.js`; adding an audit means adding an output profile to `PROFILES` in the runner. Run it from
+the repository root after `npm ci`.
+```bash
+node bin/design/fixture-tests.js             # every fixture
+node bin/design/fixture-tests.js --selftest  # the runner tells pass from fail
+node bin/design/fixture-tests.js --mutants   # disabling a check is noticed
+```
+
 It cannot check whether a claim is *true* -- nothing here can browse. It finds claims whose **form
 outruns the checking behind them**: naming an artifact (`OverflowMenu`, `slds-truncate`,
 `<Table sticky />`) is evidence a reader can look up and disagree with; asserting that four systems

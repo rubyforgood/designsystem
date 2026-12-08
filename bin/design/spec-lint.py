@@ -30,6 +30,10 @@ What it checks:
   E-COVER   the coverage table in accessibility.md does not list all 55 criteria
   E-LEAK    Human Essentials content in normative text (see LEAK_TERMS and LEAK_SCOPE)
   E-NONE    examined no rules at all. A check that looked at nothing has not passed.
+  E-FIXTURE spec/fixtures/manifest.json is malformed, or names a rule, check or page that does not
+            exist, or a check the rule's Verify does not list, or has no fail-and-pass pair, or a
+            fail run with no `contains` text, or a check with no mutant in fixture-tests.js. The lint checks the manifest's structure; running the
+            fixtures is `node bin/design/fixture-tests.js`, which also proves each check is needed
   E-STALE   spec/rules.json or spec/coverage.md is not what the spec generates
 
 Usage:
@@ -276,6 +280,50 @@ def lint(files, root=ROOT, check_leak=True):
                 "id": rid, "title": title, "file": path, "status": status, "tier": tier,
                 "verify": entries, "wcag": sorted(set(wc)),
             })
+    # fixtures: structure only here; running them is bin/design/fixture-tests.js
+    manifest_text = files.get("spec/fixtures/manifest.json")
+    if manifest_text is not None:
+        by_id = {r["id"]: r for r in rules}
+        runner = read_target(files, root, "bin/design/fixture-tests.js") or ""
+        mutants = set(re.findall(r'audit:\s*"([^"]+)",\s*check:\s*"([^"]+)"', runner))
+        try:
+            fixtures = json.loads(manifest_text)["fixtures"]
+        except (ValueError, KeyError) as ex:
+            fixtures = []
+            errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"cannot read the manifest: {ex}"))
+        for fx in fixtures:
+            audit = os.path.basename(fx.get("audit", ""))
+            where = f"{fx.get('rules')} {audit}#{fx.get('checks')}"
+            runs = fx.get("runs", [])
+            if not (fx.get("rules") and audit and fx.get("checks") and runs):
+                errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: needs rules, audit, checks and runs"))
+                continue
+            for rid in fx["rules"]:
+                rule = by_id.get(rid)
+                if not rule:
+                    errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: rule {rid} does not exist"))
+                    continue
+                for chk in fx["checks"]:
+                    hit = [e for e in rule["verify"] if e["kind"] == "audit" and os.path.basename(e["ref"]) == audit and e["check"] == chk]
+                    if not hit:
+                        errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{rid}: Verify does not list `{audit}#{chk}`, so a fixture cannot claim it"))
+                    if (audit, chk) not in mutants:
+                        errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{audit}#{chk} has fixtures but no mutant in bin/design/fixture-tests.js, so nothing shows the fixtures depend on the check"))
+                    for e in hit:
+                        e["fixture_tested"] = True
+            kinds = {run.get("expect") for run in runs}
+            if not {"pass", "fail"} <= kinds:
+                errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: needs at least one fail run and one pass run"))
+            for run in runs:
+                if run.get("expect") == "fail" and not run.get("contains"):
+                    errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: a fail run must say what the report contains, or it can fail for the wrong reason"))
+                if read_target(files, root, "spec/fixtures/" + run.get("page", "")) is None:
+                    errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: page {run.get('page')!r} does not exist"))
+    for rule in rules:
+        for e in rule["verify"]:
+            if e["kind"] == "audit":
+                e.setdefault("fixture_tested", False)
+        rule["fixture_tested"] = any(e.get("fixture_tested") for e in rule["verify"])
     # gaps: IDs are never reused and never deleted
     by_prefix = {}
     for r in rules:
@@ -316,7 +364,7 @@ def _glob_match(path, pattern):
 
 def load_files(root=ROOT):
     files = {}
-    for pat in ["design.md", "spec/**/*.md", "docs/adopting/**/*.md"]:
+    for pat in ["design.md", "spec/**/*.md", "docs/adopting/**/*.md", "spec/fixtures/manifest.json"]:
         for p in glob.glob(os.path.join(root, pat), recursive=True):
             files[os.path.relpath(p, root)] = open(p, encoding="utf-8").read()
     return files
@@ -327,6 +375,9 @@ def generate(rules):
     n = len(rules)
     tiers = {t: [r for r in rules if r["tier"] == t] for t in ("automated", "automated-one-stack", "manual", "none")}
     notrun = sorted({e["ref"] for r in rules for e in r["verify"] if e["kind"] == "axe" and not e["run"]})
+    aud = [e for r in rules for e in r["verify"] if e["kind"] == "audit"]
+    total_audit = len({(e["ref"], e["check"]) for e in aud})
+    tested = len({(e["ref"], e["check"]) for e in aud if e.get("fixture_tested")})
     o = ["# Rule coverage", "",
          "Generated by `bin/design/spec-lint.py --write`. Do not edit by hand.", "",
          f"{n} rules, by the strongest way each is verified:", "",
@@ -335,8 +386,11 @@ def generate(rules):
          f"| Automated, one stack | {len(tiers['automated-one-stack'])} | The audit check only works on one framework; manual on any other |",
          f"| Manual, with a procedure | {len(tiers['manual'])} | Nothing fails when it is broken; a written procedure says how to check |",
          f"| None | {len(tiers['none'])} | No verifier (the lint rejects this) |", "",
-         "These tiers describe what a rule *names*. They do not say the named check works: the lint "
-         "confirms the check exists, not that it fires. Fixture tests, which would, are a later step.", "",
+         f"**Fixture-tested:** {sum(1 for r in rules if r['fixture_tested'])} of {n} rules have at least one "
+         f"audit check with a fail page, a pass page and a mutant defined for it ({tested} of {total_audit} named "
+         "audit checks). The lint confirms those exist; CI runs them (`node bin/design/fixture-tests.js`, "
+         "with `--selftest` and `--mutants`). The rest name a check that exists, which the lint confirms, "
+         "but nothing has shown that it fires.", "",
          "## Manual, with a procedure", ""]
     o += [f"- `{r['id']}` {r['title']}" for r in tiers["manual"]] or ["None."]
     o += ["", "## Automated on one stack only", ""]
@@ -352,7 +406,7 @@ def generate(rules):
         parts = []
         for e in r["verify"]:
             if e["kind"] == "audit":
-                parts.append(f"`{e['ref'].split('/')[-1]}#{e['check']}`" + (f" ({e['stack']} only)" if e["stack"] else ""))
+                parts.append(f"`{e['ref'].split('/')[-1]}#{e['check']}`" + (f" ({e['stack']} only)" if e["stack"] else "") + (" [fixture-tested]" if e.get("fixture_tested") else ""))
             elif e["kind"] == "axe":
                 parts.append(f"axe `{e['ref']}`" + ("" if e["run"] else " (not run here)"))
             else:
@@ -481,6 +535,24 @@ def selftest():
     expect("manual link to a missing anchor", with_verify(["- manual: [procedure](manual-checks.md#nope)"]), "E-PROC")
     expect("manual link to a missing file", with_verify(["- manual: [procedure](nowhere.md#tst-001)"]), "E-PROC")
     expect("only an axe rule this suite does not run", with_verify(["- axe: `landmark-unique`"]), "E-NOTRUN")
+    # fixture manifest controls
+    pages = {"spec/fixtures/TST-001/fail.html": "x", "spec/fixtures/TST-001/pass.html": "x"}
+    def manifest(**o):
+        fx = {"rules": ["TST-001"], "audit": "keyboard-audit.js", "checks": ["positive-tabindex"],
+              "runs": [{"page": "TST-001/fail.html", "expect": "fail", "contains": "positive tabindex"},
+                       {"page": "TST-001/pass.html", "expect": "pass"}]}
+        fx.update(o)
+        return {**base, **pages, "spec/fixtures/manifest.json": json.dumps({"fixtures": [fx]})}
+    expect("fixture: unknown rule", manifest(rules=["TST-009"]), "E-FIXTURE")
+    expect("fixture: check the rule does not list", manifest(checks=["inert-aware"]), "E-FIXTURE")
+    expect("fixture: no pass run", manifest(runs=[{"page": "TST-001/fail.html", "expect": "fail", "contains": "x"}]), "E-FIXTURE")
+    expect("fixture: no fail run", manifest(runs=[{"page": "TST-001/pass.html", "expect": "pass"}]), "E-FIXTURE")
+    expect("fixture: fail run with no contains", manifest(runs=[{"page": "TST-001/fail.html", "expect": "fail"}, {"page": "TST-001/pass.html", "expect": "pass"}]), "E-FIXTURE")
+    expect("fixture: page does not exist", manifest(runs=[{"page": "TST-001/nope.html", "expect": "fail", "contains": "x"}, {"page": "TST-001/pass.html", "expect": "pass"}]), "E-FIXTURE")
+    expect("fixture: malformed json", {**base, "spec/fixtures/manifest.json": "{not json"}, "E-FIXTURE")
+    expect("fixture: check with no mutant", {**manifest(), "bin/design/fixture-tests.js": "const MUTANTS = [];"}, "E-FIXTURE")
+    expect("fixture: a valid manifest", manifest(), None)
+    expect("fixture: path-qualified audit in Verify matches by name", {**manifest(), "spec/test.md": GOOD.replace("`keyboard-audit.js#positive-tabindex`", "`bin/design/keyboard-audit.js#positive-tabindex`")}, None)
     # negative controls: changed in a way that is NOT a violation; it must stay silent
     expect("manual only, with a procedure", with_verify(["- manual: [procedure](manual-checks.md#tst-001)"]), None)
     expect("an axe rule this suite runs", with_verify(["- axe: `label`"]), None)

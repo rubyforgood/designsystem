@@ -1,0 +1,221 @@
+// AUDIT-READS: AUDITS, spec/fixtures/
+// Fixture tests for the spec's audit claims.
+//
+//   node bin/design/fixture-tests.js              run every fixture in spec/fixtures/manifest.json
+//   node bin/design/fixture-tests.js --selftest   the runner tells pass from fail (see below)
+//   node bin/design/fixture-tests.js --mutants    each check, broken, is noticed by its fixtures
+//
+// spec-lint.py confirms that a rule's `audit: script#check` names a check that has a marker. That
+// proves a name exists, not that the check fires. This does the other half: for each fixture it runs
+// the *canonical* audit against a static page and requires it to report what the manifest says.
+//
+//   fail page   broken the way the check is about. The audit must report it, and the report must
+//               contain the stated text, so a check that fails for some other reason does not pass.
+//   pass page   changed in a way that is NOT a violation (a benign look-alike). The audit must be
+//               silent. This is the control that catches a check that fires on everything.
+//
+// The audit is copied from bin/design/ into a temporary directory beside adapters/fixtures/targets.js
+// and run there, so the bytes under test are the very script the spec's `// CHECK` marker is in.
+// Nothing under bin/design/ is modified.
+//
+// Two controls, because a fixture that passes the first time has not yet shown it is sensitive:
+//   --selftest  inverts every expectation; a runner that agrees with whatever it is told fails.
+//   --mutants   copies the audit, disables ONE check (the code is otherwise identical), and requires
+//               the fixtures for that check to stop behaving as the manifest says. A fixture that
+//               still passes with its check removed is not testing it.
+//
+// A run that examined nothing has not passed: each audit's output is required to say it looked at
+// exactly one page, and a different count (including zero) is reported as VACUOUS, a failure.
+//
+// What a green run does and does not mean. It means: on these pages, this audit reports a violation
+// of this shape and stays silent on this benign shape. It does not mean the audit finds every
+// violation of the rule, and the pages are small on purpose.
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const http = require("http");
+const { spawn } = require("child_process");
+
+const ROOT = path.resolve(__dirname, "../..");
+const FIXTURES = path.join(ROOT, "spec/fixtures");
+const ADAPTER = path.join(__dirname, "adapters/fixtures/targets.js");
+
+// How each audit says what it saw. The audits do not gate their exit code on findings, so the
+// printed report is what is read.
+const PROFILES = {
+  "keyboard-audit.js": {
+    examined: (out) => (out.match(/(\d+) screens checked/) || [])[1],
+    pass: /no keyboard findings/,
+    fail: /screen\(s\) with findings/,
+  },
+  // wcag-manual.js prints two counts: pages put through the expensive checks (only under --all) and
+  // pages put through the cheap ones (title, language, skip link). It does gate its exit code, but
+  // the printed report is read here for the same reason as the others.
+  "wcag-manual.js": {
+    examined: (out, run) => {
+      const m = out.match(/(\d+) pages against [^\n·]*· (\d+) against/);
+      return m && ((run.args || []).includes("--all") ? m[1] : m[2]);
+    },
+    pass: /— no failures/,
+    fail: /— \d+ page\(s\)/,
+  },
+};
+
+// Each mutation disables exactly one check in a copy of the audit. `find` must occur exactly once, so
+// a mutation that silently does nothing is an error and not a pass.
+const MUTANTS = [
+  { audit: "keyboard-audit.js", check: "positive-tabindex",
+    find: '.filter((el) => Number(el.getAttribute("tabindex")) > 0)', replace: ".filter(() => false)" },
+  { audit: "keyboard-audit.js", check: "inert-aware",
+    find: '.filter((el) => !el.closest("[inert]"));', replace: ";" },
+  { audit: "keyboard-audit.js", check: "offscreen-focusable",
+    find: "return r.right <= 0 || r.left >= window.innerWidth + document.documentElement.scrollWidth;", replace: "return false;" },
+  { audit: "keyboard-audit.js", check: "mouse-only",
+    find: `const mouseOnly = [...document.querySelectorAll("[data-action*='click->']")]`,
+    replace: `const mouseOnly = [...document.querySelectorAll("[data-action*='never-matches']")]` },
+  { audit: "wcag-manual.js", check: "skip-link", find: "if (ahead > 5) {", replace: "if (false) {" },
+  { audit: "wcag-manual.js", check: "page-title", find: "if (!title || title.trim().length < 3) record(", replace: "if (false) record(" },
+  { audit: "wcag-manual.js", check: "page-language", find: "if (!lang) record(", replace: "if (false) record(" },
+  { audit: "wcag-manual.js", check: "focus-visible", find: "if (!hasOutline && !hasRing) bad.push(", replace: "if (false) bad.push(" },
+  { audit: "keyboard-audit.js", check: "viewport-width",
+    find: "const WIDTH = Number(process.env.WIDTH || 1280);", replace: "const WIDTH = 1280;" },
+];
+
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json" };
+
+function serve() {
+  const server = http.createServer((req, res) => {
+    const p = path.join(FIXTURES, decodeURIComponent(req.url.split("?")[0]));
+    if (!p.startsWith(FIXTURES)) { res.writeHead(403); return res.end(); }
+    fs.readFile(p, (err, body) => {
+      if (err) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { "content-type": TYPES[path.extname(p)] || "application/octet-stream" });
+      res.end(body);
+    });
+  });
+  return new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server)));
+}
+
+// Async on purpose: the fixture server lives in this process, and a synchronous spawn would block
+// its event loop, so the audit's page load would hang until the timeout.
+function exec(cmd, args, opts) {
+  return new Promise((resolve) => {
+    const child = spawn(cmd, args, opts);
+    let out = "";
+    child.stdout.on("data", (d) => (out += d));
+    child.stderr.on("data", (d) => (out += d));
+    const timer = setTimeout(() => { child.kill("SIGKILL"); resolve({ out, error: "timed out after 90s" }); }, 90000);
+    child.on("error", (e) => { clearTimeout(timer); resolve({ out, error: String(e) }); });
+    child.on("close", () => { clearTimeout(timer); resolve({ out }); });
+  });
+}
+
+async function runAudit(audit, tmp, base, run, srcDir = __dirname) {
+  const profile = PROFILES[audit];
+  if (!profile) return { verdict: "ERROR", detail: `no output profile for ${audit}; add one to PROFILES` };
+  const src = path.join(srcDir, audit);
+  if (!fs.existsSync(src)) return { verdict: "ERROR", detail: `${src} does not exist` };
+  fs.copyFileSync(src, path.join(tmp, audit));
+  fs.copyFileSync(ADAPTER, path.join(tmp, "targets.js"));
+  const r = await exec("node", [audit, ...(run.args || [])], {
+    cwd: tmp,
+    env: {
+      ...process.env,
+      NODE_PATH: path.join(ROOT, "node_modules"),
+      BASE_URL: base,
+      FIXTURE_PAGE: "/" + run.page,
+      ...(run.env || {}),
+    },
+  });
+  const out = r.out;
+  if (r.error) return { verdict: "ERROR", detail: r.error, out };
+  const ex = profile.examined(out, run);
+  if (ex === undefined || ex === null) return { verdict: "ERROR", detail: "the audit did not say how many pages it checked", out };
+  if (Number(ex) !== 1) return { verdict: "VACUOUS", detail: `examined ${ex} page(s), expected 1`, out };
+  const failed = profile.fail.test(out);
+  const passed = profile.pass.test(out);
+  if (failed && !passed) return { verdict: "fail", out };
+  if (passed && !failed) return { verdict: "pass", out };
+  return { verdict: "ERROR", detail: "could not tell pass from fail in the output", out };
+}
+
+async function mutants(manifest, base, tmp) {
+  const lines = [];
+  let bad = 0;
+  for (const m of MUTANTS) {
+    const src = fs.readFileSync(path.join(__dirname, m.audit), "utf8");
+    const n = src.split(m.find).length - 1;
+    if (n !== 1) { lines.push(`FAIL  ${m.audit}#${m.check}: the code to mutate occurs ${n} times (want exactly 1)`); bad++; continue; }
+    const dir = fs.mkdtempSync(path.join(tmp, "mutant-"));
+    fs.writeFileSync(path.join(dir, m.audit), src.replace(m.find, m.replace));
+    const mine = manifest.fixtures.filter((f) => f.audit === m.audit && f.checks.includes(m.check));
+    if (!mine.length) { lines.push(`FAIL  ${m.audit}#${m.check}: no fixture lists this check`); bad++; continue; }
+    const broke = [];
+    for (const f of mine) for (const run of f.runs) {
+      const res = await runAudit(m.audit, tmp, base, run, dir);
+      const stillOk = res.verdict === run.expect && !(run.expect === "fail" && run.contains && !res.out.includes(run.contains));
+      if (!stillOk) broke.push(`${run.page}${run.env ? " " + Object.entries(run.env).map(([k, v]) => k + "=" + v).join(" ") : ""}`);
+    }
+    if (broke.length) lines.push(`  ok  ${m.audit}#${m.check} disabled: noticed by ${broke.join("; ")}`);
+    else { lines.push(`FAIL  ${m.audit}#${m.check} disabled: every fixture still behaved as the manifest says, so none of them tests this check`); bad++; }
+  }
+  console.log(lines.join("\n"));
+  console.log(bad ? `\n${bad}/${MUTANTS.length} mutants were NOT noticed` : `\nall ${MUTANTS.length} mutants were noticed by their fixtures`);
+  return bad;
+}
+
+async function main() {
+  const selftest = process.argv.includes("--selftest");
+  const manifest = JSON.parse(fs.readFileSync(path.join(FIXTURES, "manifest.json"), "utf8"));
+  const server = await serve();
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "spec-fixtures-"));
+  let bad = 0, total = 0;
+  const lines = [];
+
+  if (process.argv.includes("--mutants")) {
+    const b = await mutants(manifest, base, tmp);
+    server.close();
+    fs.rmSync(tmp, { recursive: true, force: true });
+    process.exit(b ? 1 : 0);
+  }
+
+  for (const f of manifest.fixtures) {
+    for (const run of f.runs) {
+      total++;
+      // The selftest inverts every expectation. If the runner can tell pass from fail, every run
+      // must now come out as a mismatch; a runner that agrees with whatever it is told fails here.
+      const expect = selftest ? (run.expect === "pass" ? "fail" : "pass") : run.expect;
+      const res = await runAudit(f.audit, tmp, base, run);
+      const env = run.env ? " " + Object.entries(run.env).map(([k, v]) => `${k}=${v}`).join(" ") : "";
+      const label = `${f.rules.join("+")} ${f.audit}#${f.checks.join(",")} ${run.page}${env}`;
+      let ok = res.verdict === expect;
+      let why = ok ? "" : ` got ${res.verdict}${res.detail ? " (" + res.detail + ")" : ""}`;
+      if (ok && expect === "fail" && run.contains && !selftest && !res.out.includes(run.contains)) {
+        ok = false;
+        why = ` failed, but not for the stated reason: the report does not contain ${JSON.stringify(run.contains)}`;
+      }
+      if (selftest) {
+        // In the selftest a mismatch is the success condition.
+        const mismatched = res.verdict !== expect && (res.verdict === "pass" || res.verdict === "fail");
+        lines.push(`${mismatched ? "  ok " : "FAIL "} ${label} (expectation inverted: wanted ${expect}, got ${res.verdict})`);
+        if (!mismatched) bad++;
+      } else {
+        lines.push(`${ok ? "  ok " : "FAIL "} ${label} (expected ${expect}${why})`);
+        if (!ok) bad++;
+      }
+    }
+  }
+  server.close();
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(lines.join("\n"));
+  if (total === 0) { console.log("\nno fixtures ran: a run that examined nothing has not passed"); process.exit(1); }
+  if (selftest) {
+    console.log(bad ? `\nSELFTEST FAILED: ${bad}/${total} runs did not register the inverted expectation` : `\nselftest ok: all ${total} runs registered an inverted expectation as a mismatch`);
+  } else {
+    console.log(bad ? `\n${bad}/${total} fixture runs failed` : `\n${total}/${total} fixture runs behaved as the manifest says`);
+  }
+  process.exit(bad ? 1 : 0);
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

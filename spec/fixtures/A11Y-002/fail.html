@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-002 fail: no skip link</title></head>
+<body>
+  <!-- Seven controls ahead of main, and nothing to skip them. -->
+  <nav aria-label="Primary"><a href="/1">One</a> <a href="/2">Two</a> <a href="/3">Three</a> <a href="/4">Four</a> <a href="/5">Five</a> <a href="/6">Six</a> <a href="/7">Seven</a></nav>
+  <main id="main-content" tabindex="-1"><h1>No skip link</h1></main>
+</body>
+</html>

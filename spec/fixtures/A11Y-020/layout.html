@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>A11Y-020: a defect that exists in one layout only</title>
+  <style>
+    /* Below 768px the navigation is an off-canvas drawer, closed by a transform and not inert.
+       At 768px and wider it is an ordinary visible column. */
+    #nav a { display: block; }
+    @media (max-width: 767px) {
+      #nav { position: fixed; top: 0; left: 0; width: 240px; transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body>
+  <nav id="nav" aria-label="Primary"><a href="/one">One</a> <a href="/two">Two</a></nav>
+  <main><h1>One page, two layouts</h1></main>
+</body>
+</html>

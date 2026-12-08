@@ -200,3 +200,34 @@ jobs:
       - name: Run the known-outcomes harness
         working-directory: bin/design/adapters/reference-app
         run: node known-outcomes.js
+
+  spec-fixtures:
+    name: spec fixtures — each audit check a rule names reports what the spec says it does
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # spec-lint.py confirms a rule's `audit: script#check` names something that exists. This is
+      # the other half: it runs the canonical audit against a fail page and a pass page for each
+      # check and requires it to report the first and stay silent on the second (see
+      # bin/design/fixture-tests.js's own header, and spec/README.md).
+      - name: Run the fixtures
+        run: node bin/design/fixture-tests.js
+
+      # The controls. --selftest inverts every expectation and requires each run to register as a
+      # mismatch; --mutants disables one check at a time in a copy of the audit and requires its
+      # fixtures to notice. A fixture that still passes with its check removed tests nothing.
+      - name: Fixtures register an inverted expectation
+        run: node bin/design/fixture-tests.js --selftest
+      - name: Fixtures notice each check being disabled
+        run: node bin/design/fixture-tests.js --mutants

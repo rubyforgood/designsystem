@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>A11Y-012 pass: a focus indicator, however it is drawn</title>
+  <style>
+    /* Benign look-alike: the outline is removed, but a ring is drawn with a box-shadow instead. */
+    .ring { outline: none; }
+    .ring:focus-visible { box-shadow: 0 0 0 3px #1d4ed8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Focus is visible</h1>
+    <button type="button">Browser default outline</button>
+    <button type="button" class="ring">Shadow ring</button>
+  </main>
+</body>
+</html>

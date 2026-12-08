@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>A11Y-021 fail: off-screen and not inert</title>
+  <style>
+    #drawer { position: fixed; top: 0; left: 0; width: 240px; height: 100vh; background: #eee;
+              transform: translateX(-100%); transition: transform .2s; }
+  </style>
+</head>
+<body>
+  <!-- Closed by a transform only: invisible, but every link is still in the tab order. -->
+  <nav id="drawer" aria-label="Primary">
+    <a href="/one">One</a> <a href="/two">Two</a> <a href="/three">Three</a>
+  </nav>
+  <main><h1>Closed drawer</h1><p>Tabbing walks into the invisible navigation.</p></main>
+</body>
+</html>

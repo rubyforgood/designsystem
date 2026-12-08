@@ -1,0 +1,179 @@
+{
+  "note": "Each entry runs one canonical audit from bin/design/ against one static page and states what it must report. A fixture pair is a fail page (broken the way the check is about) and a pass page (changed in a way that is not a violation, so the check must stay silent). Run with `node bin/design/fixture-tests.js`. See spec/README.md.",
+  "fixtures": [
+    {
+      "audit": "keyboard-audit.js",
+      "checks": [
+        "positive-tabindex"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-024/fail.html",
+          "expect": "fail",
+          "contains": "positive tabindex"
+        },
+        {
+          "page": "A11Y-024/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "A11Y-024"
+      ]
+    },
+    {
+      "audit": "keyboard-audit.js",
+      "checks": [
+        "offscreen-focusable",
+        "inert-aware"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-021/fail.html",
+          "expect": "fail",
+          "contains": "focusable off screen"
+        },
+        {
+          "page": "A11Y-021/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "A11Y-021"
+      ]
+    },
+    {
+      "audit": "keyboard-audit.js",
+      "checks": [
+        "viewport-width"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-020/layout.html",
+          "env": {
+            "WIDTH": "1280"
+          },
+          "expect": "pass"
+        },
+        {
+          "page": "A11Y-020/layout.html",
+          "env": {
+            "WIDTH": "400"
+          },
+          "expect": "fail",
+          "contains": "focusable off screen"
+        }
+      ],
+      "rules": [
+        "A11Y-020"
+      ]
+    },
+    {
+      "audit": "keyboard-audit.js",
+      "checks": [
+        "mouse-only"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-023/fail.html",
+          "expect": "fail",
+          "contains": "click handler on a non-focusable element"
+        },
+        {
+          "page": "A11Y-023/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "A11Y-023"
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-002"
+      ],
+      "audit": "wcag-manual.js",
+      "checks": [
+        "skip-link"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-002/fail.html",
+          "expect": "fail",
+          "contains": "not a skip link"
+        },
+        {
+          "page": "A11Y-002/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-004"
+      ],
+      "audit": "wcag-manual.js",
+      "checks": [
+        "page-title"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-004/fail.html",
+          "expect": "fail",
+          "contains": "2.4.2 Page titled"
+        },
+        {
+          "page": "A11Y-004/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-005"
+      ],
+      "audit": "wcag-manual.js",
+      "checks": [
+        "page-language"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-005/fail.html",
+          "expect": "fail",
+          "contains": "no lang attribute"
+        },
+        {
+          "page": "A11Y-005/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "A11Y-012",
+        "A11Y-013"
+      ],
+      "audit": "wcag-manual.js",
+      "checks": [
+        "focus-visible"
+      ],
+      "runs": [
+        {
+          "page": "A11Y-012/fail.html",
+          "args": [
+            "--all"
+          ],
+          "expect": "fail",
+          "contains": "no focus indicator"
+        },
+        {
+          "page": "A11Y-012/pass.html",
+          "args": [
+            "--all"
+          ],
+          "expect": "pass"
+        }
+      ]
+    }
+  ]
+}

@@ -56,6 +56,7 @@ BUNDLES = {
 # Not audits. Each says why, because "it is not in the list" is exactly the silence this script
 # exists to remove: an unexplained absence reads the same as an oversight.
 NOT_AN_AUDIT = {
+  "axe-rules-refresh.js" => "regenerates axe-rules.json, the list spec-lint.py validates axe entries against",
   "targets.js" => "the seam every browser audit imports: screens, roles, sign-in",
   "route-targets.rb" => "generates the target list that targets.js caches",
   "state.rb" => "regenerates the change log's Current state table; gated by its own --check",

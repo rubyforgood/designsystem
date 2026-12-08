@@ -2,6 +2,7 @@
   "rules": [
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-001",
       "status": "Stable",
       "tier": "manual",
@@ -36,6 +37,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": true,
       "id": "A11Y-002",
       "status": "Stable",
       "tier": "automated",
@@ -43,6 +45,7 @@
       "verify": [
         {
           "check": "skip-link",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "wcag-manual.js",
           "run": true,
@@ -71,6 +74,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-003",
       "status": "Stable",
       "tier": "manual",
@@ -105,6 +109,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": true,
       "id": "A11Y-004",
       "status": "Stable",
       "tier": "automated",
@@ -112,6 +117,7 @@
       "verify": [
         {
           "check": "page-title",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "wcag-manual.js",
           "run": true,
@@ -131,6 +137,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": true,
       "id": "A11Y-005",
       "status": "Stable",
       "tier": "automated",
@@ -138,6 +145,7 @@
       "verify": [
         {
           "check": "page-language",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "wcag-manual.js",
           "run": true,
@@ -166,6 +174,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-006",
       "status": "Stable",
       "tier": "automated",
@@ -194,6 +203,7 @@
         },
         {
           "check": "named",
+          "fixture_tested": false,
           "kind": "audit",
           "ref": "tooltip-audit.js",
           "run": true,
@@ -208,6 +218,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-007",
       "status": "Stable",
       "tier": "automated",
@@ -222,6 +233,7 @@
         },
         {
           "check": "label-for",
+          "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
           "run": true,
@@ -235,6 +247,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-008",
       "status": "Stable",
       "tier": "automated",
@@ -242,6 +255,7 @@
       "verify": [
         {
           "check": "agrees",
+          "fixture_tested": false,
           "kind": "audit",
           "ref": "tooltip-audit.js",
           "run": true,
@@ -254,6 +268,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-009",
       "status": "Stable",
       "tier": "automated",
@@ -261,6 +276,7 @@
       "verify": [
         {
           "check": "aria-expanded-tracks",
+          "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/disclosure.js",
           "run": true,
@@ -273,6 +289,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-010",
       "status": "Stable",
       "tier": "automated",
@@ -280,6 +297,7 @@
       "verify": [
         {
           "check": "aria-disabled-link",
+          "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
           "run": true,
@@ -292,6 +310,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-011",
       "status": "Beta",
       "tier": "manual",
@@ -312,6 +331,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": true,
       "id": "A11Y-012",
       "status": "Stable",
       "tier": "automated",
@@ -319,6 +339,7 @@
       "verify": [
         {
           "check": "focus-visible",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "wcag-manual.js",
           "run": true,
@@ -332,6 +353,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": true,
       "id": "A11Y-013",
       "status": "Stable",
       "tier": "automated",
@@ -339,6 +361,7 @@
       "verify": [
         {
           "check": "focus-visible",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "wcag-manual.js",
           "run": true,
@@ -359,6 +382,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-014",
       "status": "Stable",
       "tier": "automated",
@@ -366,6 +390,7 @@
       "verify": [
         {
           "check": "focus-not-obscured",
+          "fixture_tested": false,
           "kind": "audit",
           "ref": "wcag22-audit.js",
           "run": true,
@@ -378,6 +403,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-015",
       "status": "Stable",
       "tier": "manual",
@@ -397,6 +423,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-016",
       "status": "Stable",
       "tier": "automated",
@@ -423,6 +450,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-017",
       "status": "Stable",
       "tier": "automated",
@@ -442,6 +470,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-018",
       "status": "Stable",
       "tier": "manual",
@@ -461,6 +490,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-019",
       "status": "Stable",
       "tier": "manual",
@@ -478,6 +508,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": true,
       "id": "A11Y-020",
       "status": "Stable",
       "tier": "automated",
@@ -485,6 +516,7 @@
       "verify": [
         {
           "check": "viewport-width",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "keyboard-audit.js",
           "run": true,
@@ -498,6 +530,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": true,
       "id": "A11Y-021",
       "status": "Stable",
       "tier": "automated",
@@ -505,6 +538,7 @@
       "verify": [
         {
           "check": "inert-aware",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "keyboard-audit.js",
           "run": true,
@@ -512,6 +546,7 @@
         },
         {
           "check": "offscreen-focusable",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "keyboard-audit.js",
           "run": true,
@@ -525,6 +560,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": false,
       "id": "A11Y-022",
       "status": "Stable",
       "tier": "automated",
@@ -544,6 +580,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": true,
       "id": "A11Y-023",
       "status": "Stable",
       "tier": "automated-one-stack",
@@ -551,6 +588,7 @@
       "verify": [
         {
           "check": "mouse-only",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "keyboard-audit.js",
           "run": true,
@@ -571,6 +609,7 @@
     },
     {
       "file": "spec/accessibility.md",
+      "fixture_tested": true,
       "id": "A11Y-024",
       "status": "Stable",
       "tier": "automated",
@@ -578,6 +617,7 @@
       "verify": [
         {
           "check": "positive-tabindex",
+          "fixture_tested": true,
           "kind": "audit",
           "ref": "keyboard-audit.js",
           "run": true,

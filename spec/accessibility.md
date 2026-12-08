@@ -39,7 +39,7 @@ focus arrives (such as switching from `position: absolute` to `static`).
 **Why.** Without it a keyboard user tabs through the whole navigation on every page. A layout-shifting
 reveal makes the page jump as the user tabs into it.
 **Verify.**
-- audit: `wcag-manual.js#skip-link`
+- audit: `wcag-manual.js#skip-link` (the audit only requires a skip link when more than five controls precede `main`; the rule has no such threshold)
 - axe: `color-contrast`
 - manual: [confirm it does not shift the layout](manual-checks.md#a11y-002)
 **Decide.** The skip link's look. Its presence and position are not a decision.

@@ -70,8 +70,24 @@ More prefixes are added as chapters land, per [ADR 17](../docs/architecture/deci
 [`bin/design/spec-lint.py`](../bin/design/spec-lint.py) holds every chapter to this format and
 generates [`rules.json`](rules.json) and [`coverage.md`](coverage.md), which lists the rules no audit
 verifies. Run `python3 bin/design/spec-lint.py --write` after changing a rule. The lint checks that
-what a rule names exists, down to the named check, not that the check works. Fixture tests that do
-prove it are planned.
+what a rule names exists, down to the named check. It does not prove the check works: fixture tests do.
+
+## Fixture tests
+
+For an audit check a rule names, `spec/fixtures/` can hold a **fail page** (broken the way the check is
+about) and a **pass page** (changed in a way that is not a violation, so the check must stay silent),
+listed in [`manifest.json`](fixtures/manifest.json). `node bin/design/fixture-tests.js` runs the
+canonical audit against each and requires it to report the first, with the stated text, and stay silent
+on the second. A run that examined anything other than one page counts as a failure, because a check that
+looked at nothing has not passed.
+
+Two controls keep the fixtures honest. `--selftest` inverts every expectation and requires each run to
+register as a mismatch. `--mutants` disables one check at a time in a copy of the audit and requires its
+fixtures to notice, so a fixture that still passes with its check removed is caught. The lint requires a
+mutant for every fixture check, and `coverage.md` marks the checks that have fixtures.
+
+A green run means: on these pages, this audit reports a violation of this shape and stays silent on this
+benign shape. It does not mean the audit finds every violation of the rule.
 
 ## Provenance
 

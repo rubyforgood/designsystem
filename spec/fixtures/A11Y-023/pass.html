@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>A11Y-023 pass: native controls, a scrim and a real role</title></head>
+<body>
+  <main>
+    <h1>Click handlers that are fine</h1>
+    <button type="button" data-action="click->menu#toggle">Menu</button>
+    <!-- A scrim is decoration: aria-hidden, and its action is also on a real button. -->
+    <div data-action="click->drawer#close" aria-hidden="true"></div>
+    <button type="button" data-action="click->drawer#close">Close</button>
+    <!-- A custom control that is focusable and carries a role. -->
+    <div role="button" tabindex="0" data-action="click->menu#toggle">Also a menu</div>
+  </main>
+</body>
+</html>

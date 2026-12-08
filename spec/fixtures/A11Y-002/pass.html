@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>A11Y-002 pass: a skip link that works</title>
+  <style>
+    /* Visible on focus, and revealed without moving the page: it overlays instead of changing position type. */
+    .skip { position: absolute; left: 8px; top: -48px; background: #fff; color: #222; padding: 8px; }
+    .skip:focus { top: 8px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to main content</a>
+  <nav aria-label="Primary"><a href="/1">One</a> <a href="/2">Two</a> <a href="/3">Three</a> <a href="/4">Four</a> <a href="/5">Five</a> <a href="/6">Six</a> <a href="/7">Seven</a></nav>
+  <main id="main-content" tabindex="-1"><h1>A working skip link</h1></main>
+</body>
+</html>

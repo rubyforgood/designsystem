@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>A11Y-021 pass: off-screen and inert</title>
+  <style>
+    #drawer { position: fixed; top: 0; left: 0; width: 240px; height: 100vh; background: #eee;
+              transform: translateX(-100%); transition: transform .2s; }
+  </style>
+</head>
+<body>
+  <!-- Same drawer, same transform, but inert: out of the tab order and the accessibility tree. -->
+  <nav id="drawer" aria-label="Primary" inert>
+    <a href="/one">One</a> <a href="/two">Two</a> <a href="/three">Three</a>
+  </nav>
+  <!-- Benign look-alike: removed from layout properly, so nothing in it is focusable. -->
+  <nav aria-label="Secondary" hidden><a href="/four">Four</a></nav>
+  <main><h1>Closed drawer, made inert</h1><p>Nothing invisible is reachable.</p></main>
+</body>
+</html>
