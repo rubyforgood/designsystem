@@ -25,7 +25,7 @@ Leaf sections only (a parent heading's lines are not counted twice).
 | Foundations | 5 | 296 | Written (22 rules): [spec/foundations.md](../../spec/foundations.md) |
 | Components | 23 | 2634 | Not started |
 | Patterns | 20 | 2173 | Not started |
-| Copy | 2 | 113 | Not started |
+| Copy | 2 | 113 | Written (17 rules): [spec/copy.md](../../spec/copy.md) |
 | Responsive | 4 | 66 | Not started |
 | Auditing | 2 | 64 | Not started |
 | Adopting | 1 | 12 | Not started |

@@ -49,4 +49,7 @@ const ICON_LEXICON = process.env.ICON_LEXICON;
 // Foundations audit: a run declares its decisions as JSON in FOUNDATIONS (unset: none declared).
 const FOUNDATIONS = process.env.FOUNDATIONS ? JSON.parse(process.env.FOUNDATIONS) : undefined;
 
-module.exports = { FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+// Copy audit: a run declares its house-style decisions as JSON in COPY (unset: none declared).
+const COPY = process.env.COPY ? JSON.parse(process.env.COPY) : undefined;
+
+module.exports = { COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

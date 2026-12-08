@@ -21,6 +21,7 @@ names.
 | How to run a migration | the `design-system-migration` skill in [`plugin/skills/`](plugin/skills/) |
 | Accessibility rules (WCAG 2.2 AA) and the 55-criterion coverage table | [`spec/accessibility.md`](spec/accessibility.md) |
 | Type, color, spacing, radius, elevation and icon rules | [`spec/foundations.md`](spec/foundations.md) |
+| Link text, button labels, voice and the copy audit | [`spec/copy.md`](spec/copy.md) |
 | Hand-checking the criteria automation cannot see | the `wcag-conformance` skill in [`plugin/skills/`](plugin/skills/) |
 | The original spec this is being generalized from (historical) | [the archived original](archive/human-essentials/design.md) |
 
@@ -36,7 +37,7 @@ ID. The map from the archived spec to these chapters, section by section, is
 | [Foundations](spec/foundations.md): typography, color, spacing, radius, elevation, iconography, 22 rules | Written (awaiting review) |
 | Components: purpose, when to use, anatomy, states, content, accessibility, status | Planned |
 | Patterns: forms and validation, tables, filtering, navigation and app shell, empty states | Planned |
-| Copy and content | Planned |
+| [Copy and content](spec/copy.md): links, labels, voice, supporting text, review, 17 rules | Written (awaiting review) |
 | Responsive behavior | Planned |
 | Auditing: how every rule is checked, and how the checks are checked | Planned |
 | Adopting: assess, decide, install, adapt, audit, migrate | Planned |

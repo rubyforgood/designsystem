@@ -875,6 +875,145 @@
           "expect": "pass"
         }
       ]
+    },
+    {
+      "rules": [
+        "COPY-001"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "vague-link"
+      ],
+      "runs": [
+        {
+          "page": "COPY-001/fail.html",
+          "expect": "fail",
+          "contains": "Click here"
+        },
+        {
+          "page": "COPY-001/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "COPY-003"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "sensory-instruction"
+      ],
+      "runs": [
+        {
+          "page": "COPY-003/fail.html",
+          "expect": "fail",
+          "contains": "Choose the items below."
+        },
+        {
+          "page": "COPY-003/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "COPY-004"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "gendered-wording"
+      ],
+      "runs": [
+        {
+          "page": "COPY-004/fail.html",
+          "expect": "fail",
+          "contains": "Ask him/her to confirm."
+        },
+        {
+          "page": "COPY-004/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "COPY-005"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "ableist-wording"
+      ],
+      "runs": [
+        {
+          "page": "COPY-005/fail.html",
+          "expect": "fail",
+          "contains": "That would be crazy."
+        },
+        {
+          "page": "COPY-005/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "COPY-006"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "politeness-filler"
+      ],
+      "runs": [
+        {
+          "page": "COPY-006/fail.html",
+          "expect": "fail",
+          "contains": "Please try again."
+        },
+        {
+          "page": "COPY-006/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-006/fail.html",
+          "env": {
+            "COPY": "{\"allowPlease\":true}"
+          },
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "rules": [
+        "COPY-007"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "shouting"
+      ],
+      "runs": [
+        {
+          "page": "COPY-007/fail.html",
+          "expect": "fail",
+          "contains": "SAVE CHANGES"
+        },
+        {
+          "page": "COPY-007/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-007/acronym.html",
+          "env": {
+            "COPY": "{\"acronyms\":[\"NDBN\"]}"
+          },
+          "expect": "pass"
+        },
+        {
+          "page": "COPY-007/acronym.html",
+          "expect": "fail",
+          "contains": "Reported to NDBN yesterday."
+        }
+      ]
     }
   ]
 }

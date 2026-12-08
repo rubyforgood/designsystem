@@ -87,6 +87,12 @@ const PROFILES = {
     pass: /all resolve/,
     fail: /unresolved/,
   },
+  "copy-audit.js": {
+    examined: (out) => (out.match(/(\d+) page\(s\) checked/) || [])[1],
+    looked: (out) => (out.match(/(\d+) text strings read/) || [])[1],
+    pass: /, 0 finding\(s\)/,
+    fail: /, [1-9]\d* finding\(s\)/,
+  },
   "foundations-audit.js": {
     examined: (out) => (out.match(/(\d+) screens checked/) || [])[1],
     looked: (out) => (out.match(/(\d+) text elements read/) || [])[1],
@@ -132,6 +138,12 @@ const MUTANTS = [
   { audit: "icon-audit.js", check: "direction-matches-word",
     find: "if (DIRECTION[icon] && DIRECTION[icon] !== word[1]) {", replace: "if (false) {" },
   { audit: "icon-audit.js", check: "generic-verb-no-glyph", find: "!r.iconOnly && GENERIC.has", replace: "false && GENERIC.has" },
+  { audit: "copy-audit.js", check: "vague-link", find: "\"link text (WCAG 2.4.4)\": (t, kind) => kind === \"link\" && VAGUE_LINK.test(t),", replace: "\"link text (WCAG 2.4.4)\": () => false,", also: [["if (actual !== expected) {", "if (false) {"]] },
+  { audit: "copy-audit.js", check: "sensory-instruction", find: "\"sensory instruction (WCAG 1.3.3)\": (t) => SENSORY.test(t),", replace: "\"sensory instruction (WCAG 1.3.3)\": () => false,", also: [["if (actual !== expected) {", "if (false) {"]] },
+  { audit: "copy-audit.js", check: "gendered-wording", find: "\"gendered wording\": (t) => GENDERED.test(t),", replace: "\"gendered wording\": () => false,", also: [["if (actual !== expected) {", "if (false) {"]] },
+  { audit: "copy-audit.js", check: "ableist-wording", find: "\"ableist wording\": (t) => ABLEIST.test(t),", replace: "\"ableist wording\": () => false,", also: [["if (actual !== expected) {", "if (false) {"]] },
+  { audit: "copy-audit.js", check: "politeness-filler", find: "\"politeness filler\": (t) => !COPY.allowPlease && POLITENESS.test(t),", replace: "\"politeness filler\": () => false,", also: [["if (actual !== expected) {", "if (false) {"]] },
+  { audit: "copy-audit.js", check: "shouting", find: "\"shouting\": (t) => shouting(t).length > 0", replace: "\"shouting\": () => false", also: [["if (actual !== expected) {", "if (false) {"]] },
   { audit: "foundations-audit.js", check: "inline-declaration", find: 'if (!prop.startsWith("--")) { inline.push(', replace: "if (false) { inline.push(" },
   { audit: "foundations-audit.js", check: "one-typeface", find: "if (m.families.length > 1) problems.push(", replace: "if (false) problems.push(" },
   { audit: "foundations-audit.js", check: "font-origin", find: "new URL(req.url()).origin !== ORIGIN) {", replace: "false) {" },
@@ -265,7 +277,15 @@ async function mutants(manifest, base, tmp) {
     const n = src.split(m.find).length - 1;
     if (n !== 1) { lines.push(`FAIL  ${m.audit}#${m.check}: the code to mutate occurs ${n} times (want exactly 1)`); bad++; continue; }
     const dir = fs.mkdtempSync(path.join(tmp, "mutant-"));
-    fs.writeFileSync(path.join(dir, m.audit), src.replace(m.find, m.replace));
+    let mutated = src.replace(m.find, m.replace);
+    // The audit checks its own probe table at start-up and exits if a check is wrong. A mutant that
+    // trips that is "noticed" by the audit's own control, not by a fixture, so disable it here.
+    for (const [f, r] of m.also || []) {
+      if (mutated.split(f).length - 1 !== 1) { lines.push(`FAIL  ${m.audit}#${m.check}: the companion code to mutate does not occur exactly once`); bad++; mutated = null; break; }
+      mutated = mutated.replace(f, r);
+    }
+    if (mutated === null) continue;
+    fs.writeFileSync(path.join(dir, m.audit), mutated);
     const mine = manifest.fixtures.filter((f) => f.audit === m.audit && checksOf(f).includes(m.check));
     if (!mine.length) { lines.push(`FAIL  ${m.audit}#${m.check}: no fixture lists this check`); bad++; continue; }
     const broke = [];

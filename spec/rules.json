@@ -661,6 +661,334 @@
       ]
     },
     {
+      "file": "spec/copy.md",
+      "fixture_tested": true,
+      "id": "COPY-001",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A link says where it goes, on its own",
+      "verify": [
+        {
+          "check": "vague-link",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.4.4"
+      ]
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-002",
+      "status": "Stable",
+      "tier": "manual",
+      "title": "A longer accessible name extends the visible words, never replaces them",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-002",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.4.4",
+        "2.5.3"
+      ]
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": true,
+      "id": "COPY-003",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "No instruction depends on seeing the layout",
+      "verify": [
+        {
+          "check": "sensory-instruction",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.3"
+      ]
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": true,
+      "id": "COPY-004",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "No gendered wording where a neutral word exists",
+      "verify": [
+        {
+          "check": "gendered-wording",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": true,
+      "id": "COPY-005",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "No ableist wording",
+      "verify": [
+        {
+          "check": "ableist-wording",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": true,
+      "id": "COPY-006",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A house style on \"please\" is chosen and enforced",
+      "verify": [
+        {
+          "check": "politeness-filler",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": true,
+      "id": "COPY-007",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Emphasis is styled, never typed in capitals",
+      "verify": [
+        {
+          "check": "shouting",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-008",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A button label is the verb that will happen",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-008",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.4.6"
+      ]
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-009",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A label does not repeat what is already on screen",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-009",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.4.4"
+      ]
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-010",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "One voice, chosen on purpose",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-010",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-011",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "\"We\" needs a real sender",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-011",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-012",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A page title is a phrase, not a question",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-012",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.4.2",
+        "2.4.6"
+      ]
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-013",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Instructional copy describes the whole control under it",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-013",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "3.3.2"
+      ]
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-014",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Supporting text says something the title does not",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-014",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-015",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "Domain vocabulary is explained where it is used",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-015",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-016",
+      "status": "Stable",
+      "tier": "manual",
+      "title": "Every claim about behavior is true of the implementation",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-016",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/copy.md",
+      "fixture_tested": false,
+      "id": "COPY-017",
+      "status": "Stable",
+      "tier": "manual",
+      "title": "Copy is reviewed mechanical-first, and a clean run is proven to have looked",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#copy-017",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/foundations.md",
       "fixture_tested": true,
       "id": "FND-001",

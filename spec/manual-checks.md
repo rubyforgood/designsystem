@@ -225,3 +225,81 @@ name is not its `title`.
 **Look at.** Icons inside banners, alerts, callouts and pills.
 **How.** Measure the icon against its background and the text beside it against the same background.
 **Pass.** The icon meets 3:1, the text meets 4.5:1, and an icon in a banner inherits the text color.
+
+<a id="copy-002"></a>
+## COPY-002 · Accessible names extend visible words
+
+**Look at.** Every link and button with an `aria-label` and visible text.
+**How.** Compare the label with what is shown.
+**Pass.** The visible words appear in the label, at the start where it reads naturally.
+
+<a id="copy-008"></a>
+## COPY-008 · Button labels
+
+**Look at.** Every distinct button label.
+**How.** For each, press it (or read its handler) and say what happens.
+**Pass.** The label is the verb that happens. Creating follows one pattern. No "OK" or "Submit".
+
+<a id="copy-009"></a>
+## COPY-009 · Labels that repeat context
+
+**Look at.** Labels longer than three words.
+**How.** Read each beside the page heading and card title above it.
+**Pass.** No label repeats words those two already supply.
+
+<a id="copy-010"></a>
+## COPY-010 · One voice
+
+**Look at.** Copy across screens, notifications and emails.
+**How.** Search for "my", "our", "we", "us", "your" and count each by kind of text.
+**Pass.** One voice except for the kinds COPY-011 allows, and every remaining possessive earns its place.
+
+<a id="copy-011"></a>
+## COPY-011 · "We" and a sender
+
+**Look at.** Every use of "we" and "our".
+**How.** For each, ask whether a reader would expect a sender.
+**Pass.** Only letters, legal text and brand pages have one. Notifications state the news.
+
+<a id="copy-012"></a>
+## COPY-012 · Page titles
+
+**Look at.** The `h1` of every page type, and the nav link to it.
+**Pass.** Each is a phrase, none is a question, and the feature has the same name in both places.
+
+<a id="copy-013"></a>
+## COPY-013 · Instructions cover the whole control
+
+**Look at.** Each sentence above a form, a row or a compound control.
+**How.** Open the markup it sits over and list every control in it.
+**Pass.** The sentence is true of all of them.
+
+<a id="copy-014"></a>
+## COPY-014 · Subtitles
+
+**Look at.** Every subtitle or description under a title.
+**How.** Read the title, then the subtitle, then the count or summary on the page.
+**Pass.** The subtitle adds something to the title, and does not repeat the count or summary.
+
+<a id="copy-015"></a>
+## COPY-015 · Domain terms
+
+**Look at.** Every term a new user would not know.
+**Pass.** Each has an explanation in place, and it covers the definition and the action.
+
+<a id="copy-016"></a>
+## COPY-016 · Claims about behavior
+
+**Look at.** Every sentence that says what a control does or what a page holds.
+**How.** Open the code or rendered page that does it. Do not search for it: an empty result cannot
+tell a missing feature from a mistyped path.
+**Pass.** Each claim is true. Record any that you cut.
+
+<a id="copy-017"></a>
+## COPY-017 · Prove the audit looked
+
+**Look at.** The copy audit's output for the files you changed.
+**How.** Add one line to a screen, such as "Please review this, using the button below. It is
+insane.", run the audit, and confirm it reports the politeness, sensory and ableist findings on that
+line. Remove it. Repeat for the second product or audience.
+**Pass.** The planted line was caught in your file, and each product or audience has been run.

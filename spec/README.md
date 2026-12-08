@@ -63,6 +63,7 @@ principle is required, the value is yours.
 | --- | --- |
 | `A11Y` | [Accessibility](accessibility.md) |
 | `FND` | [Foundations](foundations.md) |
+| `COPY` | [Copy and content](copy.md) |
 
 More prefixes are added as chapters land, per [ADR 17](../docs/architecture/decisions/0017-archive-the-human-essentials-docs.md).
 

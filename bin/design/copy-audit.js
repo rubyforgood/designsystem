@@ -19,7 +19,14 @@
 //
 // Usage: pw bin/design/copy-audit.js [--verbose]
 const { chromium } = require("playwright");
-const { targets, signIn, visit, RUNS, BASE } = require("./targets");
+const adapter = require("./targets");
+const { targets, signIn, visit, RUNS, BASE } = adapter;
+
+// Two house-style decisions, as an optional adapter export (rules COPY-006 and COPY-007 leave them to
+// the adopting team). Without it the audit behaves as it always has.
+//   COPY = { allowPlease: true,        // the house style keeps "please": the politeness check does nothing
+//            acronyms: ["NDBN", ...] } // all-caps words that are real acronyms, beyond the generic list
+const COPY = { allowPlease: false, acronyms: [], ...(adapter.COPY || {}) };
 
 const VERBOSE = process.argv.includes("--verbose");
 
@@ -50,18 +57,24 @@ const POLITENESS = /\bplease\b/i;
 // list was this project's memory of which shouting was real.
 const ACRONYMS = new Set(["CSV", "PDF", "URL", "URLS", "ID", "IDS", "FAQ", "FAQS", "US", "USA",
   "UK", "ZIP", "API", "UPC", "HTML", "CSS", "JS", "OK", "NO", "YES", "ASAP", "QR", "AM", "PM",
-  "UTC", "GMT"]);
+  "UTC", "GMT", ...COPY.acronyms.map((a) => a.toUpperCase())]);
 
 function shouting(text) {
   return (text.match(/\b[A-Z]{3,}\b/g) || []).filter((w) => !ACRONYMS.has(w));
 }
 
 const CHECKS = {
+  // CHECK vague-link
   "link text (WCAG 2.4.4)": (t, kind) => kind === "link" && VAGUE_LINK.test(t),
+  // CHECK sensory-instruction
   "sensory instruction (WCAG 1.3.3)": (t) => SENSORY.test(t),
+  // CHECK gendered-wording
   "gendered wording": (t) => GENDERED.test(t),
+  // CHECK ableist-wording
   "ableist wording": (t) => ABLEIST.test(t),
-  "politeness filler": (t) => POLITENESS.test(t),
+  // CHECK politeness-filler
+  "politeness filler": (t) => !COPY.allowPlease && POLITENESS.test(t),
+  // CHECK shouting
   "shouting": (t) => shouting(t).length > 0
 };
 
@@ -78,7 +91,7 @@ const PROBES = [
   ["The other bank", "gendered wording", false],
   ["That would be crazy", "ableist wording", true],
   ["Blind Item", "ableist wording", false],
-  ["Please try again", "politeness filler", true],
+  ["Please try again", "politeness filler", !COPY.allowPlease],
   ["Pleasant Valley", "politeness filler", false],
   ["SAVE CHANGES", "shouting", true],
   ["Export to CSV", "shouting", false]
@@ -128,7 +141,7 @@ const EXTRACT = () => {
   const findings = {};
   for (const name of Object.keys(CHECKS)) findings[name] = [];
   const seen = new Set();
-  let pagesChecked = 0;
+  let pagesChecked = 0, read = 0;
 
   for (const [email, wants] of RUNS) {
     await signIn(page, email);
@@ -137,6 +150,7 @@ const EXTRACT = () => {
       if (!res) continue;
       pagesChecked += 1;
       const items = await page.evaluate(EXTRACT);
+      read += items.length;
       for (const { text, kind } of items) {
         if (text.length > 400) continue;
         for (const [name, test] of Object.entries(CHECKS)) {
@@ -160,6 +174,6 @@ const EXTRACT = () => {
     for (const h of shown) console.log(`    ${h.path.padEnd(30)} ${h.text.slice(0, 74)}`);
     if (hits.length > shown.length) console.log(`    ... ${hits.length - shown.length} more (--verbose)`);
   }
-  console.log(`\n${pagesChecked} page(s) checked, ${total} finding(s)`);
+  console.log(`\n${pagesChecked} page(s) checked, ${read} text strings read, ${total} finding(s)`);
   process.exit(total > 0 ? 1 : 0);
 })();

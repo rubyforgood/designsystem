@@ -415,7 +415,7 @@ ever having looked.
 | 1.2.1 to 1.2.5 Media | A/AA | Manual | N/A only if the app has no `<video>` or `<audio>` |
 | 1.3.1 Info and relationships | A | axe | |
 | 1.3.2 Meaningful sequence | A | axe · `keyboard-audit.js` | |
-| 1.3.3 Sensory characteristics | A | `copy-audit.js` (no "click the button on the right") | |
+| 1.3.3 Sensory characteristics | A | `copy-audit.js` (no "click the button on the right") · COPY-003 | |
 | 1.3.4 Orientation | AA | Manual | N/A if nothing locks orientation |
 | 1.3.5 Identify input purpose | AA | `address-audit.js` · `form-validation-audit.js` | |
 | 1.4.1 Use of color | A | Design rule A11Y-015 | |
@@ -436,7 +436,7 @@ ever having looked.
 | 2.4.1 Bypass blocks | A | `wcag-manual.js` · A11Y-002 | |
 | 2.4.2 Page titled | A | `wcag-manual.js` · A11Y-004 | |
 | 2.4.3 Focus order | A | `keyboard-audit.js` | |
-| 2.4.4 Link purpose (in context) | A | `copy-audit.js` (no "click here") | |
+| 2.4.4 Link purpose (in context) | A | `copy-audit.js` (no "click here") · COPY-001 | |
 | 2.4.5 Multiple ways | AA | `wayfinding-audit.js` | |
 | 2.4.6 Headings and labels | AA | axe · `copy-audit.js` | |
 | 2.4.7 Focus visible | AA | `wcag-manual.js` · `keyboard-audit.js` · A11Y-012 | |
