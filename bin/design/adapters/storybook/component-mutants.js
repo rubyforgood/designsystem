@@ -105,7 +105,7 @@ const MUTANTS = [
     from: 'if (e.key === "ArrowRight") this._select(i === last ? 0 : i + 1);', to: 'if (e.key === "ArrowRightX") this._select(i === last ? 0 : i + 1);',
     name: "ArrowRight selects, focuses and shows the next tab" },
   { check: "strip-stays-put", file: "components/tabs.js", only: "tabs",
-    from: '  .rfg-tabs .tab[aria-selected="true"] {\n    color: var(--color-brand-700);', to: '  .rfg-tabs .tab[aria-selected="true"] {\n    padding-top: 1rem;\n    color: var(--color-brand-700);',
+    from: '  .rfg-tabs .tab[aria-selected="true"] {\n    color: var(--color-brand-700);', to: '  .rfg-tabs .tab[aria-selected="true"]:not(:first-child) {\n    padding-top: 1rem;\n  }\n  .rfg-tabs .tab[aria-selected="true"] {\n    color: var(--color-brand-700);',
     name: "the tab strip keeps its position and height on every tab" },
   { check: "no-tab-roles", file: "components/page-tabs.js", only: "page-tabs",
     from: "<nav aria-label=${this.label", to: '<nav role="tablist" aria-label=${this.label',
