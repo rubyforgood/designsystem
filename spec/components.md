@@ -214,12 +214,13 @@ should not be used". Alerts are assertive and "must be used sparingly and only i
 user's immediate attention is required"; less urgent updates should use `status` or `aria-live="polite"`.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#live-role`
+- audit: `bin/design/adapters/storybook/behavior-checks/callout.js#static-by-default`
 - manual: [load each page and read the roles on notices already present](manual-checks.md#cmp-010)
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-flash-message>` follows it: `info` and `success` are `role="status"` (polite),
-`warning` and `danger` are `role="alert"` (assertive). `<rfg-callout>` does **not** yet: it gives the same
-roles to a callout that is present at load. Set `role="none"` on such a callout; changing the default is
-logged in [`docs/todo.md`](../docs/todo.md).
+`warning` and `danger` are `role="alert"` (assertive). `<rfg-callout>` has no role unless the caller sets
+one, so a callout present at load is ordinary content; one inserted after load sets `role="status"` or
+`role="alert"`. Before 0.2.0 the callout gave those roles to every callout, which broke this rule.
 **Refs.** [MDN, ARIA alert role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role); WCAG 4.1.3.
 **Status.** Stable.
 **Evidence.** GOV.UK gives its success banner `role="alert"` at page load on purpose, so that focus moves

@@ -20,8 +20,8 @@ export default {
           "- For an empty list. Use Empty state instead.",
           "",
           "**Accessibility**",
-          "- `warning` and `danger` callouts use `role=\"alert\"` and are announced right away. `info` and `success` use `role=\"status\"` and are announced politely.",
-          "- Set `role=\"none\"` for a callout that is part of the page layout and shouldn't be announced.",
+          "- A callout has no live-region role by default: it is normally on the page when it loads, and the alert role is for content that appears after load.",
+          "- For a callout you insert after the page has loaded, set `role=\"status\"` (announced politely) or `role=\"alert\"` (announced right away; use sparingly).",
           "- It never dismisses itself. The callout sets no margin, so you control its spacing.",
           "",
           "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#callouts)",
@@ -36,7 +36,7 @@ export default {
     tone: {
       control: "select",
       options: ["info", "success", "warning", "danger"],
-      description: "Sets the color and the ARIA role: warning/danger interrupt (`role=\"alert\"`), info/success announce politely (`role=\"status\"`).",
+      description: "Sets the color. It does not set the ARIA role: a callout has none unless you set `role`.",
     },
     heading: { control: "text" },
     body: { control: "text" },
@@ -49,14 +49,14 @@ export const Info = { args: { tone: "info", heading: "", body: "This project is 
 export const Success = { args: { tone: "success", heading: "", body: "All tasks in this project are complete." } };
 export const Danger = { args: { tone: "danger", heading: "This project is archived." } };
 
-export const NoLiveRegion = {
-  name: "Not announced",
+export const Announced = {
+  name: "Inserted after load",
   parameters: {
     docs: {
       description: {
-        story: "With `role=\"none\"` the callout is not a live region, so screen readers don't announce it when the page loads.",
+        story: "A callout your code inserts after the page has loaded sets `role=\"alert\"` (or `\"status\"`) so screen readers announce it. One that is on the page at load needs no role.",
       },
     },
   },
-  render: () => html`<rfg-callout tone="info" role="none">Projects are visible to everyone in the workspace.</rfg-callout>`,
+  render: () => html`<rfg-callout tone="warning" role="alert">This project was archived while you were viewing it.</rfg-callout>`,
 };

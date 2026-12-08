@@ -37,7 +37,7 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-007 | Beta | No published source on when a pill should carry an icon. | A source, or a test. |
 | CMP-008 | Stable | The announcement behavior of emoji varies by platform and was not measured here. | Measure in VoiceOver, NVDA and TalkBack. |
 | CMP-009 | Beta | The persistent-versus-transient framing is this system's; GOV.UK separates by purpose. | Compare more systems (Material banner and snackbar, Carbon notification). |
-| CMP-010 | Stable | Live-region announcement was not measured in screen readers; `<rfg-callout>` does not conform (see `docs/todo.md`). | Decide the callout default; measure in NVDA, JAWS and VoiceOver. |
+| CMP-010 | Stable | Live-region announcement was not measured in screen readers. | Measure in NVDA, JAWS and VoiceOver. |
 | CMP-011 | Stable | Whether a given message may time out is a judgment; only the component default is checked. | Nothing more to automate; keep the manual procedure. |
 | CMP-012 | Beta | No published source requires a pause on hover or focus. Its earlier citation of WCAG 2.2.1 was wrong. | A source, or accept as a courtesy. |
 | CMP-013 | Beta | GOV.UK covers page-level placement only; the section-level half is reasoning. | A source for the section half. |

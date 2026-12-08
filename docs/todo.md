@@ -11,9 +11,9 @@ was left, and what fixing it involves — so picking one up does not start with 
 This is not a wish list. Nothing goes here that has not been confirmed in the code, and anything
 fixed comes out in the same commit as the fix, with a row in [changelog.md](changelog.md).
 
-## `<rfg-callout>` gives alert and status roles to notices that are present at load
+## `<rfg-callout>` gives alert and status roles to notices that are present at load: fixed
 
-*About this repo, not Human Essentials.* Found 2026-12-08 while writing CMP-010.
+*About this repo, not Human Essentials.* Found 2026-12-08 while writing CMP-010. **Closed the same day:** a callout now has no live-region role unless the caller sets `role="status"` or `role="alert"`; a behavior check and a mutant pin it. This is a breaking change for any callout that is inserted by script and relied on being announced, so it needs the 0.2.0 minor bump and a notice to adopting apps *before* release (see CONTRIBUTING.md); the version and the notice are not done. The record below is as found.
 
 `components/callout.js` sets `role="alert"` for warning and danger and `role="status"` otherwise, on every
 callout, including one that is already on the page when it loads. MDN says the alert role "is for content

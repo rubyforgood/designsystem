@@ -1,9 +1,9 @@
 // Behavior checks for <rfg-callout>. Each check function runs inside the story page
 // (page.evaluate), so it can only use browser APIs, and returns [{ name, ok, detail }]. See
-// ../component-behavior-audit.js. Covers what axe can't see: the live-region role follows the
-// tone (warning/danger -> alert, info/success -> status), `role="none"` removes the attribute
-// entirely (null, not ""; README's documented fix), the tone shows in the border, the icon slot
-// is decorative, the heading renders only when set, and the callout sets no margin of its own.
+// ../component-behavior-audit.js. Covers what axe can't see: a callout has no live-region role unless
+// the caller sets one (CMP-010; an explicit role is honored, and none leaves no attribute at all, null
+// and not ""), the tone shows in the border and in the icon's contrast, the icon slot is decorative, the
+// heading renders only when set, and the callout sets no margin of its own.
 
 const check = async () => {
   const el = document.querySelector("rfg-callout");
@@ -21,14 +21,14 @@ const check = async () => {
     return v;
   };
   const tone = el.getAttribute("tone") || "info";
-  const optOut = el.getAttribute("role") === "none";
+  const explicit = el.getAttribute("role");
   const role = box.getAttribute("role");
   const out = [];
-  if (optOut) {
-    out.push({ name: 'role="none" leaves no role attribute at all', ok: role === null, detail: JSON.stringify(role) });
+  // CHECK static-by-default
+  if (!explicit || explicit === "none") {
+    out.push({ name: `a ${tone} callout with no role is not a live region (no role attribute at all)`, ok: role === null, detail: JSON.stringify(role) });
   } else {
-    const want = tone === "warning" || tone === "danger" ? "alert" : "status";
-    out.push({ name: `${tone} callout is a role="${want}" live region`, ok: role === want, detail: JSON.stringify(role) });
+    out.push({ name: `a callout with role="${explicit}" carries that role`, ok: role === explicit, detail: JSON.stringify(role) });
   }
   const s = getComputedStyle(box);
   out.push({
@@ -61,15 +61,22 @@ const check = async () => {
   return out;
 };
 
-// Changing tone moves the role with it (warning -> info turns alert into status).
-const toneChange = async () => {
+// The role is the caller's: setting one is honored, and clearing it goes back to none.
+const roleChange = async () => {
   const el = document.querySelector("rfg-callout");
   if (!el) return [{ name: "story renders a callout", ok: false, detail: "missing" }];
   await el.updateComplete;
-  el.tone = "info";
+  const box = el.shadowRoot.querySelector(".callout");
+  el.setAttribute("role", "status");
   await el.updateComplete;
-  const role = el.shadowRoot.querySelector(".callout").getAttribute("role");
-  return [{ name: "changing tone to info turns the alert into a status", ok: role === "status", detail: JSON.stringify(role) }];
+  const set = box.getAttribute("role");
+  el.removeAttribute("role");
+  await el.updateComplete;
+  const cleared = box.getAttribute("role");
+  return [
+    { name: "setting role=\"status\" puts it on the callout", ok: set === "status", detail: JSON.stringify(set) },
+    { name: "removing the role leaves no role attribute", ok: cleared === null, detail: JSON.stringify(cleared) },
+  ];
 };
 
 module.exports = [
@@ -77,6 +84,6 @@ module.exports = [
   { id: "components-callout--info", tag: "rfg-callout", check },
   { id: "components-callout--success", tag: "rfg-callout", check },
   { id: "components-callout--danger", tag: "rfg-callout", check },
-  { id: "components-callout--no-live-region", tag: "rfg-callout", check },
-  { id: "components-callout--warning", tag: "rfg-callout", check: toneChange },
+  { id: "components-callout--announced", tag: "rfg-callout", check },
+  { id: "components-callout--warning", tag: "rfg-callout", check: roleChange },
 ];

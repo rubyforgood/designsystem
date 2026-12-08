@@ -70,6 +70,11 @@ const MUTANTS = [
   { check: "message-shown", file: "components/empty-state.js", only: "empty-state",
     from: '${this.heading ? html`<p class="heading">${this.heading}</p>` : null}', to: "",
     name: "heading shows" },
+  // The callout default this chapter changed: no live-region role unless the caller sets one.
+  { check: "static-by-default", file: "components/callout.js", only: "callout",
+    from: 'if (!this.role || this.role === "none") return nothing;\n    return this.role;',
+    to: 'if (this.role === "none") return nothing;\n    if (this.role) return this.role;\n    return this.tone === "warning" || this.tone === "danger" ? "alert" : "status";',
+    name: "a warning callout with no role is not a live region (no role attribute at all)" },
 ];
 
 const run = async (mutant, out) => {

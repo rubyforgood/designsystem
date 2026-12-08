@@ -577,9 +577,17 @@ implementation when merging them would need a size-and-semantics argument at eve
 
 Implements "Callouts": a notice about the page/record's *persistent* state ("this is how things
 are here"), distinct from `<rfg-flash-message>`'s one-time, per-event notice ("that worked") — no
-auto-dismiss here at all, on purpose. Same tone/role mapping as flash-message
-(`warning`/`danger` → `alert`, otherwise `status`), plus a full opt-out: `role="none"` removes the
-live-region role entirely, for plain page furniture that shouldn't announce.
+auto-dismiss here at all, on purpose. **A callout is not a live region by default** (changed in
+0.2.0; before that `warning`/`danger` were `role="alert"` and the rest `role="status"` on every
+callout). It is normally on the page when it loads, and MDN says the alert role "is for content that
+is dynamically displayed, not for content that appears on page load" (CMP-010 in
+`spec/components.md`). A callout your code inserts *after* load sets `role="status"` (polite) or
+`role="alert"` (assertive, used sparingly). `role="none"` is still accepted and means the same as
+no role.
+
+**To upgrade from 0.1.x:** a callout that relied on being announced when it appeared (one added
+to the page by script, such as after a request) now needs an explicit `role="status"` or
+`role="alert"`. A callout that was rendered with the page needs nothing.
 
 **Placement is deliberately not this element's concern** — design.md: "a reusable component
 shouldn't know or assume where it sits on the page; spacing relative to siblings stays the

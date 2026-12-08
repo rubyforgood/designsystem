@@ -4,10 +4,12 @@
 // disappears when it shouldn't, or a one-time confirmation that inexplicably persists. No
 // auto-dismiss here at all, on purpose.
 //
-// The tone/role mapping mirrors flash-message's: `role="alert"` for warning/danger (interrupts),
-// `role="status"` otherwise — except a callout can also opt all the way out of being a live
-// region (`role="none"`, reflecting design.md's `role: nil` for plain page furniture with no
-// live-region behavior wanted at all).
+// A callout is **not a live region by default**. It is a notice about standing state, so it is
+// normally already on the page when it loads, and MDN says the alert role "is for content that is
+// dynamically displayed, not for content that appears on page load" (spec/components.md, CMP-010).
+// A callout that is *inserted after load* opts in with an explicit `role="status"` (polite) or
+// `role="alert"` (assertive). `role="none"` is still accepted and means the same as no role.
+// Before 0.2.0 the default was alert for warning/danger and status otherwise, on every callout.
 //
 // Placement is explicitly **not** this element's job — design.md: "a reusable component
 // shouldn't know or assume where it sits on the page; spacing relative to siblings stays the
@@ -27,11 +29,11 @@ const TONES = new Set(["info", "success", "warning", "danger"]);
  */
 export class RfgCallout extends LitElement {
   static properties = {
-    /** Maps to the ARIA role: warning/danger interrupt (`role="alert"`), info/success announce politely (`role="status"`). */
+    /** Sets the color. It does not set the ARIA role: see `role`. */
     tone: { type: String, reflect: true },
     /** Optional heading text above the body. */
     heading: { type: String },
-    /** Override the ARIA role entirely, e.g. `role="none"` to opt out of being a live region (plain page furniture). */
+    /** No role by default (a callout present at load is not a live region). Set `status` or `alert` for a callout inserted after load. */
     role: { type: String },
   };
 
@@ -117,9 +119,8 @@ export class RfgCallout extends LitElement {
     // `nothing`, not `undefined` — found empirically: an `undefined` value in this attribute
     // binding position still set a literal `role=""`, not no attribute at all, which isn't the
     // same claim (an empty role is a different thing from the attribute being absent).
-    if (this.role === "none") return nothing;
-    if (this.role) return this.role;
-    return this.tone === "warning" || this.tone === "danger" ? "alert" : "status";
+    if (!this.role || this.role === "none") return nothing;
+    return this.role;
   }
 
   render() {
