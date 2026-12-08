@@ -40,7 +40,11 @@ can say which is correct. A role defined once can be changed once.
 **Verify.**
 - manual: [list the treatments in use per role](manual-checks.md#fnd-002)
 **Decide.** The roles your product needs, and the size, weight, and color of each.
-**Default.** None yet: [`tokens/`](../tokens/README.md) ships a typeface but no type-scale tokens.
+**Default.** Six role tokens in [`tokens/tokens.css`](../tokens/tokens.css), each with size, weight and
+line height in `rem` so browser zoom works: `--text-title` (1.5rem), `--text-heading` (1rem),
+`--text-subheading`, `--text-body` and `--text-label` (0.875rem), `--text-meta` (0.75rem). Secondary text
+is body size in a quieter neutral, so it has no token. The sizes suit a dense data application; a
+content-heavy product should raise `--text-body`.
 **Refs.** n/a.
 **Status.** Beta.
 
@@ -175,7 +179,11 @@ nothing quite lines up and nobody knows which value to copy.
 - manual: [list the distinct gaps in use](manual-checks.md#fnd-010)
 **Decide.** The scale, and the specific values for page gutter, gap between cards, card and cell
 padding, and field spacing.
-**Default.** A 4px base scale. No spacing tokens yet: the scale is the framework's.
+**Default.** A 4px base scale, which is the framework's own, plus six named slots for the values that
+vary between products: `--spacing-page-gutter` and `--spacing-card-gap` (1.5rem),
+`--spacing-card-padding` (1.25rem), `--spacing-cell-padding-x` and `-y` (1rem and 0.75rem), and
+`--spacing-field-gap` (1rem). A full numeric scale is not shipped, because it would duplicate the
+framework's.
 **Refs.** n/a.
 **Status.** Beta.
 

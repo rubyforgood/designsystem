@@ -21,6 +21,15 @@ changes, regenerate `tokens.css` the same way (`@import "tailwindcss"; @import "
 through `@tailwindcss/cli`, forcing every role utility class into scope with a throwaway
 `@source` file so nothing gets tree-shaken) rather than hand-editing it to match a guess.
 
+## Type and layout tokens
+
+`theme.css` and `tokens.css` carry six type roles (`--text-title`, `-heading`, `-subheading`, `-body`,
+`-label`, `-meta`, each with `--line-height` and `--font-weight` companions) and six layout slots
+(`--spacing-page-gutter`, `-card-gap`, `-card-padding`, `-cell-padding-x`, `-cell-padding-y`,
+`-field-gap`), added for rules FND-002 and FND-010 in [`spec/foundations.md`](../spec/foundations.md).
+Both are Beta. The `tokens.css` values were checked against what the Tailwind v4 compiler resolves from
+`theme.css` (24 declarations, identical). The component layer does not consume them yet.
+
 ## Rules vs. defaults, by category
 
 ### Color

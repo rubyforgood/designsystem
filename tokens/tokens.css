@@ -36,6 +36,34 @@
   /* Typography — one self-hosted typeface, no CDN request. */
   --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  /* Type roles: size, weight and line height per role, in rem so browser zoom works. */
+  --text-title: 1.5rem;
+  --text-title--line-height: 2rem;
+  --text-title--font-weight: 700;
+  --text-heading: 1rem;
+  --text-heading--line-height: 1.5rem;
+  --text-heading--font-weight: 600;
+  --text-subheading: 0.875rem;
+  --text-subheading--line-height: 1.25rem;
+  --text-subheading--font-weight: 600;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-body--font-weight: 400;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--font-weight: 500;
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1rem;
+  --text-meta--font-weight: 400;
+
+  /* Layout slots, on a 4px base. */
+  --spacing-page-gutter: 1.5rem;
+  --spacing-card-gap: 1.5rem;
+  --spacing-card-padding: 1.25rem;
+  --spacing-cell-padding-x: 1rem;
+  --spacing-cell-padding-y: 0.75rem;
+  --spacing-field-gap: 1rem;
+
   /* Spacing, radius, elevation. */
   --radius-surface: 1rem; /* cards, dialogs */
   --radius-control: 0.5rem; /* buttons, inputs, menus */
