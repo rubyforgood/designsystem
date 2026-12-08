@@ -14,7 +14,7 @@ its ID, marked `Status: Retired`, with a pointer to what replaced it.
 
 **Rule.**      what must be true, in one or two sentences.
 **Why.**       the WCAG criterion, the research, or the failure this prevents.
-**Verify.**    how it is checked: an audit in `bin/design/`, an axe rule, or "manual".
+**Verify.**    how it is checked, as typed entries (below).
 **Decide.**    what an adopting team has to decide, or "Nothing: holds as written."
 **Default.**   what this system ships or recommends for that decision, and where it lives.
 **Refs.**      WCAG criteria and other sources.
@@ -29,6 +29,30 @@ its ID, marked `Status: Retired`, with a pointer to what replaced it.
 | Decide | The part that is the adopter's. A team's answer is recorded in its own decisions log, not by editing this spec. |
 | Default | Lets a team adopt without deciding everything first. A default is a starting point, never a requirement. |
 | Status | Lets a rule be introduced without being presented as settled. |
+
+### Verify entries
+
+Each line of **Verify** is one typed entry. A bare "Manual" is rejected: a rule nothing fails when
+it is broken still has to say how to look.
+
+```
+- audit: `keyboard-audit.js#positive-tabindex`
+- axe: `scrollable-region-focusable`
+- manual: [procedure](manual-checks.md#a11y-011)
+```
+
+| Entry | What it must point at | What the lint confirms |
+| --- | --- | --- |
+| `audit: script#check` | A named check in a script in `bin/design/` | The script exists and has a `// CHECK check` marker directly above the code that does it |
+| `axe: rule` | An axe-core rule id | The rule is in [`bin/design/axe-rules.json`](../bin/design/axe-rules.json), and whether this suite's own axe runs would execute it |
+| `manual: [text](file#anchor)` | A written procedure | The file and its `<a id>` anchor exist |
+
+Add `[stack: Name]` to an audit entry whose check only works on one framework. Such a rule is listed
+as automated on one stack, not as automated.
+
+A rule whose only verifiers are axe rules this suite never runs (axe tags some rules `best-practice`,
+and `wcag-audit.js` runs only the `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa` tags) is rejected,
+because it would claim a check that cannot fire here. Give it a manual procedure or an audit.
 
 A rule whose **Decide** is "Nothing" is a *requirement*. A rule with a real decision is a *slot*: the
 principle is required, the value is yours.
@@ -46,7 +70,8 @@ More prefixes are added as chapters land, per [ADR 17](../docs/architecture/deci
 [`bin/design/spec-lint.py`](../bin/design/spec-lint.py) holds every chapter to this format and
 generates [`rules.json`](rules.json) and [`coverage.md`](coverage.md), which lists the rules no audit
 verifies. Run `python3 bin/design/spec-lint.py --write` after changing a rule. The lint checks that
-what a rule names exists, not that the claim is true.
+what a rule names exists, down to the named check, not that the check works. Fixture tests that do
+prove it are planned.
 
 ## Provenance
 

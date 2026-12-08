@@ -1,32 +1,68 @@
 {
   "rules": [
     {
-      "audits": [
-        "wcag-audit.js"
-      ],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-001",
-      "manual": false,
       "status": "Stable",
+      "tier": "manual",
       "title": "One landmark of each kind, uniquely named",
+      "verify": [
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "landmark-unique",
+          "run": false,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "landmark-one-main",
+          "run": false,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-001",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.3.1",
         "2.4.1"
       ]
     },
     {
-      "audits": [
-        "wcag-manual.js"
-      ],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-002",
-      "manual": true,
       "status": "Stable",
+      "tier": "automated",
       "title": "A skip link is the first focusable element",
+      "verify": [
+        {
+          "check": "skip-link",
+          "kind": "audit",
+          "ref": "wcag-manual.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "color-contrast",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-002",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.4.3",
         "2.4.1",
@@ -34,47 +70,94 @@
       ]
     },
     {
-      "audits": [
-        "wcag-audit.js"
-      ],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-003",
-      "manual": false,
       "status": "Stable",
+      "tier": "manual",
       "title": "One `h1` per page, and no skipped heading levels",
+      "verify": [
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "heading-order",
+          "run": false,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "page-has-heading-one",
+          "run": false,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-003",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.3.1",
         "2.4.6"
       ]
     },
     {
-      "audits": [
-        "wcag-manual.js"
-      ],
-      "automated": true,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-004",
-      "manual": true,
       "status": "Stable",
+      "tier": "automated",
       "title": "Every page has a unique, descriptive title",
+      "verify": [
+        {
+          "check": "page-title",
+          "kind": "audit",
+          "ref": "wcag-manual.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "document-title",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "2.4.2"
       ]
     },
     {
-      "audits": [
-        "wcag-manual.js"
-      ],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-005",
-      "manual": true,
       "status": "Stable",
+      "tier": "automated",
       "title": "The language is declared and the viewport does not lock zoom",
+      "verify": [
+        {
+          "check": "page-language",
+          "kind": "audit",
+          "ref": "wcag-manual.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "html-has-lang",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "meta-viewport",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.4.4",
         "3.1.1",
@@ -82,16 +165,41 @@
       ]
     },
     {
-      "audits": [
-        "tooltip-audit.js"
-      ],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-006",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "Every control has an accessible name",
+      "verify": [
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "label",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "button-name",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "link-name",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "named",
+          "kind": "audit",
+          "ref": "tooltip-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.1.1",
         "3.3.2",
@@ -99,265 +207,383 @@
       ]
     },
     {
-      "audits": [
-        "component-behavior-audit.js"
-      ],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-007",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "Native label association is not enough on custom controls",
+      "verify": [
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "label",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "label-for",
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "3.3.2",
         "4.1.2"
       ]
     },
     {
-      "audits": [
-        "tooltip-audit.js"
-      ],
-      "automated": true,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-008",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "The accessible name contains the visible label",
+      "verify": [
+        {
+          "check": "agrees",
+          "kind": "audit",
+          "ref": "tooltip-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "2.5.3"
       ]
     },
     {
-      "audits": [
-        "disclosure-audit.js"
-      ],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-009",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "Disclosure state is announced",
+      "verify": [
+        {
+          "check": "aria-expanded-tracks",
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/disclosure.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "4.1.2"
       ]
     },
     {
-      "audits": [
-        "component-behavior-audit.js"
-      ],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-010",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "A link cannot be disabled",
+      "verify": [
+        {
+          "check": "aria-disabled-link",
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "4.1.2"
       ]
     },
     {
-      "audits": [],
-      "automated": false,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-011",
-      "manual": true,
       "status": "Beta",
+      "tier": "manual",
       "title": "Disable a control only when pressing it would cost something",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-011",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "3.2.2",
         "4.1.2"
       ]
     },
     {
-      "audits": [
-        "keyboard-audit.js",
-        "wcag-manual.js"
-      ],
-      "automated": true,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-012",
-      "manual": true,
       "status": "Stable",
+      "tier": "automated",
       "title": "Focus is always visible",
+      "verify": [
+        {
+          "check": "focus-visible",
+          "kind": "audit",
+          "ref": "wcag-manual.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.4.11",
         "2.4.7"
       ]
     },
     {
-      "audits": [
-        "wcag-manual.js"
-      ],
-      "automated": true,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-013",
-      "manual": true,
       "status": "Stable",
+      "tier": "automated",
       "title": "Set the focus ring color explicitly, every time",
+      "verify": [
+        {
+          "check": "focus-visible",
+          "kind": "audit",
+          "ref": "wcag-manual.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-013",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.4.11",
         "2.4.7"
       ]
     },
     {
-      "audits": [
-        "wcag22-audit.js"
-      ],
-      "automated": true,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-014",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "Focus is not hidden behind fixed chrome",
+      "verify": [
+        {
+          "check": "focus-not-obscured",
+          "kind": "audit",
+          "ref": "wcag22-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "2.4.11"
       ]
     },
     {
-      "audits": [],
-      "automated": false,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-015",
-      "manual": true,
       "status": "Stable",
+      "tier": "manual",
       "title": "Color is never the only signal",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-015",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.4.1"
       ]
     },
     {
-      "audits": [],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-016",
-      "manual": true,
       "status": "Stable",
+      "tier": "automated",
       "title": "A link needs a non-color cue on hover and focus",
+      "verify": [
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "link-in-text-block",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-016",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.4.1"
       ]
     },
     {
-      "audits": [],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-017",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "A link inside running text has a permanent cue",
+      "verify": [
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "link-in-text-block",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.4.1"
       ]
     },
     {
-      "audits": [],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-018",
-      "manual": true,
       "status": "Stable",
+      "tier": "manual",
       "title": "Non-text contrast applies to a boundary only when it is the sole signal",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-018",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.4.11"
       ]
     },
     {
-      "audits": [],
-      "automated": false,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-019",
-      "manual": true,
       "status": "Stable",
+      "tier": "manual",
       "title": "User-supplied URLs are validated and sanitized at render time",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-019",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": []
     },
     {
-      "audits": [
-        "keyboard-audit.js"
-      ],
-      "automated": true,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-020",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "Test the keyboard at every layout that behaves differently",
+      "verify": [
+        {
+          "check": "viewport-width",
+          "kind": "audit",
+          "ref": "keyboard-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "2.1.1",
         "2.4.3"
       ]
     },
     {
-      "audits": [
-        "keyboard-audit.js"
-      ],
-      "automated": true,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-021",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "Content hidden by moving it off-screen is still in the tab order unless it is `inert`",
+      "verify": [
+        {
+          "check": "inert-aware",
+          "kind": "audit",
+          "ref": "keyboard-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "offscreen-focusable",
+          "kind": "audit",
+          "ref": "keyboard-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "2.1.1",
         "2.4.3"
       ]
     },
     {
-      "audits": [
-        "keyboard-audit.js"
-      ],
-      "automated": true,
-      "axe": true,
       "file": "spec/accessibility.md",
       "id": "A11Y-022",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "An independently scrollable region is reachable by keyboard",
+      "verify": [
+        {
+          "check": null,
+          "kind": "axe",
+          "ref": "scrollable-region-focusable",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "2.1.1"
       ]
     },
     {
-      "audits": [
-        "keyboard-audit.js"
-      ],
-      "automated": true,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-023",
-      "manual": true,
       "status": "Stable",
+      "tier": "automated-one-stack",
       "title": "A click-only convenience element is not a tab stop",
+      "verify": [
+        {
+          "check": "mouse-only",
+          "kind": "audit",
+          "ref": "keyboard-audit.js",
+          "run": true,
+          "stack": "Stimulus"
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-023",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "2.1.1",
         "2.4.3"
       ]
     },
     {
-      "audits": [
-        "keyboard-audit.js"
-      ],
-      "automated": true,
-      "axe": false,
       "file": "spec/accessibility.md",
       "id": "A11Y-024",
-      "manual": false,
       "status": "Stable",
+      "tier": "automated",
       "title": "Never use a positive `tabindex`",
+      "verify": [
+        {
+          "check": "positive-tabindex",
+          "kind": "audit",
+          "ref": "keyboard-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
       "wcag": [
         "1.3.2",
         "2.4.3"

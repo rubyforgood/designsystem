@@ -21,6 +21,7 @@ const { signIn, targets, BASE, RUNS, PRIMARY, SECONDARY } = require("./targets")
 
 const PASSWORD = process.env.SEED_PASSWORD || "password!";
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
+// CHECK viewport-width
 const WIDTH = Number(process.env.WIDTH || 1280);
 const VIEWPORT = { width: WIDTH, height: 900 };
 
@@ -39,10 +40,12 @@ const inspect = () => {
   // the tab order when it is closed.
   const focusable = [...document.querySelectorAll(FOCUSABLE)]
     .filter((el) => !inProfiler(el) && !el.disabled && el.getAttribute("tabindex") !== "-1")
+    // CHECK inert-aware
     .filter((el) => !el.closest("[inert]"));
 
   // A positive tabindex takes an element out of document order and puts it in front of
   // everything that has none. It is almost always a mistake and it is never necessary.
+  // CHECK positive-tabindex
   const positiveTabindex = focusable
     .filter((el) => Number(el.getAttribute("tabindex")) > 0)
     .map((el) => `${el.tagName.toLowerCase()}[tabindex=${el.getAttribute("tabindex")}]`);
@@ -51,6 +54,7 @@ const inspect = () => {
   // a transform, so it is still in the tab order and tabbing walks into controls nobody can see.
   // `hidden`, `display:none` and `visibility:hidden` all remove an element properly; a transform
   // does not, and neither does clipping it behind an ancestor's overflow.
+  // CHECK offscreen-focusable
   const offscreen = focusable.filter((el) => {
     const r = el.getBoundingClientRect();
     if (!r.width && !r.height) return false;          // genuinely collapsed, and not reachable
@@ -63,6 +67,7 @@ const inspect = () => {
   // A scrim or backdrop is decoration that happens to be clickable: it is aria-hidden, it has no
   // name, and the thing it does -- close the overlay -- is also on Escape and on a real close
   // button. Requiring it to be focusable would put an unnamed stop in the tab order.
+  // CHECK mouse-only
   const mouseOnly = [...document.querySelectorAll("[data-action*='click->']")]
     .filter((el) => !inProfiler(el))
     .filter((el) => el.getAttribute("aria-hidden") !== "true")

@@ -170,6 +170,7 @@ async function textSpacing(page, label) {
 
 // 2.1.1 Keyboard and 2.4.7 Focus visible: every interactive element must be reachable by Tab and
 // must show focus when it has it.
+// CHECK focus-visible
 async function keyboard(page, label) {
   const result = await page.evaluate(() => {
     const interactive = [...document.querySelectorAll(
@@ -222,6 +223,7 @@ async function keyboard(page, label) {
 }
 
 // 2.4.1 Bypass blocks: the skip link must exist, take focus, and move focus to the main content.
+// CHECK skip-link
 async function skipLink(page, label) {
   /*
    * A page with autofocus has already moved focus into its form, so the first Tab lands on the
@@ -346,12 +348,14 @@ if (require.main === module) {
     seenUrls.add(landed);
 
     // 2.4.2 Page titled, and titles distinct enough to tell pages apart.
+    // CHECK page-title
     const title = await page.title();
     if (!title || title.trim().length < 3) record("2.4.2 Page titled", label, `title is "${title}"`);
     else if (titles.has(title)) record("2.4.2 Page titled", label, `same title as ${titles.get(title)}: "${title}"`);
     else titles.set(title, label);
 
     // 3.1.1 Language of page.
+    // CHECK page-language
     const lang = await page.evaluate(() => document.documentElement.getAttribute("lang"));
     if (!lang) record("3.1.1 Language of page", label, "no lang attribute on <html>");
 

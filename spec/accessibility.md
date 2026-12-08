@@ -22,7 +22,10 @@ Two things worth knowing before using it:
 accessible name. If there is more than one `<nav>`, each has a distinct label.
 **Why.** Landmarks are how a screen reader user jumps around a page. Two identical "navigation"
 entries cannot be told apart.
-**Verify.** axe (`landmark-unique`, `landmark-one-main`); `wcag-audit.js`.
+**Verify.**
+- axe: `landmark-unique`
+- axe: `landmark-one-main`
+- manual: [read the landmark list](manual-checks.md#a11y-001)
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** WCAG 1.3.1, 2.4.1.
@@ -35,8 +38,10 @@ focused, and has real contrast. It is not revealed by a technique that changes t
 focus arrives (such as switching from `position: absolute` to `static`).
 **Why.** Without it a keyboard user tabs through the whole navigation on every page. A layout-shifting
 reveal makes the page jump as the user tabs into it.
-**Verify.** `wcag-manual.js` (2.4.1: the link exists, takes focus, and moves focus to the main
-content); axe for contrast. That it does not shift the layout is manual.
+**Verify.**
+- audit: `wcag-manual.js#skip-link`
+- axe: `color-contrast`
+- manual: [confirm it does not shift the layout](manual-checks.md#a11y-002)
 **Decide.** The skip link's look. Its presence and position are not a decision.
 **Default.** Dark text on a white background at 15:1 or better, positioned over the page without
 moving it. No token yet.
@@ -49,7 +54,10 @@ moving it. No token yet.
 `h2` or `h3`, never an `h4`).
 **Why.** Headings are the outline that assistive technology navigates by. A heading is chosen for
 structure, never for how large it renders.
-**Verify.** axe (`heading-order`, `page-has-heading-one`); `wcag-audit.js`.
+**Verify.**
+- axe: `heading-order`
+- axe: `page-has-heading-one`
+- manual: [read the heading outline](manual-checks.md#a11y-003)
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** WCAG 1.3.1, 2.4.6.
@@ -60,7 +68,9 @@ structure, never for how large it renders.
 **Rule.** The document title names the page, and no two distinct pages share one.
 **Why.** The title is the first thing a screen reader announces and what a browser tab or history
 list shows. Identical titles make pages indistinguishable.
-**Verify.** `wcag-manual.js` (2.4.2), including uniqueness across every screen it visits.
+**Verify.**
+- audit: `wcag-manual.js#page-title`
+- axe: `document-title`
 **Decide.** The title pattern, for example "Page - Section - Product".
 **Default.** None shipped.
 **Refs.** WCAG 2.4.2.
@@ -73,7 +83,10 @@ language, not hardcoded. The viewport meta tag never disables zoom (`user-scalab
 it (`maximum-scale` below 2).
 **Why.** A wrong `lang` makes a screen reader pronounce the page in the wrong voice. Locking zoom
 defeats text resizing for low-vision users.
-**Verify.** `wcag-manual.js` (3.1.1); axe (`html-has-lang`, `meta-viewport`).
+**Verify.**
+- audit: `wcag-manual.js#page-language`
+- axe: `html-has-lang`
+- axe: `meta-viewport`
 **Decide.** How `lang` is derived in your stack. Documents in more than one language also need
 `lang` on the parts (WCAG 3.1.2).
 **Default.** n/a.
@@ -89,7 +102,11 @@ defeats text resizing for low-vision users.
 nothing warns you.
 **Why.** An unnamed control is announced as just "button" or "edit text". The label is the only way
 a screen reader user knows what it does.
-**Verify.** axe (`label`, `button-name`, `link-name`); `tooltip-audit.js` for icon-only controls.
+**Verify.**
+- axe: `label`
+- axe: `button-name`
+- axe: `link-name`
+- audit: `tooltip-audit.js#named`
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** WCAG 1.1.1, 3.3.2, 4.1.2.
@@ -104,7 +121,9 @@ action, even on a native control.
 **Why.** Label association is browser behavior tied to real form elements. A native label's
 click-to-toggle can also race a script-driven state change, leaving the control and its label
 disagreeing about what is checked.
-**Verify.** axe; `component-behavior-audit.js` for this repository's components.
+**Verify.**
+- axe: `label`
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#label-for`
 **Decide.** Nothing: holds as written.
 **Default.** `components/field.js` renders its label into light DOM so `<label for>` can reach the
 input, and `components/button.js` sets `aria-label` on its inner control.
@@ -117,7 +136,8 @@ input, and `components/button.js` sets `aria-label` on its inner control.
 accessible name agree.
 **Why.** Speech-input users activate a control by saying what they see on it. A name that does not
 contain the visible text cannot be spoken.
-**Verify.** `tooltip-audit.js`.
+**Verify.**
+- audit: `tooltip-audit.js#agrees`
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** WCAG 2.5.3.
@@ -128,7 +148,8 @@ contain the visible text cannot be spoken.
 **Rule.** A control that expands or collapses something carries the ARIA state saying so:
 `aria-expanded`, plus `aria-controls` where the controlled region can be referenced.
 **Why.** Without the state, a screen reader user cannot tell whether the control opened anything.
-**Verify.** `disclosure-audit.js`; axe.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/disclosure.js#aria-expanded-tracks`
 **Decide.** Nothing: holds as written.
 **Default.** `components/disclosure.js` sets `aria-expanded`; `components/popover.js` sets
 `aria-haspopup` and the expanded and controls wiring on its trigger.
@@ -137,15 +158,18 @@ contain the visible text cannot be spoken.
 
 ### A11Y-010 · A link cannot be disabled
 
-**Rule.** The HTML `disabled` attribute does not exist for anchors. An unavailable link action is a
-non-interactive element carrying `aria-disabled`, with the reason available as text. An
-unavailable form action is a genuinely `disabled` `<button>`.
+**Rule.** The HTML `disabled` attribute does not exist for anchors. An unavailable link action has no
+`href` (so it goes nowhere) and carries `aria-disabled="true"`, with the reason available as text.
+It is either a non-interactive element, or a focusable `role="link"` that reads out the reason when
+reached. An unavailable form action is a genuinely `disabled` `<button>`.
 **Why.** A dimmed but still-clickable link stays focusable and clickable and announces nothing.
 The two cases need different HTML because only a real form control can take `disabled`.
-**Verify.** `component-behavior-audit.js` for this repository's button, menu and pagination; axe.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/button.js#aria-disabled-link`
 **Decide.** How the reason is shown (visible text, tooltip, or screen-reader-only text).
-**Default.** `components/button.js` renders an unavailable link as `aria-disabled` and an
-unavailable form action as a disabled button.
+**Default.** `components/button.js` renders an unavailable link as a focusable `role="link"` with
+`aria-disabled` and no `href`, reading out the reason, and an unavailable form action as a disabled
+button.
 **Refs.** WCAG 4.1.2.
 **Status.** Stable.
 
@@ -157,7 +181,8 @@ A no-op is tolerable only when the state it would lead to is visible some other 
 **Why.** A disabled control that gates a task makes a person reason about why. A harmless no-op, such
 as "Today" on a calendar already showing today, costs less than that. A no-op with no visible
 confirmation is worse than either.
-**Verify.** Manual.
+**Verify.**
+- manual: [list the no-op controls and what pressing each costs](manual-checks.md#a11y-011)
 **Decide.** Which of your controls are no-ops and which cost something.
 **Default.** Disable "reset" and a pagination end; leave "Today" live.
 **Refs.** WCAG 4.1.2, 3.2.2.
@@ -170,7 +195,8 @@ confirmation is worse than either.
 **Rule.** Every focusable element shows a focus indicator, with no exceptions carved out. Nothing
 removes the indicator without replacing it with an equally visible one.
 **Why.** A keyboard user who cannot see where focus is cannot use the page.
-**Verify.** `wcag-manual.js` (2.4.7); `keyboard-audit.js`.
+**Verify.**
+- audit: `wcag-manual.js#focus-visible`
 **Decide.** The indicator's look.
 **Default.** A 2px outline, offset 2px, in `--color-brand-600` (as in `components/button.js`). No
 dedicated focus token yet.
@@ -184,8 +210,9 @@ fall back to `currentColor`, so `focus-visible:ring-2` alone can render a ring t
 text beside it, effectively invisible depending on what is inherited.
 **Why.** Something this load-bearing for accessibility must not depend on an implicit default that
 changes with context.
-**Verify.** `wcag-manual.js` (2.4.7: focus is visible on every interactive element). Whether the
-ring is visible against what surrounds it is a manual check.
+**Verify.**
+- audit: `wcag-manual.js#focus-visible`
+- manual: [look at the ring against what surrounds it](manual-checks.md#a11y-013)
 **Decide.** Nothing: holds as written. (Framework-specific: the same hazard applies to any utility
 layer with a context-dependent default.)
 **Default.** `components/button.js` sets the `:focus-visible` outline color explicitly.
@@ -200,7 +227,8 @@ focused control never lands completely hidden under it.
 **Why.** The browser scrolls a newly focused element only to the edge of the viewport, which is
 exactly where fixed chrome sits. `scroll-padding` is the remedy WCAG's own Understanding document
 names.
-**Verify.** `wcag22-audit.js` (2.4.11).
+**Verify.**
+- audit: `wcag22-audit.js#focus-not-obscured`
 **Decide.** The padding value, which follows the size of your own chrome.
 **Default.** None shipped, because the value depends on your chrome.
 **Refs.** WCAG 2.4.11.
@@ -213,7 +241,8 @@ names.
 **Rule.** Anything conveyed by color is also conveyed another way: a word, an icon, a pattern. A
 status indicator carries its label as text.
 **Why.** Color is invisible to some users and indistinguishable to others.
-**Verify.** Manual, and design review.
+**Verify.**
+- manual: [view in grayscale](manual-checks.md#a11y-015)
 **Decide.** Nothing: holds as written.
 **Default.** `components/status-pill.js` carries a word, not only a hue.
 **Refs.** WCAG 1.4.1.
@@ -227,8 +256,9 @@ the color and the cue cannot drift apart.
 **Why.** When color is the only thing marking a link, WCAG technique G183 requires a 3:1 contrast
 ratio against the surrounding text. A brand color that is easy to read on white can still be
 nearly identical to the prose around it, so the link is readable but not identifiable.
-**Verify.** axe (`link-in-text-block`); manual contrast check against the surrounding text, not the
-background.
+**Verify.**
+- axe: `link-in-text-block`
+- manual: [measure the link against the surrounding text](manual-checks.md#a11y-016)
 **Decide.** The cue, and where link weight comes from (it belongs to the context: a table cell
 already carries weight, a list of names should not be medium on every line).
 **Default.** Underline on hover and on `:focus-visible`, defined once. No link token yet.
@@ -241,7 +271,8 @@ already carries weight, a list of names should not be medium on every line).
 A link that is its own block (a table cell, a list item, a card row) needs no permanent underline.
 **Why.** A reader scanning a paragraph has to recognize a link before pointing at it. A whole
 underlined column of links is noise, and there is no adjacent body text to confuse them with.
-**Verify.** axe (`link-in-text-block`).
+**Verify.**
+- axe: `link-in-text-block`
 **Decide.** Nothing: holds as written.
 **Default.** Underline at rest for in-prose links.
 **Refs.** WCAG 1.4.1.
@@ -257,7 +288,8 @@ UI component in the criterion's sense.
 **Why.** Over-applying 1.4.11 as "every border needs 3:1" produces false findings against controls
 already identifiable another way. Check what is doing the identifying before flagging or clearing a
 border.
-**Verify.** axe in part; manual measurement.
+**Verify.**
+- manual: [decide what identifies each control, then measure that part](manual-checks.md#a11y-018)
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** WCAG 1.4.11.
@@ -275,8 +307,8 @@ is stored XSS. Validate at write time **and** guard at render time, because a ro
 database by a path that skipped validation (an import, a console, a restored backup). The render
 guard is what protects the reader. A dangerous URL renders as plain text, not nothing, so the
 person can still see what the field holds and correct it.
-**Verify.** A static analyzer for your stack (Brakeman for Rails; equivalent elsewhere); manual
-review of every field that renders a user-supplied URL.
+**Verify.**
+- manual: [static analyzer plus a rendered test of every URL field](manual-checks.md#a11y-019)
 **Decide.** Which schemes you accept (a mail or phone link is a real case), and where the guard
 lives in your stack.
 **Default.** `http` and `https` only, with a render-time helper and a write-time validator.
@@ -292,7 +324,8 @@ rendered.
 breakpoint where a sidebar becomes an off-canvas drawer, say), not at one representative width.
 **Why.** A defect that exists only in one layout is invisible to a check run exclusively in the
 other.
-**Verify.** `keyboard-audit.js`, run once per width (its viewport width is configurable).
+**Verify.**
+- audit: `keyboard-audit.js#viewport-width` (a width option; run it once per layout)
 **Decide.** Which widths your layouts change at.
 **Default.** None shipped, because the breakpoints are yours.
 **Refs.** WCAG 2.1.1, 2.4.3.
@@ -310,8 +343,9 @@ a keyboard user tabs through an entire invisible navigation with no indication o
 Removing the element from layout would fix that but breaks a slide transition. `inert` removes the
 subtree from the tab order and the accessibility tree and leaves the transform and the transition
 alone.
-**Verify.** `keyboard-audit.js` (ignores `[inert]` subtrees, and reports focusable elements that sit
-outside the viewport).
+**Verify.**
+- audit: `keyboard-audit.js#inert-aware`
+- audit: `keyboard-audit.js#offscreen-focusable`
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** WCAG 2.1.1, 2.4.3.
@@ -324,7 +358,8 @@ focus ring like anything else that takes focus.
 **Why.** A scroll region can be scrolled with a mouse and by nothing else without a tab stop. It is
 an easy miss when the region happens to contain links, because those give it an incidental way into
 the tab order that masks the region itself not being focusable.
-**Verify.** axe (`scrollable-region-focusable`); `keyboard-audit.js`.
+**Verify.**
+- axe: `scrollable-region-focusable`
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** WCAG 2.1.1.
@@ -338,8 +373,9 @@ real control (Escape, a close button).
 **Why.** An unnecessary tab stop on a click-convenience element clutters the tab order for every
 keyboard user and helps no one when the pattern already has a proper keyboard path. A scrim is
 `aria-hidden`, and the actions it triggers are also on Escape and on a real close button.
-**Verify.** `keyboard-audit.js` flags click-only targets, but its selector is a Stimulus `data-action`
-attribute, so on another stack that check examines nothing and this is manual.
+**Verify.**
+- audit: `keyboard-audit.js#mouse-only` [stack: Stimulus]
+- manual: [click it, then do the same by keyboard](manual-checks.md#a11y-023)
 **Decide.** Nothing: holds as written.
 **Default.** `components/modal.js` wraps a native `<dialog>`, which closes on Escape.
 **Refs.** WCAG 2.1.1, 2.4.3.
@@ -350,7 +386,8 @@ attribute, so on another stack that check examines nothing and this is manual.
 **Rule.** No element has a `tabindex` greater than 0.
 **Why.** A positive value takes the element out of document order and puts it in front of everything
 without one, so tab order stops following the page.
-**Verify.** `keyboard-audit.js` fails on any.
+**Verify.**
+- audit: `keyboard-audit.js#positive-tabindex`
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
 **Refs.** WCAG 2.4.3, 1.3.2.

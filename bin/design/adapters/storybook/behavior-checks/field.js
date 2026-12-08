@@ -41,6 +41,7 @@ const checkStatic = (all) => {
     detail: all.map((f) => `${f.label}:${f.ordered}`).join(", "),
   });
   out.push({
+    // CHECK label-for
     name: "each label is the control's own <label> (label.for = control.id)",
     ok: all.every((f) => f.labelFor),
     detail: all.map((f) => `${f.label}:${f.labelFor}`).join(", "),

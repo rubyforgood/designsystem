@@ -16,7 +16,16 @@ What it checks:
             means something was deleted; a retired rule keeps its ID with Status: Retired
   E-FIELD   a field missing, empty, repeated or out of order
   E-STATUS  a Status that is not Stable, Beta, Experimental or Retired
-  E-AUDIT   a backticked script (`name.js`/`.rb`/`.py`) or `components/x.js` that does not exist
+  E-VERIFY  a Verify line that is not a typed entry (`- audit:`, `- axe:`, `- manual:`), or none
+  E-AUDIT   a script, or a `components/x.js`, named in Verify or Default that does not exist
+  E-CHECK   `audit: file#check` where the file has no `// CHECK <check>` marker. The marker sits
+            directly above the code that does the check, so a check that was removed or renamed
+            leaves the rule pointing at nothing. Existence only: it does not prove the check works
+  E-AXE     an `axe:` rule id that is not in bin/design/axe-rules.json
+  E-PROC    a `manual:` entry with no link to a procedure that exists (a file and an `<a id>` anchor)
+  E-NOTRUN  every verifier a rule names is an axe rule this suite's own axe runs never execute
+            (axe tags some rules `best-practice`; wcag-audit.js runs only the wcag2a, wcag2aa,
+            wcag21a and wcag21aa tags)
   E-WCAG    a WCAG criterion that is not one of the 55 Level A and AA criteria in WCAG 2.2
   E-COVER   the coverage table in accessibility.md does not list all 55 criteria
   E-LEAK    Human Essentials content in normative text (see LEAK_TERMS and LEAK_SCOPE)
@@ -67,6 +76,11 @@ HEAD = re.compile(r"^### (.+)$", re.M)
 RULE_HEAD = re.compile(r"^### ([A-Z][A-Z0-9]*)-(\d{3}) · (.+)$")
 LOOKS_LIKE_RULE = re.compile(r"^### [A-Z][A-Z0-9]*-\d")
 FIELD_RE = re.compile(r"^\*\*(" + "|".join(FIELDS) + r")\.\*\*[ \t]*", re.M)
+ENTRY = re.compile(r"^-\s+(audit|axe|manual):\s*(.*)$")
+STACK = re.compile(r"\[stack:\s*([^\]]+)\]")
+AUDIT_REF = re.compile(r"`([A-Za-z0-9_./-]+\.(?:js|rb|py))#([a-z0-9-]+)`")
+AXE_REF = re.compile(r"`([a-z0-9-]+)`")
+PROC_LINK = re.compile(r"\[[^\]]+\]\(([^)#\s]+)#([A-Za-z0-9_-]+)\)")
 SCRIPT_RE = re.compile(r"`([A-Za-z0-9_./-]+\.(?:js|rb|py))`")
 
 
@@ -85,6 +99,25 @@ def script_exists(ref, scripts, root):
     if "/" in ref:
         return os.path.exists(os.path.join(root, ref))
     return ref in scripts
+
+
+def load_axe(root):
+    p = os.path.join(root, "bin/design/axe-rules.json")
+    return json.load(open(p))["rules"] if os.path.exists(p) else {}
+
+
+def suite_axe_tags(root):
+    """The tag set this suite's own axe runs execute, read from wcag-audit.js."""
+    p = os.path.join(root, "bin/design/wcag-audit.js")
+    m = re.search(r"WCAG_TAGS\s*=\s*\[([^\]]*)\]", open(p).read()) if os.path.exists(p) else None
+    return set(re.findall(r"\"([a-z0-9]+)\"", m.group(1))) if m else set()
+
+
+def read_target(files, root, rel):
+    if rel in files:
+        return files[rel]
+    p = os.path.join(root, rel)
+    return open(p, encoding="utf-8").read() if os.path.exists(p) else None
 
 
 def split_rules(path, text):
@@ -138,10 +171,11 @@ def lint(files, root=ROOT, check_leak=True):
     """files: {relative path: text}. Returns (errors, rules)."""
     errs, rules = [], []
     scripts = known_scripts(root)
+    axe_rules, axe_tags = load_axe(root), suite_axe_tags(root)
     readme = files.get("spec/README.md", "")
     prefixes = prefixes_in_readme(readme)
     seen = {}
-    spec_files = sorted(p for p in files if p.startswith("spec/") and p.endswith(".md") and p != "spec/README.md" and p != "spec/coverage.md")
+    spec_files = sorted(p for p in files if p.startswith("spec/") and p.endswith(".md") and p not in ("spec/README.md", "spec/coverage.md", "spec/manual-checks.md"))
     for path in spec_files:
         rs, e = split_rules(path, files[path])
         errs += e
@@ -173,24 +207,74 @@ def lint(files, root=ROOT, check_leak=True):
             verify = fields.get("Verify", [""])[0]
             refs = fields.get("Refs", [""])[0]
             default = fields.get("Default", [""])[0]
-            for field_name, txt in (("Verify", verify), ("Default", default)):
-                for ref in SCRIPT_RE.findall(txt):
-                    if not script_exists(ref, scripts, root):
-                        errs.append(("E-AUDIT", path, line, f"{rid}: {field_name} names `{ref}`, which does not exist"))
+            for ref in SCRIPT_RE.findall(default):
+                if not script_exists(ref, scripts, root):
+                    errs.append(("E-AUDIT", path, line, f"{rid}: Default names `{ref}`, which does not exist"))
             wc = []
             for m in re.finditer(r"WCAG ([\d.,\s]+)", refs):
                 for c in re.findall(r"\d\.\d\.\d+", m.group(1)):
                     wc.append(c)
                     if c not in WCAG:
                         errs.append(("E-WCAG", path, line, f"{rid}: {c} is not a WCAG 2.2 Level A or AA criterion"))
-            audits = sorted({r for r in SCRIPT_RE.findall(verify) if script_exists(r, scripts, root)})
-            axe = bool(re.search(r"\baxe\b", verify, re.I))
-            manual = bool(re.search(r"\bmanual\b", verify, re.I))
+            entries = []
+            for vline in [l.strip() for l in verify.split("\n") if l.strip()]:
+                em = ENTRY.match(vline)
+                if not em:
+                    errs.append(("E-VERIFY", path, line, f"{rid}: Verify line is not a typed entry: {vline[:60]!r}"))
+                    continue
+                kind, rest = em.group(1), em.group(2)
+                sm = STACK.search(rest)
+                stack = sm.group(1).strip() if sm else None
+                if kind == "audit":
+                    am = AUDIT_REF.search(rest)
+                    if not am:
+                        errs.append(("E-VERIFY", path, line, f"{rid}: audit entry needs `script#check`: {rest[:60]!r}"))
+                        continue
+                    ref, cid = am.groups()
+                    if not script_exists(ref, scripts, root):
+                        errs.append(("E-AUDIT", path, line, f"{rid}: Verify names `{ref}`, which does not exist"))
+                        continue
+                    rel = ref if "/" in ref else scripts[ref][0]
+                    src = read_target(files, root, rel) or ""
+                    if not re.search(r"^\s*//\s*CHECK\s+" + re.escape(cid) + r"\b", src, re.M):
+                        errs.append(("E-CHECK", path, line, f"{rid}: {ref} has no `// CHECK {cid}` marker"))
+                    entries.append({"kind": "audit", "ref": ref, "check": cid, "stack": stack, "run": True})
+                elif kind == "axe":
+                    am = AXE_REF.search(rest)
+                    if not am:
+                        errs.append(("E-VERIFY", path, line, f"{rid}: axe entry needs a backticked rule id: {rest[:60]!r}"))
+                        continue
+                    ref = am.group(1)
+                    if ref not in axe_rules:
+                        errs.append(("E-AXE", path, line, f"{rid}: `{ref}` is not an axe rule (see bin/design/axe-rules.json)"))
+                        continue
+                    entries.append({"kind": "axe", "ref": ref, "check": None, "stack": None,
+                                    "run": bool(set(axe_rules[ref]) & axe_tags)})
+                else:
+                    pm = PROC_LINK.search(rest)
+                    tgt = None
+                    if pm:
+                        rel = os.path.normpath(os.path.join(os.path.dirname(path), pm.group(1)))
+                        tgt = read_target(files, root, rel)
+                    if not pm or tgt is None or not re.search(r'<a id="' + re.escape(pm.group(2)) + r'"', tgt):
+                        errs.append(("E-PROC", path, line, f"{rid}: manual entry needs a link to a procedure that exists (file and <a id> anchor)"))
+                        continue
+                    entries.append({"kind": "manual", "ref": pm.group(1) + "#" + pm.group(2), "check": None, "stack": None, "run": True})
+            if not entries and not any(e[0] == "E-VERIFY" and e[1] == path and e[2] == line for e in errs):
+                errs.append(("E-VERIFY", path, line, f"{rid}: Verify has no entries"))
+            if entries and not any(e["run"] for e in entries):
+                errs.append(("E-NOTRUN", path, line, f"{rid}: every verifier is an axe rule this suite's axe runs never execute; add a manual procedure or an audit"))
+            if any(e["kind"] == "audit" and not e["stack"] for e in entries) or any(e["kind"] == "axe" and e["run"] for e in entries):
+                tier = "automated"
+            elif any(e["kind"] == "audit" for e in entries):
+                tier = "automated-one-stack"
+            elif any(e["kind"] == "manual" for e in entries):
+                tier = "manual"
+            else:
+                tier = "none"
             rules.append({
-                "id": rid, "title": title, "file": path, "status": status,
-                "audits": audits, "axe": axe, "manual": manual,
-                "automated": bool(audits or axe),
-                "wcag": sorted(set(wc)),
+                "id": rid, "title": title, "file": path, "status": status, "tier": tier,
+                "verify": entries, "wcag": sorted(set(wc)),
             })
     # gaps: IDs are never reused and never deleted
     by_prefix = {}
@@ -241,18 +325,39 @@ def load_files(root=ROOT):
 def generate(rules):
     rj = json.dumps({"rules": rules}, indent=2, sort_keys=True) + "\n"
     n = len(rules)
-    auto = [r for r in rules if r["automated"]]
-    manual_only = [r for r in rules if not r["automated"]]
+    tiers = {t: [r for r in rules if r["tier"] == t] for t in ("automated", "automated-one-stack", "manual", "none")}
+    notrun = sorted({e["ref"] for r in rules for e in r["verify"] if e["kind"] == "axe" and not e["run"]})
     o = ["# Rule coverage", "",
          "Generated by `bin/design/spec-lint.py --write`. Do not edit by hand.", "",
-         f"{n} rules. {len(auto)} name at least one audit or axe rule in **Verify**; "
-         f"{len(manual_only)} are verified by hand only. A rule with no automated verifier is listed "
-         "here on purpose: it is a rule nothing fails when it is broken.", "",
-         "## Rules with no automated verifier", ""]
-    o += [f"- `{r['id']}` {r['title']}" for r in manual_only] or ["None."]
-    o += ["", "## Rule to verifier", "", "| Rule | Audits | axe | Manual too |", "| --- | --- | --- | --- |"]
+         f"{n} rules, by the strongest way each is verified:", "",
+         "| Tier | Rules | Meaning |", "| --- | --- | --- |",
+         f"| Automated | {len(tiers['automated'])} | An audit check, or an axe rule this suite runs, that works on any stack |",
+         f"| Automated, one stack | {len(tiers['automated-one-stack'])} | The audit check only works on one framework; manual on any other |",
+         f"| Manual, with a procedure | {len(tiers['manual'])} | Nothing fails when it is broken; a written procedure says how to check |",
+         f"| None | {len(tiers['none'])} | No verifier (the lint rejects this) |", "",
+         "These tiers describe what a rule *names*. They do not say the named check works: the lint "
+         "confirms the check exists, not that it fires. Fixture tests, which would, are a later step.", "",
+         "## Manual, with a procedure", ""]
+    o += [f"- `{r['id']}` {r['title']}" for r in tiers["manual"]] or ["None."]
+    o += ["", "## Automated on one stack only", ""]
+    o += [f"- `{r['id']}` {r['title']} ({', '.join(sorted({e['stack'] for e in r['verify'] if e['stack']}))})" for r in tiers["automated-one-stack"]] or ["None."]
+    o += ["", "## Axe rules named but not run by this suite", "",
+          "Axe tags these `best-practice`, or `wcag22aa`; `wcag-audit.js` runs only the `wcag2a`, `wcag2aa`, "
+          "`wcag21a` and `wcag21aa` tags, so they are listed as available and not counted as verifying "
+          "anything here. Adding the tags to both `wcag-audit.js` files would run them, and could change "
+          "the documented outcomes.", ""]
+    o += [f"- `{x}`" for x in notrun] or ["None."]
+    o += ["", "## Rule to verifier", "", "| Rule | Tier | Verified by |", "| --- | --- | --- |"]
     for r in rules:
-        o.append(f"| `{r['id']}` {r['title']} | {', '.join('`'+a+'`' for a in r['audits']) or '-'} | {'yes' if r['axe'] else '-'} | {'yes' if r['manual'] else '-'} |")
+        parts = []
+        for e in r["verify"]:
+            if e["kind"] == "audit":
+                parts.append(f"`{e['ref'].split('/')[-1]}#{e['check']}`" + (f" ({e['stack']} only)" if e["stack"] else ""))
+            elif e["kind"] == "axe":
+                parts.append(f"axe `{e['ref']}`" + ("" if e["run"] else " (not run here)"))
+            else:
+                parts.append("manual procedure")
+        o.append(f"| `{r['id']}` {r['title']} | {r['tier']} | {'; '.join(parts)} |")
     cited = {}
     for r in rules:
         for c in r["wcag"]:
@@ -285,9 +390,9 @@ def check(root=ROOT):
         print(f"{len(errs)} problem(s):")
         report(errs)
         return 1
-    auto = sum(1 for r in rules if r["automated"])
-    print(f"ok  {len(rules)} rules examined across {len({r['file'] for r in rules})} chapter(s); "
-          f"{auto} have an automated verifier, {len(rules) - auto} are manual only; "
+    t = lambda k: sum(1 for r in rules if r["tier"] == k)
+    print(f"ok  {len(rules)} rules examined across {len({r['file'] for r in rules})} chapter(s): "
+          f"{t('automated')} automated, {t('automated-one-stack')} automated on one stack, {t('manual')} manual with a procedure; "
           f"leak scan covered {sum(1 for p in files if any(_glob_match(p, g) for g in LEAK_SCOPE))} file(s)")
     return 0
 
@@ -311,14 +416,19 @@ GOOD = """### TST-001 · A valid rule
 
 **Rule.** Something that must be true.
 **Why.** Because.
-**Verify.** Manual. Also axe (`label`), and `keyboard-audit.js`.
+**Verify.**
+- audit: `keyboard-audit.js#positive-tabindex`
+- axe: `label`
+- manual: [procedure](manual-checks.md#tst-001)
 **Decide.** Nothing: holds as written.
 **Default.** `components/button.js` does this.
 **Refs.** WCAG 2.4.7, 1.4.11.
 **Status.** Stable. A trailing sentence is allowed.
 """
 README = "| Prefix | Chapter |\n| --- | --- |\n| `TST` | [Test](test.md) |\n"
+PROC = '<a id="tst-001"></a>\n## Procedure\n'
 COVER = "| Criterion | L |\n| --- | --- |\n" + "\n".join(f"| {c} | A |" for c in WCAG) + "\n"
+VERIFY_BLOCK = GOOD[GOOD.index("**Verify.**"):GOOD.index("**Decide.**")]
 
 
 def _run(files, leak=True):
@@ -335,21 +445,21 @@ def selftest():
                 fails.append(f"negative control {name!r} should be silent, reported {got}")
         elif code not in got:
             fails.append(f"positive control {name!r} should report {code}, reported {got}")
-    base = {"spec/README.md": README, "spec/test.md": GOOD}
-    def with_rule(body):
-        return {"spec/README.md": README, "spec/test.md": body}
+    base = {"spec/README.md": README, "spec/test.md": GOOD, "spec/manual-checks.md": PROC}
+    def with_rule(body, **extra):
+        return {**base, "spec/test.md": body, **extra}
+    def with_verify(lines):
+        return with_rule(GOOD.replace(VERIFY_BLOCK, "**Verify.**\n" + "\n".join(lines) + "\n"))
     expect("baseline", base, None)
-    # positive controls: the page is broken the way the code is about
+    # positive controls: broken the way the code is about; it must report
     expect("duplicate id", with_rule(GOOD + "\n" + GOOD), "E-DUP")
-    expect("missing field", with_rule(GOOD.replace("**Verify.** Manual. Also axe (`label`), and `keyboard-audit.js`.\n", "")), "E-FIELD")
+    expect("missing field", with_rule(GOOD.replace("**Why.** Because.\n", "")), "E-FIELD")
     expect("empty field", with_rule(GOOD.replace("**Why.** Because.", "**Why.**")), "E-FIELD")
-    swapped = GOOD.replace("**Why.** Because.\n**Verify.** Manual. Also axe (`label`), and `keyboard-audit.js`.\n",
-                           "**Verify.** Manual. Also axe (`label`), and `keyboard-audit.js`.\n**Why.** Because.\n")
+    swapped = GOOD.replace("**Why.** Because.\n" + VERIFY_BLOCK, VERIFY_BLOCK + "**Why.** Because.\n")
     assert swapped != GOOD
     expect("out of order", with_rule(swapped), "E-FIELD")
     expect("bad status", with_rule(GOOD.replace("Stable.", "Finished.")), "E-STATUS")
-    expect("nonexistent audit", with_rule(GOOD.replace("`keyboard-audit.js`", "`no-such-audit.js`")), "E-AUDIT")
-    expect("nonexistent component", with_rule(GOOD.replace("`components/button.js`", "`components/nope.js`")), "E-AUDIT")
+    expect("nonexistent component in Default", with_rule(GOOD.replace("`components/button.js`", "`components/nope.js`")), "E-AUDIT")
     expect("unknown wcag", with_rule(GOOD.replace("2.4.7", "9.9.9")), "E-WCAG")
     expect("removed criterion", with_rule(GOOD.replace("2.4.7", "4.1.1")), "E-WCAG")
     expect("gap", with_rule(GOOD + "\n" + GOOD.replace("TST-001", "TST-003")), "E-GAP")
@@ -358,15 +468,29 @@ def selftest():
     expect("leak: name", {**base, "spec/other.md": "This is how Human Essentials does it.\n"}, "E-LEAK")
     expect("leak: helper", {**base, "spec/other.md": "Call essentials_link_button here.\n"}, "E-LEAK")
     expect("leak: domain", {**base, "spec/other.md": "A diaper bank screen.\n"}, "E-LEAK")
+    expect("leak in link text", {**base, "spec/other.md": "See [Human Essentials' spec](../x.md).\n"}, "E-LEAK")
     expect("no rules", {"spec/README.md": README, "spec/test.md": "# Nothing here\n"}, "E-NONE")
     expect("coverage incomplete", {**base, "spec/accessibility.md": COVER.replace("| 2.4.7 | A |\n", "")}, "E-COVER")
-    # negative controls: changed in a way that is NOT a violation. These must stay silent.
-    expect("manual-only verify", with_rule(GOOD.replace("Manual. Also axe (`label`), and `keyboard-audit.js`.", "Manual.")), None)
-    expect("ordinary words", {**base, "spec/other.md": "Essential for a bank of switches, and a partner you trust.\n"}, None)
+    expect("bare Manual", with_verify(["Manual."]), "E-VERIFY")
+    expect("no verify entries", with_verify(["Some prose that is not an entry."]), "E-VERIFY")
+    expect("audit without a check id", with_verify(["- audit: `keyboard-audit.js`"]), "E-VERIFY")
+    expect("nonexistent audit", with_verify(["- audit: `no-such-audit.js#x`"]), "E-AUDIT")
+    expect("nonexistent check marker", with_verify(["- audit: `keyboard-audit.js#no-such-check`"]), "E-CHECK")
+    expect("unknown axe rule", with_verify(["- axe: `not-an-axe-rule`"]), "E-AXE")
+    expect("manual with no link", with_verify(["- manual: just check it by hand"]), "E-PROC")
+    expect("manual link to a missing anchor", with_verify(["- manual: [procedure](manual-checks.md#nope)"]), "E-PROC")
+    expect("manual link to a missing file", with_verify(["- manual: [procedure](nowhere.md#tst-001)"]), "E-PROC")
+    expect("only an axe rule this suite does not run", with_verify(["- axe: `landmark-unique`"]), "E-NOTRUN")
+    # negative controls: changed in a way that is NOT a violation; it must stay silent
+    expect("manual only, with a procedure", with_verify(["- manual: [procedure](manual-checks.md#tst-001)"]), None)
+    expect("an axe rule this suite runs", with_verify(["- axe: `label`"]), None)
+    expect("best-practice axe rule beside a manual procedure", with_verify(["- axe: `landmark-unique`", "- manual: [procedure](manual-checks.md#tst-001)"]), None)
+    expect("stack-annotated audit", with_verify(["- audit: `keyboard-audit.js#mouse-only` [stack: Stimulus]"]), None)
+    expect("path-qualified audit", with_verify(["- audit: `bin/design/keyboard-audit.js#positive-tabindex`"]), None)
+    expect("trailing explanation on an entry", with_verify(["- audit: `keyboard-audit.js#viewport-width` (a width option; run once per layout)"]), None)
     expect("retired status", with_rule(GOOD.replace("Stable.", "Retired. Replaced by TST-002.")), None)
-    expect("path-qualified script", with_rule(GOOD.replace("`keyboard-audit.js`", "`bin/design/keyboard-audit.js`")), None)
+    expect("ordinary words", {**base, "spec/other.md": "Essential for a bank of switches, and a partner you trust.\n"}, None)
     expect("link target is a path", {**base, "spec/other.md": "See [the original](../archive/human-essentials/design.md).\n"}, None)
-    expect("leak in link text", {**base, "spec/other.md": "See [Human Essentials' spec](../x.md).\n"}, "E-LEAK")
     expect("archive is out of scope", {**base, "archive/human-essentials/design.md": "Human Essentials diaper banks\n"}, None)
     expect("coverage complete", {**base, "spec/accessibility.md": COVER}, None)
     expect("coverage range row", {**base, "spec/accessibility.md": COVER.replace("\n| 1.2.2 | A |\n| 1.2.3 | A |\n| 1.2.4 | A |\n| 1.2.5 | A |", "").replace("| 1.2.1 | A |", "| 1.2.1 to 1.2.5 Media | A |")}, None)

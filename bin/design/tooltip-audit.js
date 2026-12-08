@@ -62,9 +62,11 @@ const COLLECT = () => [...document.querySelectorAll("main a, main button")]
       // exempted the `/events` funnel too, since that sat in a cell beside a record link. An
       // exemption a component has to opt into cannot widen behind anyone's back.
       trigger: el.hasAttribute("aria-haspopup") || el.hasAttribute("data-chip-dismiss"),
+      // CHECK named
       named: Boolean(el.getAttribute("aria-label") || text),
       tooltip: el.dataset.tooltip || null,
       title: el.getAttribute("title"),
+      // CHECK agrees
       agrees: !el.dataset.tooltip || el.dataset.tooltip === (el.getAttribute("aria-label") || text)
     };
   });

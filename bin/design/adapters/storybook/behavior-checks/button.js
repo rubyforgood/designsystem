@@ -175,6 +175,7 @@ const runDisabledLink = async (page) => {
     };
   });
   out.push({
+    // CHECK aria-disabled-link
     name: "a disabled link is a focusable role=link, aria-disabled, with no href",
     ok: info.tag !== "A" && !info.anyHref && info.role === "link" && info.ariaDisabled === "true" && info.tabindex === "0",
     detail: `${info.tag} role=${info.role} aria-disabled=${info.ariaDisabled} tabindex=${info.tabindex} href=${info.anyHref}`,

@@ -107,6 +107,7 @@ const OBSCURED = () => {
 };
 
 async function focusNotObscured(page, path) {
+  // CHECK focus-not-obscured
   saw("2.4.11 Focus not obscured");
   await page.evaluate(() => document.body.focus());
   for (let i = 0; i < 60; i++) {

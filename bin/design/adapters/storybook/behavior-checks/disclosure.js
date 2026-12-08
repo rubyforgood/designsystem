@@ -36,6 +36,7 @@ const run = async (page) => {
   await prepare(page);
   let s = await state(page);
   const closedName = s.name;
+  // CHECK aria-expanded-tracks
   out.push({ name: "starts closed: content hidden, aria-expanded false", ok: !s.shown && s.expanded === "false", detail: `shown=${s.shown} aria-expanded=${s.expanded}` });
 
   // Playwright's CSS locators pierce open shadow roots, so this is a real mouse click.
