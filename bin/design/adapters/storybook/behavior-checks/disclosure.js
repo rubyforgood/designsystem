@@ -16,6 +16,7 @@ const state = (page) =>
       // Rendered and taking up space, not just present in the DOM.
       shown: r.width > 0 && r.height > 0 && content.checkVisibility(),
       openAttr: el.hasAttribute("open"),
+      realButton: button.tagName === "BUTTON" && !button.hasAttribute("role"),
       name: button.textContent.trim(),
       toggles: window.__toggles || [],
     };
@@ -45,6 +46,7 @@ const run = async (page) => {
   // CHECK aria-expanded-tracks
   out.push({ name: "clicking shows the content and sets aria-expanded true", ok: s.shown && s.expanded === "true", detail: `shown=${s.shown} aria-expanded=${s.expanded}` });
   out.push({ name: "`open` reflects to the attribute", ok: s.openAttr, detail: `open attribute=${s.openAttr}` });
+  // CHECK disclosure-label
   out.push({ name: "the trigger's label stays the same when open", ok: s.name === closedName && s.name === "More filters", detail: `closed "${closedName}", open "${s.name}"` });
   out.push({ name: "rfg-toggle fires with { open: true }", ok: s.toggles.length === 1 && s.toggles[0].open === true, detail: JSON.stringify(s.toggles) });
 
@@ -52,10 +54,14 @@ const run = async (page) => {
   await page.keyboard.press("Enter");
   await page.waitForTimeout(50);
   s = await state(page);
+  // CHECK disclosure-button
+  out.push({ name: "the trigger is a real <button> with no role override", ok: s.realButton, detail: `real button=${s.realButton}` });
+  // CHECK disclosure-keys
   out.push({ name: "Enter toggles it closed (content hidden, aria-expanded false)", ok: !s.shown && s.expanded === "false" && !s.openAttr, detail: `shown=${s.shown} aria-expanded=${s.expanded} open=${s.openAttr}` });
   await page.keyboard.press("Space");
   await page.waitForTimeout(50);
   s = await state(page);
+  // CHECK disclosure-keys
   out.push({ name: "Space toggles it open again", ok: s.shown && s.expanded === "true", detail: `shown=${s.shown} aria-expanded=${s.expanded}` });
   out.push({ name: "rfg-toggle reports each state change", ok: s.toggles.map((t) => t.open).join() === "true,false,true", detail: JSON.stringify(s.toggles) });
   return out;
@@ -64,6 +70,7 @@ const run = async (page) => {
 const openByDefault = async (page) => {
   await prepare(page);
   const s = await state(page);
+  // CHECK initial-state
   return [{ name: "`open` set in the markup renders the content shown with aria-expanded true", ok: s.shown && s.expanded === "true", detail: `shown=${s.shown} aria-expanded=${s.expanded}` }];
 };
 

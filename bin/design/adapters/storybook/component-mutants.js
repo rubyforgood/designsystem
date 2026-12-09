@@ -213,6 +213,67 @@ const MUTANTS = [
   { check: "tooltip-name-warning", file: "components/tooltip.js", only: "tooltip",
     from: 'console.warn("<rfg-tooltip> has no text', to: 'console.info("<rfg-tooltip> has no text',
     name: "an empty text logs the documented console warning" },
+  // Overlays group, second half (CMP-052 onward): menu, disclosure, conditional reveal.
+  { check: "menu-roles", file: "components/menu.js", only: "menu",
+    from: 'this.role = "menu";', to: 'this.role = "dialog";',
+    name: "the trigger has aria-haspopup=menu; the panel is a named role=menu" },
+  { check: "menu-open-keys", file: "components/menu.js", only: "menu",
+    from: "  async open() {\n    await super.open();", to: "  async open() {\n    return;",
+    name: "Enter on the trigger opens the menu on the first item" },
+  { check: "menu-down-opens-first", file: "components/menu.js", only: "menu",
+    from: 'const toLast = e.key === "ArrowUp";', to: "const toLast = true;",
+    name: "Down Arrow on the trigger opens the menu on the first item" },
+  { check: "menu-up-opens-last", file: "components/menu.js", only: "menu",
+    from: 'const toLast = e.key === "ArrowUp";', to: "const toLast = false;",
+    name: "Up Arrow on the trigger opens the menu on the last item" },
+  { check: "menu-arrow-keys", file: "components/menu.js", only: "menu",
+    from: '} else if (e.key === "End") {', to: '} else if (e.key === "EndX") {',
+    name: "Down/Up Arrow, Home and End move between items" },
+  { check: "menu-escape", file: "components/popover.js", only: "menu",
+    from: 'if (e.key === "Escape") this.close();', to: 'if (e.key === "EscapeX") this.close();',
+    name: "Escape closes the menu and returns focus to the trigger" },
+  { check: "menu-tab-leaves", file: "components/menu.js", only: "menu",
+    from: 'if (e.key === "Tab") {', to: 'if (e.key === "TabX") {',
+    name: "Tab closes the menu and moves focus out of it" },
+  { check: "menu-choose-closes", file: "components/menu.js", only: "menu",
+    from: "    this.close();\n  }\n}\n\nif (!customElements.get(\"rfg-menu\"))", to: "  }\n}\n\nif (!customElements.get(\"rfg-menu\"))",
+    name: "choosing an item closes the menu" },
+  { check: "menu-disabled-focusable", file: "components/menu.js", only: "menu",
+    from: "return this._items().filter((item) => item.disabled !== true);", to: 'return this._items().filter((item) => item.disabled !== true && item.getAttribute("aria-disabled") !== "true");',
+    name: "an aria-disabled item stays reachable by arrow key" },
+  { check: "menu-disabled-inert", file: "components/menu.js", only: "menu",
+    from: 'if (item.getAttribute("aria-disabled") === "true" || item.disabled) {', to: "if (false) {",
+    name: "clicking an aria-disabled item does nothing and leaves the menu open" },
+  { check: "disclosure-button", file: "components/disclosure.js", only: "disclosure",
+    from: '<button class="trigger" part="trigger" type="button"', to: '<button role="link" class="trigger" part="trigger" type="button"',
+    name: "the trigger is a real <button> with no role override" },
+  { check: "disclosure-keys", file: "components/disclosure.js", only: "disclosure",
+    from: "this.open = !this.open;", to: "this.open = true;",
+    name: "Enter toggles it closed" },
+  { check: "disclosure-label", file: "components/disclosure.js", only: "disclosure",
+    from: "        ${this.label}\n      </button>", to: '        ${this.open ? "Hide " : "Show "}${this.label}\n      </button>',
+    name: "the trigger's label stays the same when open" },
+  { check: "initial-state", file: "components/disclosure.js", only: "disclosure",
+    from: "?hidden=${!this.open}", to: "?hidden=${true}",
+    name: "`open` set in the markup renders the content shown" },
+  { check: "reveal-toggles", file: "components/conditional-reveal.js", only: "conditional-reveal",
+    from: ":host(:not([shown])) {\n      display: none;", to: ":host(:not([shown])) {\n      display: block;",
+    name: "starts hidden while the revealing answer isn't chosen" },
+  { check: "reveal-hidden", file: "components/conditional-reveal.js", only: "conditional-reveal",
+    from: ":host(:not([shown])) {\n      display: none;", to: ":host(:not([shown])) {\n      display: block;",
+    name: "the hidden field isn't reachable by Tab" },
+  { check: "reveal-marker", file: "components/conditional-reveal.js", only: "conditional-reveal",
+    from: "border-left: 2px solid var(--color-neutral-200);", to: "border-left: 0;",
+    name: "the revealed field carries the 2px left rule" },
+  { check: "reveal-order", file: "components/conditional-reveal.js", only: "conditional-reveal",
+    from: 'render() {\n    return html`<slot></slot>`;', to: 'render() {\n    this.querySelectorAll("input").forEach((i) => i.setAttribute("tabindex", "-1"));\n    return html`<slot></slot>`;',
+    name: "Tab from the revealing option goes straight to the revealed field" },
+  { check: "reveal-no-aria", file: "components/conditional-reveal.js", only: "conditional-reveal",
+    from: 'render() {\n    return html`<slot></slot>`;', to: 'render() {\n    this.parentElement?.querySelectorAll("input[type=radio]").forEach((r) => r.setAttribute("aria-expanded", "false"));\n    return html`<slot></slot>`;',
+    name: "no ARIA is added to the trigger radios" },
+  { check: "initial-state", file: "components/conditional-reveal.js", only: "conditional-reveal",
+    from: ":host([shown]) {\n      display: block;", to: ":host([shownX]) {\n      display: block;",
+    name: "`shown` in the markup renders it visible on load" },
 ];
 
 const run = async (mutant, out) => {
@@ -241,8 +302,8 @@ const status = (text, name) => {
   const baseline = {};
   // MUTANT_CHECKS=a,b runs only those checks' mutants, for iterating on one; CI runs them all.
   const only = process.env.MUTANT_CHECKS ? process.env.MUTANT_CHECKS.split(",") : null;
-  const run = MUTANTS.filter((x) => !only || only.includes(x.check));
-  for (const m of run) {
+  const selected = MUTANTS.filter((x) => !only || only.includes(x.check));
+  for (const m of selected) {
     const file = path.join(ROOT, m.file);
     const original = fs.readFileSync(file, "utf8");
     if (!original.includes(m.from)) { console.log(`FAIL ${m.check}: mutation target not found in ${m.file}`); bad++; continue; }
@@ -258,6 +319,6 @@ const status = (text, name) => {
     } finally { fs.writeFileSync(file, original); }
   }
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log(bad ? `${bad} component mutant(s) not noticed` : `all ${run.length} component mutants were noticed`);
+  console.log(bad ? `${bad} component mutant(s) not noticed` : `all ${selected.length} component mutants were noticed`);
   process.exit(bad ? 1 : 0);
 })();

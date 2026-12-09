@@ -35,7 +35,7 @@ ID. The map from the archived spec to these chapters, section by section, is
 | --- | --- |
 | [Accessibility](spec/accessibility.md): WCAG 2.2 AA, 24 rules, the coverage table | Written (pilot, awaiting review) |
 | [Foundations](spec/foundations.md): typography, color, spacing, radius, elevation, iconography, 22 rules | Written (awaiting review) |
-| [Components](spec/components.md): Button, Status pill, Callout, Flash message, Empty state, Stats, Numbered step, Icon tile, Avatar, Card, Page header, Tabs, Segmented control, Breadcrumbs, Pagination, Modal, Popover and Tooltip so far, 51 rules; the rest are being written in groups | In progress |
+| [Components](spec/components.md): Button, Status pill, Callout, Flash message, Empty state, Stats, Numbered step, Icon tile, Avatar, Card, Page header, Tabs, Segmented control, Breadcrumbs, Pagination, Modal, Popover and Tooltip, Menu, Disclosure and Conditional reveal so far, 65 rules; the rest are being written in groups | In progress |
 | Patterns: forms and validation, tables, filtering, navigation and app shell, empty states | Planned |
 | [Copy and content](spec/copy.md): links, labels, voice, supporting text, review, 17 rules | Written (awaiting review) |
 | Responsive behavior | Planned |

@@ -19,6 +19,11 @@ const state = (page) =>
       focus: a.getAttribute("role") === "menuitem" ? a.textContent.trim().split("\n")[0].trim() : a === control ? "(trigger)" : a.tagName.toLowerCase(),
       minWidth: panel ? getComputedStyle(panel).minWidth : null,
       paddingLeft: panel ? getComputedStyle(panel).paddingLeft : null,
+      haspopup: control.getAttribute("aria-haspopup"),
+      menuRole: panel ? panel.getAttribute("role") : null,
+      menuName: panel ? panel.getAttribute("aria-label") || (panel.getAttribute("aria-labelledby") ? "(labelledby)" : "") : "",
+      itemRoles: panel ? [...panel.querySelectorAll("a, button, [role=menuitem]")].map((i) => i.getAttribute("role")) : [],
+      activeInPanel: !!panel && panel.contains(a),
     };
   });
 
@@ -37,6 +42,7 @@ async function openWith(page, key) {
 const run = async (page) => {
   const out = [];
   let s = await openWith(page, "ArrowDown");
+  // CHECK menu-down-opens-first
   out.push({ name: "Down Arrow on the trigger opens the menu on the first item", ok: s.open && s.expanded === "true" && s.focus === "Edit", detail: `open=${s.open} aria-expanded=${s.expanded} focus=${s.focus}` });
   // 0.25rem 0 padding and a 12rem min-width, from the [role=menu] rule, measured on the portalled panel.
   out.push({ name: "the open (portalled) panel keeps the menu's min-width and flush rows", ok: s.minWidth === "192px" && s.paddingLeft === "0px", detail: `min-width ${s.minWidth}, padding-left ${s.paddingLeft}` });
@@ -44,16 +50,40 @@ const run = async (page) => {
   const seq = [];
   for (const k of ["ArrowDown", "End", "ArrowDown", "ArrowUp", "Home"]) seq.push((await press(page, k)).focus);
   const want = ["Share", "Delete project", "Edit", "Delete project", "Edit"];
+  // CHECK menu-arrow-keys
   out.push({ name: "Down/Up Arrow, Home and End move between items, wrapping at the ends", ok: seq.join("|") === want.join("|"), detail: seq.join(" > ") });
 
   s = await press(page, "Escape");
+  // CHECK menu-escape
   out.push({ name: "Escape closes the menu and returns focus to the trigger", ok: !s.open && s.expanded === "false" && s.focus === "(trigger)", detail: `open=${s.open} aria-expanded=${s.expanded} focus=${s.focus}` });
 
   s = await press(page, "ArrowUp");
+  // CHECK menu-up-opens-last
   out.push({ name: "Up Arrow on the trigger opens the menu on the last item", ok: s.open && s.focus === "Delete project", detail: `open=${s.open} focus=${s.focus}` });
 
   s = await press(page, "Enter");
+  // CHECK menu-choose-closes
   out.push({ name: "choosing an item closes the menu", ok: !s.open && s.expanded === "false", detail: `open=${s.open} aria-expanded=${s.expanded}` });
+
+  // The roles: a menu button names its popup's role, the panel is a named menu, every item is a menuitem.
+  s = await openWith(page, "ArrowDown");
+  // CHECK menu-roles
+  out.push({
+    name: "the trigger has aria-haspopup=menu; the panel is a named role=menu holding only role=menuitem items",
+    ok: s.haspopup === "menu" && s.menuRole === "menu" && s.menuName !== "" && s.itemRoles.length > 0 && s.itemRoles.every((r) => r === "menuitem"),
+    detail: `haspopup=${s.haspopup} role=${s.menuRole} name="${s.menuName}" items=${s.itemRoles.join(",")}`,
+  });
+  // Tab leaves the menu and closes it; it does not walk through the items.
+  s = await press(page, "Tab");
+  // CHECK menu-tab-leaves
+  out.push({ name: "Tab closes the menu and moves focus out of it", ok: !s.open && s.expanded === "false" && !s.activeInPanel, detail: `open=${s.open} aria-expanded=${s.expanded} focus in panel=${s.activeInPanel}` });
+  // Enter and Space on the trigger open it on the first item.
+  for (const key of ["Enter", "Space"]) {
+    s = await openWith(page, key);
+    // CHECK menu-open-keys
+    out.push({ name: `${key} on the trigger opens the menu on the first item`, ok: s.open && s.expanded === "true" && s.focus === "Edit", detail: `open=${s.open} focus=${s.focus}` });
+    await press(page, "Escape");
+  }
   return out;
 };
 
@@ -62,6 +92,7 @@ const disabled = async (page) => {
   let s = await openWith(page, "ArrowDown");
   const seq = [s.focus];
   for (let i = 0; i < 2; i++) seq.push((await press(page, "ArrowDown")).focus);
+  // CHECK menu-disabled-focusable
   out.push({ name: "an aria-disabled item stays reachable by arrow key", ok: seq.includes("Delete project"), detail: seq.join(" > ") });
   // Fixed in v0.1.3 (story and docs): the disabled button item now uses aria-disabled, as the docs
   // say a disabled item must, so it stays reachable. A native `disabled` button is skipped by design.
@@ -74,6 +105,7 @@ const disabled = async (page) => {
   await page.mouse.click(box.x, box.y);
   await page.waitForTimeout(50);
   s = await state(page);
+  // CHECK menu-disabled-inert
   out.push({ name: "clicking an aria-disabled item does nothing and leaves the menu open", ok: s.open, detail: `open=${s.open}` });
   return out;
 };

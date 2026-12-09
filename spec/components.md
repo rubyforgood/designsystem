@@ -996,3 +996,243 @@ pointer for three seconds.
 **Refs.** [WCAG 2.2, Understanding 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html).
 **Status.** Stable.
 **Evidence.** The check waits three seconds, which proves there is no short timer; it cannot prove there is none.
+
+## Menu
+
+Row actions (the kebab menu at the end of a table row, and what belongs inline instead) are written up with
+the table, in the Patterns chapter. This section covers the menu itself.
+
+### CMP-052 · A menu is a named menu of menu items, opened by a button that says so
+
+**Rule.** The control that opens a menu is a button with `aria-haspopup` set to `menu`. The panel has the
+role `menu` and a name, by `aria-label` or by reference to the button, and each item in it has the role
+`menuitem`.
+**Why.** The Authoring Practices menu button pattern: the button "has aria-haspopup set to either `menu` or
+`true`", and the element holding the items "has role `menu`". The Menu pattern gives the menu a name
+by reference to the button that opens it or by `aria-label`. A menu is "a widget that offers a list of
+choices to the user, such as a set of actions or functions".
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-roles`
+**Decide.** The menu's label.
+**Default.** `<rfg-menu>` extends `<rfg-popover>` (CMP-041 to CMP-045 apply), sets the panel's role to
+`menu`, and its trigger's `aria-haspopup` to match. The host supplies the items as real
+`<a role="menuitem">` or `<button role="menuitem">` elements and a `label` for the menu.
+**Refs.** [WAI-ARIA Authoring Practices, Menu Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/); [Menu and Menubar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/); WCAG 4.1.2.
+**Status.** Stable.
+
+### CMP-053 · A menu button opens from the keyboard onto an item
+
+**Rule.** Enter and Space on the button open the menu and put focus on its first item. Down Arrow does the
+same, and Up Arrow opens it on the last item.
+**Why.** The Authoring Practices menu button pattern gives Enter and Space ("opens the menu and places focus
+on the first menu item"), and lists Down Arrow and Up Arrow as optional.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-open-keys`
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-down-opens-first`
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-up-opens-last`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-menu>` implements all four.
+**Refs.** [WAI-ARIA Authoring Practices, Menu Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/); WCAG 2.1.1.
+**Status.** Stable.
+
+### CMP-054 · Arrow keys move between a menu's items
+
+**Rule.** With focus in an open menu, Down Arrow moves to the next item and Up Arrow to the previous one.
+**Why.** The Authoring Practices Menu pattern: Down Arrow "moves focus to the next item, optionally wrapping
+from the last to the first", and Up Arrow likewise for the previous item.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-arrow-keys`
+**Decide.** Whether the arrows wrap at the ends (the pattern leaves it optional), whether Home and End jump
+to the first and last item, and whether typing a letter jumps to the next item that starts with it (also
+optional in the pattern).
+**Default.** `<rfg-menu>` wraps, supports Home and End, and has no type-ahead.
+**Refs.** [WAI-ARIA Authoring Practices, Menu and Menubar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/); WCAG 2.1.1.
+**Status.** Stable.
+**Evidence.** The pattern text describes Home and End only for menus that do not wrap; supporting both is
+this system's choice.
+
+### CMP-055 · Escape closes a menu and returns focus; Tab closes it and moves on
+
+**Rule.** Escape closes the open menu and puts focus back on the button that opened it. Tab and Shift+Tab
+close it and move focus on from the button, and never step through the menu's items.
+**Why.** The Authoring Practices Menu pattern: Escape closes the menu and returns focus to the element that
+opened it; Tab "move[s] focus out of the menu or menubar, and close[s] all menus and submenus", and "Tab and
+Shift + Tab do not move focus into a menu". Items are reached with the arrow keys.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-escape`
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-tab-leaves`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-menu>` closes on Escape (focus to the button) and on Tab (focus leaves the menu). Before 0.2.0 it did not handle Tab: the items were ordinary tab stops, so
+Tab walked down them and left the menu open. Found by checking the component against the pattern while
+writing this rule.
+**Refs.** [WAI-ARIA Authoring Practices, Menu and Menubar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/); WCAG 2.1.2, 2.4.3.
+**Status.** Stable.
+
+### CMP-056 · Choosing an item closes the menu
+
+**Rule.** Activating a menu item, by Enter or by click, runs it and closes the menu.
+**Why.** The Authoring Practices Menu pattern: Enter, when the item has no submenu, "activates the item and
+closes the menu". A menu left open after an action hides the page behind it and has to be dismissed.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-choose-closes`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-menu>` closes when a non-disabled item is clicked, which includes Enter on a link or button.
+**Refs.** [WAI-ARIA Authoring Practices, Menu and Menubar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/).
+**Status.** Stable.
+
+### CMP-057 · A disabled menu item stays focusable and cannot be activated
+
+**Rule.** A menu item that is not available is marked `aria-disabled="true"`, stays reachable with the
+arrow keys, and does nothing when activated, and activating it leaves the menu open. Do not use the native
+`disabled` attribute on it, which removes it from the arrow-key sequence.
+**Why.** The Authoring Practices Menu pattern: "When a menu item is disabled, aria-disabled is set to true",
+and "Disabled menu items are focusable but cannot be activated". A person who cannot reach an item cannot
+learn that it exists or why it is off.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-disabled-focusable`
+- audit: `bin/design/adapters/storybook/behavior-checks/menu.js#menu-disabled-inert`
+**Decide.** Whether to show a reason beside a disabled item (see
+[A11Y-011](accessibility.md#a11y-011--disable-a-control-only-when-pressing-it-would-cost-something)).
+**Default.** `<rfg-menu>` includes an `aria-disabled` item in the arrow-key sequence and ignores its click.
+A native `disabled` `<button>` is skipped, which is the platform's behavior.
+**Refs.** [WAI-ARIA Authoring Practices, Menu and Menubar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/); WCAG 4.1.2.
+**Status.** Stable.
+**Evidence.** An earlier comment in `components/menu.js` called this a departure from the pattern; the pattern
+says the opposite, and the comment was corrected.
+
+## Disclosure
+
+### CMP-058 · A disclosure is a real button that Enter and Space toggle
+
+**Rule.** The control that shows and hides a section is a native `<button>` with no role override. Enter
+and Space toggle it. It is never a link to a fragment.
+**Why.** The Authoring Practices Disclosure pattern: the element that shows and hides the content has role
+`button`, and Enter and Space "activate the disclosure control and toggle the visibility of the disclosure
+content". A link that only changes the page in place announces itself as navigation. The expanded state is
+[A11Y-009](accessibility.md#a11y-009--disclosure-state-is-announced).
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/disclosure.js#disclosure-button`
+- audit: `bin/design/adapters/storybook/behavior-checks/disclosure.js#disclosure-keys`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-disclosure label="…">` renders a native `<button type="button">` with a chevron.
+**Refs.** [WAI-ARIA Authoring Practices, Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/); WCAG 4.1.2.
+**Status.** Stable.
+**Evidence.** The "never a link" half is reasoning from the role the pattern requires.
+
+### CMP-059 · A disclosure's label does not change when it opens
+
+**Rule.** The button's label names what it controls ("More filters") and stays the same open and closed.
+`aria-expanded` carries the state; do not also swap the words ("Show", "Hide").
+**Why.** The Authoring Practices Button pattern says of a toggle button that "it is critical the label on a
+toggle does not change when its state changes", and that if the label swaps the `aria-pressed` attribute
+would not be needed. A swapped label alongside `aria-expanded` can have a screen reader announce the state
+twice.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/disclosure.js#disclosure-label`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-disclosure>` keeps its label fixed.
+**Refs.** [WAI-ARIA Authoring Practices, Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/); [MDN, aria-expanded](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded).
+**Status.** Experimental.
+**Evidence.** The Authoring Practices state the label rule for toggle buttons (`aria-pressed`), not for
+disclosures; the Disclosure page is silent on labels. MDN's `aria-expanded` page says the controlling
+element's accessible name "should reflect this change" while its own example keeps one label. An earlier
+note in this repo attributed the rule to the Disclosure pattern, which does not say it. Sources are split.
+
+## Conditional reveal
+
+### CMP-060 · A conditional field is shown only while its answer is chosen
+
+**Rule.** A follow-up field that applies to one answer is visible only while that answer is chosen. While
+it is hidden it takes up no space and cannot be reached by keyboard.
+**Why.** GOV.UK's conditional reveal exists "so they only see the question when it's relevant to them". A
+hidden field that is still in the tab order lets a keyboard user land on a control they cannot see.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/conditional-reveal.js#reveal-toggles`
+- audit: `bin/design/adapters/storybook/behavior-checks/conditional-reveal.js#reveal-hidden`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-conditional-reveal>` is `display: none` unless its `shown` attribute is set. The host
+sets `shown` from its own trigger.
+**Refs.** [GOV.UK Design System, Radios](https://design-system.service.gov.uk/components/radios/); WCAG 2.4.3.
+**Status.** Stable.
+
+### CMP-061 · The revealed field comes right after the control that reveals it
+
+**Rule.** The revealed field follows the control that reveals it in the document, so the next Tab from that
+control goes to it. It is not in a separate column or section elsewhere.
+**Why.** Focus order follows the document order (WCAG 2.4.3), and a field that appears away from its trigger
+is hard to connect to it. GOV.UK's example markup puts the hidden block directly after its radio.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/conditional-reveal.js#reveal-order`
+**Decide.** Nothing: holds as written.
+**Default.** The story puts `<rfg-conditional-reveal>` after the radios it depends on, and a Tab from the
+revealing radio reaches its first field. The check proves that for that story; placement in a page is the
+host's.
+**Refs.** [GOV.UK Design System, Radios](https://design-system.service.gov.uk/components/radios/); WCAG 2.4.3, 1.3.2.
+**Status.** Beta.
+**Evidence.** GOV.UK has no prose on placement; the rule is read from its example markup and from WCAG focus
+order.
+
+### CMP-062 · A revealed field is visibly tied to the answer that revealed it
+
+**Rule.** A revealed field carries a visible marker (an indent with a rule at its left) that ties it to
+the option that revealed it. Without one it reads as belonging to every option in the group.
+**Why.** The field appears below a set of options; unmarked, nothing says which one it answers.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/conditional-reveal.js#reveal-marker`
+**Decide.** The marker's form.
+**Default.** A 2px left rule in `--color-neutral-200` with a 0.875rem indent.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** No published source; reasoning. The check tests the default marker's rule and token, not that
+a marker of some other form would also work.
+
+### CMP-063 · Do not put `aria-expanded` on the radios that reveal a field
+
+**Rule.** The radio inputs that reveal a field carry no `aria-expanded`. The component adds no ARIA to the
+control that triggers it, and the host should check which attributes are valid for its own trigger's role
+before adding one.
+**Why.** axe-core's `aria-allowed-attr` rule reports `aria-expanded` on an `<input type="radio">` as not
+allowed (run against a test page on 2026-12-09). GOV.UK's radios page lists as a known issue that users are
+"not always notified" when a conditionally revealed question is shown or hidden, which it says fails WCAG
+4.1.2; its example markup carries `data-aria-controls`, and its page does not mention `aria-expanded`. The
+notification problem is therefore open, not solved by this rule.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/conditional-reveal.js#reveal-no-aria`
+**Decide.** How the host tells a screen-reader user that something appeared, for example by moving focus to
+the revealed field or by a live region.
+**Default.** `<rfg-conditional-reveal>` touches nothing outside itself.
+**Refs.** [GOV.UK Design System, Radios](https://design-system.service.gov.uk/components/radios/); WCAG 4.1.2.
+**Status.** Beta.
+**Evidence.** The attribute restriction is verified with axe, not read from the specification text. The
+announcement problem has no settled answer here.
+
+### CMP-064 · Reveal one short question, not a form
+
+**Rule.** Reveal a single, simple follow-up question. Do not reveal a field for inline radios such as a
+yes/no pair, and do not reveal anything that is not a question. If the follow-up has several parts or is
+complex, put it on the next page.
+**Why.** GOV.UK: "Keep it simple", "Do not conditionally reveal questions to inline radios", and
+"Conditionally reveal questions only"; for a complicated follow-up use a next page. In its testing screen
+reader users coped with simple revealed questions and were confused by complicated ones.
+**Verify.**
+- manual: [for each conditional reveal, check what it holds](manual-checks.md#cmp-064)
+**Decide.** Nothing: holds as written.
+**Default.** Not enforced.
+**Refs.** [GOV.UK Design System, Radios](https://design-system.service.gov.uk/components/radios/).
+**Status.** Stable.
+
+### CMP-065 · State set in the markup is what shows on first load
+
+**Rule.** If a disclosure or a conditional field is marked open (`open`, `shown`) in the markup, it renders
+open on first load, rather than closed and then opened by script afterward.
+**Why.** A page that loads with an answer already chosen should show the field that answer reveals. A
+component that hides first and corrects after mount flashes the wrong state.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/disclosure.js#initial-state`
+- audit: `bin/design/adapters/storybook/behavior-checks/conditional-reveal.js#initial-state`
+**Decide.** Nothing: holds as written.
+**Default.** Both components read the attribute on first render.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** No published source. The checks prove the state is shown when the story is read, not that
+there was no flash before it.

@@ -71,6 +71,14 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-046 | Beta | The Authoring Practices tooltip page is a work in progress without consensus. | The pattern reaching consensus. |
 | CMP-047 | Beta | Hiding a bubble that repeats the name differs from the Authoring Practices' pattern; not tested with a screen reader. | A screen-reader test. |
 | CMP-051 | Stable | The check proves no short timer, not that there is none. | Nothing more. |
+| CMP-054 | Stable | Home and End are described by the pattern only for non-wrapping menus; supporting both is our choice. | Nothing more. |
+| CMP-057 | Stable | The earlier comment contradicted the pattern; corrected. | Nothing more. |
+| CMP-058 | Stable | "Never a link" is reasoning from the role. | Nothing more. |
+| CMP-059 | Experimental | The Authoring Practices state it for toggle buttons, not disclosures; MDN is ambiguous. | A source on disclosures. |
+| CMP-061 | Beta | Read from GOV.UK's example markup; the check proves one story. | A source on placement. |
+| CMP-062 | Beta | No source. | A source or accept as practice. |
+| CMP-063 | Beta | The attribute rule is verified with axe only; the announcement problem is unsolved. | A tested way to announce a revealed field. |
+| CMP-065 | Beta | No source; the checks cannot see a flash. | A frame-level capture of first paint. |
 
 ## Not rules, but also unfinished
 

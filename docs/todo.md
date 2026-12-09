@@ -12,6 +12,15 @@ This is not a wish list. Nothing goes here that has not been confirmed in the co
 fixed comes out in the same commit as the fix, with a row in [changelog.md](changelog.md).
 
 
+
+## Row actions are not written yet
+
+The archived spec's Row actions section holds rules that are not about one component: a varying action set
+forces the menu, an action's visibility cannot depend on hover, a row action is named by its row, and
+destructive actions are confirmed through the app's own UI. They belong with the table, so they are
+planned for the Patterns chapter's table section, not the Components chapter. The menu itself (CMP-052 to
+CMP-057) and the tooltip (CMP-046 to CMP-051) are done. Noted 2026-12-09.
+
 ## `<rfg-popover>` falls back to a generic panel name
 
 With no `label`, the panel's `aria-label` is "Popover", which names nothing (CMP-045). `<rfg-modal>` warns

@@ -27,11 +27,11 @@
 // aria-disabled="true">` elements; this only gives them `role="menu"` (inherited from
 // `<rfg-popover>`'s own `role` property) and makes them keyboard-navigable.
 //
-// **Keyboard focus lands on a disabled item, rather than skipping it** — a deliberate departure
-// from the plain WAI-ARIA APG menu default (which typically excludes disabled items from
-// navigation entirely). design.md's own "inert on arrival" rule, already applied elsewhere to a
-// disabled link in `<rfg-button>`, is that a control which costs something to reason about stays
-// reachable and explains itself rather than vanishing — the same reasoning applies here. Selecting
+// **Keyboard focus lands on a disabled item, rather than skipping it** — which is what the
+// WAI-ARIA Authoring Practices menu pattern says: "Disabled menu items are focusable but cannot be
+// activated." (An earlier version of this comment called it a departure from the pattern; the
+// pattern says the opposite.) A control that costs something to reason about stays reachable and
+// explains itself rather than vanishing. Selecting
 // a disabled item (Enter/Space/click) does nothing and does not close the menu; its own disabled-
 // ness already carries that.
 import { css } from "lit";
@@ -218,6 +218,13 @@ export class RfgMenu extends RfgPopover {
   }
 
   _onKeydown(e) {
+    // Tab leaves the menu and closes it (Authoring Practices: "Tab and Shift + Tab do not move
+    // focus into a menu"). close() puts focus back on the trigger, and the browser's own Tab
+    // then moves on from there, so Tab goes to the element after the trigger.
+    if (e.key === "Tab") {
+      this.close();
+      return;
+    }
     const items = this._focusableItems();
     if (items.length === 0) return;
     const current = items.indexOf(document.activeElement);

@@ -448,3 +448,10 @@ line. Remove it. Repeat for the second product or audience.
 **How.** For each, write down in a sentence why it needs to interrupt (a warning about lost work, input required to go on, a short workflow, a question that saves effort).
 **Pass.** Every modal has one of those reasons. Any that holds optional or unrelated content, a high-stakes flow, or a decision that needs the page behind it is changed to a popover, an inline message or a page.
 
+<a id="cmp-064"></a>
+## CMP-064 · What a conditional reveal holds
+
+**Look at.** Every conditional reveal.
+**How.** Choose each revealing answer and look at what appears.
+**Pass.** Each reveals one short question. None is attached to an inline yes/no pair, none holds several fields or non-question content, and anything larger sits on the next page.
+
