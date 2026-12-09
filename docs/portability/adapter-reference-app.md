@@ -178,3 +178,24 @@ so would change documented outcomes and each such change needs its own measured 
 
 Each of those reference-app results is weak for the same reason as the rest of this document: the
 reference app has three screens.
+
+## Added 2026-12-09: `form-flow-audit.js`, and a form on the reference app
+
+The Patterns chapter's "Forms and validation" rules (PAT-001, 002, 003, 004, 006) needed an audit that looks at
+a real server-rendered form, so `form-flow-audit.js` was written and the reference app gained one: `/projects/new`,
+which posts to `/projects`, validates on the server and sends the whole page back. It is served but deliberately
+not in `ROUTES`, so every other row in this document still describes three screens; the adapter lists it as
+`FORM_PAGES`, the way a modal is listed in `MODALS`.
+
+| Run | Result |
+| --- | --- |
+| Against the form as built | `1 form(s) checked, 3 field(s) read`, `no findings`, exit 0. |
+| Against a copy of the server with `novalidate` removed | One finding: "no novalidate". |
+| Against a copy that sends the page back with the values dropped | One finding: "came back without 1 of 1 value(s)". |
+| Against a copy that does not mark the invalid fields | One finding: "2 of 2 empty required field(s) not flagged invalid". |
+| Against a copy that raises a second alert | One finding: "2 alerts for one failed submit". |
+
+The four breaks are the check's negative controls on a real server, beside the fixture pages in `spec/fixtures/PAT-*`
+(which test the same checks on static pages). The clean result is weak in the way every result here is weak: one
+form of three fields, built by the person who wrote the audit. `known-outcomes.js` pins the clean exit.
+

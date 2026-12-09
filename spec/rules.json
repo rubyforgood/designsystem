@@ -4063,6 +4063,197 @@
       "wcag": [
         "1.4.11"
       ]
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-001",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "The server decides what is valid, and the browser's own messages are off",
+      "verify": [
+        {
+          "check": "form-novalidate",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/form-validation.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "form-novalidate",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "form-flow-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-001",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-002",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Errors appear when the person submits, not when they leave a field",
+      "verify": [
+        {
+          "check": "form-validates-on-submit",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/form-validation.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "errors-wait-for-submit",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "form-flow-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-002",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-003",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A failed submit shows the form again with the person's answers in it",
+      "verify": [
+        {
+          "check": "form-keeps-answers",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/form-validation.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "values-kept",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "form-flow-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-003",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-004",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A failure is announced once",
+      "verify": [
+        {
+          "check": "form-one-alert",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/form-validation.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "one-alert",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "form-flow-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-004",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-005",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A failure the person can fix shows the form; one they cannot goes where they can act",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-005",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-006",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A required marker is a promise the form keeps",
+      "verify": [
+        {
+          "check": "form-required-enforced",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/form-validation.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "required-enforced",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "form-flow-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-006",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "3.3.2",
+        "4.1.2"
+      ]
     }
   ]
 }

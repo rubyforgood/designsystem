@@ -1241,6 +1241,106 @@
           "expect": "pass"
         }
       ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "form-novalidate"
+      ],
+      "runs": [
+        {
+          "page": "PAT-001/fail.html",
+          "expect": "fail",
+          "contains": "no novalidate"
+        },
+        {
+          "page": "PAT-001/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-001"
+      ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "errors-wait-for-submit"
+      ],
+      "runs": [
+        {
+          "page": "PAT-002/fail.html",
+          "expect": "fail",
+          "contains": "an error appeared before the form was submitted"
+        },
+        {
+          "page": "PAT-002/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-002"
+      ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "values-kept"
+      ],
+      "runs": [
+        {
+          "page": "PAT-003/fail.html",
+          "expect": "fail",
+          "contains": "came back without"
+        },
+        {
+          "page": "PAT-003/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-003"
+      ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "one-alert"
+      ],
+      "runs": [
+        {
+          "page": "PAT-004/fail.html",
+          "expect": "fail",
+          "contains": "alerts for one failed submit"
+        },
+        {
+          "page": "PAT-004/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-004"
+      ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "required-enforced"
+      ],
+      "runs": [
+        {
+          "page": "PAT-006/fail.html",
+          "expect": "fail",
+          "contains": "not flagged invalid"
+        },
+        {
+          "page": "PAT-006/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-006"
+      ]
     }
   ]
 }

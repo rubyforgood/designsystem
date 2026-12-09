@@ -773,6 +773,24 @@ It knows three things a naive version gets wrong: a radio or checkbox group is m
 has no `aria-required`; and a form that accepts an empty submit had no errors to show, which is
 not the same as failing to show them.
 
+`form-flow-audit.js` checks the Patterns chapter's "Forms and validation" rules (PAT-001, 002, 003, 004 and
+006) on a real page. It visits each form, leaves every field with the keyboard, fills the optional text
+fields with a marker value, submits with the required ones empty, and reads what came back: the form carries
+`novalidate`; nothing complained before the submit; the marker values are still there; every empty required
+field is flagged `aria-invalid`; and one failed submit raised one alert (looking inside shadow roots).
+
+```bash
+pw bin/design/form-flow-audit.js
+ONLY=/projects/new pw bin/design/form-flow-audit.js
+```
+
+Unlike `form-validation-audit.js` it reads no class name, only `novalidate`, `aria-invalid`, `role=alert` and
+field values, so it runs unmodified on any adapter. An adapter can export `FORMS` (a predicate on a target) to
+say which targets are forms, and `FORM_PAGES` for forms that are not routes; otherwise a target's action must
+be `new`. A form whose empty submit changes nothing is listed as not exercised and never counted as a pass. It
+exits 1 on a finding. `spec/fixtures/PAT-*` hold a fail page and a pass page for each check, and
+`fixture-tests.js --mutants` disables each check in turn to show those pages notice.
+
 `undefined-classes.py` reports every class token in the views *and the helpers* that the compiled
 stylesheet does not define. A class nothing defines renders as nothing, and this is the only check
 that finds one on a page no sweep visits.

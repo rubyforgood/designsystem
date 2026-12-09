@@ -462,3 +462,51 @@ line. Remove it. Repeat for the second product or audience.
 **How.** Submit it empty, then with a single error.
 **Pass.** In both cases a summary appears at the top of the main content, below any breadcrumbs or back link and above the page heading, and each field with an error also shows its own message.
 
+<a id="pat-001"></a>
+## PAT-001 · The browser's own messages are off
+
+**Look at.** Every form, including one in a modal or a dialog that has no page of its own.
+**How.** Submit it with a required field empty and one with a wrong format.
+**Pass.** No browser bubble ("Please fill out this field") appears. The page's own messages do. Looking at the
+markup, the form has `novalidate`.
+
+<a id="pat-002"></a>
+## PAT-002 · Errors wait for the submit
+
+**Look at.** Every form that validates.
+**How.** Click into a required field and Tab away without typing. Then type a wrong value and Tab away.
+**Pass.** No error appears either time. Errors appear after the submit.
+
+<a id="pat-003"></a>
+## PAT-003 · The answers come back
+
+**Look at.** Every form that validates.
+**How.** Fill every field, leave or break one that is required, and submit.
+**Pass.** Every value you entered, including the wrong one, is in its field when the page comes back. Check a
+select, a checkbox group and a date as well as text.
+
+<a id="pat-004"></a>
+## PAT-004 · One announcement per failure
+
+**Look at.** A form with a failure in a field, and a form with a failure that is not about a field (stop the
+service, or use a record that has gone).
+**How.** With a screen reader running (VoiceOver, NVDA), submit each.
+**Pass.** The first announces the summary once. The second announces the message bar once and shows no summary.
+Neither is read twice.
+
+<a id="pat-005"></a>
+## PAT-005 · A failure that cannot be fixed does not return the form
+
+**Look at.** Every action that can fail because the record has changed: delete, cancel, approve, claim.
+**How.** Open the form in two windows. Complete the action in one, then submit it in the other.
+**Pass.** The second window lands on a page that shows the record as it now is, with a message saying what
+happened. It does not show the form again with the same error.
+
+<a id="pat-006"></a>
+## PAT-006 · What is marked required is refused
+
+**Look at.** Every form with a required marker.
+**How.** Submit it with only the marked fields empty, then again with each marked field empty on its own.
+**Pass.** Each marked field produces its own error. A field that saves while empty is either not required, and
+loses its mark, or the server is missing a rule.
+

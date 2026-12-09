@@ -66,6 +66,7 @@ principle is required, the value is yours.
 | `FND` | [Foundations](foundations.md) |
 | `COPY` | [Copy and content](copy.md) |
 | `CMP` | [Components](components.md) |
+| `PAT` | [Patterns](patterns.md) |
 
 More prefixes are added as chapters land, per [ADR 17](../docs/architecture/decisions/0017-archive-the-human-essentials-docs.md).
 
@@ -91,8 +92,10 @@ fixtures to notice, so a fixture that still passes with its check removed is cau
 mutant for every fixture check, and `coverage.md` marks the checks that have fixtures.
 
 The component behavior checks a rule names (in the Storybook adapter's `behavior-checks/`) get the same control from
-[`component-mutants.js`](../bin/design/adapters/storybook/component-mutants.js): it breaks that behavior in the component source, rebuilds
-Storybook, and requires the check to fail, after requiring it to pass unmutated.
+[`component-mutants.js`](../bin/design/adapters/storybook/component-mutants.js): it breaks that behavior in a temporary copy of the component source, rebuilds
+Storybook from the copy, and requires the check to fail, after requiring it to pass unmutated. Your working tree is
+read and never written, and the runner fails if the files it read changed while it ran, so a run that is killed
+partway leaves nothing mutated behind.
 
 A green run means: on these pages, this audit reports a violation of this shape and stays silent on this
 benign shape. It does not mean the audit finds every violation of the rule.

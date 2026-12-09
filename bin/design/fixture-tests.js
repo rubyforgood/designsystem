@@ -99,6 +99,14 @@ const PROFILES = {
     pass: /no foundations findings/,
     fail: /screen\(s\) with findings/,
   },
+  // form-flow-audit.js submits a form and reads what comes back. "N form(s) checked" is the page count and
+  // "M field(s) read" the thing looked at; a page whose form it could not find would read zero of both.
+  "form-flow-audit.js": {
+    examined: (out) => (out.match(/(\d+) form\(s\) checked/) || [])[1],
+    looked: (out) => (out.match(/(\d+) field\(s\) read/) || [])[1],
+    pass: /\nno findings/,
+    fail: /\d+ form\(s\) with findings/,
+  },
   "unsafe-link-audit.js": {
     examined: (out) => (out.match(/(\d+) screens checked/) || [])[1],
     pass: /no unsafe links/,
@@ -120,6 +128,11 @@ const PROFILES = {
 // Each mutation disables exactly one check in a copy of the audit. `find` must occur exactly once, so
 // a mutation that silently does nothing is an error and not a pass.
 const MUTANTS = [
+  { audit: "form-flow-audit.js", check: "form-novalidate", find: "if (!form.novalidate) found.push(", replace: "if (false) found.push(" },
+  { audit: "form-flow-audit.js", check: "errors-wait-for-submit", find: "if (early.alerts > 0 || early.fields.some((f) => f.invalid)) found.push(", replace: "if (false) found.push(" },
+  { audit: "form-flow-audit.js", check: "values-kept", find: "if (Object.keys(sentinels).length && kept < Object.keys(sentinels).length) found.push(", replace: "if (false) found.push(" },
+  { audit: "form-flow-audit.js", check: "required-enforced", find: "if (emptyRequired.length && notFlagged.length) found.push(", replace: "if (false) found.push(" },
+  { audit: "form-flow-audit.js", check: "one-alert", find: "if (after.alerts > 1) found.push(", replace: "if (false) found.push(" },
   { audit: "keyboard-audit.js", check: "positive-tabindex",
     find: '.filter((el) => Number(el.getAttribute("tabindex")) > 0)', replace: ".filter(() => false)" },
   { audit: "keyboard-audit.js", check: "inert-aware",

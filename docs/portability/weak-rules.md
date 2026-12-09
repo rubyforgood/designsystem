@@ -94,6 +94,11 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-095 | Experimental | The threshold of two is one app's measurement. | Accept, or a source. |
 | CMP-096 | Experimental | Practitioner blog posts from a search, none read in full. | A published guide (Baymard, NN/g). |
 | CMP-097 | Experimental | Measured on one story; no published rule. | Accept. |
+| PAT-001 | Beta | One published source; GOV.UK also says not to add `required`, which this system does not follow. | Accept, or read the research GOV.UK says it lacks on screen readers and `required`. |
+| PAT-002 | Beta | One published source; other guidance recommends checking some fields on leaving them. | Accept as the default; the Decide slot holds the exceptions. |
+| PAT-004 | Experimental | No source states one announcement per failure; screen-reader behavior is not tested. | A screen-reader run of the manual procedure (see docs/todo.md). |
+| PAT-005 | Experimental | Generalized from one application's practice; no published source states the split. | Accept, or find a published source for state failures. |
+| PAT-006 | Experimental | No source states it; it follows from WCAG 3.3.2 and 4.1.2. | Accept. |
 
 ## Not rules, but also unfinished
 

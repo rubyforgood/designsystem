@@ -145,6 +145,38 @@ function adminPage(role) {
   `);
 }
 
+// A form with server-side validation, for bin/design/form-flow-audit.js. It is served but deliberately
+// not listed in ROUTES: ROUTES feeds every audit's list of screens, and adding a screen there would change
+// the measured counts the other audits' documented outcomes quote ("3 screens"). The adapter lists it in
+// FORM_PAGES instead, the way a modal is listed in MODALS: a form is not always a route.
+const esc = (v) => String(v || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const PROJECT_FIELDS = [
+  { name: "name", label: "Project name", required: true, message: "Enter a project name" },
+  { name: "due", label: "Due date", required: true, message: "Enter a due date" },
+  { name: "notes", label: "Notes", required: false }
+];
+
+function projectPage(role, values = {}, errors = []) {
+  const summary = errors.length
+    ? `<div role="alert" tabindex="-1"><h2>There is a problem</h2><ul>${errors.map((f) => `<li><a href="#${f.name}">${f.message}</a></li>`).join("")}</ul></div>`
+    : "";
+  const fields = PROJECT_FIELDS.map((f) => {
+    const bad = errors.includes(f);
+    return `<div>
+      <label for="${f.name}">${f.label}${f.required ? ' <abbr title="required">*</abbr>' : " (optional)"}</label>
+      ${bad ? `<p id="${f.name}-error">${f.message}</p>` : ""}
+      <input id="${f.name}" name="${f.name}" type="text"${f.required ? ' aria-required="true"' : ""}${bad ? ` aria-invalid="true" aria-describedby="${f.name}-error"` : ""} value="${esc(values[f.name])}">
+    </div>`;
+  }).join("");
+  return layout(role, "New project", `
+    <h1>New project</h1>
+    ${summary}
+    <form method="post" action="/projects" novalidate>
+      ${fields}
+      <button type="submit">Save</button>
+    </form>`);
+}
+
 const ROUTES = [
   { path: "/sign-in", controller: "sessions", action: "new", method: "GET", auth: false },
   { path: "/sign-in", controller: "sessions", action: "create", method: "POST", auth: false },
@@ -177,6 +209,15 @@ if (require.main === module) {
       }
       res.writeHead(200, { "Content-Type": "text/html" });
       return res.end(signInPage("Incorrect email or password"));
+    }
+
+    if (pathname === "/projects/new" && req.method === "GET" || pathname === "/projects" && req.method === "POST") {
+      if (!identity) { res.writeHead(302, { Location: "/sign-in" }); return res.end(); }
+      const values = req.method === "POST" ? await parseBody(req) : {};
+      const errors = req.method === "POST" ? PROJECT_FIELDS.filter((f) => f.required && !(values[f.name] || "").trim()) : [];
+      if (req.method === "POST" && !errors.length) { res.writeHead(302, { Location: "/dashboard" }); return res.end(); }
+      res.writeHead(200, { "Content-Type": "text/html" });
+      return res.end(projectPage(role, values, errors));
     }
 
     if (pathname === "/sign-out") {

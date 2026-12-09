@@ -77,4 +77,8 @@ async function visit(page, urlPath, { timeout = 30000 } = {}) {
   return res;
 }
 
-module.exports = { BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+// Forms that are not routes in ROUTES: form-flow-audit.js submits each. See the comment above
+// projectPage in examples/reference-app/server.js for why this one is not a screen.
+const FORM_PAGES = ["/projects/new"];
+
+module.exports = { FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

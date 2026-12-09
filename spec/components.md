@@ -1301,7 +1301,7 @@ attempts to submit the form", since they may still be filling it in.
 - audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-error-text`
 - audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-error-cleared`
 - audit: `bin/design/adapters/storybook/behavior-checks/field.js#no-invalid-without-error`
-**Decide.** When an error is first shown (on submit, or on leaving the field), and its wording.
+**Decide.** When an error is first shown (on submit by default; see [PAT-002](patterns.md#pat-002--errors-appear-when-the-person-submits-not-when-they-leave-a-field)), and its wording.
 **Default.** `<rfg-field error="…">` does all of this when the host sets `error`, and the host decides when.
 **Refs.** [WCAG 2.2, Understanding 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html); [GOV.UK Design System, Error message](https://design-system.service.gov.uk/components/error-message/); [MDN, aria-invalid](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid); WCAG 1.3.1, 4.1.2.
 **Status.** Stable.

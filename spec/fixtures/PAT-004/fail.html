@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New project</title>
+<!-- Fixture for PAT-004 (fail). A stand-in for a server: submitting re-renders the whole form from the
+     values sent, the way a page reload does. Fail: one failed submit raises a summary alert and a second alert. -->
+</head>
+<body>
+<main id="app"></main>
+<script>
+var CFG = {"novalidate": true, "nativeRequired": false, "keepValues": true, "extraAlert": true, "quietRegions": false, "errorOnBlur": false, "flag": ["name", "due"]};
+var FIELDS = [
+  { name: "name", label: "Project name", required: true },
+  { name: "due", label: "Due date", required: true },
+  { name: "notes", label: "Notes", required: false }
+];
+var app = document.getElementById("app");
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+function view(values, errors) {
+  var h = "";
+  if (errors.length) {
+    h += '<div role="alert"><h2>There is a problem</h2><ul>';
+    errors.forEach(function (f) { h += '<li><a href="#' + f.name + '">Enter ' + f.label.toLowerCase() + '</a></li>'; });
+    h += "</ul></div>";
+    if (CFG.extraAlert) h += '<div role="alert">We could not save this project.</div>';
+  }
+  if (CFG.quietRegions) h += '<div role="alert"></div><p role="status">Draft saved</p>';
+  h += '<form method="post"' + (CFG.novalidate ? " novalidate" : "") + ">";
+  FIELDS.forEach(function (f) {
+    var bad = errors.indexOf(f) >= 0 && CFG.flag.indexOf(f.name) >= 0;
+    h += '<div><label for="' + f.name + '">' + f.label + (f.required ? ' <abbr title="required">*</abbr>' : "") + "</label>";
+    if (bad) h += '<p id="' + f.name + '-error">Enter ' + f.label.toLowerCase() + "</p>";
+    h += '<input id="' + f.name + '" name="' + f.name + '" type="text"' +
+      (f.required ? ' aria-required="true"' + (CFG.nativeRequired ? " required" : "") : "") +
+      (bad ? ' aria-invalid="true" aria-describedby="' + f.name + '-error"' : "") +
+      ' value="' + esc(values[f.name] || "") + '"></div>';
+  });
+  return h + '<button type="submit">Save</button></form>';
+}
+function mount(values, errors) {
+  app.innerHTML = view(values, errors);
+  var form = app.querySelector("form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = {};
+    FIELDS.forEach(function (f) { v[f.name] = form.elements[f.name].value; });
+    var bad = FIELDS.filter(function (f) { return f.required && !v[f.name].trim(); });
+    mount(CFG.keepValues ? v : {}, bad);
+  });
+  form.addEventListener("focusout", function (e) {
+    var el = e.target;
+    if (!el.name) return;
+    el.setAttribute("data-touched", "true");
+    if (CFG.errorOnBlur && el.getAttribute("aria-required") === "true" && !el.value.trim()) el.setAttribute("aria-invalid", "true");
+  });
+}
+mount({}, []);
+</script>
+</body>
+</html>

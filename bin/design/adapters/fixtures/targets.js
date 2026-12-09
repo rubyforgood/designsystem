@@ -52,4 +52,7 @@ const FOUNDATIONS = process.env.FOUNDATIONS ? JSON.parse(process.env.FOUNDATIONS
 // Copy audit: a run declares its house-style decisions as JSON in COPY (unset: none declared).
 const COPY = process.env.COPY ? JSON.parse(process.env.COPY) : undefined;
 
-module.exports = { COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+// Form flow audit: every fixture page is a form to submit.
+const FORMS = () => true;
+
+module.exports = { FORMS, COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

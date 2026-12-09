@@ -2,7 +2,16 @@
 // `// CHECK` marker, which proves the check exists, not that it can fail). Each mutant breaks one
 // behavior in a component's source, rebuilds Storybook into a scratch directory, runs that component's
 // behavior checks, and requires the named check to FAIL. The unmutated build must pass it first, so a
-// check that always fails cannot pass as "noticed". The source file is restored in a `finally`.
+// check that always fails cannot pass as "noticed".
+//
+// The mutations are made in a COPY of the tree, never in this one. An earlier version edited the real
+// `components/` in place and restored each file in a `finally`, which a killed run (a timeout, a Ctrl-C, a
+// reboot) never reaches: a mutation was left in `flash-message.js`, and a commit made during a run could
+// have captured one. Now the working tree is read and never written, so killing a run, committing while
+// one is going, or running two things at once cannot leave a mutated source behind, and the runner checks
+// that it did not change the tree (it fails if the files it read are different afterward).
+//
+// Requiring this file does nothing; it runs only when it is the command.
 //
 // Usage: node bin/design/adapters/storybook/component-mutants.js   (from anywhere; needs `npm ci`)
 const { chromium } = require("playwright"); // fail fast if missing
@@ -12,6 +21,30 @@ const path = require("path");
 const { execSync, spawn } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "../../../..");
+const crypto = require("crypto");
+// What a Storybook build and the behavior audit need, and nothing else. node_modules is linked, not copied.
+const COPY = ["package.json", "package-lock.json", ".storybook", "components", "tokens", "storybook",
+  "custom-elements.json", "custom-elements-manifest.config.mjs", "bin/design/adapters/storybook"];
+// A fingerprint of everything the runner reads, to prove afterward that it wrote none of it.
+function fingerprint() {
+  const h = crypto.createHash("sha256");
+  const walk = (p) => {
+    const st = fs.statSync(p);
+    if (st.isDirectory()) { for (const n of fs.readdirSync(p).sort()) walk(path.join(p, n)); return; }
+    h.update(p + "\0").update(fs.readFileSync(p));
+  };
+  for (const c of COPY) if (fs.existsSync(path.join(ROOT, c))) walk(path.join(ROOT, c));
+  return h.digest("hex");
+}
+function makeCopy(dir) {
+  for (const c of COPY) {
+    const from = path.join(ROOT, c);
+    if (!fs.existsSync(from)) continue;
+    fs.mkdirSync(path.dirname(path.join(dir, c)), { recursive: true });
+    fs.cpSync(from, path.join(dir, c), { recursive: true });
+  }
+  fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(dir, "node_modules"));
+}
 const PORT = 4311;
 const MUTANTS = [
   { check: "aria-disabled-link", file: "components/button.js", only: "button",
@@ -464,16 +497,37 @@ const MUTANTS = [
   { check: "filter-no-shift", file: "components/filter-bar.js", only: "filter-bar",
     from: "flex-basis: 100%;\n      order: 1;", to: "flex-basis: auto;\n      order: 0;",
     name: "opening Filters doesn't move the always-visible fields" },
+  { check: "form-novalidate", file: "components/patterns/form-validation.stories.js", only: "form-validation",
+    from: '<form novalidate method="post"', to: '<form method="post"',
+    name: "the form carries novalidate" },
+  { check: "form-validates-on-submit", file: "components/patterns/form-validation.stories.js", only: "form-validation",
+    from: "@submit=${submit}>", to: "@submit=${submit} @focusout=${submit}>",
+    name: "leaving an empty required field shows no error" },
+  { check: "form-keeps-answers", file: "components/patterns/form-validation.stories.js", only: "form-validation",
+    from: '.value=${state.values[f.name] || ""}', to: '.value=${""}',
+    name: "after a failed submit the person's answers are still in the form" },
+  { check: "form-one-alert", file: "components/patterns/form-validation.stories.js", only: "form-validation",
+    from: 'flash: serviceFailed ? "We could not save this project. Try again in a few minutes." : null',
+    to: 'flash: "We could not save this project. Try again in a few minutes."',
+    name: "a failure in a field is announced once, by the summary" },
+  { check: "form-required-enforced", file: "components/patterns/form-validation.stories.js", only: "form-validation",
+    from: 'f.required && !(values[f.name] || "").trim()', to: 'f.required && f.name !== "due" && !(values[f.name] || "").trim()',
+    name: "every field marked required is refused when it is empty" },
 ];
 
+// Where the build and the audit run: the copy, set by main().
+let WORK = ROOT;
 const run = async (mutant, out) => {
-  execSync(`npm run build-storybook -- -o ${out}`, { cwd: ROOT, stdio: "ignore" });
-  const server = spawn("node", [path.join(__dirname, "serve.js"), String(PORT)], { env: { ...process.env, STORYBOOK_DIR: out }, stdio: "ignore" });
+  // CACHE_DIR keeps Storybook's build cache out of the real node_modules, so a build you start while this
+  // runs does not share a cache with it.
+  execSync(`npm run build-storybook -- -o ${out}`, { cwd: WORK, stdio: "ignore", env: { ...process.env, CACHE_DIR: path.join(path.dirname(out), ".cache") } });
+  const audit = path.join(WORK, "bin/design/adapters/storybook");
+  const server = spawn("node", [path.join(audit, "serve.js"), String(PORT)], { env: { ...process.env, STORYBOOK_DIR: out }, stdio: "ignore" });
   try {
     await new Promise((r) => setTimeout(r, 1500));
     let text = "";
     try {
-      text = execSync(`node component-behavior-audit.js`, { cwd: __dirname, env: { ...process.env, BASE_URL: `http://127.0.0.1:${PORT}`, ONLY: mutant.only }, encoding: "utf8" });
+      text = execSync(`node component-behavior-audit.js`, { cwd: audit, env: { ...process.env, BASE_URL: `http://127.0.0.1:${PORT}`, ONLY: mutant.only }, encoding: "utf8" });
     } catch (e) { text = String(e.stdout || ""); }
     return text;
   } finally { server.kill(); }
@@ -486,15 +540,21 @@ const status = (text, name) => {
   return lines.every((l) => l.trim().startsWith("ok")) ? "pass" : "fail";
 };
 
-(async () => {
+async function main() {
+  const before = fingerprint();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rfg-mutants-"));
+  const stop = () => { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch {} process.exit(130); };
+  process.on("SIGINT", stop);
+  process.on("SIGTERM", stop);
+  WORK = path.join(tmp, "tree");
+  makeCopy(WORK);
   let bad = 0;
   const baseline = {};
   // MUTANT_CHECKS=a,b runs only those checks' mutants, for iterating on one; CI runs them all.
   const only = process.env.MUTANT_CHECKS ? process.env.MUTANT_CHECKS.split(",") : null;
   const selected = MUTANTS.filter((x) => !only || only.includes(x.check));
   for (const m of selected) {
-    const file = path.join(ROOT, m.file);
+    const file = path.join(WORK, m.file);
     const original = fs.readFileSync(file, "utf8");
     if (!original.includes(m.from)) { console.log(`FAIL ${m.check}: mutation target not found in ${m.file}`); bad++; continue; }
     try {
@@ -509,6 +569,11 @@ const status = (text, name) => {
     } finally { fs.writeFileSync(file, original); }
   }
   fs.rmSync(tmp, { recursive: true, force: true });
+  // The claim this file makes about itself: the tree it read is the tree it left.
+  if (fingerprint() !== before) { console.log("FAIL the runner changed files in the working tree (or something else did while it ran)"); bad++; }
   console.log(bad ? `${bad} component mutant(s) not noticed` : `all ${selected.length} component mutants were noticed`);
   process.exit(bad ? 1 : 0);
-})();
+}
+
+if (require.main === module) main();
+module.exports = { MUTANTS, fingerprint };
