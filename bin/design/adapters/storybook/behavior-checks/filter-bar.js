@@ -11,8 +11,10 @@ const check = async () => {
   if (named.length === 0) return [{ name: "story has named controls to submit", ok: false, detail: "none" }];
   const form = bar.form;
   const out = [];
+  // CHECK filter-form-owned
   out.push({ name: "bar exposes its form", ok: form instanceof HTMLFormElement, detail: String(form) });
   const orphans = controls.filter((c) => !c.form || c.form !== form).map((c) => c.name || c.id || c.tagName);
+  // CHECK filter-form-owned
   out.push({ name: "every control belongs to the bar's form", ok: !!form && orphans.length === 0, detail: orphans.join(", ") || "all" });
   let submitted = null;
   if (form) {
@@ -20,7 +22,9 @@ const check = async () => {
     form.requestSubmit();
   }
   const missing = named.map((c) => c.name).filter((n) => !(submitted || []).includes(n));
+  // CHECK filter-form-owned
   out.push({ name: "submitting sends every named control", ok: submitted !== null && missing.length === 0, detail: submitted === null ? "no submit" : `missing: ${missing.join(", ") || "none"}` });
+  // CHECK filter-get
   out.push({ name: "form submits with GET", ok: !!form && form.method === "get", detail: form ? form.method : "no form" });
   return out;
 };
@@ -36,9 +40,11 @@ const layout = async () => {
   const bar = document.querySelector("rfg-filter-bar");
   await bar.updateComplete;
   const d = open(bar);
-  if (!d) return [{ name: "four filters fold behind a disclosure", ok: false, detail: "no disclosure" }];
-  await d.updateComplete;
   const out = [];
+  // CHECK filter-fold
+  out.push({ name: "more than two filters fold behind a disclosure", ok: !!d, detail: d ? "disclosure" : "no disclosure" });
+  if (!d) return out;
+  await d.updateComplete;
   out.push({ name: "folded filters start closed when none is set", ok: d.open === false, detail: `open=${d.open}` });
   const search = bar.querySelector('[slot="search"] input').getBoundingClientRect();
   const t = trigger(bar).getBoundingClientRect();
@@ -64,6 +70,7 @@ const startsOpen = async () => {
   await d.updateComplete;
   const panel = d.shadowRoot.querySelector(".panel");
   return [
+    // CHECK filter-open-when-set
     { name: "folded filters start open when one is set", ok: d.open === true && !panel.hidden, detail: `open=${d.open}` },
     { name: "the trigger says it's expanded", ok: trigger(bar).getAttribute("aria-expanded") === "true", detail: trigger(bar).getAttribute("aria-expanded") },
   ];
@@ -95,6 +102,7 @@ const leadAndEnd = async () => {
   d.shadowRoot.querySelector(".trigger").click();
   await d.updateComplete;
   const after = leads.map((l) => Math.round(box(l).top));
+  // CHECK filter-no-shift
   out.push({ name: "opening Filters doesn't move the always-visible fields", ok: after.join() === before.join(), detail: `${before.join(", ")} → ${after.join(", ")}` });
   const first = box(bar.querySelector('[slot="fields"]'));
   const second = box(bar.querySelectorAll('[slot="fields"]')[1]);
@@ -106,11 +114,43 @@ const leadAndEnd = async () => {
   return out;
 };
 
+// Changing a filter does not submit the form by itself (WCAG 3.2.2): only the submit button, or Enter,
+// does. Real input events are dispatched; any submit that follows is counted and blocked.
+const noAutoSubmit = async () => {
+  const bar = document.querySelector("rfg-filter-bar");
+  await bar.updateComplete;
+  let submits = 0;
+  bar.form.addEventListener("submit", (e) => { e.preventDefault(); submits++; });
+  for (const c of bar.querySelectorAll("input, select")) {
+    if (c.tagName === "SELECT") c.selectedIndex = c.options.length - 1;
+    else c.value = "x";
+    c.dispatchEvent(new Event("input", { bubbles: true }));
+    c.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  await new Promise((r) => setTimeout(r, 300));
+  // CHECK filter-no-autosubmit
+  return [{ name: "changing a filter does not submit the form", ok: submits === 0, detail: `${submits} submit(s)` }];
+};
+
+// Two controls fit on a line, so they are shown: no disclosure stands in front of them.
+const twoInline = async () => {
+  const bar = document.querySelector("rfg-filter-bar");
+  await bar.updateComplete;
+  await new Promise((r) => setTimeout(r, 100));
+  const d = bar.shadowRoot.querySelector("rfg-disclosure");
+  const fields = [...bar.querySelectorAll('[slot="fields"]')];
+  const shown = fields.length > 0 && fields.every((f) => f.checkVisibility() && f.getBoundingClientRect().height > 0);
+  // CHECK filter-fold
+  return [{ name: "two controls are shown in the row, with no disclosure", ok: !d && shown, detail: `disclosure=${!!d} fields shown=${shown} (${fields.length})` }];
+};
+
 module.exports = [
   { id: "components-filter-bar--lead-filter-and-sort", tag: "rfg-filter-bar", check: leadAndEnd },
   { id: "components-filter-bar--lead-filter-and-sort", tag: "rfg-filter-bar", check },
   { id: "components-filter-bar--search-with-folded-filters", tag: "rfg-filter-bar", check: layout },
   { id: "components-filter-bar--a-filter-is-set", tag: "rfg-filter-bar", check: startsOpen },
   { id: "components-filter-bar--two-controls-shown-inline", tag: "rfg-filter-bar", check },
+  { id: "components-filter-bar--two-controls-shown-inline", tag: "rfg-filter-bar", check: twoInline },
+  { id: "components-filter-bar--four-controls-fold", tag: "rfg-filter-bar", check: noAutoSubmit },
   { id: "components-filter-bar--four-controls-fold", tag: "rfg-filter-bar", check },
 ];

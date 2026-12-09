@@ -2862,6 +2862,259 @@
       "wcag": []
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-087",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A table has a caption and header cells",
+      "verify": [
+        {
+          "check": "table-caption-warns",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "fixture_tested": false,
+          "kind": "axe",
+          "ref": "th-has-data-cells",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-088",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A wide table scrolls, and the keyboard can scroll it",
+      "verify": [
+        {
+          "check": "table-scroll-keyboard",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "table-contained",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "fixture_tested": false,
+          "kind": "axe",
+          "ref": "scrollable-region-focusable",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.1.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-089",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Numeric columns are right-aligned, in tabular digits",
+      "verify": [
+        {
+          "check": "table-numeric-align",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "table-tabular-digits",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-090",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "Cells align to the top",
+      "verify": [
+        {
+          "check": "table-top-align",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-091",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A date stays on one line, and long free text is clipped",
+      "verify": [
+        {
+          "check": "table-date-nowrap",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "table-clip",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-092",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Applying filters is a GET request",
+      "verify": [
+        {
+          "check": "filter-get",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/filter-bar.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-093",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Every control in the bar is submitted with it",
+      "verify": [
+        {
+          "check": "filter-form-owned",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/filter-bar.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-094",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Changing a filter does not submit by itself",
+      "verify": [
+        {
+          "check": "filter-no-autosubmit",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/filter-bar.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-095",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "One or two filters show; more fold behind a disclosure",
+      "verify": [
+        {
+          "check": "filter-fold",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/filter-bar.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-096",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A filter that is set is never hidden",
+      "verify": [
+        {
+          "check": "filter-open-when-set",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/filter-bar.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-097",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "Opening the folded panel moves nothing already showing",
+      "verify": [
+        {
+          "check": "filter-no-shift",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/filter-bar.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

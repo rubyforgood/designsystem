@@ -823,6 +823,11 @@ something absolutely positioned in a cell, such as a visually hidden "Actions" h
 the table's scroll box and widened the page: SkillRx's topics list scrolled sideways to 744px on a
 390px phone.
 
+**The scroll box is a keyboard stop while the table overflows (0.2.0).** Before, a table wider than its box
+could be scrolled only with a pointer: at 320px axe reported `scrollable-region-focusable` (WCAG 2.1.1). Now
+the box takes `tabindex="0"`, `role="region"` and the caption as its name while it overflows, and none of them
+when the table fits. Upgrade note: a table that overflows gains one Tab stop. Rules: CMP-088 in `spec/components.md`.
+
 ## `<rfg-date-range-picker>`
 
 Implements "Date range picker": one trigger showing the current range, a popover (composing

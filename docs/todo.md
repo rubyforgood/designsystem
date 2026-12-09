@@ -26,7 +26,8 @@ them is forgotten.
   Each rule then becomes confirmed or is rewritten to match. Claude cannot run a screen reader.
 - **Decisions only the owner can make.** CMP-086 (silent swap of an inverted date range: keep, announce or
   show an error), CMP-023 (ship the surface-only card primitive or soften the rule; see the entry below),
-  CMP-082 (make the tag input's separator a Decide slot), CMP-043, 075 and 080 (which default), FND-017
+  CMP-082 (make the tag input's separator a Decide slot), CMP-091 (clip long table text with a way to read it,
+  or let it wrap), CMP-043, 075 and 080 (which default), FND-017
   (keep or drop the icon-only exception: NN/g says always label an icon), COPY-016 (spec or Adopting chapter).
 - **Still without a published source after the sweep.** Sources were fetched and read on 2026-12-09 for the
   rules that now cite them. These were looked at or not reached, and still rest on reasoning or practice:

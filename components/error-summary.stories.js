@@ -1,6 +1,7 @@
 import { html } from "lit";
 import "./error-summary.js";
 import "./field.js";
+import "./button.js";
 
 export default {
   title: "Components/Error summary",
@@ -127,7 +128,7 @@ export const AfterASubmit = {
       <form novalidate @submit=${showErrors}>
         <rfg-field label="Project name" required data-message="Enter a project name"><input id="after-name" type="text" /></rfg-field>
         <rfg-field label="Due date" required data-message="Enter a due date"><input id="after-due" type="text" /></rfg-field>
-        <button type="submit">Submit</button>
+        <rfg-button type="submit">Submit</rfg-button>
       </form>
     </div>
   `,

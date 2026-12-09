@@ -88,6 +88,12 @@ export class RfgTable extends LitElement {
       overflow-x: auto;
     }
 
+    /* Once the table overflows, the scroll box takes the keyboard (see _syncScroll). */
+    .scroll:focus-visible {
+      outline: 2px solid var(--color-brand-600);
+      outline-offset: 2px;
+    }
+
     ::slotted(table) {
       width: 100%;
       border-collapse: collapse;
@@ -101,7 +107,42 @@ export class RfgTable extends LitElement {
     ensureCellStylesInjected();
   }
 
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this._resize?.disconnect();
+  }
+
+  // The scroll box is a keyboard stop only while the table is wider than it: a person without a
+  // mouse has no other way to reach the columns past the edge (WCAG 2.1.1; axe reports
+  // `scrollable-region-focusable`, found at 320px in the built Storybook, where the first version
+  // of this element had no way to scroll from the keyboard). It is named after the table's caption
+  // so that stop says what it holds. With room to spare it is not a stop at all.
+  _syncScroll() {
+    const box = this.renderRoot.querySelector(".scroll");
+    if (!box) return;
+    if (box.scrollWidth > box.clientWidth) {
+      const caption = this.querySelector("table caption");
+      box.setAttribute("tabindex", "0");
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-label", (caption && caption.textContent.trim()) || "Table");
+    } else {
+      box.removeAttribute("tabindex");
+      box.removeAttribute("role");
+      box.removeAttribute("aria-label");
+    }
+  }
+
   firstUpdated() {
+    const box = this.renderRoot.querySelector(".scroll");
+    this._resize = new ResizeObserver(() => this._syncScroll());
+    this._resize.observe(box);
+    const watch = () => {
+      const table = this.querySelector("table");
+      if (table) this._resize.observe(table);
+      this._syncScroll();
+    };
+    watch();
+    this.renderRoot.querySelector("slot").addEventListener("slotchange", watch);
     const slot = this.renderRoot.querySelector("slot");
     const check = () => {
       const table = slot.assignedElements({ flatten: true })[0];

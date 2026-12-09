@@ -1621,3 +1621,191 @@ native date fields at all (it uses three text fields), so there is no published 
 **Status.** Experimental.
 **Evidence.** GOV.UK's guidance points the other way. A silent change to what someone typed is the weakest
 part of this rule, and it is listed in [weak-rules.md](../docs/portability/weak-rules.md).
+
+## Table
+
+A grid of records for scanning and comparing. `<rfg-table>` wraps the host's own `<table>`: it scrolls, aligns
+and warns, and does not write the markup. Sorting, selection, row actions and pinned columns are not components
+here; they are page patterns and belong to the Patterns chapter.
+
+### CMP-087 · A table has a caption and header cells
+
+**Rule.** A table of records is a `<table>` with a `<caption>` that names what it lists (visually hidden is fine)
+and `<th>` cells for its headers, with `scope` where the direction is not obvious. A table is never used to lay
+out a page.
+**Why.** The W3C tables tutorial says header cells are marked `<th>` and data cells `<td>` so that software can tell
+them apart, that screen readers announce a cell together with its headers, and that a caption "identifies the
+overall topic of a table". GOV.UK says to use the caption as you would a heading, and never to use a table to lay
+out page content.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-caption-warns`
+- axe: `th-has-data-cells`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-table>` warns in the console when the table it wraps has no caption. It cannot write the
+caption or the headers, because it does not know what the table lists.
+**Refs.** [W3C WAI, Tables tutorial](https://www.w3.org/WAI/tutorials/tables/); [GOV.UK Design System, Table](https://design-system.service.gov.uk/components/table/); WCAG 1.3.1.
+**Status.** Stable.
+
+### CMP-088 · A wide table scrolls, and the keyboard can scroll it
+
+**Rule.** A table wider than its container scrolls sideways inside its own box. The columns are not squeezed and
+the page does not widen. Once the box scrolls it is a keyboard stop, with the role `region` and the table's
+caption as its name, so a person without a mouse can reach the columns past the edge. When the table fits, the
+box is not a stop.
+**Why.** WCAG 1.4.10 exempts data tables from reflow: "It is acceptable to provide two-dimensional scrolling for
+such parts of the content", and its Understanding page recommends giving the table its own scrollable
+container so the rest of the page does not scroll two ways. Scrolling that only a pointer can do fails
+WCAG 2.1.1; axe's `scrollable-region-focusable` says "Elements that have scrollable content should be accessible
+by keyboard", and lists `tabindex="0"` on the container as the fix. The first version of `<rfg-table>` failed this
+at 320px.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-scroll-keyboard`
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-contained`
+- axe: `scrollable-region-focusable`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-table>` watches its scroll box and sets `tabindex="0"`, `role="region"` and `aria-label` only
+while the table overflows. A visually hidden label inside a cell is positioned against the table, so it cannot
+widen the page.
+**Refs.** [WCAG 2.2, Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html); [Deque, scrollable-region-focusable](https://dequeuniversity.com/rules/axe/4.10/scrollable-region-focusable); WCAG 2.1.1.
+**Status.** Stable.
+**Evidence.** The exemption covers the table as a whole and not its cells: cell content still has to reflow
+(see CMP-091 for clipped text).
+
+### CMP-089 · Numeric columns are right-aligned, in tabular digits
+
+**Rule.** Numbers in a column are right-aligned and set in tabular digits, with one treatment across the table,
+so the places line up down the column.
+**Why.** GOV.UK: right-align numbers when comparing columns of them.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-numeric-align`
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-tabular-digits`
+**Decide.** Nothing: holds as written.
+**Default.** A cell or header with the class `numeric`, `quantity` or `percent`.
+**Refs.** [GOV.UK Design System, Table](https://design-system.service.gov.uk/components/table/).
+**Status.** Beta.
+**Evidence.** The alignment is GOV.UK's. The tabular digits are this system's practice; no source read covers
+them. NN/g's data tables article says nothing about either.
+
+### CMP-090 · Cells align to the top
+
+**Rule.** Table cells are top-aligned, set for the whole table.
+**Why.** With the cells centered, a row looks right until one cell wraps; then every single-line cell in that row
+floats off the line the eye was following. Set per row, the problem is invisible until it happens.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-top-align`
+**Decide.** Nothing: holds as written.
+**Default.** `vertical-align: top` on every `th` and `td` inside an `<rfg-table>`, at low specificity so a host can
+override it.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** No published source; reasoning from how a wrapped row looks.
+
+### CMP-091 · A date stays on one line, and long free text is clipped
+
+**Rule.** A date does not break across lines. A column of free text with no length limit is clipped to one line
+with an ellipsis, so it cannot set the height of the row.
+**Why.** A date that wraps reads as two values. A long note stretches one row and leaves a table of one-line
+records uneven.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-date-nowrap`
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-clip`
+**Decide.** Whether long text is clipped or wraps. Clipping hides the end of the text from a sighted reader
+(assistive technology still gets all of it), and the component offers no way to read the clipped part.
+**Default.** The classes `date` and `notes`; `notes` is capped at 16rem.
+**Refs.** [WCAG 2.2, Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
+**Status.** Experimental.
+**Evidence.** GOV.UK's table page and NN/g's data tables article do not cover truncation. WCAG 1.4.10 exempts the
+table from reflow but not its cells, so clipped text that carries information is a concern the rule does not
+settle. Listed in [weak-rules.md](../docs/portability/weak-rules.md) and for the owner's decision.
+
+## Filter bar
+
+A row of controls above a list that narrows it: an optional search, the filters, actions, and a sort.
+`<rfg-filter-bar>` holds the controls in one form.
+
+### CMP-092 · Applying filters is a GET request
+
+**Rule.** Applying filters sends a GET request to the page being filtered, each filter a query parameter, so a
+filtered view is a URL that can be shared, bookmarked and reached again with Back.
+**Why.** MDN: GET "should only be used to request data", is safe and idempotent, is allowed in HTML forms, and
+carries its parameters in the query string of the URL. A filter changes what is shown and nothing on the server.
+(MDN's GET page does not mention bookmarking; that follows from the view being a URL.)
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/filter-bar.js#filter-get`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-filter-bar action="…">` submits a `<form method="get">`.
+**Refs.** [MDN, GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/GET).
+**Status.** Stable.
+
+### CMP-093 · Every control in the bar is submitted with it
+
+**Rule.** Every control in the bar belongs to the bar's one form, and is sent when the form is submitted, whether it
+is a native control or a form-associated custom element. Enter in a text field and a submit button both submit.
+**Why.** A control outside a form's own tree is not submitted with it unless it names the form: MDN says the
+`form` attribute "lets you place an input anywhere in the document but have it included with a form elsewhere in
+the document". The first version of `<rfg-filter-bar>` rendered the form in its shadow root, so no slotted control
+belonged to it and the bar submitted nothing.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/filter-bar.js#filter-form-owned`
+**Decide.** Nothing: holds as written.
+**Default.** The bar appends a hidden empty `<form>` and sets `form="…"` on each control that does not already
+name a form. Exposed as `bar.form`.
+**Refs.** [MDN, the input form attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#form).
+**Status.** Stable.
+
+### CMP-094 · Changing a filter does not submit by itself
+
+**Rule.** Changing a filter's value does not submit the form. A submit button, or Enter in a text field, does,
+unless the person has been told beforehand that changing a value applies it.
+**Why.** WCAG 3.2.2 (On Input): changing a control's setting must not cause a change of context unless the person
+has been told. The Understanding page lists auto-submitting a form once a field gets a value as failure F36, and a
+submit button as a sufficient technique (G80). Submitting a GET filter loads a page, which is a change of context.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/filter-bar.js#filter-no-autosubmit`
+**Decide.** Whether a host applies a filter on change. One that updates the list in place, without a page load, may,
+and says so; `bar.form.requestSubmit()` is the hook.
+**Default.** No listener: the bar submits only on a submit button or Enter.
+**Refs.** [WCAG 2.2, Understanding 3.2.2](https://www.w3.org/WAI/WCAG22/Understanding/on-input.html).
+**Status.** Stable.
+
+### CMP-095 · One or two filters show; more fold behind a disclosure
+
+**Rule.** A bar with one or two filter controls shows them in the row. A bar with more folds them behind a
+"Filters" disclosure, so the row holds the search and the actions.
+**Why.** A disclosure in front of one or two controls is a click that buys nothing.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/filter-bar.js#filter-fold`
+**Decide.** The threshold.
+**Default.** Folds above two controls; the folded panel is `<rfg-disclosure>` (CMP-058).
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** Two is the threshold one app measured. No published source gives a number.
+
+### CMP-096 · A filter that is set is never hidden
+
+**Rule.** When any folded filter has a value, the folded panel starts open, so a filtered list never looks like the
+whole list.
+**Why.** Practitioner guides found by search agree that applied filters should stay visible when a filter panel is
+collapsed, because people lose track of which filters are active and read a shortened list as missing data.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/filter-bar.js#filter-open-when-set`
+**Decide.** Whether to show applied filters as removable chips instead, and a count on the "Filters" trigger.
+**Default.** A set text field, a select not on its first option, a multi-select with a choice, or a checked box
+opens the panel. Radios are left out: one is always checked.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** The sources are blog posts from a web search, none read in full, and one attributes the finding to
+Baymard, which was not checked. No standard says it.
+
+### CMP-097 · Opening the folded panel moves nothing already showing
+
+**Rule.** Opening the folded panel does not move the controls that were already showing. The panel opens on its own
+line below the row, from the bar's left edge.
+**Why.** A control that jumps when another is pressed is hard to hit.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/filter-bar.js#filter-no-shift`
+**Decide.** Nothing: holds as written.
+**Default.** The panel takes the full width and sits after the row in the bar's flex order.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** Measured on the shipped story; reasoning, not a published rule.
