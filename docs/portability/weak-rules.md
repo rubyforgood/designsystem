@@ -25,6 +25,7 @@ needs a decision: find the source, measure it, or drop it.
 | COPY-014 | Beta | No guide states it directly; Microsoft's "make every word count" is nearest. | A source. |
 | COPY-015 | Experimental | No published guide states it; from one product's review. | A source, or drop. |
 | COPY-016 | Beta | Review practice, not a style rule. | Decide whether it belongs in the spec or in the Adopting chapter. |
+| COPY-018 | Beta | One published source (GOV.UK); the list of framework phrasings the audit flags is this system's. | Accept; extend the list as new defaults are met. |
 | FND-002 | Beta | Reasoning only; no cited evidence that one-treatment-per-role reduces drift. | Evidence, or accept as design practice. |
 | FND-004 | Beta | One case convention is this system's practice. | As above. |
 | FND-010 | Beta | A spacing scale is conventional; the claim about alignment is not cited. | A source. |

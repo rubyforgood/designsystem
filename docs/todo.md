@@ -49,14 +49,13 @@ everywhere); page composition (a summary belongs on the page that holds the data
 band, a record's details as a `<dl>`, a message raised after the page loaded, print); and the two sweeps
 (a component sets no outer margin; its styles survive the page's CSS reset).
 
-**Verification, forms: done 2026-12-09 except three things.** `form-flow-audit.js` now checks PAT-001, 002, 003,
-004 and 006 on a real page, with fixture pages and a mutant for each, and a form on the reference app that it
-passes and four broken copies of it that it reports. What is still open: (1) nested forms (a button helper that
-renders its own `<form>` inside another) cannot be seen in the DOM, because the parser drops the inner tag; it
-needs a check on the raw HTML, and becomes a rule with the form-structure increment; (2) error wording ("Enter a
-project name", not "Title can't be blank") is a copy rule, still to be written in Copy with a mechanical check
-in `copy-audit.js`; (3) screen readers: PAT-004's "not read twice" half and the other screen-reader rules need
-a person with VoiceOver or NVDA and a test sheet, which is the first item in the weak-rules entry above.
+**Verification, forms: done 2026-12-09 except two things.** `form-flow-audit.js` checks PAT-001, 002, 003, 004
+and 006, and COPY-018 (error wording), on a real page, with fixture pages and a mutant for each, and a form on
+the reference app that it passes and five broken copies of it that it reports. What is still open: (1) nested
+forms (a button helper that renders its own `<form>` inside another) cannot be seen in the DOM, because the
+parser drops the inner tag; it needs a check on the raw HTML, and becomes a rule with the form-structure
+increment; (2) screen readers: PAT-004's "not read twice" half and the other screen-reader rules need a person
+with VoiceOver or NVDA and a test sheet, which is the first item in the weak-rules entry above.
 
 ## Row actions are not written yet
 

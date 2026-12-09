@@ -308,6 +308,31 @@ of absence: a mistyped file path and a missing feature print the same nothing.
 **Evidence.** No published guide states this; it is a review practice, not a style rule.
 **Status.** Stable.
 
+### COPY-018 · An error message says what to do, in the words of the field
+
+**Rule.** An error message says what happened and how to fix it. For an empty field it is an instruction in the
+words of the field's own label ("Enter a project name"), not a fault stated about the attribute ("Name can't be
+blank", "Title must exist"). It does not say "valid" or "invalid", and it does not apologize or blame ("Oops",
+"Sorry", "You forgot"). The message beside the field and the one in the summary are the same words.
+**Why.** GOV.UK's error message guidance: "Describe what has happened and tell them how to fix it", "use an
+instruction for empty fields like ‘Enter your name’", and echo the wording of the question or fieldset label.
+Of "valid" and "invalid" it says they "do not add anything to the message", and it lists "sorry", "oops", "you
+forgot", "illegal", "forbidden" and "prohibited" among the words to avoid. A framework's default is written
+about the attribute, not the person, and stacks: a blank email can get "can't be blank" and "is invalid".
+**Verify.**
+- audit: `form-flow-audit.js#error-wording`
+- manual: [read every message against its label](manual-checks.md#copy-018)
+**Decide.** The verbs ("Enter" for a field you type in, "Select" or "Choose" for one you pick from, used the same
+way everywhere), and whether your house style keeps "please" ([COPY-006](#copy-006--a-house-style-on-please-is-chosen-and-enforced)).
+**Default.** Messages are written per field in the form's own words, not taken from the framework. The audit
+flags the framework phrasings it knows ("can't be blank", "must exist", "is invalid", "is required", "is not a
+number", "is too short") and the words above; it does not judge whether a message is helpful.
+**Refs.** [GOV.UK Design System, Error message](https://design-system.service.gov.uk/components/error-message/); WCAG 3.3.1, 3.3.3.
+**Status.** Beta.
+**Evidence.** One published source states the wording rules. The list of framework phrasings is this system's,
+read off the defaults of the frameworks it has met. The audit finds a known bad phrasing; a message that avoids
+all of them and still says nothing useful ("Select an option", which GOV.UK also lists as vague) passes it.
+
 ## Review
 
 ### COPY-017 · Copy is reviewed mechanical-first, and a clean run is proven to have looked

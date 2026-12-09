@@ -774,10 +774,11 @@ has no `aria-required`; and a form that accepts an empty submit had no errors to
 not the same as failing to show them.
 
 `form-flow-audit.js` checks the Patterns chapter's "Forms and validation" rules (PAT-001, 002, 003, 004 and
-006) on a real page. It visits each form, leaves every field with the keyboard, fills the optional text
+006) and Copy's COPY-018 on a real page. It visits each form, leaves every field with the keyboard, fills the optional text
 fields with a marker value, submits with the required ones empty, and reads what came back: the form carries
 `novalidate`; nothing complained before the submit; the marker values are still there; every empty required
-field is flagged `aria-invalid`; and one failed submit raised one alert (looking inside shadow roots).
+field is flagged `aria-invalid`; one failed submit raised one alert (looking inside shadow roots); and no error
+message reads like a framework default ("can't be blank", "is invalid") or blames the person (COPY-018).
 
 ```bash
 pw bin/design/form-flow-audit.js

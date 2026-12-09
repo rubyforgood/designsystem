@@ -17,6 +17,7 @@
  *   PAT-003  the values entered are still in the form after a failed submit
  *   PAT-004  one failed submit raises one alert, not two
  *   PAT-006  every field marked required that was left empty is flagged invalid
+ *   COPY-018 the error messages say what to do, not what a framework found wrong
  *
  * It reads only what any page exposes: `novalidate`, `aria-invalid`, `role=alert` (looking inside shadow
  * roots) and field values. It does not depend on a class name, so it runs unmodified against any adapter.
@@ -27,6 +28,36 @@
 const { chromium } = require("playwright");
 const adapter = require("./targets");
 const { signIn, targets, BASE, RUNS } = adapter;
+
+// COPY-018. What GOV.UK's error message page says to avoid, and what a framework writes by default when
+// nobody has written the message: a fault stated about the attribute ("Name can't be blank", "Email is
+// invalid", "Title must exist") instead of an instruction ("Enter a project name"). "Valid" and "invalid"
+// "do not add anything to the message", and sorry, oops, "you forgot", illegal, forbidden and prohibited
+// blame or apologize. "Please" is left to COPY-006, which is a house-style decision.
+const FRAMEWORK_DEFAULT = /\b(?:can['\u2019]t|cannot|can not) be (?:blank|empty)\b|\bmust exist\b|\bis (?:invalid|required|not a number|not included in the list|too (?:short|long))\b|\bmust be filled out\b/i;
+const BLAMING = /\b(?:valid|invalid|oops|sorry|you forgot|illegal|forbidden|prohibited)\b/i;
+const badWording = (t) => FRAMEWORK_DEFAULT.test(t) || BLAMING.test(t);
+
+// Proof before trust: a message, and whether it should be flagged. A wording check that has never been
+// shown to fire might be correct or might be inert.
+for (const [text, expected] of [
+  ["Name can't be blank", true],
+  ["Name can\u2019t be blank", true],
+  ["Email is invalid", true],
+  ["Title must exist", true],
+  ["Project name is required", true],
+  ["Enter a valid date", true],
+  ["Oops, something went wrong", true],
+  ["Enter a project name", false],
+  ["Enter an email address in the correct format, like name@example.com", false],
+  ["Name must be 35 characters or less", false],
+  ["Select if you are a citizen", false],
+]) {
+  if (badWording(text) !== expected) {
+    console.error(`form-flow-audit.js: the error-wording check is wrong. ${JSON.stringify(text)} => ${!expected}, expected ${expected}`);
+    process.exit(2);
+  }
+}
 
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
 const isForm = adapter.FORMS || ((t) => t.action === "new");
@@ -76,7 +107,24 @@ const readAfter = () => {
     }
   };
   walk(document);
+  // The words of each error: the text each invalid field is described by, and the links in an alert (a
+  // summary's items). A summary's links are the host's own, slotted, so look there when the alert is in a
+  // shadow root.
+  const messages = new Set();
+  const clean = (t) => t.replace(/\s+/g, " ").trim();
+  for (const f of form ? controls(form) : []) {
+    if (f.getAttribute("aria-invalid") !== "true") continue;
+    for (const id of (f.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean)) {
+      const el = document.getElementById(id);
+      if (el && clean(el.textContent)) messages.add(clean(el.textContent));
+    }
+  }
+  for (const a of alerts) {
+    const host = a.getRootNode().host;
+    for (const link of (host || a).querySelectorAll("a")) if (clean(link.textContent)) messages.add(clean(link.textContent));
+  }
   return {
+    messages: [...messages],
     replaced: !document.querySelector("[data-flow-probe]"),
     alerts: alerts.length,
     fields: form ? controls(form).map((f, i) => ({ key: f.name || f.id || `#${i}`, value: f.value, invalid: f.getAttribute("aria-invalid") === "true" })) : [],
@@ -162,6 +210,10 @@ const readAfter = () => {
       const notFlagged = emptyRequired.filter((f) => !after.fields.some((a) => a.key === f.key && a.invalid));
       // CHECK required-enforced
       if (emptyRequired.length && notFlagged.length) found.push(`${notFlagged.length} of ${emptyRequired.length} empty required field(s) not flagged invalid after the submit`);
+
+      // CHECK error-wording
+      const badWords = after.messages.filter(badWording);
+      if (badWords.length) found.push(`error message reads like a framework default or blames the person: ${badWords.slice(0, 3).map((m) => JSON.stringify(m)).join(", ")}`);
 
       // CHECK one-alert
       if (after.alerts > 1) found.push(`${after.alerts} alerts for one failed submit`);

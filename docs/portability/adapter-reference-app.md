@@ -194,8 +194,9 @@ not in `ROUTES`, so every other row in this document still describes three scree
 | Against a copy that sends the page back with the values dropped | One finding: "came back without 1 of 1 value(s)". |
 | Against a copy that does not mark the invalid fields | One finding: "2 of 2 empty required field(s) not flagged invalid". |
 | Against a copy that raises a second alert | One finding: "2 alerts for one failed submit". |
+| Against a copy whose message reads "Project name can't be blank" (COPY-018) | One finding: "error message reads like a framework default or blames the person". |
 
-The four breaks are the check's negative controls on a real server, beside the fixture pages in `spec/fixtures/PAT-*`
+The five breaks are the check's negative controls on a real server, beside the fixture pages in `spec/fixtures/PAT-*`
 (which test the same checks on static pages). The clean result is weak in the way every result here is weak: one
 form of three fields, built by the person who wrote the audit. `known-outcomes.js` pins the clean exit.
 

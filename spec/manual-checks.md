@@ -510,3 +510,13 @@ happened. It does not show the form again with the same error.
 **Pass.** Each marked field produces its own error. A field that saves while empty is either not required, and
 loses its mark, or the server is missing a rule.
 
+<a id="copy-018"></a>
+## COPY-018 · Read every message against its label
+
+**Look at.** Every error message in the app: the text beside each field, and the matching item in the summary.
+**How.** Trigger each one (submit empty, then with a wrong format) and read the message aloud next to the field's
+label.
+**Pass.** Each says what to do and uses the label's words ("Enter a project name" for "Project name"). The summary
+item and the message beside the field are word for word the same. None names the attribute, says "valid" or
+"invalid", or apologizes. A message that is the same for two different problems ("Select an option") is rewritten.
+

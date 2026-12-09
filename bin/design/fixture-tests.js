@@ -132,6 +132,7 @@ const MUTANTS = [
   { audit: "form-flow-audit.js", check: "errors-wait-for-submit", find: "if (early.alerts > 0 || early.fields.some((f) => f.invalid)) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "values-kept", find: "if (Object.keys(sentinels).length && kept < Object.keys(sentinels).length) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "required-enforced", find: "if (emptyRequired.length && notFlagged.length) found.push(", replace: "if (false) found.push(" },
+  { audit: "form-flow-audit.js", check: "error-wording", find: "if (badWords.length) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "one-alert", find: "if (after.alerts > 1) found.push(", replace: "if (false) found.push(" },
   { audit: "keyboard-audit.js", check: "positive-tabindex",
     find: '.filter((el) => Number(el.getAttribute("tabindex")) > 0)', replace: ".filter(() => false)" },

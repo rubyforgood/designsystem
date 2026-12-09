@@ -1341,6 +1341,26 @@
       "rules": [
         "PAT-006"
       ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "error-wording"
+      ],
+      "runs": [
+        {
+          "page": "COPY-018/fail.html",
+          "expect": "fail",
+          "contains": "framework default or blames"
+        },
+        {
+          "page": "COPY-018/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "COPY-018"
+      ]
     }
   ]
 }
