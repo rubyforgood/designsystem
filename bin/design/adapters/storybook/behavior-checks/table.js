@@ -8,7 +8,6 @@ const check = () => {
   const numeric = cell("td.numeric");
   const plain = cell("td:not([class])");
   const date = cell("td.date");
-  const notes = cell("td.notes");
   if (!numeric || !plain) return [{ name: "story has a numeric cell and a plain cell", ok: false, detail: "missing" }];
   const n = getComputedStyle(numeric);
   const p = getComputedStyle(plain);
@@ -27,11 +26,70 @@ const check = () => {
     // CHECK table-date-nowrap
     out.push({ name: "date cell doesn't wrap", ok: d.whiteSpace === "nowrap", detail: d.whiteSpace });
   }
-  if (notes) {
-    const t = getComputedStyle(notes);
-    // CHECK table-clip
-    out.push({ name: "notes cell clips with an ellipsis", ok: t.textOverflow === "ellipsis", detail: t.textOverflow });
-  }
+  return out;
+};
+
+// `clip` is the opt-in single-line cut: one line and an ellipsis.
+const clip = () => {
+  const cell = document.querySelector("rfg-table td.clip");
+  const t = getComputedStyle(cell);
+  // CHECK table-clip
+  return [{ name: "a clip cell shows one line with an ellipsis", ok: t.textOverflow === "ellipsis" && t.whiteSpace === "nowrap", detail: `${t.textOverflow} ${t.whiteSpace}` }];
+};
+
+// Long text is limited to three lines, and a button after it shows the rest. The button exists only
+// where text is cut off, keeps one label open and closed, and toggles with the keyboard.
+const clamp = async (page) => {
+  await page.waitForSelector("rfg-table .clamp");
+  await page.waitForTimeout(500);
+  const read = () =>
+    page.evaluate(() => {
+      const [long, short] = [...document.querySelectorAll("rfg-table .clamp")];
+      // line-height computes to "normal", so a line is the height of the one-line note beside it.
+      const lines = (el) => Math.round(el.clientHeight / short.clientHeight);
+      const button = long.nextElementSibling;
+      return {
+        longLines: lines(long),
+        longCut: long.scrollHeight > long.clientHeight + 1,
+        shortHasButton: !!(short.nextElementSibling && short.nextElementSibling.matches("button")),
+        tag: button && button.tagName,
+        role: button && button.getAttribute("role"),
+        expanded: button && button.getAttribute("aria-expanded"),
+        controls: button && button.getAttribute("aria-controls") === long.id && !!long.id,
+        label: button ? button.textContent.trim() : "",
+        shown: lines(long),
+        attr: long.hasAttribute("data-expanded"),
+        full: long.scrollHeight <= long.clientHeight + 1,
+      };
+    });
+  const out = [];
+  const closed = await read();
+  // CHECK table-clamp-lines
+  out.push({ name: "long text is limited to three lines", ok: closed.longCut && closed.longLines === 3, detail: `lines=${closed.longLines} cut=${closed.longCut}` });
+  // CHECK table-clamp-button
+  out.push({ name: "text that is cut off has a native button with aria-expanded", ok: closed.tag === "BUTTON" && closed.role === null && closed.expanded === "false" && closed.controls, detail: `tag=${closed.tag} role=${closed.role} expanded=${closed.expanded} controls=${closed.controls}` });
+  // CHECK table-clamp-fits
+  out.push({ name: "text that fits has no button", ok: !closed.shortHasButton, detail: `shortHasButton=${closed.shortHasButton}` });
+
+  const button = page.locator("rfg-table .rfg-clamp-toggle").first();
+  // Without a button there is nothing to press: the checks below report that rather than hang.
+  if (!(await button.count())) await page.evaluate(() => document.body.focus());
+  else await button.focus();
+  await page.keyboard.press("Enter");
+  const opened = await read();
+  // CHECK table-clamp-toggle
+  out.push({ name: "Enter shows all the text and sets aria-expanded to true", ok: opened.expanded === "true" && opened.full && opened.attr, detail: `expanded=${opened.expanded} full=${opened.full}` });
+  // CHECK table-clamp-label
+  out.push({ name: "the button label is the same open and closed", ok: opened.label === closed.label && closed.label !== "", detail: `"${closed.label}" / "${opened.label}"` });
+  await page.keyboard.press("Space");
+  const again = await read();
+  out.push({ name: "Space limits the text to three lines again", ok: again.expanded === "false" && again.longLines === 3 && again.longCut, detail: `expanded=${again.expanded} lines=${again.longLines}` });
+
+  // Text that becomes short loses its button, on its own.
+  await page.evaluate(() => { document.querySelector("rfg-table .clamp").textContent = "Short now."; });
+  await page.waitForTimeout(300);
+  const gone = await page.evaluate(() => !document.querySelector("rfg-table .rfg-clamp-toggle"));
+  out.push({ name: "a note edited to fit loses its button", ok: gone, detail: `gone=${gone}` });
   return out;
 };
 
@@ -105,6 +163,8 @@ module.exports = [
   { id: "components-table--default", tag: "rfg-table", check: contained },
   { id: "components-table--default", tag: "rfg-table", check },
   { id: "components-table--wrapping-cell-still-top-aligns", tag: "rfg-table", check },
+  { id: "components-table--long-text", tag: "rfg-table", run: clamp },
+  { id: "components-table--single-line-clip", tag: "rfg-table", check: clip },
   { id: "components-table--default", tag: "rfg-table", run: scrollByKeyboard },
   { id: "components-table--default", tag: "rfg-table", run: captionWarns },
   { id: "components-table--missing-caption-warns", tag: "rfg-table", run: captionWarns },

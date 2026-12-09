@@ -791,7 +791,7 @@ without assuming it stays at the same tree depth.
 Implements the clearly Portable core of "Tables": a scroll-not-squeeze container (WCAG 1.4.10's
 data-table exemption), top-aligned cells (`vertical-align: middle` is invisible until a cell
 wraps, then every single-line cell in that row floats off the baseline), and three column-type
-utility classes (`.numeric`/`.quantity`/`.percent`, `.date`, `.notes`) applied consistently. Warns
+utility classes (`.numeric`/`.quantity`/`.percent`, `.date`, `.notes`) applied consistently, plus `.clamp` and `.clip` for long text. Warns
 in development if the host's `<table>` has no `<caption>` (WCAG/semantics requirement, not style).
 
 **Deliberately out of scope**, named rather than silently omitted: frozen/pinned columns, row
@@ -827,6 +827,16 @@ the table's scroll box and widened the page: SkillRx's topics list scrolled side
 could be scrolled only with a pointer: at 320px axe reported `scrollable-region-focusable` (WCAG 2.1.1). Now
 the box takes `tabindex="0"`, `role="region"` and the caption as its name while it overflows, and none of them
 when the table fits. Upgrade note: a table that overflows gains one Tab stop. Rules: CMP-088 in `spec/components.md`.
+
+**Long text is limited in height, not clipped (0.2.0).** Before, the `notes` class cut text to one line with an
+ellipsis and offered no way to read the rest. Now `notes` only lets text wrap. Put long text in an element with
+the class `clamp` (`<td><div class="clamp">…</div></td>`): it is limited to three lines
+(`--rfg-table-clamp-lines`), and when it is longer a native "Full text" button after it shows the rest
+(`clamp-label` on `<rfg-table>` changes the words). The button exists only where text is cut off, so a table of
+short notes gains no Tab stops; it keeps one label open and closed, with `aria-expanded` carrying the state.
+`clip` is the old one-line cut, kept for text whose full form is on the record's own page. Upgrade note: a column
+that used `notes` to clip now wraps; wrap its text in `clamp`, or switch it to `clip`. Rules: CMP-091 in
+`spec/components.md`.
 
 ## `<rfg-date-range-picker>`
 

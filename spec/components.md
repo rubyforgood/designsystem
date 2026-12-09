@@ -1700,23 +1700,38 @@ override it.
 **Status.** Experimental.
 **Evidence.** No published source; reasoning from how a wrapped row looks.
 
-### CMP-091 · A date stays on one line, and long free text is clipped
+### CMP-091 · A date stays on one line, and long free text is limited in height
 
-**Rule.** A date does not break across lines. A column of free text with no length limit is clipped to one line
-with an ellipsis, so it cannot set the height of the row.
+**Rule.** A date does not break across lines. Free text of unbounded length is limited to a few lines, and when it
+is longer a button in the cell shows the rest. The button is a native `<button>` with `aria-expanded`, and its
+label is the same open and closed. It exists only where text is actually cut off. Cutting a cell to one line with
+an ellipsis is allowed only where the full text is on the record's own page.
 **Why.** A date that wraps reads as two values. A long note stretches one row and leaves a table of one-line
-records uneven.
+records uneven, but cutting it off without a way to read the rest hides it from everyone who cannot hover:
+Carbon's overflow pattern uses a "Show more" button "in place of scrolling, gradients, or fades". A hover tooltip
+reaches neither keyboard nor touch unless every cut-off cell becomes a Tab stop.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-date-nowrap`
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-clamp-lines`
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-clamp-button`
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-clamp-fits`
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-clamp-toggle`
+- audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-clamp-label`
 - audit: `bin/design/adapters/storybook/behavior-checks/table.js#table-clip`
-**Decide.** Whether long text is clipped or wraps. Clipping hides the end of the text from a sighted reader
-(assistive technology still gets all of it), and the component offers no way to read the clipped part.
-**Default.** The classes `date` and `notes`; `notes` is capped at 16rem.
-**Refs.** [WCAG 2.2, Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
-**Status.** Experimental.
-**Evidence.** GOV.UK's table page and NN/g's data tables article do not cover truncation. WCAG 1.4.10 exempts the
-table from reflow but not its cells, so clipped text that carries information is a concern the rule does not
-settle. Listed in [weak-rules.md](../docs/portability/weak-rules.md) and for the owner's decision.
+**Decide.** How many lines (the default is three), which columns clamp, and which columns, if any, clip to one
+line. A clip is only for text whose full form is one click away.
+**Default.** The class `date` on a cell; the class `clamp` on an element inside the cell, limited to three
+lines (`--rfg-table-clamp-lines`) and 24rem wide; a "Full text" button added after it (`clamp-label` on the table
+sets the words); the class `clip` on a cell for the one-line cut, 16rem wide.
+**Refs.** [Carbon Design System, Overflow content](https://www.carbondesignsystem.com/building-blocks/core/patterns/overflow-content); [WCAG 2.2, Understanding 2.1.1](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html); [WAI-ARIA Authoring Practices, Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+**Status.** Beta.
+**Evidence.** Carbon's page (read in full on 2026-12-09) supports a button over hiding the overflow, though its
+button swaps "Show more" for "Show less", which [CMP-059](#cmp-059--a-disclosures-label-does-not-change-when-it-opens)
+does not. PatternFly and Carbon otherwise tell you to show the full text in a hover tooltip; neither page mentions
+keyboard use, and Carbon's version is the browser's `title` tooltip, which MDN calls "highly problematic" for keyboard
+and touch users. A tooltip on a table cell also needs the cell to be a Tab stop. The limit of three lines is this
+system's choice; no source gives a number. NN/g and GOV.UK do not cover truncation. Listed in
+[weak-rules.md](../docs/portability/weak-rules.md).
 
 ## Filter bar
 

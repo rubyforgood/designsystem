@@ -2977,12 +2977,52 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-091",
-      "status": "Experimental",
+      "status": "Beta",
       "tier": "automated",
-      "title": "A date stays on one line, and long free text is clipped",
+      "title": "A date stays on one line, and long free text is limited in height",
       "verify": [
         {
           "check": "table-date-nowrap",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "table-clamp-lines",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "table-clamp-button",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "table-clamp-fits",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "table-clamp-toggle",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/table.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "table-clamp-label",
           "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/table.js",

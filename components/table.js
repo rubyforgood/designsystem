@@ -48,12 +48,61 @@ const CELL_STYLES = css`
     white-space: nowrap;
   }
 
-  /* Free text of unbounded length clips to one line rather than breaking the row's height. */
+  /* Free text of unbounded length wraps. Cap its height with .clamp; a width cap on a table
+     cell is not reliable, since the table hands a cell the room left over. */
   rfg-table .notes {
+    overflow-wrap: anywhere;
+  }
+
+  /* Opt-in: one line with an ellipsis, only where the full text is on the record's own page. */
+  rfg-table .clip {
     max-width: 16rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  /* Long text is limited to a few lines so one note cannot set the height of the row. When it is
+     longer than that, the table adds a button after it (see _syncClamps). */
+  rfg-table .clamp {
+    max-width: 24rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--rfg-table-clamp-lines, 3);
+    line-clamp: var(--rfg-table-clamp-lines, 3);
+    overflow: hidden;
+  }
+  rfg-table .clamp[data-expanded] {
+    display: block;
+    overflow: visible;
+  }
+
+  rfg-table .rfg-clamp-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.75rem;
+    margin-top: 0.25rem;
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    font-weight: 500;
+    color: var(--color-neutral-700);
+    cursor: pointer;
+  }
+  rfg-table .rfg-clamp-toggle:hover {
+    color: var(--color-neutral-900);
+  }
+  rfg-table .rfg-clamp-toggle:focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+  rfg-table .rfg-clamp-toggle svg {
+    transition: transform 0.15s ease;
+  }
+  rfg-table .rfg-clamp-toggle[aria-expanded="true"] svg {
+    transform: rotate(90deg);
   }
 `;
 
@@ -132,14 +181,52 @@ export class RfgTable extends LitElement {
     }
   }
 
+  // A `.clamp` element holds long text limited to a few lines. When the text is longer than that, a
+  // native button after it shows the rest; when it fits, there is no button. The button's name is
+  // fixed and `aria-expanded` carries the state (CMP-059). Measured, not assumed: a button appears
+  // only where text is actually cut off, so a table of short notes gains no Tab stops.
+  _syncClamps() {
+    const label = this.getAttribute("clamp-label") || "Full text";
+    const table = this.querySelector("table");
+    if (!table) return;
+    const clamps = [...table.querySelectorAll(".clamp")];
+    for (const toggle of table.querySelectorAll(".rfg-clamp-toggle")) {
+      const target = toggle.previousElementSibling;
+      const cut = target && target.classList.contains("clamp") && (target.hasAttribute("data-expanded") || target.scrollHeight > target.clientHeight + 1);
+      if (!cut) toggle.remove();
+    }
+    for (const el of clamps) {
+      const has = el.nextElementSibling && el.nextElementSibling.classList.contains("rfg-clamp-toggle");
+      if (has || el.hasAttribute("data-expanded") || el.scrollHeight <= el.clientHeight + 1) continue;
+      this._clampCount = (this._clampCount || 0) + 1;
+      if (!el.id) el.id = `rfg-clamp-${this._clampCount}`;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "rfg-clamp-toggle";
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-controls", el.id);
+      button.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>';
+      button.append(label);
+      button.addEventListener("click", () => {
+        const open = el.toggleAttribute("data-expanded");
+        button.setAttribute("aria-expanded", String(open));
+      });
+      el.after(button);
+    }
+  }
+
   firstUpdated() {
     const box = this.renderRoot.querySelector(".scroll");
-    this._resize = new ResizeObserver(() => this._syncScroll());
+    this._resize = new ResizeObserver(() => {
+      this._syncScroll();
+      this._syncClamps();
+    });
     this._resize.observe(box);
     const watch = () => {
       const table = this.querySelector("table");
       if (table) this._resize.observe(table);
       this._syncScroll();
+      this._syncClamps();
     };
     watch();
     this.renderRoot.querySelector("slot").addEventListener("slotchange", watch);

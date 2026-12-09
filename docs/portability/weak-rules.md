@@ -90,7 +90,7 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-086 | Experimental | GOV.UK's guidance is an error, and the swap is silent. | A decision: error, announced swap, or keep. |
 | CMP-089 | Beta | Right-alignment is GOV.UK's; tabular digits have no source read. | A source for tabular digits, or accept as practice. |
 | CMP-090 | Experimental | No published source; reasoning from how a wrapped row looks. | A source, or accept as practice. |
-| CMP-091 | Experimental | No source covers truncation; WCAG 1.4.10 exempts the table but not its cells, so clipped text may lose information. | A decision: clip with a way to read it, or wrap (see docs/todo.md). |
+| CMP-091 | Beta | The button is Carbon's pattern; the three-line limit is this system's choice, no source gives a number. Carbon swaps the label open and closed, which CMP-059 forbids. | Nothing more to read; the line count and which columns clamp are the adopter's Decide. |
 | CMP-095 | Experimental | The threshold of two is one app's measurement. | Accept, or a source. |
 | CMP-096 | Experimental | Practitioner blog posts from a search, none read in full. | A published guide (Baymard, NN/g). |
 | CMP-097 | Experimental | Measured on one story; no published rule. | Accept. |
