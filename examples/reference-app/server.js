@@ -182,6 +182,21 @@ function projectPage(role, values = {}, errors = []) {
     </form>`);
 }
 
+// An address form, for bin/design/address-audit.js. Like the project form it is served but not in ROUTES (see
+// above); the adapter lists it in ADDRESS_PAGES. It is the member's own shipping address, so each part carries
+// the autocomplete token a browser fills it from. The postal code is a ZIP: text, with the numeric keypad.
+function addressPage(role) {
+  return layout(role, "Shipping address", `
+    <h1>Shipping address</h1>
+    <form method="post" action="/addresses" novalidate>
+      <div><label for="street">Street address</label> <input id="street" name="street" type="text" autocomplete="address-line1"></div>
+      <div><label for="city">City</label> <input id="city" name="city" type="text" autocomplete="address-level2"></div>
+      <div><label for="state">State</label> <input id="state" name="state" type="text" autocomplete="address-level1"></div>
+      <div><label for="zip">ZIP code</label> <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code"></div>
+      <div><button type="submit">Save</button> <a href="/dashboard">Cancel</a></div>
+    </form>`);
+}
+
 const ROUTES = [
   { path: "/sign-in", controller: "sessions", action: "new", method: "GET", auth: false },
   { path: "/sign-in", controller: "sessions", action: "create", method: "POST", auth: false },
@@ -216,6 +231,11 @@ if (require.main === module) {
       return res.end(signInPage("Incorrect email or password"));
     }
 
+    if (pathname === "/addresses/new" && req.method === "GET") {
+      if (!identity) { res.writeHead(302, { Location: "/sign-in" }); return res.end(); }
+      res.writeHead(200, { "Content-Type": "text/html" });
+      return res.end(addressPage(role));
+    }
     if (pathname === "/projects/new" && req.method === "GET" || pathname === "/projects" && req.method === "POST") {
       if (!identity) { res.writeHead(302, { Location: "/sign-in" }); return res.end(); }
       const values = req.method === "POST" ? await parseBody(req) : {};

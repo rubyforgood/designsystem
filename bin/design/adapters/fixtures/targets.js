@@ -57,4 +57,11 @@ const FORMS = () => true;
 // Form flow audit: which edge the actions line up with; a run can name another in FORM_ACTIONS_ALIGN.
 const FORM_ACTIONS_ALIGN = process.env.FORM_ACTIONS_ALIGN;
 
-module.exports = { FORM_ACTIONS_ALIGN, FORMS, COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+// Address audit: a run declares its decisions as JSON in ADDRESS (unset: none declared).
+const ADDRESS = process.env.ADDRESS ? JSON.parse(process.env.ADDRESS) : {};
+const ADDRESS_LABELS = ADDRESS.labels;
+const ADDRESS_STATE_SELECT = ADDRESS.stateSelect;
+const ADDRESS_PARTS_ONLY = ADDRESS.partsOnly;
+const ADDRESS_POSTAL_NUMERIC = ADDRESS.postalNumeric;
+
+module.exports = { ADDRESS_LABELS, ADDRESS_STATE_SELECT, ADDRESS_PARTS_ONLY, ADDRESS_POSTAL_NUMERIC, FORM_ACTIONS_ALIGN, FORMS, COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

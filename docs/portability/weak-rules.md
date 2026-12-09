@@ -104,6 +104,8 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-008 | Beta | One study; the right-aligned practice of other design systems was not read. | Read a right-aligned system's own guidance, or a second study. |
 | PAT-009 | Beta | Reasoning from the HTML specification's definition of the form owner. | Accept. |
 | PAT-011 | Beta | One source. | Accept. |
+| PAT-012 | Stable | The tokens and the criterion are the specifications'; `off` for someone else's address is reasoning. | Accept. |
+| PAT-013 | Beta | GOV.UK for number input and inputmode; "identifier" is reasoning; the leading-zero claim was not found in a source and is not relied on. | Accept. |
 
 ## Not rules, but also unfinished
 

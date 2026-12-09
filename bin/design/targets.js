@@ -190,6 +190,13 @@ async function visit(page, urlPath, { timeout = 60000 } = {}) {
  */
 const TOOLTIP_BEHAVIOR = { path: "/donations", trigger: "main .cell-actions [data-tooltip]", bubble: ".tip-bubble" };
 
+// Address audit: this app's own decisions, which a portable audit leaves to the adapter. The words are
+// `AddressHelper::ADDRESS_FIELDS`; a state is chosen from a list; an address is stored as parts.
+const ADDRESS_LABELS = { street: "Street address", line1: "Address line 1", line2: "Address line 2", city: "City", state: "State", zip: "ZIP code" };
+const ADDRESS_STATE_SELECT = true;
+const ADDRESS_PARTS_ONLY = true;
+
 module.exports = {
-  BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY, PRIMARY_ALT_EMAIL, MODALS, TOOLTIP_BEHAVIOR
+  BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY, PRIMARY_ALT_EMAIL, MODALS, TOOLTIP_BEHAVIOR,
+  ADDRESS_LABELS, ADDRESS_STATE_SELECT, ADDRESS_PARTS_ONLY
 };

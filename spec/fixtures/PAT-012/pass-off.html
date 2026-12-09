@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shipping address</title></head>
+<body><main>
+<!-- PAT-012 pass-off: Pass: the address is someone else's, so each field says off on purpose. -->
+<h1>Shipping address</h1>
+<form method="post" action="/addresses" novalidate>
+<p><label for="street">Street address</label> <input id="street" name="street" type="text" autocomplete="off"></p>
+<p><label for="city">City</label> <input id="city" name="city" type="text" autocomplete="off"></p>
+<p><label for="state">State</label> <input id="state" name="state" type="text" autocomplete="off"></p>
+<p><label for="zip">ZIP code</label> <input id="zip" name="zip" type="text" autocomplete="off" inputmode="numeric"></p>
+<p><button type="submit">Save</button></p>
+</form>
+</main></body></html>

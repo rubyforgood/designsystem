@@ -114,7 +114,7 @@ evidence of anything).
 
 | Audit | Outcome | Why |
 | --- | --- | --- |
-| `address-audit.js` | **Vacuous pass.** 0 address fields found, 0 findings. | The reference app has no address form at all — genuinely nothing to check, not a coupling failure. Confirmed against `server.js`: no address fields exist anywhere. |
+| `address-audit.js` | **Clean, 4 address fields on 1 screen**, 0 findings (changed 2026-12-09; it was a vacuous pass, 0 fields). | The reference app now has an address form, `/addresses/new`, served but not in `ROUTES` and listed in the adapter's `ADDRESS_PAGES` (for the reason `/projects/new` is in `FORM_PAGES`). Four deliberate breaks of it are reported: see the section at the end. |
 | `confirm-audit.js` | **Vacuous pass.** 0 confirmations on 0 pages. | Reference app has no destructive/`data-confirm` actions. Genuine absence, not coupling. |
 | `flash-of-hidden-audit.js` | **Clean.** 3 pages checked, nothing painted then hidden. | No client-side JS on the reference app to cause a flash — real, if unexciting, clean result. |
 | `layout-shift-audit.js` | **Clean.** Every screen under Chrome's 0.02 noise floor. | Genuinely portable measurement (Cumulative Layout Shift is a browser-native metric, not a Local value). |
@@ -204,4 +204,27 @@ not in `ROUTES`, so every other row in this document still describes three scree
 The ten breaks are the check's negative controls on a real server, beside the fixture pages in `spec/fixtures/PAT-*`
 (which test the same checks on static pages). The clean result is weak in the way every result here is weak: one
 form of three text fields and a radio group, built by the person who wrote the audit. `known-outcomes.js` pins the clean exit.
+
+## Added 2026-12-09: an address form, and address-audit.js made portable
+
+`address-audit.js` was a vacuous pass here (no address fields on the app). It also carried three of Human
+Essentials' own decisions as if they were rules: the words for each part of an address, a state chosen from a list,
+and a single `address` box being a finding. Those are now optional adapter exports (`ADDRESS_LABELS`,
+`ADDRESS_STATE_SELECT`, `ADDRESS_PARTS_ONLY`; the Rails adapter exports them with the same values, so its audit is
+unchanged), and the audit's remaining checks are the portable ones (PAT-012, PAT-013). Two of its claims were also
+corrected: it said a number input "loses a leading zero and refuses ZIP+4", which no source supports, and it now
+gives GOV.UK's reasons. A first fixture run showed the street check demanding `street-address` of a one-line
+street box that carried `address-line1`; both are now accepted there (a textarea still needs `street-address`).
+
+The reference app gained `/addresses/new`: street, city, state and a ZIP, each with its token. Four broken copies:
+
+| Break | Result |
+| --- | --- |
+| The city field's `autocomplete` removed | One finding: "city autocomplete=(none), wanted address-level2". |
+| The ZIP changed to `type="number"` | One finding: "zip is type=number". |
+| The ZIP's `inputmode` removed | One finding: "zip has no numeric inputmode". |
+| The city field's label removed | One finding: "city has no accessible name". |
+
+The clean result is weak in the same way as the form's: four text fields, built by the person who wrote the audit.
+The state field is a text box here because `ADDRESS_STATE_SELECT` is not exported by this adapter.
 

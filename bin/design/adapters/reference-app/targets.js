@@ -80,5 +80,7 @@ async function visit(page, urlPath, { timeout = 30000 } = {}) {
 // Forms that are not routes in ROUTES: form-flow-audit.js submits each. See the comment above
 // projectPage in examples/reference-app/server.js for why this one is not a screen.
 const FORM_PAGES = ["/projects/new"];
+// Address audit: pages that are not routes, for the same reason. The postal code here is a US ZIP, so numeric.
+const ADDRESS_PAGES = ["/addresses/new"];
 
-module.exports = { FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+module.exports = { ADDRESS_PAGES, FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

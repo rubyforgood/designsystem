@@ -545,3 +545,11 @@ in the row.
 **Pass.** Each holds a value of a known length (a postcode, a phone number, a short code) and is about that wide.
 Free text fills its column.
 
+<a id="pat-012"></a>
+## PAT-012 · Whose address is it
+
+**Look at.** Every form with address fields.
+**How.** For each, ask whether the person is entering their own address or someone else's (a client's, a recipient's).
+**Pass.** Their own: each part carries its token. Someone else's: each part says `autocomplete="off"`, so the browser
+does not put the person's own address into another person's record.
+

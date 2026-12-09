@@ -4401,6 +4401,69 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-012",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Each part of the person's own address carries its autocomplete token",
+      "verify": [
+        {
+          "check": "address-autocomplete",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "address-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "address-named",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "address-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-012",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.5"
+      ]
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-013",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A postal code is text, never a number input",
+      "verify": [
+        {
+          "check": "postal-not-number",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "address-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "postal-inputmode",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "address-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }

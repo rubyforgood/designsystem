@@ -502,9 +502,12 @@ bin/rails runner bin/design/route-targets.rb > /tmp/targets.json
 pw bin/design/address-audit.js
 ```
 
-Per field: the WCAG 1.3.5 `autocomplete` token for its role, a state chosen from a list rather than
-typed, a ZIP as text with a numeric inputmode rather than `type="number"`, a label ending in the
-app's word for that part, and an accessible name at all.
+Per field: the WCAG 1.3.5 `autocomplete` token for its role (PAT-012), a postal code as text rather than
+`type="number"`, with a numeric inputmode when it is digits only (PAT-013), and an accessible name at all. A
+project's own decisions are adapter exports and are checked only when exported: `ADDRESS_LABELS` (a label ends in
+the project's word for that part), `ADDRESS_STATE_SELECT` (a state is chosen from a list), `ADDRESS_PARTS_ONLY`
+(one freeform `address` box is a finding), and `ADDRESS_POSTAL_NUMERIC = false` for postal codes with letters.
+`ADDRESS_PAGES` lists address forms that are not routes.
 
 **Roles are read off the field's name, not from a list of screens**, so a form that adds an address
 field is audited the day it is written -- the lesson from `tooltip-audit.js`, which carried a
@@ -515,7 +518,7 @@ of the views had missed: a guardian ZIP on the family form, and a program ZIP st
 `autocomplete="off"` is reported separately rather than failed: it declares an address belonging to
 somebody other than the person filling the form in.
 
-**A single freeform `address` input is a finding.** Four models stored an address that way until
+**With `ADDRESS_PARTS_ONLY`, a single freeform `address` input is a finding.** Four models stored an address that way until
 2026-09-01 and none does now, so one appearing again means a form has gone back to the shape the app
 moved away from. Currently **50 address fields, 0 findings**.
 

@@ -34,7 +34,7 @@ const EXPECTED = {
   "tooltip-audit.js": { exit: 1, why: "crash -- hardcoded /donations path plus an unguarded null deref" },
 
   // Second batch -- docs/portability/adapter-reference-app.md's "second batch" section.
-  "address-audit.js": { exit: 0, why: "vacuous pass -- no address fields on this app" },
+  "address-audit.js": { exit: 0, why: "clean on the one address form (/addresses/new); four deliberate breaks of it were each reported" },
   "confirm-audit.js": { exit: 0, why: "vacuous pass -- no destructive/confirm actions on this app" },
   "flash-of-hidden-audit.js": { exit: 0, why: "clean -- no client-side JS to cause a flash" },
   "layout-shift-audit.js": { exit: 0, why: "clean -- every screen under Chrome's 0.02 CLS noise floor" },

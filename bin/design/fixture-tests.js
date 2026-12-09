@@ -107,6 +107,13 @@ const PROFILES = {
     pass: /\nno findings/,
     fail: /\d+ form\(s\) with findings/,
   },
+  // address-audit.js reads the fields whose names say they are part of an address. "N screen(s)" is the page count and "M address fields" what it looked at; a page with none would read zero, which is a vacuous pass and is reported as one.
+  "address-audit.js": {
+    examined: (out) => (out.match(/(\d+) screen\(s\) with address fields/) || [])[1],
+    looked: (out) => (out.match(/(\d+) address fields/) || [])[1],
+    pass: /, 0 finding\(s\)/,
+    fail: /, [1-9]\d* finding\(s\)/,
+  },
   "unsafe-link-audit.js": {
     examined: (out) => (out.match(/(\d+) screens checked/) || [])[1],
     pass: /no unsafe links/,
@@ -128,6 +135,10 @@ const PROFILES = {
 // Each mutation disables exactly one check in a copy of the audit. `find` must occur exactly once, so
 // a mutation that silently does nothing is an error and not a pass.
 const MUTANTS = [
+  { audit: "address-audit.js", check: "address-autocomplete", find: "if (f.autocomplete !== want.token && !(want.alsoOneLine", replace: "if (false && !(want.alsoOneLine" },
+  { audit: "address-audit.js", check: "address-named", find: "if (!named) bad.push(", replace: "if (false) bad.push(" },
+  { audit: "address-audit.js", check: "postal-not-number", find: 'if (f.role === "zip" && f.type === "number") {', replace: "if (false) {" },
+  { audit: "address-audit.js", check: "postal-inputmode", find: 'if (f.role === "zip" && f.type !== "number" && f.inputmode !== "numeric" && NUMERIC_POSTAL) {', replace: "if (false) {" },
   { audit: "form-flow-audit.js", check: "form-novalidate", find: "if (!form.novalidate) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "errors-wait-for-submit", find: "if (early.alerts > 0 || early.fields.some((f) => f.invalid)) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "values-kept", find: "if (Object.keys(sentinels).length && kept < Object.keys(sentinels).length) found.push(", replace: "if (false) found.push(" },

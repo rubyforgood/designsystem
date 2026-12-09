@@ -41,8 +41,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011). **To come:** form inputs and saving (address fields and `autocomplete`, a postal
-code is text, line item rows, autosave); page actions (placement by scope, a bounded count with one primary,
+structure (PAT-007 to PAT-011) and address fields (PAT-012, PAT-013). **To come:** saving (line item rows, autosave); page actions (placement by scope, a bounded count with one primary,
 status and counts are not actions, import and export); tables and filtering (the row-actions rules below, page
 size bands, export and config scope, sorting, selection, pinned columns, live filtering); navigation and the app
 shell (a persistent navigation item stays marked on every tab, the sidebar, the auth shell, the tenant shown

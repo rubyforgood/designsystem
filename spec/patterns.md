@@ -241,3 +241,63 @@ how much is wanted; free text such as a name or a comment has no known length an
 to line up with a fluid grid at some viewport, are design judgments this chapter has no source for, so neither is
 part of the rule.
 
+## Form inputs
+
+How particular kinds of field are asked for. These are the cases where a browser or a phone can do the typing,
+and where the wrong input type makes it harder.
+
+### PAT-012 · Each part of the person's own address carries its autocomplete token
+
+**Rule.** A field that collects a part of the person's own address has the matching `autocomplete` token:
+`address-line1` and `address-line2` for two street lines, `street-address` for one multi-line box, `address-level2`
+for the city, `address-level1` for the state or region, `postal-code` for the postal code. A one-line street box
+that is the whole street address may take `address-line1` or `street-address`. A field that is entering
+somebody else's address says `autocomplete="off"`, on purpose and on every part, so the omission is not read as
+an oversight. Each field also has a visible label.
+**Why.** WCAG 1.3.5 (AA): "The purpose of each input field collecting information about the user can be
+programmatically determined", which the Understanding page says "makes filling out forms easier, especially for
+people with certain cognitive disabilities". The tokens are WHATWG's, and they are not interchangeable:
+`street-address` is "Street address (multiple lines, newlines preserved)", `address-line1` is "Street address (one
+line per field)", `address-level1` is "The broadest administrative level in the address" and `address-level2` is
+"The second administrative level, in addresses with two or more administrative levels". GOV.UK: "Use the
+`autocomplete` attribute on each individual address field to help users enter their address more quickly."
+**Verify.**
+- audit: `address-audit.js#address-autocomplete`
+- audit: `address-audit.js#address-named`
+- manual: [procedure](manual-checks.md#pat-012)
+**Decide.** The words for each part ("ZIP code", "Postcode"), whether a state or region is chosen from a list, and
+whether an address is stored as parts or as one box. The audit takes the first two from the adapter
+(`ADDRESS_LABELS`, `ADDRESS_STATE_SELECT`) and a third (`ADDRESS_PARTS_ONLY`); none is part of the rule.
+**Default.** The tokens above, one field per part.
+**Refs.** [WCAG 1.3.5](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html);
+[WHATWG, autofill](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill);
+[GOV.UK, Addresses](https://design-system.service.gov.uk/patterns/addresses/).
+**Status.** Stable.
+**Evidence.** The tokens and the criterion are the specifications' own. That `off` is the right declaration for
+somebody else's address is reasoning: the criterion covers "information about the user", and the specification
+gives `off` for a value "that will never be reused" and does not name this case. The audit finds the role of a field
+from its name, so a field named for something else is not read; and it cannot tell whose address a form collects,
+which is why that half is a manual procedure.
+
+### PAT-013 · A postal code is text, never a number input
+
+**Rule.** A postal code is `type="text"`. A code that is only digits (a US ZIP) adds `inputmode="numeric"` for the
+numeric keypad; a code that can hold letters does not. It is never `type="number"`.
+**Why.** GOV.UK: "Do not use `<input type="number">` unless your user research shows that there's a need for it",
+because "there's a risk of users accidentally incrementing a number when they're trying to do something else" and
+"if the user tries to enter something that's not a number, there's no explicit feedback about what they're doing
+wrong". For a whole number it says to "set the `inputmode` attribute to `numeric`", which brings up a numeric keypad
+on devices with on-screen keyboards. A postal code is an identifier: nobody adds to it or increments it.
+**Verify.**
+- audit: `address-audit.js#postal-not-number`
+- audit: `address-audit.js#postal-inputmode`
+**Decide.** Whether the code is digits only (an adapter whose postal codes hold letters exports
+`ADDRESS_POSTAL_NUMERIC = false`).
+**Default.** Text with `inputmode="numeric"`.
+**Refs.** [GOV.UK Design System, Text input](https://design-system.service.gov.uk/components/text-input/).
+**Status.** Beta.
+**Evidence.** GOV.UK gives the reasons for `type="number"` and for `inputmode`; calling a postal code an
+identifier is reasoning from them. Two further reasons often given, that a number input drops a leading zero and
+refuses ZIP+4, were not found in a source and are not part of the rule: a browser keeps the typed string, so a lost
+zero is the fault of a number column on the server, not of the input.
+
