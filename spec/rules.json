@@ -1483,6 +1483,425 @@
       "wcag": []
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-035",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A modal dialog is modal",
+      "verify": [
+        {
+          "check": "modal-top-layer",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/modal.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "focus-trapped",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/modal.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.1.2",
+        "2.4.3"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-036",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A modal dialog has a visible title that names it",
+      "verify": [
+        {
+          "check": "modal-named",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/modal.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-037",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Focus goes into a modal when it opens and back to what opened it when it closes",
+      "verify": [
+        {
+          "check": "modal-focus-in",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/modal.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "modal-focus-return",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/modal.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.4.3"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-038",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A modal can always be closed with Escape and with a visible control",
+      "verify": [
+        {
+          "check": "modal-escape",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/modal.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "modal-close-button",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/modal.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-039",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Use a modal only when the interruption is worth it",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-039",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-040",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A popover is not modal",
+      "verify": [
+        {
+          "check": "popover-not-modal",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-041",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A popover's trigger says whether it is open and what it opens",
+      "verify": [
+        {
+          "check": "popover-trigger-state",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "popover-controls",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-042",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Escape closes a popover and returns focus; a click outside closes it and does not",
+      "verify": [
+        {
+          "check": "popover-escape",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "popover-escape-focus",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "popover-outside-click",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "popover-outside-focus",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-043",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Opening a popover moves focus into it",
+      "verify": [
+        {
+          "check": "popover-focus-in",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-044",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A popover stays inside the viewport",
+      "verify": [
+        {
+          "check": "popover-in-viewport",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-045",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A popover's panel has a name that says what it is",
+      "verify": [
+        {
+          "check": "popover-named",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-046",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A tooltip holds nothing you can interact with",
+      "verify": [
+        {
+          "check": "tooltip-not-focusable",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tooltip.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-047",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "An icon-only control is named by an `aria-label`, and its tooltip repeats the name",
+      "verify": [
+        {
+          "check": "tooltip-name",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tooltip.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "tooltip-aria-hidden",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tooltip.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "tooltip-name-warning",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tooltip.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-048",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A tooltip appears on keyboard focus as well as on hover",
+      "verify": [
+        {
+          "check": "tooltip-on-focus",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tooltip.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-049",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A tooltip can be dismissed without moving focus or the pointer",
+      "verify": [
+        {
+          "check": "tooltip-dismissible",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tooltip.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-050",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "The pointer can move onto a tooltip without losing it",
+      "verify": [
+        {
+          "check": "tooltip-hoverable",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tooltip.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "tooltip-hoverable-gradual",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tooltip.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-051",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A tooltip stays until it is dismissed or the hover or focus ends",
+      "verify": [
+        {
+          "check": "tooltip-persistent",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tooltip.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

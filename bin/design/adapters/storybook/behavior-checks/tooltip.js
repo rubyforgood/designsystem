@@ -40,6 +40,19 @@ const run = async (page) => {
   await page.waitForTimeout(50);
   let b = await bubble(page);
   out.push({ name: "hovering the trigger shows the bubble with the tooltip's text", ok: !!b && b.text === text, detail: b ? `"${b.text}"` : "no bubble" });
+  // CHECK tooltip-not-focusable
+  const inert = await page.evaluate(() => {
+    const b = document.querySelector(".rfg-tooltip-bubble");
+    if (!b) return null;
+    const f = b.matches("[tabindex]") || b.querySelectorAll("a[href], button, input, select, textarea, [tabindex]").length > 0;
+    return { focusable: f, role: b.getAttribute("role") };
+  });
+  out.push({ name: "the bubble holds nothing focusable", ok: !!inert && !inert.focusable, detail: inert ? `focusable=${inert.focusable}` : "no bubble" });
+  // CHECK tooltip-persistent
+  await page.waitForTimeout(3000);
+  const still = await bubble(page);
+  out.push({ name: "the bubble is still there after three seconds of resting on the trigger", ok: !!still, detail: still ? "shown" : "gone" });
+  // CHECK tooltip-aria-hidden
   out.push({ name: "the bubble is aria-hidden (the name isn't read twice)", ok: !!b && b.ariaHidden === "true", detail: b ? `aria-hidden=${b.ariaHidden}` : "no bubble" });
 
   // Hiding waits 150ms after the pointer leaves (so it can cross to the bubble), so wait past that.
@@ -58,6 +71,7 @@ const run = async (page) => {
     await page.waitForTimeout(50);
   }
   const kept = await bubble(page);
+  // CHECK tooltip-hoverable
   out.push({ name: "moving the pointer onto the bubble keeps it open", ok: !!kept, detail: kept ? "still shown" : "hidden" });
   // WCAG 1.4.13 "hoverable", fixed in v0.1.3: a pointer traveling gradually from the trigger onto the
   // bubble crosses an 8px gap. The bubble used to vanish in that gap; hiding now waits 150ms.
@@ -67,6 +81,7 @@ const run = async (page) => {
   if (g) await page.mouse.move((g.rect.left + g.rect.right) / 2, (g.rect.top + g.rect.bottom) / 2, { steps: 20 });
   await page.waitForTimeout(300);
   const stayed = !!g && !!(await bubble(page));
+  // CHECK tooltip-hoverable-gradual
   out.push({ name: "moving the pointer gradually onto the bubble keeps it open", ok: stayed, detail: g ? (stayed ? "still shown" : "hidden in the gap") : "no bubble" });
   // Fixed in v0.1.3: leaving the bubble hides it (before, only the trigger listened).
   await page.mouse.move(t.x + 300, t.y + 300); await page.waitForTimeout(300);
@@ -81,11 +96,13 @@ const run = async (page) => {
   await page.locator(TRIGGER).focus();
   await page.waitForTimeout(50);
   b = await bubble(page);
+  // CHECK tooltip-on-focus
   out.push({ name: "keyboard focus on the trigger shows the bubble", ok: !!b, detail: b ? "shown" : "no bubble" });
   await page.keyboard.press("Escape");
   await page.waitForTimeout(50);
   b = await bubble(page);
   const focusKept = await page.evaluate((sel) => document.activeElement === document.querySelector(sel), TRIGGER);
+  // CHECK tooltip-dismissible
   out.push({ name: "Escape hides the bubble without moving focus", ok: !b && focusKept, detail: `bubble ${b ? "shown" : "hidden"}, focus on trigger=${focusKept}` });
 
   await page.evaluate(() => document.activeElement.blur());
@@ -108,6 +125,7 @@ const run = async (page) => {
   await page.waitForTimeout(50);
   page.off("console", onConsole);
   const warned = warnings.some((w) => w.includes("<rfg-tooltip>") && w.includes("no text"));
+  // CHECK tooltip-name-warning
   out.push({ name: "an empty text logs the documented console warning", ok: warned, detail: warnings.join(" | ") || "no warning" });
   return out;
 };
@@ -141,8 +159,23 @@ const ownLabel = async (page) => {
   }];
 };
 
+// An icon-only control with no name of its own: the tooltip's `text` has to become its accessible
+// name, and no `title` attribute is left beside it.
+const named = async (page) => {
+  await page.waitForSelector(TRIGGER);
+  const nm = await page.evaluate(() => {
+    const tt = document.querySelector("rfg-tooltip");
+    const trig = tt.querySelector("rfg-button, button, a");
+    const control = trig.querySelector(".control") || trig;
+    return { label: control.getAttribute("aria-label") || trig.getAttribute("aria-label") || "", title: [trig, control].some((e) => e.hasAttribute("title")), text: tt.text };
+  });
+  // CHECK tooltip-name
+  return [{ name: "the control is named by an aria-label equal to the bubble's text, with no title attribute", ok: nm.label === nm.text && nm.label !== "" && !nm.title, detail: `aria-label="${nm.label}" text="${nm.text}" title=${nm.title}` }];
+};
+
 module.exports = [
   { id: "components-tooltip--default", tag: "rfg-tooltip", run },
   { id: "components-tooltip--near-viewport-edge", tag: "rfg-tooltip", run: edge },
   { id: "components-tooltip--on-a-trigger-with-its-own-label", tag: "rfg-tooltip", run: ownLabel },
+  { id: "components-tooltip--named-by-the-tooltip", tag: "rfg-tooltip", run: named },
 ];

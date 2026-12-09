@@ -51,15 +51,15 @@ export const NearViewportEdge = {
   parameters: {
     docs: {
       description: {
-        story: "A trigger at the right edge of the screen. The panel aligns to the trigger's end and shifts to stay fully visible.",
+        story: "A trigger at the right edge of the screen. The panel is wider than the trigger and starts at its left, so it would run off the screen; it shifts to stay fully visible.",
       },
     },
   },
   render: () => html`
     <div style="display: flex; justify-content: flex-end; padding-right: 1rem;">
-      <rfg-popover label="Account menu" placement="bottom-end">
+      <rfg-popover label="Account menu" placement="bottom-start">
         <rfg-button slot="trigger" variant="secondary" size="sm">Account</rfg-button>
-        <div style="font-family: var(--font-sans); font-size: 0.875rem; min-width: 10rem;">
+        <div style="font-family: var(--font-sans); font-size: 0.875rem; min-width: 14rem;">
           Maya Chen<br />maya.chen@example.org
         </div>
       </rfg-popover>

@@ -1,7 +1,9 @@
 // `<rfg-tooltip>` — implements design.md's "Row actions" section's tooltip rules (anchored under
 // `#tooltips`): an icon-only control is named by a real `aria-label`, never `title` — `title` is
-// browser chrome, unstyleable, silent on keyboard focus, gone on a timer, and neither hoverable
-// nor dismissible, which is three failures of WCAG 1.4.13 at once. This ships the component that
+// browser chrome that MDN calls "highly problematic" for keyboard-only and touch-only users and for
+// screen readers and magnifiers. (It is not a WCAG 1.4.13 failure: that criterion's Note 1 names
+// `title` tooltips as the user-agent-controlled exception. An earlier version of this comment said
+// it was three failures; that was wrong.) This ships the component that
 // rule asks for, generalized from Human Essentials' own `tooltip_controller.js`: that
 // implementation is the proven reference this ports from (640 icon-only controls across 153
 // screens, 0 defects per its own audit), not a fresh design.

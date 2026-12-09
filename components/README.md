@@ -106,8 +106,9 @@ can. Use `aria-label` with the label text directly until this is revisited with
 
 Implements design.md's tooltip rules (under "Row actions"): names and shows a bubble for an
 icon-only (or any) control on hover and focus — never `title`, which is browser chrome:
-unstyleable, silent on keyboard focus, gone on a timer, and neither hoverable nor dismissible
-(three failures of WCAG 1.4.13 at once).
+which MDN calls "highly problematic" for keyboard-only and touch-only users and for screen readers
+and magnifiers. (A `title` tooltip is not a WCAG 1.4.13 failure, since that criterion exempts
+content the browser draws; the custom bubble this component draws is covered by it.)
 
 | Attribute | Values | Default |
 | --- | --- | --- |

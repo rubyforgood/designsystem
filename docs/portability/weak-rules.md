@@ -60,6 +60,17 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-032 | Beta | No published source. | A source on showing totals. |
 | CMP-033 | Stable | Omit-versus-draw differs between systems; the stable-layout argument is not measured. | Measure the click-target shift, or leave it a slot. |
 | CMP-034 | Beta | GOV.UK states the conditions; "grows without limit" is inference. | Nothing more. |
+| CMP-038 | Stable | The visible Close control and the backdrop default are this system's choices; only Escape is from a source. | A source on a visible close control. |
+| CMP-039 | Beta | One usability article's examples. | A second source, or accept as judgment. |
+| CMP-040 | Beta | The definition is NN/g's; "so no aria-modal" is reasoning from the Authoring Practices. | A source on non-modal popovers. |
+| CMP-041 | Stable | MDN does not say a closed panel leaves the accessibility tree; HTML `hidden` does. | Nothing more. |
+| CMP-042 | Beta | The Authoring Practices state it for modal dialogs; extending it and the outside-click half are reasoning. | A source on non-modal panels. |
+| CMP-043 | Beta | Stated for modal dialogs only; practice for non-modal panels is split. | A source, or decide the default the other way. |
+| CMP-044 | Beta | No source; one story tested. | A source, or more stories. |
+| CMP-045 | Stable | Stated for the modal pattern; and the default label "Popover" names nothing. | Warn on a missing label, as the modal does. |
+| CMP-046 | Beta | The Authoring Practices tooltip page is a work in progress without consensus. | The pattern reaching consensus. |
+| CMP-047 | Beta | Hiding a bubble that repeats the name differs from the Authoring Practices' pattern; not tested with a screen reader. | A screen-reader test. |
+| CMP-051 | Stable | The check proves no short timer, not that there is none. | Nothing more. |
 
 ## Not rules, but also unfinished
 

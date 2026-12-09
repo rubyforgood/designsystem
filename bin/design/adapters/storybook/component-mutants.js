@@ -134,6 +134,85 @@ const MUTANTS = [
   { check: "arrow-keys", file: "components/segmented-control.js", only: "segmented-control",
     from: "{ ArrowRight: 1, ArrowDown: 1,", to: "{ ArrowRight: 0, ArrowDown: 1,",
     name: "ArrowRight checks and focuses the next segment" },
+  // Overlays group (CMP-035 onward): modal, popover, tooltip.
+  { check: "modal-top-layer", file: "components/modal.js", only: "modal",
+    from: '?.showModal();', to: '?.show();',
+    name: "the trigger opens it as a modal dialog" },
+  { check: "focus-trapped", file: "components/modal.js", only: "modal",
+    from: '?.showModal();', to: '?.show();',
+    name: "Tab never reaches the page behind the modal" },
+  { check: "modal-named", file: "components/modal.js", only: "modal",
+    from: ' aria-labelledby=${this.heading ? headingId : undefined}', to: "",
+    name: "the dialog is named by a visible title" },
+  { check: "modal-focus-in", file: "components/modal.js", only: "modal",
+    from: '?.showModal();', to: '?.showModal(); this.renderRoot.activeElement?.blur();',
+    name: "focus moves into the modal on open" },
+  { check: "modal-focus-return", file: "components/modal.js", only: "modal",
+    from: 'dialog.addEventListener("close", () => {', to: 'dialog.addEventListener("close", () => { document.activeElement?.blur?.();',
+    name: "focus returns to the opener on close" },
+  { check: "modal-escape", file: "components/modal.js", only: "modal",
+    from: 'dialog.addEventListener("close", () => {', to: 'dialog.addEventListener("cancel", (e) => e.preventDefault()); dialog.addEventListener("close", () => {',
+    name: "Escape closes it" },
+  { check: "modal-close-button", file: "components/modal.js", only: "modal",
+    from: 'aria-label="Close" @click=${this.close}>', to: 'aria-label="Close">',
+    name: "the Close button closes it" },
+  { check: "popover-trigger-state", file: "components/popover.js", only: "popover",
+    from: '    trigger.setAttribute("aria-expanded", "false");', to: '    trigger.setAttribute("aria-expanded", "true");',
+    name: "panel is hidden and aria-expanded is false before opening" },
+  { check: "popover-controls", file: "components/popover.js", only: "popover",
+    from: '    trigger.setAttribute("aria-controls", this._panelId());\n', to: "",
+    name: "clicking the trigger shows the panel its aria-controls names" },
+  { check: "popover-focus-in", file: "components/popover.js", only: "popover",
+    from: "    first?.focus();", to: "",
+    name: "focus moves into the panel on open" },
+  { check: "popover-escape", file: "components/popover.js", only: "popover",
+    from: 'if (e.key === "Escape") this.close();', to: 'if (e.key === "EscapeX") this.close();',
+    name: "Escape closes the panel and sets aria-expanded false" },
+  { check: "popover-escape-focus", file: "components/popover.js", only: "popover",
+    from: "if (returnFocus) this._trigger?.focus();", to: "",
+    name: "Escape returns focus to the trigger" },
+  { check: "popover-outside-click", file: "components/popover.js", only: "popover",
+    from: "  _onDocPointerDown(e) {", to: "  _onDocPointerDown(e) {\n    return;",
+    name: "an outside click closes the panel" },
+  { check: "popover-outside-focus", file: "components/popover.js", only: "popover",
+    from: "this.close({ returnFocus: false });", to: "this.close();",
+    name: "an outside pointerdown closes the panel without moving focus" },
+  { check: "popover-in-viewport", file: "components/popover.js", only: "popover",
+    from: "middleware: [offset(6), flip(), shift({ padding: 8 })],", to: "middleware: [offset(6)],",
+    name: "the open panel stays inside the viewport" },
+  { check: "popover-named", file: "components/popover.js", only: "popover",
+    from: 'aria-label=${this.label || "Popover"}', to: 'aria-label=${"Popover"}',
+    name: "the panel has a name that says what it is" },
+  { check: "popover-not-modal", file: "components/popover.js", only: "popover",
+    from: "    await this._reposition();\n    this._addDocListeners();", to: '    await this._reposition();\n    this._panelEl.setAttribute("aria-modal", "true");\n    this._addDocListeners();',
+    name: "the page behind an open popover stays live" },
+  { check: "tooltip-not-focusable", file: "components/tooltip.js", only: "tooltip",
+    from: 'this._bubble.className = "rfg-tooltip-bubble";', to: 'this._bubble.className = "rfg-tooltip-bubble"; this._bubble.setAttribute("tabindex", "0");',
+    name: "the bubble holds nothing focusable" },
+  { check: "tooltip-name", file: "components/tooltip.js", only: "tooltip",
+    from: '      trigger.setAttribute("aria-label", this.text);', to: "",
+    name: "the control is named by an aria-label equal to the bubble's text" },
+  { check: "tooltip-persistent", file: "components/tooltip.js", only: "tooltip",
+    from: "    document.body.appendChild(this._bubble);", to: "    document.body.appendChild(this._bubble);\n    setTimeout(() => this._hide(), 1500);",
+    name: "the bubble is still there after three seconds" },
+  { check: "tooltip-aria-hidden", file: "components/tooltip.js", only: "tooltip",
+    from: '    this._bubble.setAttribute("aria-hidden", "true");\n', to: "",
+    name: "the bubble is aria-hidden" },
+  { check: "tooltip-on-focus", file: "components/tooltip.js", only: "tooltip",
+    from: "  _onFocus() {\n    this._show();", to: "  _onFocus() {\n",
+    name: "keyboard focus on the trigger shows the bubble" },
+  { check: "tooltip-dismissible", file: "components/tooltip.js", only: "tooltip",
+    from: 'if (e.key === "Escape" && this._bubble) {', to: 'if (e.key === "EscapeX" && this._bubble) {',
+    name: "Escape hides the bubble without moving focus" },
+  { check: "tooltip-hoverable", file: "components/tooltip.js", only: "tooltip",
+    from: "  _onBubbleEnter() {\n    this._cancelHide();", to: "  _onBubbleEnter() {\n    this._hide();",
+    name: "moving the pointer onto the bubble keeps it open" },
+  { check: "tooltip-hoverable-gradual", file: "components/tooltip.js", only: "tooltip",
+    from: "const HIDE_DELAY_MS = 150;", to: "const HIDE_DELAY_MS = 0;",
+    name: "moving the pointer gradually onto the bubble keeps it open" },
+  { check: "tooltip-name-warning", file: "components/tooltip.js", only: "tooltip",
+    from: 'console.warn("<rfg-tooltip> has no text', to: 'console.info("<rfg-tooltip> has no text',
+    name: "an empty text logs the documented console warning" },
 ];
 
 const run = async (mutant, out) => {
@@ -160,7 +239,10 @@ const status = (text, name) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "rfg-mutants-"));
   let bad = 0;
   const baseline = {};
-  for (const m of MUTANTS) {
+  // MUTANT_CHECKS=a,b runs only those checks' mutants, for iterating on one; CI runs them all.
+  const only = process.env.MUTANT_CHECKS ? process.env.MUTANT_CHECKS.split(",") : null;
+  const run = MUTANTS.filter((x) => !only || only.includes(x.check));
+  for (const m of run) {
     const file = path.join(ROOT, m.file);
     const original = fs.readFileSync(file, "utf8");
     if (!original.includes(m.from)) { console.log(`FAIL ${m.check}: mutation target not found in ${m.file}`); bad++; continue; }
@@ -176,6 +258,6 @@ const status = (text, name) => {
     } finally { fs.writeFileSync(file, original); }
   }
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log(bad ? `${bad} component mutant(s) not noticed` : `all ${MUTANTS.length} component mutants were noticed`);
+  console.log(bad ? `${bad} component mutant(s) not noticed` : `all ${run.length} component mutants were noticed`);
   process.exit(bad ? 1 : 0);
 })();

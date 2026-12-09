@@ -441,3 +441,10 @@ line. Remove it. Repeat for the second product or audience.
 **How.** Seed it with several hundred rows and open it.
 **Pass.** It has a pager, or its length is bounded for a stated reason.
 
+<a id="cmp-039"></a>
+## CMP-039 · Why is it a modal
+
+**Look at.** Every modal dialog in the app.
+**How.** For each, write down in a sentence why it needs to interrupt (a warning about lost work, input required to go on, a short workflow, a question that saves effort).
+**Pass.** Every modal has one of those reasons. Any that holds optional or unrelated content, a high-stakes flow, or a decision that needs the page behind it is changed to a popover, an inline message or a page.
+

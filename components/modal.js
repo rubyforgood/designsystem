@@ -119,6 +119,9 @@ export class RfgModal extends LitElement {
   }
 
   firstUpdated() {
+    if (!this.heading) {
+      console.warn("<rfg-modal> has no heading, so the dialog has no accessible name. Set the `heading` attribute.");
+    }
     const dialog = this.renderRoot.querySelector("dialog");
     // Backdrop click closes it: a click lands on the <dialog> element itself only when it hits
     // the backdrop, never when it hits anything inside (which stops propagation to this element

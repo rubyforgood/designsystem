@@ -37,6 +37,9 @@ const state = (page) =>
       tag: active ? active.tagName.toLowerCase() : "none",
       active: active ? `${active.tagName.toLowerCase()}${active.className ? "." + active.className : ""}` : "none",
       closes: window.__rfgClose,
+      name: (() => { const id = dialog.getAttribute("aria-labelledby"); const el = id && modal.shadowRoot.getElementById(id); return el ? el.textContent.trim() : ""; })(),
+      nameShown: (() => { const id = dialog.getAttribute("aria-labelledby"); const el = id && modal.shadowRoot.getElementById(id); return !!el && el.getClientRects().length > 0; })(),
+      heading: modal.getAttribute("heading") || "",
     };
   }, ACTIVE.toString());
 
@@ -55,7 +58,11 @@ const run = async (page) => {
   const out = [];
   await openFromTrigger(page);
   let s = await state(page);
+  // CHECK modal-top-layer
   out.push({ name: "the trigger opens it as a modal dialog (showModal, not show)", ok: s.open && s.modal, detail: `open=${s.open} :modal=${s.modal}` });
+  // CHECK modal-named
+  out.push({ name: "the dialog is named by a visible title that matches its heading", ok: s.name !== "" && s.nameShown && s.name === s.heading, detail: `name="${s.name}" shown=${s.nameShown} heading="${s.heading}"` });
+  // CHECK modal-focus-in
   out.push({ name: "focus moves into the modal on open", ok: s.inside, detail: s.active });
 
   // Focus stays in: tab round the whole cycle and never land on the page behind.
@@ -67,12 +74,15 @@ const run = async (page) => {
     // end of its cycle; that's not the page behind.
     if (!t.inside && t.tag !== "body") escaped.push(t.active);
   }
+  // CHECK focus-trapped
   out.push({ name: "Tab never reaches the page behind the modal", ok: escaped.length === 0, detail: escaped.join(", ") || "stayed inside" });
 
   await page.keyboard.press("Escape");
   await page.waitForTimeout(50);
   s = await state(page);
+  // CHECK modal-escape
   out.push({ name: "Escape closes it", ok: !s.open, detail: `open=${s.open}` });
+  // CHECK modal-focus-return
   out.push({ name: "focus returns to the opener on close", ok: s.onOpener, detail: s.active });
   out.push({ name: "rfg-close fires once on close", ok: s.closes === 1, detail: `fired ${s.closes}x` });
 
@@ -81,6 +91,7 @@ const run = async (page) => {
   await page.locator("rfg-modal button.close").click();
   await page.waitForTimeout(50);
   s = await state(page);
+  // CHECK modal-close-button
   out.push({ name: "the Close button closes it", ok: !s.open, detail: `open=${s.open}` });
 
   // Backdrop click: a point inside the viewport but outside the dialog box.

@@ -11,6 +11,14 @@ was left, and what fixing it involves — so picking one up does not start with 
 This is not a wish list. Nothing goes here that has not been confirmed in the code, and anything
 fixed comes out in the same commit as the fix, with a row in [changelog.md](changelog.md).
 
+
+## `<rfg-popover>` falls back to a generic panel name
+
+With no `label`, the panel's `aria-label` is "Popover", which names nothing (CMP-045). `<rfg-modal>` warns
+in the console when it has no heading; the popover does not, because `<rfg-menu>` and `<rfg-combobox>`
+extend it and have their own labels. Fixing it means warning only for the `dialog` role, with a behavior
+check that the warning fires. Found 2026-12-09 while writing the Overlays rules.
+
 ## No surface-only card primitive
 
 *About this repo, not Human Essentials.* Found 2026-12-08 while writing CMP-023.

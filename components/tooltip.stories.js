@@ -61,6 +61,24 @@ export const NearViewportEdge = {
   `,
 };
 
+export const NamedByTheTooltip = {
+  name: "Named by the tooltip",
+  parameters: {
+    docs: { description: { story: "An icon-only button with no name of its own. The tooltip's `text` becomes its accessible name, so the bubble and the name are always the same string." } },
+  },
+  render: () => html`
+    <rfg-tooltip text="Archive project">
+      <rfg-button variant="ghost" size="xs">
+        <i slot="icon" style="width: 1em; height: 1em; display: inline-block;">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M2 3h12v3H2zM3 7h10v6H3zm3 1.5h4v1H6z" />
+          </svg>
+        </i>
+      </rfg-button>
+    </rfg-tooltip>
+  `,
+};
+
 export const OnATriggerWithItsOwnLabel = {
   name: "On a button with text",
   parameters: {

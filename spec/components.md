@@ -704,3 +704,295 @@ is; that belongs with the table.
 **Evidence.** GOV.UK states the conditions; "a list that grows without limit will eventually need one" is
 the inference. How to choose a page size and keep an export separate from the current page are
 table rules and belong with the Patterns chapter.
+
+## Modal
+
+### CMP-035 · A modal dialog is modal
+
+**Rule.** A modal dialog makes the rest of the page inert while it is open, and keyboard focus stays inside
+it: Tab on its last control goes to its first, and Shift+Tab on its first goes to its last.
+**Why.** The WAI-ARIA Authoring Practices: "Windows under a modal dialog are inert", and Tab and Shift+Tab
+wrap inside the dialog. A dialog that only looks modal lets a keyboard or screen-reader user wander behind
+it into controls they cannot see.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/modal.js#modal-top-layer`
+- audit: `bin/design/adapters/storybook/behavior-checks/modal.js#focus-trapped`
+**Decide.** Native `<dialog>` with `showModal()`, or a hand-built dialog. If hand-built, it has to do both
+things above itself.
+**Default.** `<rfg-modal>` wraps native `<dialog>` and opens it with `showModal()`, which makes the rest of
+the document inert and puts the dialog in the top layer.
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 2.1.2, 2.4.3.
+**Status.** Stable.
+
+### CMP-036 · A modal dialog has a visible title that names it
+
+**Rule.** The dialog's accessible name is its visible title, by reference (`aria-labelledby`) rather than a
+second copy of the string.
+**Why.** The Authoring Practices ask for "a value set for the aria-labelledby property that refers to a
+visible dialog title" (or an `aria-label`). Without a name a screen reader announces a dialog and nothing
+about what it is for.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/modal.js#modal-named`
+**Decide.** The title.
+**Default.** `<rfg-modal heading="…">` renders the heading and names the dialog by it. With no `heading` it
+logs a console warning and the dialog has no name.
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 4.1.2.
+**Status.** Stable.
+
+### CMP-037 · Focus goes into a modal when it opens and back to what opened it when it closes
+
+**Rule.** Opening a modal moves focus to an element inside it. Closing it returns focus to the control that
+opened it.
+**Why.** The Authoring Practices: "When a dialog opens, focus moves to an element inside the dialog", and
+"When a dialog closes, focus returns to the element that invoked the dialog", except where that element is
+gone or the workflow makes another target more logical. Without the return, focus falls to the top of the
+page and a keyboard user has to find their place again.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/modal.js#modal-focus-in`
+- audit: `bin/design/adapters/storybook/behavior-checks/modal.js#modal-focus-return`
+**Decide.** Which element takes focus first. The Authoring Practices say "generally" the first focusable
+element, but for long or structured content a static element at the top, and for an irreversible action the
+least destructive control.
+**Default.** The browser's own choice, which is the first focusable element: the Close button, which comes
+first in `<rfg-modal>`. A confirmation of something destructive should put focus on its safe button.
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 2.4.3.
+**Status.** Stable.
+
+### CMP-038 · A modal can always be closed with Escape and with a visible control
+
+**Rule.** Escape closes a modal dialog, and the dialog also has a visible Close control.
+**Why.** The Authoring Practices: Escape "closes the dialog". A modal that traps focus (CMP-035) and cannot
+be left would trap the user outright (WCAG 2.1.2). The visible control is for people who do not have or use
+an Escape key, such as on a touch screen.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/modal.js#modal-escape`
+- audit: `bin/design/adapters/storybook/behavior-checks/modal.js#modal-close-button`
+**Decide.** Whether a click on the backdrop also closes it. A form with unsaved input may want it not to.
+**Default.** `<rfg-modal>` closes on Escape, on its Close button, and on a click on the backdrop, and fires
+`rfg-close` however it closed.
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 2.1.2.
+**Status.** Stable.
+**Evidence.** Escape is the Authoring Practices'. The visible Close control and the backdrop default are this
+system's choices, not from a published source.
+
+### CMP-039 · Use a modal only when the interruption is worth it
+
+**Rule.** Use a modal for a serious warning (work could be lost or an action cannot be undone), for input
+the user must give before they can go on, for breaking up a short workflow, or for a question that saves
+them effort. Do not use one for content that is optional or unrelated, for a high-stakes flow such as
+checkout, or for a decision that needs information the modal covers. A message about the page's state is a
+callout (CMP-009); a menu or filter panel that should stay in context with the page is a popover
+(CMP-040).
+**Why.** Nielsen Norman Group: a modal interrupts the user's work, adds effort and can hide useful
+information behind it, so it should be kept for cases where the interruption is worth it. Errors people fix more easily while
+looking at the page belong inline.
+**Verify.**
+- manual: [for each modal, name the reason it is a modal](manual-checks.md#cmp-039)
+**Decide.** Nothing: holds as written.
+**Default.** Not enforced.
+**Refs.** [Nielsen Norman Group, Modal & Nonmodal Dialogs](https://www.nngroup.com/articles/modal-nonmodal-dialog/).
+**Status.** Beta.
+**Evidence.** One usability article, not a standard. The categories are its examples and judgment, applied
+here.
+
+## Popover
+
+### CMP-040 · A popover is not modal
+
+**Rule.** An open popover does not make any part of the page inert, does not set `aria-modal`, and does not
+trap Tab. A person can keep using the page behind it, and Tab can leave the panel.
+**Why.** Nielsen Norman Group describes a nonmodal dialog as one users can keep working beside, which is
+why a filter or an account menu is not a modal. The Authoring Practices attach `aria-modal` and the inert
+background to the modal pattern, so setting it on a popover would tell assistive technology that the page
+behind is unavailable.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-not-modal`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-popover>` is a non-modal panel anchored to its trigger.
+**Refs.** [Nielsen Norman Group, Modal & Nonmodal Dialogs](https://www.nngroup.com/articles/modal-nonmodal-dialog/); [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+**Status.** Beta.
+**Evidence.** The definition is NN/g's. That a popover must therefore not set `aria-modal` is reasoning from
+the Authoring Practices' modal pattern.
+
+### CMP-041 · A popover's trigger says whether it is open and what it opens
+
+**Rule.** The control that opens a popover carries `aria-expanded` (`false` while closed, `true` while
+open), `aria-controls` naming the panel, and `aria-haspopup` naming the panel's role. A closed panel is
+`hidden`, not merely moved or made transparent.
+**Why.** MDN: `aria-expanded` indicates whether a control is expanded or collapsed and whether the
+elements it controls are shown or hidden, and sits on the control that toggles them. `aria-haspopup`
+names the popup's role (`menu`, `listbox`, `tree`, `grid` or `dialog`) and "provides no interactivity", so
+the trigger must still be focusable and keyboard-operable. A panel that is closed but still in the
+accessibility tree can be reached by a screen reader.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-trigger-state`
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-controls`
+**Decide.** The panel's role.
+**Default.** `<rfg-popover>` wires the trigger (the `slot="trigger"` child) itself, defaults the role to
+`dialog`, and sets `hidden` on the panel while closed.
+**Refs.** [MDN, aria-expanded](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded); [MDN, aria-haspopup](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-haspopup); WCAG 4.1.2.
+**Status.** Stable.
+**Evidence.** MDN's pages do not say a closed panel must be removed from the accessibility tree. That the
+`hidden` attribute does so is HTML's own behavior, and the check verifies the panel is not displayed.
+
+### CMP-042 · Escape closes a popover and returns focus; a click outside closes it and does not
+
+**Rule.** Escape closes an open popover and moves focus back to its trigger. A click outside closes it
+without moving focus, because the click has already put focus where the person meant it to go.
+**Why.** The Authoring Practices give Escape-closes and focus-returns-to-the-invoker for dialogs. Pulling focus back to the trigger on an outside click would override
+a click on another control.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-escape`
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-escape-focus`
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-outside-click`
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-outside-focus`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-popover>` closes on Escape (focus to the trigger) and on a pointer press outside both
+the trigger and the panel (focus left alone), and fires `rfg-open` and `rfg-close`.
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 2.1.2.
+**Status.** Beta.
+**Evidence.** The Authoring Practices state this for modal dialogs. Applying it to a non-modal panel, and
+the outside-click half, are reasoning. The outside-click check sends only the `pointerdown` the component
+listens for: a real click cannot tell the two apart, because the browser moves focus to the clicked element
+after `pointerdown` whatever the component did.
+
+### CMP-043 · Opening a popover moves focus into it
+
+**Rule.** When a popover opens, focus moves to its first focusable control. A menu focuses its first item,
+and a combobox keeps focus in its text box (`<rfg-menu>` and `<rfg-combobox>` override this default).
+**Why.** The Authoring Practices say focus moves to an element inside a dialog when it opens, so a keyboard
+user does not have to Tab through the page to reach what they just opened.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-focus-in`
+**Decide.** Whether a popover moves focus in or leaves it on the trigger and lets the user Tab into it.
+**Default.** `<rfg-popover>` moves focus to the first focusable element in the panel.
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+**Status.** Beta.
+**Evidence.** The Authoring Practices say this for modal dialogs. No source states it for a non-modal panel.
+
+### CMP-044 · A popover stays inside the viewport
+
+**Rule.** When there is no room on the preferred side, an open popover flips or shifts so that it lies
+entirely within the viewport.
+**Why.** A panel that runs off the edge hides its controls. A trigger near an edge is common (an account
+menu at the right of a header).
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-in-viewport`
+**Decide.** The preferred placement.
+**Default.** `<rfg-popover>` places the panel with `@floating-ui/dom` using offset, flip and shift.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** No published source. The check tests one story, with its trigger at the right edge.
+
+### CMP-045 · A popover's panel has a name that says what it is
+
+**Rule.** A popover panel with the role `dialog` has an accessible name that says what it holds ("Filter
+options", "Account menu"), not a generic word.
+**Why.** The Authoring Practices ask a dialog to be labeled, by `aria-label` or by reference to a visible
+title. A generic "Popover" names nothing a screen-reader user can tell apart from the next one.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-named`
+**Decide.** The label.
+**Default.** `<rfg-popover label="…">` sets the panel's `aria-label`. With no `label` it falls back to
+"Popover", which is a placeholder and not a name (see `docs/todo.md`).
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 4.1.2.
+**Status.** Stable.
+**Evidence.** The Authoring Practices state the labeling for the modal pattern; the role is the same.
+
+## Tooltip
+
+### CMP-046 · A tooltip holds nothing you can interact with
+
+**Rule.** A tooltip's bubble holds text only: no links, buttons or other focusable content, and it never
+takes focus. If a hover or focus popup needs to be interactive, it is a non-modal dialog (a popover,
+CMP-040), not a tooltip.
+**Why.** The Authoring Practices: "Tooltip widgets do not receive focus", and a popup with interactive
+elements should be a non-modal dialog. MDN adds that a tooltip does not count as a popup for `aria-haspopup`
+because it is not interactive.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-not-focusable`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-tooltip>` draws a plain text bubble.
+**Refs.** [WAI-ARIA Authoring Practices, Tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/).
+**Status.** Beta.
+**Evidence.** The Authoring Practices page for this pattern is marked "work in progress; it does not yet have
+task force consensus".
+
+### CMP-047 · An icon-only control is named by an `aria-label`, and its tooltip repeats the name
+
+**Rule.** A control that shows only an icon has an accessible name by `aria-label`, never by `title`. The
+tooltip's text is the same string, and the bubble is hidden from assistive technology so the name is not
+announced twice.
+**Why.** MDN calls the `title` attribute "highly problematic" for keyboard-only users, touch-only users, and
+users of screen readers and magnifiers. (Note that `title` tooltips are not a failure of WCAG 1.4.13: that
+criterion exempts content the browser draws, Note 1. The harm is the one MDN names.) Keeping the label and the
+bubble as one string means they cannot drift apart.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-name`
+- audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-aria-hidden`
+- audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-name-warning`
+**Decide.** Whether a tooltip repeats the name or adds a description. The Authoring Practices' own pattern
+is `role="tooltip"` with `aria-describedby` for extra information.
+**Default.** `<rfg-tooltip text="…">` writes `text` onto the control as its `aria-label` if the control has
+no accessible name, draws the same text in the bubble, marks the bubble `aria-hidden`, and warns in the console
+when `text` is empty. A control that already has visible text keeps it.
+**Refs.** [MDN, The title attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/title); [WAI-ARIA Authoring Practices, Tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/); WCAG 4.1.2.
+**Status.** Beta.
+**Evidence.** Hiding a bubble that repeats the name is this system's choice, to avoid a double announcement; it
+differs from the Authoring Practices' tooltip pattern (itself marked work in progress), which describes
+`role="tooltip"` referenced by `aria-describedby`. Not tested with a screen reader.
+
+### CMP-048 · A tooltip appears on keyboard focus as well as on hover
+
+**Rule.** The bubble shows when the control receives keyboard focus and when the pointer hovers it, and it
+goes away when focus or the pointer leaves.
+**Why.** The Authoring Practices define a tooltip as appearing "when the element receives keyboard focus", with
+hover also able to trigger it. WCAG 1.4.13 covers content shown on "pointer hover or keyboard focus".
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-on-focus`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-tooltip>` shows on hover and on focus.
+**Refs.** [WAI-ARIA Authoring Practices, Tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/); [WCAG 2.2, Understanding 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html).
+**Status.** Stable.
+
+### CMP-049 · A tooltip can be dismissed without moving focus or the pointer
+
+**Rule.** Escape hides the bubble, and focus stays where it was.
+**Why.** WCAG 1.4.13, dismissible: "A mechanism is available to dismiss the additional content without moving
+pointer hover or keyboard focus". The Authoring Practices give Escape for the tooltip.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-dismissible`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-tooltip>` hides on Escape and does not show again until the pointer leaves and returns.
+**Refs.** [WCAG 2.2, Understanding 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html); [WAI-ARIA Authoring Practices, Tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/).
+**Status.** Stable.
+
+### CMP-050 · The pointer can move onto a tooltip without losing it
+
+**Rule.** When the pointer moves from the control onto the bubble, the bubble stays, including when the pointer
+crosses the gap between them at an ordinary pace.
+**Why.** WCAG 1.4.13, hoverable: "the pointer can be moved over the additional content without the additional
+content disappearing".
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-hoverable`
+- audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-hoverable-gradual`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-tooltip>` waits 150 ms after the pointer leaves the control before hiding, and cancels the
+hide when the pointer enters the bubble. Before that fix (0.1.3) it hid immediately and a real pointer lost
+the bubble in the 8px gap.
+**Refs.** [WCAG 2.2, Understanding 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html).
+**Status.** Stable.
+
+### CMP-051 · A tooltip stays until it is dismissed or the hover or focus ends
+
+**Rule.** The bubble does not disappear on a timer while the pointer or focus is still on the control.
+**Why.** WCAG 1.4.13, persistent: "The additional content remains visible until the hover or focus trigger is
+removed", the user dismisses it, or its information is no longer valid.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-persistent`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-tooltip>` has no timer that hides a bubble the pointer is resting on. The check rests the
+pointer for three seconds.
+**Refs.** [WCAG 2.2, Understanding 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html).
+**Status.** Stable.
+**Evidence.** The check waits three seconds, which proves there is no short timer; it cannot prove there is none.
