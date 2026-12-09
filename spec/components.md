@@ -96,11 +96,11 @@ server as well. A client-side guard alone is not a guarantee.
 **Decide.** Whether the client also ignores a second press, and how the server recognizes a duplicate.
 **Default.** `<rfg-button>` does not guard against a double press; the server must. A stack with its
 own guard (a disable-while-submitting helper) can supply it.
-**Refs.** [GOV.UK Design System, Button](https://design-system.service.gov.uk/components/button/).
-**Status.** Beta.
-**Evidence.** One published system documents the client-side guard, as optional. The server-side
-requirement follows from its stated limit, and no standard mandates it.
-
+**Refs.** [GOV.UK Design System, Button](https://design-system.service.gov.uk/components/button/); [MDN, Idempotent](https://developer.mozilla.org/en-US/docs/Glossary/Idempotent).
+**Status.** Stable.
+**Evidence.** GOV.UK documents the client-side guard as optional. The server-side requirement follows from HTTP: MDN says
+`POST` and `PATCH` "are not guaranteed to be idempotent" (it lists GET, HEAD, PUT, DELETE, OPTIONS and TRACE as the
+common idempotent methods), so a repeated `POST` can repeat its effect, and only the server can prevent that.
 ## Status pill
 
 A status pill is a short label that states where something stands ("Awaiting review", "Overdue").
@@ -150,11 +150,11 @@ column are clutter rather than signal.
 - manual: [look at each column of pills](manual-checks.md#cmp-007)
 **Decide.** Which statuses, if any, take an icon.
 **Default.** `components/status-pill.js` puts a slotted icon in an `aria-hidden` wrapper.
-**Refs.** WCAG 1.1.1.
+**Refs.** WCAG 1.1.1; [Carbon Design System, Status indicators](https://carbondesignsystem.com/patterns/status-indicator-pattern/).
 **Status.** Beta.
-**Evidence.** No published source covers when a pill should carry an icon; the rule is this system's
-practice, so it is Beta.
-
+**Evidence.** Carbon's status indicator guidance says to avoid status indicators when no user action is required, and
+prefers an icon together with a label over an icon alone. That supports the label carrying the meaning and the
+icon being extra. It does not say icons belong only where pills are scarce; that part is this system's judgment.
 ### CMP-008 · A status is never an emoji character
 
 **Rule.** Do not write a status as an emoji character in a string (a check mark, a clock, a cross).
@@ -197,11 +197,11 @@ something the user just did", which is removed when the user moves to a new page
 **Decide.** Which of your notices are events and which are states.
 **Default.** `components/flash-message.js` for events (it can be dismissed, and can time out);
 `components/callout.js` for states (it never times out and has no dismiss button).
-**Refs.** [GOV.UK Design System, Notification banner](https://design-system.service.gov.uk/components/notification-banner/).
-**Status.** Beta.
-**Evidence.** GOV.UK separates its banner by purpose in this way. The persistent-versus-transient framing
-is this system's own.
-
+**Refs.** [GOV.UK Design System, Notification banner](https://design-system.service.gov.uk/components/notification-banner/); [Carbon Design System, Notification](https://carbondesignsystem.com/components/notification/usage/).
+**Status.** Stable.
+**Evidence.** GOV.UK separates its banners by purpose. Carbon separates inline notifications, which "do not dismiss
+automatically", from toasts, which it describes as "time-based" (while noting that a toast persists by default and
+can be coded to time out). The two systems cut the line in different places, and both keep the pair apart.
 ### CMP-010 · A live-region role is for what appears after the page has loaded
 
 **Rule.** Give a notice a live-region role only when it appears or changes after the page has loaded:
@@ -279,11 +279,11 @@ position it "immediately before the page h1" and to show only one per page, comb
 - manual: [check each callout against what it is about](manual-checks.md#cmp-013)
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-callout>` does not position itself and sets no margin; the page places it.
-**Refs.** [GOV.UK Design System, Notification banner](https://design-system.service.gov.uk/components/notification-banner/).
-**Status.** Beta.
-**Evidence.** GOV.UK covers the page-level half. The section-level half, and the claim that a late warning
-fails as a warning, are reasoning.
-
+**Refs.** [GOV.UK Design System, Notification banner](https://design-system.service.gov.uk/components/notification-banner/); [Carbon Design System, Notification](https://carbondesignsystem.com/components/notification/usage/).
+**Status.** Stable.
+**Evidence.** GOV.UK covers the page-level half. Carbon places an inline notification at the top of the primary content area
+or near the item that needs attention, which is the section-level half. That a warning arriving late fails as a
+warning is reasoning.
 ## Empty state
 
 ### CMP-014 · An empty collection says why it is empty and what to do next
@@ -538,11 +538,12 @@ takes the arrow keys a list of links would leave alone. When the tab loads a pag
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-page-tabs>` is a labeled `<nav>` around the slotted `<a>` links. It cannot know the
 current URL, so the host sets `aria-current="page"` on the current link.
-**Refs.** [WAI-ARIA Authoring Practices, Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/); WCAG 4.1.2.
+**Refs.** [WAI-ARIA Authoring Practices, Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/); WCAG 4.1.2; [Nielsen Norman Group, Tabs, Used Right](https://www.nngroup.com/articles/tabs-used-right/).
 **Status.** Stable.
-**Evidence.** The Authoring Practices page does not say when not to use tabs. This follows from what the
-pattern describes (panels shown and hidden in place) and what the roles tell assistive technology.
-
+**Evidence.** NN/g separates in-page tabs, which hold related content with the same layout, from navigation tabs, which lead
+to broader and dissimilar pages, and says not to mix the two in one control. The Authoring Practices page does not
+say when not to use tabs; the rule follows from what the pattern describes (panels shown and hidden in place) and
+what the roles tell assistive technology.
 ### CMP-029 · The tab strip stays where it is
 
 **Rule.** The strip of tabs is in the same place on every tab of a set. Anything that belongs to one tab
@@ -556,10 +557,11 @@ that held the strip on one tab and not the other.
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-tabs>` keeps its strip fixed above the panels. The audit proves only that selecting a tab
 does not move or resize the strip inside the component; what a page puts above it is the manual procedure.
-**Refs.** None.
+**Refs.** [Nielsen Norman Group, Tabs, Used Right](https://www.nngroup.com/articles/tabs-used-right/).
 **Status.** Beta.
-**Evidence.** One product's report and measurement. No published source.
-
+**Evidence.** One product's report and measurement. NN/g says the tab list sits above its panel and warns that moving the
+selected tab destroys spatial memory (about stacked rows of tabs). That supports a fixed strip; it does not mention
+content placed above the strip.
 ### CMP-027 · A view someone may want to link to has its own address
 
 **Rule.** If a view is something a person may want to link to, bookmark, or come back to with the browser's
@@ -625,9 +627,8 @@ with a mask, so no text reaches the accessibility tree (checked in Chromium's ac
 use it beside a back link (CMP-024).
 **Refs.** [WAI-ARIA Authoring Practices, Breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/); WCAG 1.3.1.
 **Status.** Stable.
-**Evidence.** The pattern text says "list" and does not require an ordered one; `<ol>` is this system's
-choice, on the reasoning above.
-
+**Evidence.** The pattern text says "list". The Authoring Practices breadcrumb example says "The set of links is structured
+using an ordered list", so the `<ol>` follows the example, not the pattern text.
 ## Pagination
 
 ### CMP-031 · Pagination is a named landmark, the current page is marked, skipped pages are not links
@@ -643,11 +644,11 @@ drawn as an item with no link. A "…" that goes nowhere should not be a tab sto
 **Decide.** Which pages are shown around the current one.
 **Default.** `<rfg-pagination>`: `<nav aria-label="Pagination">`; shows the first page, the last page and
 the current page plus or minus one, with "…" for each gap.
-**Refs.** [GOV.UK Design System, Pagination](https://design-system.service.gov.uk/components/pagination/); WCAG 4.1.2.
+**Refs.** [GOV.UK Design System, Pagination](https://design-system.service.gov.uk/components/pagination/); WCAG 4.1.2; [U.S. Web Design System, Pagination](https://designsystem.digital.gov/components/pagination/).
 **Status.** Stable.
-**Evidence.** GOV.UK states the ellipsis rule in prose and the landmark and `aria-current` only in its example
-markup. The page window (current plus or minus one) is this system's choice.
-
+**Evidence.** GOV.UK states the ellipsis rule in prose and the landmark and `aria-current` only in its example markup. USWDS
+states all three: a `<nav>` with a unique label, `aria-current="page"` on the current page's link, and an ellipsis
+that is not selectable. The page window (current plus or minus one) is this system's choice.
 ### CMP-032 · Pagination says what is shown and how much there is
 
 **Rule.** State the range shown and the total ("Showing 31–45 of 272 projects"), not only a page number.
@@ -684,11 +685,11 @@ are in the same order on every page.
 on the last, as `<a aria-disabled="true">` with no `href`. The controls sit at the right of the row, so Next and Last
 stay put on every page (measured on a 19-page story). Prev and First do not: they move while the window of page
 numbers grows, on the first four and last four pages. The row's width changes too.
-**Refs.** [GOV.UK Design System, Pagination](https://design-system.service.gov.uk/components/pagination/); WCAG 4.1.2.
+**Refs.** [GOV.UK Design System, Pagination](https://design-system.service.gov.uk/components/pagination/); WCAG 4.1.2; [U.S. Web Design System, Pagination](https://designsystem.digital.gov/components/pagination/).
 **Status.** Stable.
 **Evidence.** The inert-not-live half follows A11Y-010. An earlier version of this rule claimed that drawing the controls
 keeps the row's width and the click target stable; measured, the width varies, and the pair that stays put
-is Next and Last, because of where the controls are aligned and not because of what is drawn.
+is Next and Last, because of where the controls are aligned and not because of what is drawn. GOV.UK and USWDS both remove Previous on the first page and Next on the last; this system draws them disabled, which is why the choice is a Decide.
 ### CMP-034 · Break a list into pages when showing it whole would hurt
 
 **Rule.** Paginate a collection that grows with use when showing all of it would make the page slow or hard
@@ -773,11 +774,11 @@ an Escape key, such as on a touch screen.
 **Decide.** Whether a click on the backdrop also closes it. A form with unsaved input may want it not to.
 **Default.** `<rfg-modal>` closes on Escape, on its Close button, and on a click on the backdrop, and fires
 `rfg-close` however it closed.
-**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 2.1.2.
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 2.1.2; [Nielsen Norman Group, 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/).
 **Status.** Stable.
-**Evidence.** Escape is the Authoring Practices'. The visible Close control and the backdrop default are this
-system's choices, not from a published source.
-
+**Evidence.** Escape is the Authoring Practices'. A visible way out follows Nielsen's heuristic of user control and
+freedom: a person who starts something needs an obvious way to leave it. The backdrop-click default is this
+system's choice, not from a published source.
 ### CMP-039 · Use a modal only when the interruption is worth it
 
 **Rule.** Use a modal for a serious warning (work could be lost or an action cannot be undone), for input
@@ -812,11 +813,11 @@ behind is unavailable.
 - audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-not-modal`
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-popover>` is a non-modal panel anchored to its trigger.
-**Refs.** [Nielsen Norman Group, Modal & Nonmodal Dialogs](https://www.nngroup.com/articles/modal-nonmodal-dialog/); [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+**Refs.** [Nielsen Norman Group, Modal & Nonmodal Dialogs](https://www.nngroup.com/articles/modal-nonmodal-dialog/); [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); [MDN, Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using).
 **Status.** Beta.
-**Evidence.** The definition is NN/g's. That a popover must therefore not set `aria-modal` is reasoning from
-the Authoring Practices' modal pattern.
-
+**Evidence.** The definition is NN/g's. MDN's guide to the Popover API describes a popover that is dismissed by clicking
+outside it or pressing Esc, and describes no focus trap and no inert page. That "so it must not set `aria-modal`" is
+reasoning from the Authoring Practices' modal pattern.
 ### CMP-041 · A popover's trigger says whether it is open and what it opens
 
 **Rule.** The control that opens a popover carries `aria-expanded` (`false` while closed, `true` while
@@ -852,13 +853,14 @@ a click on another control.
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-popover>` closes on Escape (focus to the trigger) and on a pointer press outside both
 the trigger and the panel (focus left alone), and fires `rfg-open` and `rfg-close`.
-**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 2.1.2.
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 2.1.2; [MDN, Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using).
 **Status.** Beta.
-**Evidence.** The Authoring Practices state this for modal dialogs. Applying it to a non-modal panel, and
-the outside-click half, are reasoning. The outside-click check sends only the `pointerdown` the component
-listens for: a real click cannot tell the two apart, because the browser moves focus to the clicked element
-after `pointerdown` whatever the component did.
-
+**Evidence.** MDN's guide to the Popover API says an auto popover is closed by clicking outside it or by Esc, and that "when
+closing the popover via the keyboard (usually via the Esc key), focus is shifted back to the invoker". That supports
+Escape, the focus return and the outside-click close. It says nothing about where focus goes after an outside click;
+leaving it where the person clicked is reasoning. The outside-click check sends only the `pointerdown` the component
+listens for: a real click cannot tell the two apart, because the browser moves focus to the clicked element after
+`pointerdown`, once the component has acted.
 ### CMP-043 · Opening a popover moves focus into it
 
 **Rule.** When a popover opens, focus moves to its first focusable control. A menu focuses its first item,
@@ -869,10 +871,11 @@ user does not have to Tab through the page to reach what they just opened.
 - audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-focus-in`
 **Decide.** Whether a popover moves focus in or leaves it on the trigger and lets the user Tab into it.
 **Default.** `<rfg-popover>` moves focus to the first focusable element in the panel.
-**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+**Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); [MDN, Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using).
 **Status.** Beta.
-**Evidence.** The Authoring Practices say this for modal dialogs. No source states it for a non-modal panel.
-
+**Evidence.** The Authoring Practices say this for modal dialogs. The platform's own popover does not move focus into the
+panel when it opens: MDN says only that "the keyboard focus navigation order is updated so that the popover is next
+in the sequence". Practice for non-modal panels is split, and this component's default is a choice.
 ### CMP-044 · A popover stays inside the viewport
 
 **Rule.** When there is no room on the preferred side, an open popover flips or shifts so that it lies
@@ -883,10 +886,10 @@ menu at the right of a header).
 - audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-in-viewport`
 **Decide.** The preferred placement.
 **Default.** `<rfg-popover>` places the panel with `@floating-ui/dom` using offset, flip and shift.
-**Refs.** None.
+**Refs.** [Floating UI, flip](https://floating-ui.com/docs/flip).
 **Status.** Beta.
-**Evidence.** No published source. The check tests one story, with its trigger at the right edge.
-
+**Evidence.** No standard covers this. Floating UI, the library the component uses, describes flip as changing the placement
+of the floating element "to keep it in view". The check tests one story, with the trigger near the right edge.
 ### CMP-045 · A popover's panel has a name that says what it is
 
 **Rule.** A popover panel with the role `dialog` has an accessible name that says what it holds ("Filter
@@ -1277,11 +1280,13 @@ where most fields are required, marking the few optional ones is the lighter cho
 **Default.** `<rfg-field required>` adds a red `*` (an `<abbr title="required">`) and `aria-required`;
 `<rfg-field optional>` adds "(optional)". The asterisk is the default and GOV.UK advises against it: "Never mark
 mandatory fields with asterisks", and "add '(optional)' to the labels of optional fields".
-**Refs.** [GOV.UK Design System, Question pages](https://design-system.service.gov.uk/patterns/question-pages/); WCAG 1.3.1, 3.3.2, 4.1.2.
+**Refs.** [GOV.UK Design System, Question pages](https://design-system.service.gov.uk/patterns/question-pages/); WCAG 1.3.1, 3.3.2, 4.1.2; [Nielsen Norman Group, Required fields](https://www.nngroup.com/articles/required-fields/).
 **Status.** Beta.
-**Evidence.** GOV.UK states its advice without giving research for it on that page. The asterisk is kept as the
-default because changing it would change every adopter's forms, not because a source prefers it.
-
+**Evidence.** Two published sources disagree. GOV.UK advises against asterisks and cites no research. NN/g recommends marking
+every required field, says "The asterisk has become very common on the web and users are familiar with its
+meaning", and accepts the word "required" as an alternative. The asterisk stays the default because NN/g supports
+it and changing it would change every adopter's forms; the Decide records the other option. (Owner's decision,
+2026-12-09.)
 ### CMP-068 · An error is text, tied to its field, and the field says it is invalid
 
 **Rule.** A validation error is shown as text beside the field (with an icon, never color alone). While the
@@ -1470,8 +1475,7 @@ inputs share, and it is not in the Authoring Practices.
 **Default.** The remove button is 24 by 24 px (WCAG 2.5.8).
 **Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/); WCAG 2.5.8.
 **Status.** Experimental.
-**Evidence.** The chip and Backspace behavior has no published source; it is common practice.
-
+**Evidence.** The chip and Backspace behavior has no published source; it is common practice. React Aria's TagGroup documentation names no keys for removal, so it is no source for Backspace-on-empty.
 ### CMP-078 · An empty result still leaves a valid list
 
 **Rule.** When nothing matches, the list stays open and says "No matches". Every child of a listbox is an option,
@@ -1524,8 +1528,7 @@ box loses a value.
 **Default.** Removes at once. The remove button is 24 by 24 px (WCAG 2.5.8).
 **Refs.** WCAG 2.5.8.
 **Status.** Experimental.
-**Evidence.** Convention only.
-
+**Evidence.** Convention only. React Aria's TagGroup documentation names no keys for removal and says nothing about announcing a removal, so it is no source here.
 ### CMP-081 · Each change is announced without moving focus
 
 **Rule.** Adding a value, removing one, and refusing a duplicate are each said to assistive technology in a polite
@@ -1601,11 +1604,10 @@ popover stays open because the second field is the next step.
 - audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-stays-open`
 **Decide.** The delay.
 **Default.** 350 ms. The fields are native `<input type="date">`, each with a visible label.
-**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
+**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md); [WCAG 2.2, Understanding 3.2.2](https://www.w3.org/WAI/WCAG22/Understanding/on-input.html).
 **Status.** Experimental.
 **Evidence.** The delay is a guess, not derived. GOV.UK's date input component does not cover
-native date fields at all (it uses three text fields), so there is no published guidance on them here.
-
+native date fields at all (it uses three text fields), so there is no published guidance on them here. WCAG 3.2.2 (On Input) forbids a change of context from changing a control's setting unless the person is told first, and says "A change of content is not always a change of context": an in-place update that leaves focus and the page alone is not a failure. The commit here is an event for the host; a host that answers it by reloading the page would need to say so beforehand.
 ### CMP-086 · An inverted range is swapped
 
 **Rule.** When the end is before the start, the picker swaps them and commits the corrected range.

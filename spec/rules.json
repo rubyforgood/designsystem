@@ -745,7 +745,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-004",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "manual",
       "title": "Pressing a state-changing control twice does not do the thing twice",
       "verify": [
@@ -859,7 +859,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-009",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "manual",
       "title": "A notice about an event and a notice about a state are different components",
       "verify": [
@@ -970,7 +970,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-013",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "manual",
       "title": "A callout sits where its scope begins",
       "verify": [
@@ -3630,7 +3630,7 @@
       "file": "spec/foundations.md",
       "fixture_tested": false,
       "id": "FND-017",
-      "status": "Beta",
+      "status": "Experimental",
       "tier": "manual",
       "title": "Icon-only is for a repeated row action, not a one-off",
       "verify": [
@@ -3648,7 +3648,7 @@
       "file": "spec/foundations.md",
       "fixture_tested": true,
       "id": "FND-018",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "One glyph, one meaning, from a declared vocabulary",
       "verify": [

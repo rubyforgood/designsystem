@@ -275,6 +275,9 @@ already carries weight, a list of names should not be medium on every line).
 **Default.** Underline on hover and on `:focus-visible`, defined once. No link token yet.
 **Refs.** WCAG 1.4.1, techniques G183 and G182, C15 (advisory).
 **Status.** Beta.
+**Evidence.** WCAG 1.4.1 asks that an inline link be distinguishable from the text around it by more than color: a
+3:1 contrast difference or another cue. A cue on hover and focus is only advisory technique C15; the Understanding
+page does not ask for one. The cue on hover and focus is this system's practice.
 
 ### A11Y-017 · A link inside running text has a permanent cue
 

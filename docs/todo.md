@@ -26,8 +26,14 @@ them is forgotten.
   Each rule then becomes confirmed or is rewritten to match. Claude cannot run a screen reader.
 - **Decisions only the owner can make.** CMP-086 (silent swap of an inverted date range: keep, announce or
   show an error), CMP-023 (ship the surface-only card primitive or soften the rule; see the entry below),
-  CMP-082 (make the tag input's separator a Decide slot), CMP-043, 075 and 080 (which default), COPY-016
-  (spec or Adopting chapter).
+  CMP-082 (make the tag input's separator a Decide slot), CMP-043, 075 and 080 (which default), FND-017
+  (keep or drop the icon-only exception: NN/g says always label an icon), COPY-016 (spec or Adopting chapter).
+- **Still without a published source after the sweep.** Sources were fetched and read on 2026-12-09 for the
+  rules that now cite them. These were looked at or not reached, and still rest on reasoning or practice:
+  A11Y-007, 011; COPY-008, 009, 013, 014, 015; FND-002, 004, 010, 019, 020; CMP-001, 012, 014, 015, 016,
+  018, 020, 022, 024, 026, 027, 032, 034, 039, 046, 059, 061, 062, 075 to 086. Material's segmented button page
+  returned no body text (CMP-026), and React Aria's TagGroup page names no keys (CMP-077, 080). For each, find
+  a source, correct the rule, or drop it.
 - **Rows that need nothing more.** Rows marked "Nothing more", "stays a slot" or "keep the manual procedure"
   (for example CMP-041, 051, 054, 057, 058, COPY-006, 010, 011) only lengthen the list. Remove them, or mark
   them "accepted", so the list shows open work only.

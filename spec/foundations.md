@@ -307,8 +307,11 @@ icon in a page header reads as nothing.
 - manual: [classify each icon-only control as repeated or single](manual-checks.md#fnd-017)
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
-**Refs.** n/a.
-**Status.** Beta.
+**Refs.** [Nielsen Norman Group, Icon Usability](https://www.nngroup.com/articles/icon-usability/).
+**Status.** Experimental.
+**Evidence.** NN/g's guidance points the other way: "always include a visible text label", with no exception named for
+repeated actions, and labels not hidden behind hover. This rule is an exception this system makes for a repeating row
+action, where the row supplies the context. It is a choice to keep or drop, not a rule the evidence supports.
 
 ### FND-018 · One glyph, one meaning, from a declared vocabulary
 
@@ -325,8 +328,11 @@ glyphs on three screens. The vocabulary has to be checked, not only the markup.
 glyphs through an adapter's `ICON_SCHEME` (a button selector, a glyph selector, and how a glyph is
 named), and falls back to Tailwind class names and Bootstrap Icons class names without one. An
 adapter on another icon set exports its own scheme, directions and lexicon.
-**Refs.** n/a.
-**Status.** Beta.
+**Refs.** [Nielsen Norman Group, Icon Usability](https://www.nngroup.com/articles/icon-usability/).
+**Status.** Stable.
+**Evidence.** NN/g says icons carry different meanings across interfaces, that even a slight difference in meaning or function
+undermines a person's ability to rely on an icon later, and that consistent reuse helps. The declared vocabulary and
+the audit that reads it are this system's way of enforcing that.
 
 ### FND-019 · Directional glyphs share one frame of reference
 

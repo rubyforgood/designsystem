@@ -96,6 +96,9 @@ exception.
 **Default.** The word list in the audit, which an adopter can extend.
 **Refs.** Microsoft Writing Style Guide, bias-free communication.
 **Status.** Beta.
+**Evidence.** The Microsoft guide's principle is published: "Focus on people, not disabilities", and avoid words that imply
+pity such as "stricken with" or "suffering from". Its page does not list the idioms named here ("sanity check", "falls on
+deaf ears" and the like), so the word list is this system's.
 
 ### COPY-006 · A house style on "please" is chosen and enforced
 

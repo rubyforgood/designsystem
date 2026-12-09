@@ -13,8 +13,8 @@ needs a decision: find the source, measure it, or drop it.
 | --- | --- | --- | --- |
 | A11Y-007 | Beta | The clause about script-set state has no published source; it comes from one product. | A published source, or a measured demonstration of the failure. |
 | A11Y-011 | Beta | "Disable only when pressing would cost something" is a judgment; no standard states the threshold. | A cited usability study, or recast as a Decide slot. |
-| A11Y-016 | Beta | WCAG 2.2 asks nothing about a hover or focus cue on links; this is house practice. | Keep as practice and say so, or retire. |
-| COPY-005 | Beta | The principle is published (Microsoft); the specific word list is not. | A published list, or the word list moves to the adopter's Decide. |
+| A11Y-016 | Beta | WCAG 1.4.1 asks that an inline link differ from its text by more than color; a cue on hover and focus is only advisory (C15). That cue is this system's practice. | Accept as practice. |
+| COPY-005 | Beta | The principle is published (Microsoft: focus on people, not disabilities); the guide does not list the idioms named here, so the word list is ours. | A published list, or the word list moves to the adopter's Decide. |
 | COPY-006 | Beta | Published guides disagree on "please". | Nothing: it stays a slot. Revisit if the guides converge. |
 | COPY-007 | Beta | The screen-reader effect is real but inconsistent (WebAIM, one reported case). | Measure with the current VoiceOver, NVDA and JAWS. |
 | COPY-008 | Beta | Apple and Material back the verb; "generic button label" list is this audit's. | Check the list against more guides. |
@@ -28,19 +28,15 @@ needs a decision: find the source, measure it, or drop it.
 | FND-002 | Beta | Reasoning only; no cited evidence that one-treatment-per-role reduces drift. | Evidence, or accept as design practice. |
 | FND-004 | Beta | One case convention is this system's practice. | As above. |
 | FND-010 | Beta | A spacing scale is conventional; the claim about alignment is not cited. | A source. |
-| FND-017 | Beta | The icon-only-for-repeated-rows claim has no published source; it is reasoning from an example. | Test with users, or a published guide. |
-| FND-018 | Beta | One glyph, one meaning is a consistency argument, not a measured one. | A source. |
+| FND-017 | Experimental | NN/g says always include a visible label; this rule is an exception this system chooses. | A decision: keep the exception or drop it (see docs/todo.md). |
 | FND-019 | Beta | No published source; reasoning from an example (Import and Export arrows). | A source. |
 | FND-020 | Experimental | No published source; reasoning about what a glyph on a submit button distinguishes. | A source, or drop. |
 | CMP-001 | Stable | The two-axis split is this system's structure; only the consistency argument supports it. | Compare how other systems divide it. |
-| CMP-004 | Beta | One published system documents the client-side guard, as optional; the server-side requirement is inference. | A source for the server-side half. |
-| CMP-007 | Beta | No published source on when a pill should carry an icon. | A source, or a test. |
+| CMP-007 | Beta | Carbon supports not adding an indicator where no action is needed; the scarcity half is this system's judgment. | Accept as judgment. |
 | CMP-008 | Stable | The announcement behavior of emoji varies by platform and was not measured here. | Measure in VoiceOver, NVDA and TalkBack. |
-| CMP-009 | Beta | The persistent-versus-transient framing is this system's; GOV.UK separates by purpose. | Compare more systems (Material banner and snackbar, Carbon notification). |
 | CMP-010 | Stable | Live-region announcement was not measured in screen readers. | Measure in NVDA, JAWS and VoiceOver. |
 | CMP-011 | Stable | Whether a given message may time out is a judgment; only the component default is checked. | Nothing more to automate; keep the manual procedure. |
 | CMP-012 | Beta | No published source requires a pause on hover or focus. Its earlier citation of WCAG 2.2.1 was wrong. | A source, or accept as a courtesy. |
-| CMP-013 | Beta | GOV.UK covers page-level placement only; the section-level half is reasoning. | A source for the section half. |
 | CMP-014 | Stable | The three-way split by cause is uncited, and `kind` cannot be audited. | A usability source on the split. |
 | CMP-015 | Beta | No published source; reasoning about clutter. | A source, or drop. |
 | CMP-016 | Stable | Neither source names statistics; that the label-first order reads better is reasoning. | Test with a screen reader. |
@@ -53,20 +49,16 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-025 | Stable | The activation-on-focus recommendation depends on panel latency, which no check measures. | Nothing to automate; keep as a Decide. |
 | CMP-026 | Stable | Segmented controls are not an Authoring Practices pattern; radio group is the nearest, and published systems are split. | A second authoritative source, or measure screen-reader output. |
 | CMP-027 | Beta | No published source. | A source, or accept as practice. |
-| CMP-028 | Stable | The Authoring Practices page does not say when not to use tabs; this is inference from the pattern. | A source. |
-| CMP-029 | Beta | One product's measurement; no published source. | A source, or a second measurement. |
-| CMP-030 | Stable | `<ol>` is not required by the pattern text. | Accept, or soften to "a list". |
-| CMP-031 | Stable | GOV.UK states only the ellipsis rule in prose; the landmark and `aria-current` come from example markup. | A second source. |
+| CMP-029 | Beta | One product's measurement; NN/g supports a fixed strip in general but does not mention content above it. | A second measurement, or accept. |
 | CMP-032 | Beta | No published source. | A source on showing totals. |
-| CMP-033 | Stable | Omit-versus-draw differs between systems; the stable-layout argument is not measured. | Measure the click-target shift, or leave it a slot. |
 | CMP-034 | Beta | GOV.UK states the conditions; "grows without limit" is inference. | Nothing more. |
-| CMP-038 | Stable | The visible Close control and the backdrop default are this system's choices; only Escape is from a source. | A source on a visible close control. |
+| CMP-038 | Stable | The backdrop-click default is this system's choice; Escape and a visible close have sources. | Accept. |
 | CMP-039 | Beta | One usability article's examples. | A second source, or accept as judgment. |
-| CMP-040 | Beta | The definition is NN/g's; "so no aria-modal" is reasoning from the Authoring Practices. | A source on non-modal popovers. |
+| CMP-040 | Beta | MDN describes dismissal and no focus trap, but not non-modality in those words; "so no aria-modal" is reasoning. | The ARIA specification's `aria-modal` text. |
 | CMP-041 | Stable | MDN does not say a closed panel leaves the accessibility tree; HTML `hidden` does. | Nothing more. |
-| CMP-042 | Beta | The Authoring Practices state it for modal dialogs; extending it and the outside-click half are reasoning. | A source on non-modal panels. |
-| CMP-043 | Beta | Stated for modal dialogs only; practice for non-modal panels is split. | A source, or decide the default the other way. |
-| CMP-044 | Beta | No source; one story tested. | A source, or more stories. |
+| CMP-042 | Beta | MDN supports Escape, the focus return and the outside-click close; where focus goes after an outside click is reasoning. | Accept. |
+| CMP-043 | Beta | The platform's own popover does not move focus in on open; practice is split. | A decision on the default (see docs/todo.md). |
+| CMP-044 | Beta | No standard; Floating UI documents the method the component uses. One story tested. | Accept, or more stories. |
 | CMP-046 | Beta | The Authoring Practices tooltip page is a work in progress without consensus. | The pattern reaching consensus. |
 | CMP-047 | Beta | Hiding a bubble that repeats the name differs from the Authoring Practices' pattern; not tested with a screen reader. | A screen-reader test. |
 | CMP-051 | Stable | The check proves no short timer, not that there is none. | Nothing more. |
@@ -78,7 +70,7 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-062 | Beta | No source. | A source or accept as practice. |
 | CMP-063 | Beta | The attribute rule is verified with axe only; the announcement problem is unsolved. | A tested way to announce a revealed field. |
 | CMP-065 | Beta | No source; the checks cannot see a flash. | A frame-level capture of first paint. |
-| CMP-067 | Beta | GOV.UK states "never asterisks" with no research cited; the asterisk is our default. | Research on required-field marking, or a decision to flip the default. |
+| CMP-067 | Beta | NN/g and GOV.UK disagree on the asterisk; the default is a recorded decision (2026-12-09). | Accept: decision recorded. |
 | CMP-068 | Stable | `aria-describedby` and `aria-invalid` are in use, but MDN points to `aria-errormessage`, untested here. | A screen-reader comparison. |
 | CMP-069 | Beta | Order read from GOV.UK's example markup only. | Nothing more. |
 | CMP-071 | Stable | The sequence is run by a story's own script, which stands in for a host; no real host app is checked. | Accept: the component cannot check a host. |
@@ -94,7 +86,7 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-082 | Beta | A compatibility choice for the app it was extracted from. | Move the separator to a Decide slot, or retire. |
 | CMP-083 | Experimental | House practice; no published source covers a preset range picker. | A published pattern. |
 | CMP-084 | Experimental | `aria-current` on a button has no tested screen-reader outcome; `aria-pressed` may serve better. | A screen-reader test. |
-| CMP-085 | Experimental | The 350 ms delay is a guess; no guidance covers native date fields. | Measure; or a source for a delay. |
+| CMP-085 | Experimental | The 350 ms delay is a guess; WCAG 3.2.2 does not forbid an in-place update on change. | Measure, or accept. |
 | CMP-086 | Experimental | GOV.UK's guidance is an error, and the swap is silent. | A decision: error, announced swap, or keep. |
 
 ## Not rules, but also unfinished
