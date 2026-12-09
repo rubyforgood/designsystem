@@ -41,7 +41,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011) and address fields (PAT-012, PAT-013). **To come:** saving (line item rows, autosave); page actions (placement by scope, a bounded count with one primary,
+structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013) and Saving (PAT-014 to PAT-021: autosave, repeated rows). **To come:** page actions (placement by scope, a bounded count with one primary,
 status and counts are not actions, import and export); tables and filtering (the row-actions rules below, page
 size bands, export and config scope, sorting, selection, pinned columns, live filtering); navigation and the app
 shell (a persistent navigation item stays marked on every tab, the sidebar, the auth shell, the tenant shown
@@ -421,3 +421,12 @@ blind there. The case it would genuinely have missed is the original bug's own s
 body not overflowing, page pans anyway, no heading. That last step is reasoning, not a
 measurement; it could not be reproduced, because the pan itself no longer happens.
 
+
+## Saving: what was not ported, and what is open
+
+From the archived Autosave and Line item rows sections, not written as rules: "test an autosave by waiting for the
+settled status text, not a fixed sleep" (it is advice about writing tests, and belongs with the audit-suite
+skill); one entry-point control per collection and an empty collection's own state, a running total in the
+footer, dividers between rows, and the spacing between rows (no source found; the last two are foundations or
+Local). Open: focus after a row is added or removed has no source and no rule; whether a failed autosave should
+move focus; and a `SaveStatus` component, which the autosave story hand-builds from a `<p role="status">`.

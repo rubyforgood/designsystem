@@ -144,6 +144,7 @@ const MUTANTS = [
   { audit: "form-flow-audit.js", check: "values-kept", find: "if (Object.keys(sentinels).length && kept < Object.keys(sentinels).length) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "required-enforced", find: "if (emptyRequired.length && notFlagged.length) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "error-wording", find: "if (badWords.length) found.push(", replace: "if (false) found.push(" },
+  { audit: "form-flow-audit.js", check: "row-controls-named-apart", find: "if (form.duplicates.length) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "fieldset-legend", find: "if (loose.length) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "form-owns-its-submit", find: "if (form.orphanSubmits) found.push(", replace: "if (false) found.push(" },
   { audit: "form-flow-audit.js", check: "form-owns-its-submit", find: "if (form.split) found.push(", replace: "if (false) found.push(" },

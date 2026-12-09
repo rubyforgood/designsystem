@@ -553,3 +553,50 @@ Free text fills its column.
 **Pass.** Their own: each part carries its token. Someone else's: each part says `autocomplete="off"`, so the browser
 does not put the person's own address into another person's record.
 
+<a id="pat-014"></a>
+## PAT-014 · One way to save
+
+**Look at.** Every form that saves by itself.
+**How.** Look for a Save button, for an "unsaved changes" prompt when leaving, and for any field that saves
+differently from the rest.
+**Pass.** None of the three. Or, for an explicit-save form, no field saves by itself.
+
+<a id="pat-016"></a>
+## PAT-016 · Is the result heard
+
+**Look at.** Every autosaving form, with VoiceOver or NVDA on.
+**How.** Edit a field and leave it.
+**Pass.** The result ("All changes saved") is spoken once, and focus has not moved. This needs a person with a screen
+reader; the automated check only proves the region exists.
+
+<a id="pat-017"></a>
+## PAT-017 · Is the status quiet
+
+**Look at.** Every autosaving form, with a screen reader on, and a slow network (browser developer tools).
+**How.** Type a sentence, then leave the field. Then throttle the network and do it again.
+**Pass.** Typing is not announced as saving. A fast save is announced once, with no "Saving…". A slow one says
+"Saving…" and then the result.
+
+<a id="pat-018"></a>
+## PAT-018 · A save that fails
+
+**Look at.** Every autosaving form.
+**How.** Take the network offline (browser developer tools), edit a field and leave it.
+**Pass.** An alert says the save failed and what to do, the typed text is still there, a Try again control works with
+the keyboard, and the page never says "saved". Back online, pressing it saves and clears the alert.
+
+<a id="pat-020"></a>
+## PAT-020 · What autosave can reach
+
+**Look at.** Every autosaving form, and what the server does after a save.
+**How.** List what happens on the server after each autosave (email, status change, publish, delete).
+**Pass.** Nothing on the list cannot be undone.
+
+<a id="pat-021"></a>
+## PAT-021 · Rows, told apart
+
+**Look at.** Every form that repeats a row, with a screen reader on.
+**How.** Tab through two rows.
+**Pass.** Each control's name, with its group, says which row it is in. The remove control is in the same place in every
+row.
+

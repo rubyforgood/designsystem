@@ -22,6 +22,7 @@
  *   PAT-008  the form's actions come after the last field, and line up with the fields
  *   PAT-009  every submit control belongs to a form, and the form it belongs to is the one with the fields
  *   PAT-010  no `<form>` is written inside another `<form>` in the page source
+ *   PAT-021  controls in repeated rows can be told apart: a named group, a row header, or a name that says the row
  *
  * It reads only what any page exposes: `novalidate`, `aria-invalid`, `role=alert` (looking inside shadow
  * roots) and field values. It does not depend on a class name, so it runs unmodified against any adapter.
@@ -133,6 +134,37 @@ const readForm = () => {
     groups.push({ name: key.split(":")[1], ok: (together && !!legend && !!legend.textContent.trim()) || (!!role && named(role) && members.every((m) => role.contains(m))) });
   }
 
+  // PAT-021: two controls with the same accessible name in one form, neither in a group that names it apart.
+  const norm = (t) => (t || "").replace(/[*\u00a0]/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+  const nameOf = (e) => {
+    const by = (e.getAttribute("aria-labelledby") || "").trim();
+    if (by) { const t = norm(by.split(/\s+/).map((id) => (document.getElementById(id) || {}).textContent || "").join(" ")); if (t) return t; }
+    const al = norm(e.getAttribute("aria-label")); if (al) return al;
+    if (e.labels && e.labels.length) return norm([...e.labels].map((l) => l.textContent).join(" "));
+    if (e.tagName === "BUTTON") return norm(e.textContent);
+    if (e.tagName === "INPUT" && ["submit", "button"].includes(e.type)) return norm(e.value);
+    return norm(e.getAttribute("title"));
+  };
+  const groupOf = (e) => {
+    const fs = e.closest("fieldset");
+    const legend = fs && fs.querySelector("legend");
+    if (legend && norm(legend.textContent)) return "fieldset:" + norm(legend.textContent) + ":" + [...document.querySelectorAll("fieldset")].indexOf(fs);
+    const g = e.closest('[role="group"], [role="radiogroup"]');
+    if (g && (norm(g.getAttribute("aria-label")) || (g.getAttribute("aria-labelledby") || "").trim())) return "role:" + [...document.querySelectorAll('[role="group"], [role="radiogroup"]')].indexOf(g);
+    const tr = e.closest("tr");
+    const th = tr && tr.querySelector('th[scope="row"], th[scope=rowgroup], [role=rowheader]');
+    if (th && norm(th.textContent)) return "row:" + [...document.querySelectorAll("tr")].indexOf(tr);
+    return "";
+  };
+  const seenNames = {};
+  for (const e of [...form.querySelectorAll("input, select, textarea, button")]) {
+    if (!visible(e) || ["hidden", "radio", "checkbox"].includes(e.type)) continue;
+    const n = nameOf(e);
+    if (!n) continue;
+    (seenNames[n + "|" + groupOf(e)] ||= []).push(n);
+  }
+  const duplicates = Object.values(seenNames).filter((a) => a.length > 1).map((a) => `${a[0]} (x${a.length})`);
+
   // PAT-009: a submit control with no form, and the signature of a form split in two by the parser (one with
   // the fields and no submit, one with the submit and no fields).
   const submits = [...document.querySelectorAll("button, input[type=submit]")].filter((b) => visible(b) && (b.tagName === "INPUT" || (b.getAttribute("type") || "submit") === "submit"));
@@ -159,7 +191,7 @@ const readForm = () => {
     };
   }
   return {
-    groups, orphanSubmits, split, actions,
+    groups, orphanSubmits, split, actions, duplicates,
     novalidate: form.noValidate,
     blocks: !form.checkValidity(),
     fields,
@@ -238,6 +270,9 @@ const readAfter = () => {
       // CHECK fieldset-legend
       const loose = form.groups.filter((g) => !g.ok);
       if (loose.length) found.push(`${loose.length} group(s) of radios or checkboxes with no fieldset and legend: ${loose.slice(0, 3).map((g) => g.name).join(", ")}`);
+
+      // CHECK row-controls-named-apart
+      if (form.duplicates.length) found.push(`${form.duplicates.length} name(s) shared by controls that sit in no named group or row: ${form.duplicates.slice(0, 3).join(", ")}`);
 
       // CHECK form-owns-its-submit
       if (form.orphanSubmits) found.push(`${form.orphanSubmits} submit control(s) that belong to no form`);

@@ -156,6 +156,11 @@ const PROJECT_FIELDS = [
   { name: "notes", label: "Notes", required: false }
 ];
 
+// Two repeated rows, each a fieldset whose legend names it, so the same control names ("Task name", "Remove")
+// can be told apart (PAT-021).
+const taskRow = (n, values) => `<fieldset><legend>Task ${n}</legend>
+        <label for="task${n}">Task name</label> <input id="task${n}" name="task${n}" type="text" value="${esc(values["task" + n])}"> <button type="button">Remove</button></fieldset>`;
+
 function projectPage(role, values = {}, errors = []) {
   const summary = errors.length
     ? `<div role="alert" tabindex="-1"><h2>There is a problem</h2><ul>${errors.map((f) => `<li><a href="#${f.name}">${f.message}</a></li>`).join("")}</ul></div>`
@@ -173,6 +178,8 @@ function projectPage(role, values = {}, errors = []) {
     ${summary}
     <form method="post" action="/projects" novalidate>
       ${fields}
+      ${taskRow(1, values)}
+      ${taskRow(2, values)}
       <fieldset>
         <legend>Visibility</legend>
         <label><input type="radio" name="visibility" value="team" checked> Team</label>

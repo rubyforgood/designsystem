@@ -10,7 +10,7 @@
 <body>
 <main id="app"></main>
 <script>
-var CFG = {"group": "none", "actions": "before", "submit": "inside", "lookalike": false, "nested": false, "novalidate": true, "nativeRequired": false, "keepValues": true, "extraAlert": false, "quietRegions": false, "errorOnBlur": false, "wording": "instruction", "flag": ["name", "due"]};
+var CFG = {"rows": "none", "group": "none", "actions": "before", "submit": "inside", "lookalike": false, "nested": false, "novalidate": true, "nativeRequired": false, "keepValues": true, "extraAlert": false, "quietRegions": false, "errorOnBlur": false, "wording": "instruction", "flag": ["name", "due"]};
 var FIELDS = [
   { name: "name", label: "Project name", required: true },
   { name: "due", label: "Due date", required: true },
@@ -18,10 +18,13 @@ var FIELDS = [
 ];
 var app = document.getElementById("app");
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+var CURRENT = {};
+var ROW = function (n, label, remove) { return '<p><input type="text" name="qty' + n + '" value="' + (CURRENT["qty" + n] || "") + '" aria-label="' + label + '"> <button type="button">' + remove + '</button></p>'; };
 var ACTIONS = '<div class="actions"' + (CFG.actions === "right" ? ' style="text-align:right"' : "") + '><button type="submit">Save</button> <a href="#">Cancel</a></div>';
 var LOOKALIKE = '<p><button>Print this page</button> <button type="button">Help</button></p>';
 function msg(f) { return CFG.wording === "default" ? f.label + " can't be blank" : "Enter " + f.label.toLowerCase(); }
 function view(values, errors) {
+  CURRENT = values || {};
   var h = "";
   if (errors.length) {
     h += '<div role="alert"><h2>There is a problem</h2><ul>';
@@ -41,6 +44,10 @@ function view(values, errors) {
       (bad ? ' aria-invalid="true" aria-describedby="' + f.name + '-error"' : "") +
       ' value="' + esc(values[f.name] || "") + '"></div>';
   });
+  if (CFG.rows === "bare") h += ROW(1, "Quantity", "Remove") + ROW(2, "Quantity", "Remove") + ROW(3, "Quantity", "Remove");
+  if (CFG.rows === "legend") h += [1,2,3].map(function (n) { return '<fieldset><legend>Item ' + n + '</legend>' + ROW(n, "Quantity", "Remove") + '</fieldset>'; }).join("");
+  if (CFG.rows === "suffix") h += [1,2,3].map(function (n) { return ROW(n, "Quantity, item " + n, "Remove item " + n); }).join("");
+  if (CFG.rows === "table") h += '<table><tbody>' + [1,2,3].map(function (n) { return '<tr><th scope="row">Item ' + n + '</th><td>' + ROW(n, "Quantity", "Remove") + '</td></tr>'; }).join("") + '</tbody></table>';
   if (CFG.group === "bare") h += '<div><span>Visibility</span> <label><input type="radio" name="vis" value="public"> Public</label> <label><input type="radio" name="vis" value="private"> Private</label></div>';
   if (CFG.group === "fieldset") h += '<fieldset><legend>Visibility</legend> <label><input type="radio" name="vis" value="public"> Public</label> <label><input type="radio" name="vis" value="private"> Private</label></fieldset>';
   if (CFG.group === "single") h += '<div><label><input type="checkbox" name="notify" value="1"> Email me updates</label></div>';
@@ -56,6 +63,7 @@ function mount(values, errors) {
     e.preventDefault();
     var v = {};
     FIELDS.forEach(function (f) { v[f.name] = form.elements[f.name].value; });
+    [1,2,3].forEach(function (n) { if (form.elements['qty' + n]) v['qty' + n] = form.elements['qty' + n].value; });
     var bad = FIELDS.filter(function (f) { return f.required && !v[f.name].trim(); });
     mount(CFG.keepValues ? v : {}, bad);
   });

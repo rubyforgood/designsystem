@@ -106,6 +106,14 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-011 | Beta | One source. | Accept. |
 | PAT-012 | Stable | The tokens and the criterion are the specifications'; `off` for someone else's address is reasoning. | Accept. |
 | PAT-013 | Beta | GOV.UK for number input and inputmode; "identifier" is reasoning; the leading-zero claim was not found in a source and is not relied on. | Accept. |
+| PAT-014 | Experimental | No source found; reasoning from what each mode promises. | Find a source, or accept as a default. |
+| PAT-015 | Experimental | No source found. | Find a source for blur-save with a timer backstop. |
+| PAT-016 | Beta | WCAG 4.1.3 for the status role; region-present-from-load is common practice, not measured. | Screen-reader test sheet. |
+| PAT-017 | Experimental | Nielsen's response-time limits applied to a save indicator; live-region repainting is reasoning. | Screen-reader test sheet. |
+| PAT-018 | Experimental | Reasoning from PAT-003, PAT-005 and WCAG 4.1.3; whether a failed save should take focus is unsettled. | Screen-reader test sheet. |
+| PAT-019 | Experimental | WCAG 3.2.2 is read, not quoted, for a replaced container. | Find a source for keeping focus through a recalculation. |
+| PAT-020 | Experimental | No source found; reasoning. Manual only. | Accept. |
+| PAT-021 | Beta | One source (MoJ Add another); no source on focus after adding or removing a row. | Research focus management after row removal. |
 
 ## Not rules, but also unfinished
 

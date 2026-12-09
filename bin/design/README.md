@@ -785,7 +785,8 @@ It also reads the form's structure (PAT-007 to 010): a group of radios or checkb
 actions come after the last field and line up with the left edge of the fields (an adapter exports
 `FORM_ACTIONS_ALIGN = "any"` to opt out of the alignment); every submit control belongs to a form, and no form
 holds the fields while another holds the submit; and no `<form>` is written inside another in the page source
-(the one check that reads the source and not the DOM, because the parser drops the inner tag).
+(the one check that reads the source and not the DOM, because the parser drops the inner tag). PAT-021: two controls
+with the same accessible name must sit in a named group or a row with a header, so repeated rows can be told apart.
 
 ```bash
 pw bin/design/form-flow-audit.js

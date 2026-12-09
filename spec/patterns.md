@@ -301,3 +301,162 @@ identifier is reasoning from them. Two further reasons often given, that a numbe
 refuses ZIP+4, were not found in a source and are not part of the rule: a browser keeps the typed string, so a lost
 zero is the fault of a number column on the server, not of the input.
 
+## Saving
+
+A form either saves when the person asks or saves by itself. These rules are for the second, and for the rows
+that many forms repeat. The reference is the [Autosave story](../components/patterns/autosave.stories.js); its
+behavior checks drive it with real typing and Tab.
+
+### PAT-014 · A form saves one way, never both
+
+**Rule.** A form either saves automatically or saves when the person presses Save. An autosaving form has no Save
+button and no "unsaved changes" warning; an explicit-save form has no autosave on any field.
+**Why.** A form that does both leaves the person unable to tell, without testing it, whether leaving the page
+loses what they typed. An autosaving form never holds anything unsaved for long, so there is nothing to warn about.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-no-save-button`
+- manual: [procedure](manual-checks.md#pat-014)
+**Decide.** Which of the two a form uses, and whether a long or complex entry should be explicit instead (the
+Ministry of Justice's Add another pattern says to avoid it for data that is long or complex, because it is saved
+only when the page is submitted).
+**Default.** Explicit save. Autosave is an opt-in for a form where losing work is costly.
+**Refs.** [MoJ Design System, Add another](https://design-patterns.service.justice.gov.uk/components/add-another/).
+**Status.** Experimental.
+**Evidence.** No source found states this rule. It is reasoning from what each mode promises. The story shows only
+the autosaving half; the explicit-save half is [PAT-001](#pat-001--the-server-decides-what-is-valid-and-the-browsers-own-messages-are-off) to
+PAT-006's forms.
+
+### PAT-015 · A field is saved when it is left, and a timer is only the backstop
+
+**Rule.** An autosaving form saves a field when the person leaves it. A timer, counted from the last keystroke,
+saves a field that is never left. Typing does not save on every keystroke. One listener on the form sends the
+whole form each time, not the field that changed.
+**Why.** A timer alone leaves a window in which an edit exists in the browser and not on the server, long enough for
+another action on the page to run against old data. Saving on leaving a field closes that window; the timer covers
+the person who stops typing and never moves, for example by closing the tab. Sending the whole form means a save
+does not depend on which field happened to fire last.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-on-blur`
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-debounced`
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-backstop`
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-whole-form`
+**Decide.** The timer's length (the story uses 2 seconds).
+**Default.** Save on leaving a field, with a 2 second backstop.
+**Refs.** none found.
+**Status.** Experimental.
+**Evidence.** No source found. The reasoning is the one above; the checks show the reference does it, not that it is
+the best way.
+
+### PAT-016 · A save result is announced as a status, without moving focus
+
+**Rule.** The result of an autosave is shown in a status region, `role="status"`, that is on the page before
+anything is saved and is empty until there is something to say. It is not focusable and never takes focus.
+**Why.** WCAG 4.1.3 (AA): "status messages can be programmatically determined through role or properties such that
+they can be presented to the user by assistive technologies without receiving focus". The Understanding page
+counts a message about the success or result of an action as a status message and names `role="status"` for it.
+A region that is inserted with its text already in it may not be announced, which is why it is on the page first.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-status-region`
+- manual: [procedure](manual-checks.md#pat-016)
+**Decide.** The words ("All changes saved").
+**Default.** One `<p role="status">` beside the form.
+**Refs.** [WCAG 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
+**Status.** Beta.
+**Evidence.** The criterion and the role are WCAG's. That a region present from load is announced more reliably
+than one inserted later is common practice that this repo has not measured; it needs the screen-reader sheet.
+
+### PAT-017 · The status stays quiet while nothing is settling
+
+**Rule.** The status says nothing while the person types. It never shows a timestamp or a message that changes with
+every save. "Saving…" appears only when a save takes longer than a second; a faster save shows only the result. When
+the person edits again, the old "saved" text is cleared so it never claims to cover text that has not been sent, and
+the result is announced once when the save settles.
+**Why.** Nielsen: "Normally, no special feedback is necessary during delays of more than 0.1 but less than 1.0
+second", and "for delays of more than 1 second, indicate to the user that the computer is working on the problem".
+A live region announces whatever text changes inside it, so a status that repaints on every save is re-announced
+every time, whether or not there is anything new to hear.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-quiet`
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-saving-after-delay`
+- manual: [procedure](manual-checks.md#pat-017)
+**Decide.** The delay (a second is Nielsen's limit) and the words.
+**Default.** One second before "Saving…".
+**Refs.** [Nielsen, Response Times: The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/).
+**Status.** Experimental.
+**Evidence.** Nielsen's limits are about response time, written in 1993 and updated in 2014; applying them to
+when "Saving…" appears is this repo's reasoning. That a repainting live region is re-announced is reasoning from
+how live regions work and is not measured here.
+
+### PAT-018 · A failed save says so, keeps what was typed, and offers to try again
+
+**Rule.** When an autosave fails, an alert says so in words that say what to do, what the person typed stays on the
+page, a control to try again is within reach, and the status never says "saved". The alert does not take focus. A
+later save that works removes the alert.
+**Why.** A silent failure beside a "saved" message tells the person their work is safe when it is not. Keeping the
+text is [PAT-003](#pat-003--a-failed-submit-shows-the-form-again-with-the-persons-answers-in-it)'s rule; the failure
+is of the retryable kind in [PAT-005](#pat-005--a-failure-the-person-can-fix-shows-the-form-one-they-cannot-goes-where-they-can-act),
+and its wording follows COPY-018.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-failure`
+- manual: [procedure](manual-checks.md#pat-018)
+**Decide.** The words, and whether the alert goes beside the form or in a message bar.
+**Default.** An alert above the form with a Try again button.
+**Refs.** [WCAG 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html); PAT-003, PAT-005, COPY-018.
+**Status.** Experimental.
+**Evidence.** Reasoning from the rules it names. The reference's alert does not take focus; whether a failed save
+should instead move focus is not settled by any source found, and is a question for the screen-reader sheet.
+
+### PAT-019 · A recalculated value updates in place
+
+**Rule.** When an edit changes a value that is derived from it (a total, a warning that depends on the field), only
+that element is updated. The field being edited keeps its focus, its cursor and its selection. A container is never
+replaced to change one thing in it.
+**Why.** Replacing a container recreates every element in it, including the one with focus. A person typing in one
+field while another field's total updates must not lose their place. WCAG 3.2.2: "Changing the setting of any user
+interface component does not automatically cause a change of context", and its examples of a change of context
+include "moving focus to a different component".
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/autosave.js#autosave-derived-in-place`
+**Decide.** Nothing: holds as written. "Derived" means anything computed from the edited value, not only numbers.
+**Default.** Update the text of the element that shows the value.
+**Refs.** [WCAG 3.2.2](https://www.w3.org/WAI/WCAG22/Understanding/on-input.html).
+**Status.** Experimental.
+**Evidence.** WCAG 3.2.2 is about changes of context caused by input; whether a replaced container is one is this
+repo's reading, not WCAG's words. The check proves focus, cursor and element survive in the reference.
+
+### PAT-020 · An autosave never reaches an irreversible action
+
+**Rule.** Saving automatically never triggers, directly or by a chain of effects, something that cannot be undone,
+such as sending, publishing, finalizing or deleting.
+**Why.** Autosave exists to remove the cost of losing unsaved work. Wired to something that cannot be undone, it
+brings back a worse version of the risk it was built to remove.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-020)
+**Decide.** Which actions on the page are irreversible.
+**Default.** Irreversible actions are separate controls, pressed on purpose.
+**Refs.** none found.
+**Status.** Experimental.
+**Evidence.** No source found. It is reasoning; it has no automated check because what is irreversible is a fact
+about the product.
+
+### PAT-021 · Controls in repeated rows can be told apart
+
+**Rule.** When a form repeats a row, a control in one row has a name that differs from the same control in the next.
+The row is a group with a name (a fieldset with a legend, such as "Task 2"), or has a row header, or the control's own
+name says its row ("Remove task 2"). The remove control is in the same place in every row.
+**Why.** The Ministry of Justice's Add another gives each item a legend of its name and a number ("Participant 1"),
+numbers the items "1, 2, 3 and so on", and gives each remove button a name that says its item, as "Remove participant
+1". It also says "Do not change the button position, as this may make it harder for zoom users to use the component."
+Without that, a screen-reader user tabbing through hears "Remove, button" three times.
+**Verify.**
+- audit: `form-flow-audit.js#row-controls-named-apart`
+- manual: [procedure](manual-checks.md#pat-021)
+**Decide.** Whether a row is a fieldset, a table row or a named group, and the words of the number.
+**Default.** A fieldset with a legend per row.
+**Refs.** [MoJ Design System, Add another](https://design-patterns.service.justice.gov.uk/components/add-another/).
+**Status.** Beta.
+**Evidence.** One source. The audit finds two controls in a form that have the same name and sit in no named group
+or row; it does not find a name that is different but unhelpful. A table of rows labeled once in a shared heading
+row, with each control named by that heading alone, fails the audit, because its controls cannot be told apart. MoJ says nothing about where focus goes after a row is added
+or removed, and no source found does, so that is not a rule here.
+

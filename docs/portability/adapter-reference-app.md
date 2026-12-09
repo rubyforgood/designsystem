@@ -201,7 +201,7 @@ not in `ROUTES`, so every other row in this document still describes three scree
 | Against a copy with the actions row right-aligned (PAT-008) | One finding: "do not line up with the left edge of the fields". |
 | Against a copy with a form written inside another (PAT-010) | One finding: "a <form> is written inside another <form> in the page source". |
 
-The ten breaks are the check's negative controls on a real server, beside the fixture pages in `spec/fixtures/PAT-*`
+The ten breaks above are the check's negative controls on a real server, beside the fixture pages in `spec/fixtures/PAT-*`
 (which test the same checks on static pages). The clean result is weak in the way every result here is weak: one
 form of three text fields and a radio group, built by the person who wrote the audit. `known-outcomes.js` pins the clean exit.
 
@@ -227,4 +227,15 @@ The reference app gained `/addresses/new`: street, city, state and a ZIP, each w
 
 The clean result is weak in the same way as the form's: four text fields, built by the person who wrote the audit.
 The state field is a text box here because `ADDRESS_STATE_SELECT` is not exported by this adapter.
+
+## Added 2026-12-09: repeated rows on the reference form (PAT-021)
+
+`form-flow-audit.js` gained `row-controls-named-apart`: two controls in a form with the same accessible name that sit
+in no named group (a fieldset with a legend, a named `role="group"`) or row (a row header) are a finding. The
+reference project form gained two task rows, each a fieldset whose legend is "Task 1" and "Task 2", holding a
+"Task name" field and a "Remove" button. As built it reports nothing. Against a copy whose rows are plain `div`s:
+one finding, "2 name(s) shared by controls that sit in no named group or row: task name (x2), remove (x2)".
+Fixtures cover a bare set of rows (fail) and the same rows with a legend, with a row number in each name, and in a
+table with row headers (pass). The name the audit computes is an approximation of the browser's (labels,
+`aria-label`, `aria-labelledby`, a button's text); it does not run the full accessible-name algorithm.
 

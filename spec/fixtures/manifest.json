@@ -1243,6 +1243,216 @@
       ]
     },
     {
+      "audit": "address-audit.js",
+      "checks": [
+        "address-autocomplete"
+      ],
+      "runs": [
+        {
+          "page": "PAT-012/fail.html",
+          "expect": "fail",
+          "contains": "autocomplete=(none)"
+        },
+        {
+          "page": "PAT-012/fail-wrong.html",
+          "expect": "fail",
+          "contains": "wanted address-level2"
+        },
+        {
+          "page": "PAT-012/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-012/pass-off.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-012/pass-textarea.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-012"
+      ]
+    },
+    {
+      "audit": "address-audit.js",
+      "checks": [
+        "address-named"
+      ],
+      "runs": [
+        {
+          "page": "PAT-012/fail-unnamed.html",
+          "expect": "fail",
+          "contains": "no accessible name"
+        },
+        {
+          "page": "PAT-012/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-012"
+      ]
+    },
+    {
+      "audit": "address-audit.js",
+      "checks": [
+        "postal-not-number"
+      ],
+      "runs": [
+        {
+          "page": "PAT-013/fail.html",
+          "expect": "fail",
+          "contains": "is type=number"
+        },
+        {
+          "page": "PAT-013/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-013"
+      ]
+    },
+    {
+      "audit": "address-audit.js",
+      "checks": [
+        "postal-inputmode"
+      ],
+      "runs": [
+        {
+          "page": "PAT-013/fail-inputmode.html",
+          "expect": "fail",
+          "contains": "no numeric inputmode"
+        },
+        {
+          "page": "PAT-013/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-013/pass-letters.html",
+          "env": {
+            "ADDRESS": "{\"postalNumeric\":false}"
+          },
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-013/pass-letters.html",
+          "expect": "fail",
+          "contains": "no numeric inputmode"
+        }
+      ],
+      "rules": [
+        "PAT-013"
+      ]
+    },
+    {
+      "audit": "address-audit.js",
+      "checks": [
+        "address-autocomplete"
+      ],
+      "runs": [
+        {
+          "page": "PAT-012/fail.html",
+          "expect": "fail",
+          "contains": "autocomplete=(none)"
+        },
+        {
+          "page": "PAT-012/fail-wrong.html",
+          "expect": "fail",
+          "contains": "wanted address-level2"
+        },
+        {
+          "page": "PAT-012/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-012/pass-off.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-012/pass-textarea.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-012"
+      ]
+    },
+    {
+      "audit": "address-audit.js",
+      "checks": [
+        "address-named"
+      ],
+      "runs": [
+        {
+          "page": "PAT-012/fail-unnamed.html",
+          "expect": "fail",
+          "contains": "no accessible name"
+        },
+        {
+          "page": "PAT-012/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-012"
+      ]
+    },
+    {
+      "audit": "address-audit.js",
+      "checks": [
+        "postal-not-number"
+      ],
+      "runs": [
+        {
+          "page": "PAT-013/fail.html",
+          "expect": "fail",
+          "contains": "is type=number"
+        },
+        {
+          "page": "PAT-013/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-013"
+      ]
+    },
+    {
+      "audit": "address-audit.js",
+      "checks": [
+        "postal-inputmode"
+      ],
+      "runs": [
+        {
+          "page": "PAT-013/fail-inputmode.html",
+          "expect": "fail",
+          "contains": "no numeric inputmode"
+        },
+        {
+          "page": "PAT-013/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-013/pass-letters.html",
+          "env": {
+            "ADDRESS": "{\"postalNumeric\":false}"
+          },
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-013/pass-letters.html",
+          "expect": "fail",
+          "contains": "no numeric inputmode"
+        }
+      ],
+      "rules": [
+        "PAT-013"
+      ]
+    },
+    {
       "audit": "form-flow-audit.js",
       "checks": [
         "form-novalidate"
@@ -1360,6 +1570,34 @@
       ],
       "rules": [
         "COPY-018"
+      ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "row-controls-named-apart"
+      ],
+      "runs": [
+        {
+          "page": "PAT-021/fail.html",
+          "expect": "fail",
+          "contains": "shared by controls"
+        },
+        {
+          "page": "PAT-021/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-021/pass-suffix.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-021/pass-table.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-021"
       ]
     },
     {

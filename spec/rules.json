@@ -4464,6 +4464,230 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-014",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A form saves one way, never both",
+      "verify": [
+        {
+          "check": "autosave-no-save-button",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-014",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-015",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A field is saved when it is left, and a timer is only the backstop",
+      "verify": [
+        {
+          "check": "autosave-on-blur",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "autosave-debounced",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "autosave-backstop",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "autosave-whole-form",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-016",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A save result is announced as a status, without moving focus",
+      "verify": [
+        {
+          "check": "autosave-status-region",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-016",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.3"
+      ]
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-017",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "The status stays quiet while nothing is settling",
+      "verify": [
+        {
+          "check": "autosave-quiet",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "autosave-saving-after-delay",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-017",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-018",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A failed save says so, keeps what was typed, and offers to try again",
+      "verify": [
+        {
+          "check": "autosave-failure",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-018",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.3"
+      ]
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-019",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A recalculated value updates in place",
+      "verify": [
+        {
+          "check": "autosave-derived-in-place",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/autosave.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "3.2.2"
+      ]
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-020",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "An autosave never reaches an irreversible action",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-020",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-021",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Controls in repeated rows can be told apart",
+      "verify": [
+        {
+          "check": "row-controls-named-apart",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "form-flow-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-021",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }
