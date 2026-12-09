@@ -40,13 +40,6 @@ destructive actions are confirmed through the app's own UI. They belong with the
 planned for the Patterns chapter's table section, not the Components chapter. The menu itself (CMP-052 to
 CMP-057) and the tooltip (CMP-046 to CMP-051) are done. Noted 2026-12-09.
 
-## `<rfg-popover>` falls back to a generic panel name
-
-With no `label`, the panel's `aria-label` is "Popover", which names nothing (CMP-045). `<rfg-modal>` warns
-in the console when it has no heading; the popover does not, because `<rfg-menu>` and `<rfg-combobox>`
-extend it and have their own labels. Fixing it means warning only for the `dialog` role, with a behavior
-check that the warning fires. Found 2026-12-09 while writing the Overlays rules.
-
 ## No surface-only card primitive
 
 *About this repo, not Human Essentials.* Found 2026-12-08 while writing CMP-023.

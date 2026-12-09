@@ -45,7 +45,7 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-015 | Beta | No published source; reasoning about clutter. | A source, or drop. |
 | CMP-016 | Stable | Neither source names statistics; that the label-first order reads better is reasoning. | Test with a screen reader. |
 | CMP-018 | Beta | No published source. | A source on stating the scope of summary figures. |
-| CMP-019 | Stable | A layout-quality rule with no standard; the check covers 25 combinations only. | Accept, or test more widths. |
+| CMP-019 | Stable | A layout-quality rule with no standard behind it; the check samples every 32px from 320 to 1920 and the breakpoint edges, not every width. | Accept as practice. |
 | CMP-020 | Beta | Applies W3C's decorative-image guidance to a numeral by analogy; double announcement not measured. | Measure in a screen reader. |
 | CMP-022 | Beta | No published source; not tested with readers. | A source or a test. |
 | CMP-023 | Beta | No source; and the shipped layer has no surface-only primitive (see `docs/todo.md`). | Ship the primitive, or soften the rule. |
@@ -67,7 +67,6 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-042 | Beta | The Authoring Practices state it for modal dialogs; extending it and the outside-click half are reasoning. | A source on non-modal panels. |
 | CMP-043 | Beta | Stated for modal dialogs only; practice for non-modal panels is split. | A source, or decide the default the other way. |
 | CMP-044 | Beta | No source; one story tested. | A source, or more stories. |
-| CMP-045 | Stable | Stated for the modal pattern; and the default label "Popover" names nothing. | Warn on a missing label, as the modal does. |
 | CMP-046 | Beta | The Authoring Practices tooltip page is a work in progress without consensus. | The pattern reaching consensus. |
 | CMP-047 | Beta | Hiding a bubble that repeats the name differs from the Authoring Practices' pattern; not tested with a screen reader. | A screen-reader test. |
 | CMP-051 | Stable | The check proves no short timer, not that there is none. | Nothing more. |
@@ -82,9 +81,9 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-067 | Beta | GOV.UK states "never asterisks" with no research cited; the asterisk is our default. | Research on required-field marking, or a decision to flip the default. |
 | CMP-068 | Stable | `aria-describedby` and `aria-invalid` are in use, but MDN points to `aria-errormessage`, untested here. | A screen-reader comparison. |
 | CMP-069 | Beta | Order read from GOV.UK's example markup only. | Nothing more. |
-| CMP-071 | Stable | The check covers only the `autofocus` path. | A host-level check. |
-| CMP-072 | Stable | The check reads the story's markup, not a real host. | A host-level check. |
-| CMP-073 | Stable | The check reads the story's markup. | A host-level check. |
+| CMP-071 | Stable | The sequence is run by a story's own script, which stands in for a host; no real host app is checked. | Accept: the component cannot check a host. |
+| CMP-072 | Stable | The sequence is run by a story's own script, which stands in for a host; no real host app is checked. | Accept: the component cannot check a host. |
+| CMP-073 | Stable | The sequence is run by a story's own script, which stands in for a host; no real host app is checked. | Accept: the component cannot check a host. |
 | CMP-075 | Beta | Opening on focus and "contains" matching are this component's choices; the pattern does not specify them. | A usability check of focus-opens against open-on-Down. |
 | CMP-076 | Beta | A design choice with no published rule. | Nothing; it stays a choice. |
 | CMP-077 | Experimental | Chip removal and Backspace-on-empty have no published source. | A published pattern, or a screen-reader test. |

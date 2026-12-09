@@ -82,3 +82,53 @@ export const FocusedOnArrival = {
     </form>
   `,
 };
+
+// What a host does after a failed submit, in a few lines: mark each failing field, put the summary
+// above the form, and move focus to it. The behavior check clicks Submit and follows the result.
+async function showErrors(e) {
+  e.preventDefault();
+  const form = e.currentTarget;
+  form.parentElement.querySelector("rfg-error-summary")?.remove();
+  const failing = [];
+  for (const field of form.querySelectorAll("rfg-field")) {
+    const input = field.querySelector("input");
+    const message = input.value.trim() ? "" : field.dataset.message;
+    field.error = message;
+    if (message) failing.push({ input, message });
+  }
+  if (!failing.length) return;
+  const summary = document.createElement("rfg-error-summary");
+  const list = document.createElement("ul");
+  for (const { input, message } of failing) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `#${input.id}`;
+    link.textContent = message;
+    item.append(link);
+    list.append(item);
+  }
+  summary.append(list);
+  form.before(summary);
+  await summary.updateComplete;
+  summary.focus();
+}
+
+export const AfterASubmit = {
+  name: "After a submit",
+  parameters: {
+    docs: {
+      description: {
+        story: "Press Submit with the fields empty. The summary is inserted above the form and takes focus, and each item links to its field. This is the sequence a host runs after a failed submit.",
+      },
+    },
+  },
+  render: () => html`
+    <div style="max-width: 24rem;">
+      <form novalidate @submit=${showErrors}>
+        <rfg-field label="Project name" required data-message="Enter a project name"><input id="after-name" type="text" /></rfg-field>
+        <rfg-field label="Due date" required data-message="Enter a due date"><input id="after-due" type="text" /></rfg-field>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  `,
+};

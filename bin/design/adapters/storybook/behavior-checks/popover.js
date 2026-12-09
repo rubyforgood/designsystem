@@ -110,7 +110,26 @@ const inViewport = async (page) => {
   return [{ name: "the open panel stays inside the viewport", ok, detail: s.rect ? `panel ${s.rect.left}-${s.rect.right} x ${s.rect.top}-${s.rect.bottom}, viewport ${s.vw}x${s.vh}` : "no panel" }];
 };
 
+// A panel with no label is not given a placeholder name: it has none, and the component says so once.
+const unnamed = async (page) => {
+  await page.waitForSelector("rfg-popover");
+  const warnings = [];
+  page.on("console", (m) => m.type() === "warning" && warnings.push(m.text()));
+  const r = await page.evaluate(async () => {
+    const el = document.createElement("rfg-popover");
+    el.innerHTML = '<button slot="trigger">Open</button><p>Content</p>';
+    document.body.appendChild(el);
+    await el.updateComplete;
+    const panel = el.querySelector(".rfg-popover-panel");
+    return { name: panel.getAttribute("aria-label") };
+  });
+  await page.waitForTimeout(100);
+  // CHECK popover-no-placeholder
+  return [{ name: "an unlabeled popover has no placeholder name and warns in the console", ok: r.name === null && warnings.some((w) => /no label/i.test(w)), detail: `aria-label=${JSON.stringify(r.name)}; warnings=${warnings.length}` }];
+};
+
 module.exports = [
   { id: "components-popover--default", tag: "rfg-popover", run },
+  { id: "components-popover--default", tag: "rfg-popover", run: unnamed },
   { id: "components-popover--near-viewport-edge", tag: "rfg-popover", run: inViewport },
 ];

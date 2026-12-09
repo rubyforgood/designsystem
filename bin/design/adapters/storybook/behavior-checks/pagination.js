@@ -108,9 +108,33 @@ const runFirst = async (page) => {
   return out;
 };
 
+// Whichever way the unavailable ends are handled, the controls a person clicks again and again to
+// move forward do not move under the pointer. Measured by stepping through every page.
+const nextStays = async (page) => {
+  const r = await page.evaluate(async () => {
+    const h = document.querySelector("rfg-pagination");
+    const pages = Math.ceil(h.total / h.pageSize);
+    const start = h.page;
+    const left = { next: [], last: [] };
+    for (let p = 1; p <= pages; p++) {
+      h.page = p;
+      await h.updateComplete;
+      for (const k of ["next", "last"]) {
+        const a = [...h.shadowRoot.querySelectorAll("nav a")].find((x) => new RegExp(k, "i").test(x.textContent.trim()));
+        left[k].push(Math.round(a.getBoundingClientRect().left));
+      }
+    }
+    h.page = start;
+    return { pages, spread: Math.max(...left.next) - Math.min(...left.next), spreadLast: Math.max(...left.last) - Math.min(...left.last) };
+  });
+  // CHECK next-stays-put
+  return [{ name: "Next and Last stay in the same place on every page", ok: r.pages > 3 && r.spread <= 1 && r.spreadLast <= 1, detail: `${r.pages} pages; Next moved ${r.spread}px, Last ${r.spreadLast}px` }];
+};
+
 module.exports = [
   { id: "components-pagination--middle-of-many-pages", tag: "rfg-pagination", run },
   { id: "components-pagination--first-page", tag: "rfg-pagination", run: runFirst },
+  { id: "components-pagination--middle-of-many-pages", tag: "rfg-pagination", run: nextStays },
   { id: "components-pagination--last-page", tag: "rfg-pagination", check },
   { id: "components-pagination--fits-on-one-page", tag: "rfg-pagination", check },
   { id: "components-pagination--empty", tag: "rfg-pagination", check },

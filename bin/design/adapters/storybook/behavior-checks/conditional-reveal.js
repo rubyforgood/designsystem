@@ -5,6 +5,8 @@
 // next in keyboard order after the trigger, carries the left rule tying it to its option, adds
 // no ARIA to the trigger, and renders visible on first paint when `shown` is set in the markup.
 
+const { firstPaint } = require("../first-paint");
+
 const state = (page) =>
   page.evaluate(() => {
     const el = document.querySelector("rfg-conditional-reveal");
@@ -75,7 +77,19 @@ const shownInitially = async (page) => {
   return [{ name: "`shown` in the markup renders it visible on load", ok: s.shown && s.borderWidth === "2px", detail: `shown=${s.shown} border ${s.borderWidth}` }];
 };
 
+// A flash would pass the check above, which reads the state after load. This samples every frame.
+const noFlash = async (page) => [
+  // CHECK initial-state
+  await firstPaint(page, {
+    tag: "rfg-conditional-reveal",
+    name: "a `shown` reveal is never drawn hidden first",
+    rendered: (el) => el.matches(":defined"),
+    open: (el) => el.checkVisibility() && el.getBoundingClientRect().height > 0,
+  }),
+];
+
 module.exports = [
   { id: "components-conditional-reveal--default", tag: "rfg-conditional-reveal", run },
   { id: "components-conditional-reveal--shown-initially", tag: "rfg-conditional-reveal", run: shownInitially },
+  { id: "components-conditional-reveal--shown-initially", tag: "rfg-conditional-reveal", run: noFlash },
 ];

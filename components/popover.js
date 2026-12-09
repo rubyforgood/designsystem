@@ -33,7 +33,7 @@
 // an existing consumer. `<rfg-menu>` sets it to `menu` (its items carry `role="menuitem"`);
 // `<rfg-combobox>` sets it to `listbox` (`role="option"`). `aria-haspopup`'s value is required to
 // name the popup's own role, so the two can't be decided independently.
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, nothing } from "lit";
 import { computePosition, offset, flip, shift } from "@floating-ui/dom";
 
 const STYLE_ID = "rfg-popover-styles";
@@ -359,10 +359,20 @@ export class RfgPopover extends LitElement {
     if (e.key === "Escape") this.close();
   }
 
+  // A panel with no `label` has no accessible name, and is reported once, loudly, instead of being
+  // given a placeholder name ("Popover") that names nothing. Subclasses that render their own panel
+  // (the combobox) set their own name and are not affected.
+  firstUpdated() {
+    const panel = this.querySelector(".rfg-popover-panel");
+    if (panel && !panel.hasAttribute("aria-label") && !panel.hasAttribute("aria-labelledby")) {
+      console.warn(`<${this.localName}> has no label, so its panel has no accessible name. Set the \`label\` attribute.`);
+    }
+  }
+
   render() {
     return html`
       <span class="rfg-popover-trigger-position"></span>
-      <div class="rfg-popover-panel" role=${this.role} aria-label=${this.label || "Popover"} id=${this._panelId()} ?hidden=${!this._open}>
+      <div class="rfg-popover-panel" role=${this.role} aria-label=${this.label || nothing} id=${this._panelId()} ?hidden=${!this._open}>
         <span class="rfg-popover-panel-position"></span>
       </div>
     `;

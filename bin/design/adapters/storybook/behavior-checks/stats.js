@@ -59,13 +59,17 @@ const check = async () => {
 
 // A figure never sits alone in the last row of a band: for 2 to 6 figures at each width a visitor might
 // have, find the rows the cells fall on and fail if more than one row ends in a single cell.
+// Every 32px from a small phone to a wide desktop, plus a pixel either side of the two breakpoints
+// (640 and 1024), where a layout changes and an orphan would first appear.
+const WIDTHS = [...new Set([...Array.from({ length: 51 }, (_, i) => 320 + i * 32), 639, 641, 1023, 1025])].sort((a, b) => a - b);
+
 const runNoOrphan = async (page) => {
   const original = page.viewportSize();
   const bad = [];
   let layouts = 0;
   try {
     for (const n of [2, 3, 4, 5, 6]) {
-      for (const width of [320, 640, 768, 1024, 1280]) {
+      for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: original.height });
         const rows = await page.evaluate(async (count) => {
           const el = document.querySelector("rfg-stats");
@@ -86,7 +90,7 @@ const runNoOrphan = async (page) => {
     await page.setViewportSize(original);
   }
   // CHECK no-orphan
-  return [{ name: "no count of 2 to 6 figures leaves one alone in the last row at any width", ok: bad.length === 0 && layouts === 25, detail: bad.join("; ") || `${layouts} layouts checked` }];
+  return [{ name: "no count of 2 to 6 figures leaves one alone in the last row at any width", ok: bad.length === 0 && layouts === 5 * WIDTHS.length, detail: bad.join("; ") || `${layouts} layouts checked` }];
 };
 
 module.exports = [

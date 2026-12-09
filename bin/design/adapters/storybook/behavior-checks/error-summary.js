@@ -103,10 +103,46 @@ const linksCheck = async () => {
   return out;
 };
 
+// The whole sequence, run for real: press Submit on an empty form, and the summary appears, takes
+// focus, uses the words beside each field, and each of its links moves focus to its field.
+const submitFlow = async (page) => {
+  await page.waitForSelector("rfg-field");
+  await page.getByRole("button", { name: "Submit" }).click();
+  await page.waitForSelector("rfg-error-summary");
+  await page.waitForTimeout(150);
+  const s = await page.evaluate(() => {
+    const host = document.querySelector("rfg-error-summary");
+    const box = host.shadowRoot.querySelector(".summary");
+    const items = [...host.querySelectorAll(":scope > ul > li")].map((li) => {
+      const a = li.querySelector("a");
+      const target = document.getElementById(a.getAttribute("href").slice(1));
+      const field = target && target.closest("rfg-field");
+      const inline = field && field.querySelector(".error");
+      return { text: li.textContent.trim(), inline: inline ? inline.textContent.trim() : null };
+    });
+    return { focused: document.activeElement === host && host.shadowRoot.activeElement === box, items, failing: [...document.querySelectorAll("rfg-field")].filter((f) => f.error).length };
+  });
+  const out = [];
+  // CHECK summary-focus-after-submit
+  out.push({ name: "after a failed submit the inserted summary has keyboard focus", ok: s.focused, detail: s.focused ? "focused" : "focus is elsewhere" });
+  // CHECK summary-same-words
+  out.push({ name: "after a failed submit each summary item uses the words beside its field", ok: s.items.length === 2 && s.failing === 2 && s.items.every((i) => i.inline !== null && i.text === i.inline), detail: s.items.map((i) => `${JSON.stringify(i.text)} vs ${JSON.stringify(i.inline)}`).join("; ") });
+  const landed = [];
+  for (let i = 0; i < s.items.length; i++) {
+    await page.locator("rfg-error-summary a").nth(i).click();
+    await page.waitForTimeout(50);
+    landed.push(await page.evaluate(() => { const a = document.activeElement; return a.tagName.toLowerCase() + "#" + a.id; }));
+  }
+  // CHECK summary-link-focuses-field
+  out.push({ name: "following each summary link puts focus in that field", ok: landed.join() === "input#after-name,input#after-due", detail: landed.join(", ") });
+  return out;
+};
+
 module.exports = [
   { id: "components-error-summary--default", tag: "rfg-error-summary", check },
   { id: "components-error-summary--default", tag: "rfg-error-summary", check: linksCheck },
   { id: "components-error-summary--single-error", tag: "rfg-error-summary", check },
   { id: "components-error-summary--single-error", tag: "rfg-error-summary", check: linksCheck },
   { id: "components-error-summary--focused-on-arrival", tag: "rfg-error-summary", check: focusCheck },
+  { id: "components-error-summary--after-a-submit", tag: "rfg-field", run: submitFlow },
 ];

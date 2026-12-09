@@ -5,6 +5,8 @@
 // stays the same in both states, `open` reflects, and rfg-toggle fires with { open }.
 
 
+const { firstPaint } = require("../first-paint");
+
 const state = (page) =>
   page.evaluate(() => {
     const el = document.querySelector("rfg-disclosure");
@@ -74,7 +76,19 @@ const openByDefault = async (page) => {
   return [{ name: "`open` set in the markup renders the content shown with aria-expanded true", ok: s.shown && s.expanded === "true", detail: `shown=${s.shown} aria-expanded=${s.expanded}` }];
 };
 
+// A flash would pass the check above, which reads the state after load. This samples every frame.
+const noFlash = async (page) => [
+  // CHECK initial-state
+  await firstPaint(page, {
+    tag: "rfg-disclosure",
+    name: "an `open` disclosure is never drawn closed first",
+    rendered: (el) => !!el.shadowRoot?.querySelector("button"),
+    open: (el) => { const c = el.firstElementChild; const r = c.getBoundingClientRect(); return r.width > 0 && r.height > 0 && c.checkVisibility(); },
+  }),
+];
+
 module.exports = [
   { id: "components-disclosure--default", tag: "rfg-disclosure", run },
   { id: "components-disclosure--open-by-default", tag: "rfg-disclosure", run: openByDefault },
+  { id: "components-disclosure--open-by-default", tag: "rfg-disclosure", run: noFlash },
 ];

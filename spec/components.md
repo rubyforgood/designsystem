@@ -394,8 +394,8 @@ hairline gap over a gray backdrop, the empty part of the row shows as a gray blo
 **Decide.** The column count for each figure count and width.
 **Default.** `<rfg-stats>` for 2 to 6 figures: 2 and 6 take one column below 640px and two from 640px (6 takes
 three from 1024px); 3 takes one column below 640px and three above; 4 takes two from 640px and four from
-1024px; 5 takes one column until 1024px and five above. The check measures all 25 combinations of 2 to 6
-figures and five widths (320, 640, 768, 1024 and 1280px) in Chromium.
+1024px; 5 takes one column until 1024px and five above. The check measures every count of 2 to 6
+figures at every 32px from 320 to 1920px, and a pixel either side of 640 and 1024, in Chromium.
 **Refs.** None.
 **Status.** Stable.
 **Evidence.** This is a layout-quality rule with no standard behind it; the check proves the shipped
@@ -671,21 +671,24 @@ recommends putting the page number in the page title for screen-reader users (se
 
 **Rule.** A control for a page that does not exist (Previous on the first page, Next on the last) is either
 not drawn, or drawn inert: no `href`, so it is not a link that goes anywhere, and marked `aria-disabled`.
-**Why.** An anchor has no disabled state (see
-[A11Y-010](accessibility.md#a11y-010--a-link-cannot-be-disabled)): left as a styled `<a href>` it stays
-focusable and works. Whether to omit or draw it is a choice, and published guidance differs: GOV.UK says "do
-not show the previous page link on the first page". The choice made here is to draw it disabled, so the row
-does not change width as you page and the target under a repeating click does not move.
+**Why.** An anchor with no disabled state (see
+[A11Y-010](accessibility.md#a11y-010--a-link-cannot-be-disabled)) left as a styled `<a href>` stays focusable
+and works. Whether to omit the control or draw it is a choice, and published guidance differs: GOV.UK says "do
+not show the previous page link on the first page". The choice made here is to draw it, so the same controls
+are in the same order on every page.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/pagination.js#disabled-not-live`
+- audit: `bin/design/adapters/storybook/behavior-checks/pagination.js#next-stays-put`
 **Decide.** Omit the unavailable controls, or draw them disabled.
 **Default.** `<rfg-pagination>` draws First and Prev disabled on the first page and Next and Last disabled
-on the last, as `<a aria-disabled="true">` with no `href`.
+on the last, as `<a aria-disabled="true">` with no `href`. The controls sit at the right of the row, so Next and Last
+stay put on every page (measured on a 19-page story). Prev and First do not: they move while the window of page
+numbers grows, on the first four and last four pages. The row's width changes too.
 **Refs.** [GOV.UK Design System, Pagination](https://design-system.service.gov.uk/components/pagination/); WCAG 4.1.2.
 **Status.** Stable.
-**Evidence.** The inert-not-live half follows from A11Y-010. The stable-layout argument for drawing them is
-reasoning, not measured.
-
+**Evidence.** The inert-not-live half follows A11Y-010. An earlier version of this rule claimed that drawing the controls
+keeps the row's width and the click target stable; measured, the width varies, and the pair that stays put
+is Next and Last, because of where the controls are aligned and not because of what is drawn.
 ### CMP-034 · Break a list into pages when showing it whole would hurt
 
 **Rule.** Paginate a collection that grows with use when showing all of it would make the page slow or hard
@@ -888,18 +891,21 @@ menu at the right of a header).
 
 **Rule.** A popover panel with the role `dialog` has an accessible name that says what it holds ("Filter
 options", "Account menu"), not a generic word.
-**Why.** The Authoring Practices ask a dialog to be labeled, by `aria-label` or by reference to a visible
-title. A generic "Popover" names nothing a screen-reader user can tell apart from the next one.
+**Why.** The ARIA specification lists `dialog` among the roles whose name is required, and the Authoring
+Practices dialog pattern names the dialog with `aria-label` or a reference to a visible title. A generic
+"Popover" names nothing, and a person using a screen reader cannot tell one such panel from the next.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-named`
+- audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-no-placeholder`
+- axe: `aria-dialog-name`
 **Decide.** The label.
-**Default.** `<rfg-popover label="…">` sets the panel's `aria-label`. With no `label` it falls back to
-"Popover", which is a placeholder and not a name (see `docs/todo.md`).
+**Default.** `<rfg-popover label="…">` sets the panel's `aria-label`. With no `label` the panel has no name, and the
+component warns once in the console. Before this rule it fell back to "Popover", a placeholder that passed
+every check and named nothing.
 **Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); WCAG 4.1.2.
 **Status.** Stable.
-**Evidence.** The Authoring Practices state the labeling for the modal pattern; the role is the same.
-
-## Tooltip
+**Evidence.** The ARIA specification's name requirement is for the role; the popover is `role="dialog"` here, so it
+applies. Menus and listboxes that extend the popover take the same `label`.## Tooltip
 
 ### CMP-046 · A tooltip holds nothing you can interact with
 
@@ -1342,14 +1348,15 @@ submit button, below the form, and learns nothing. `role="alert"` announces a su
 but a page that reloaded with the summary already there has nothing new to announce, so focus does the work.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/error-summary.js#summary-focus`
+- audit: `bin/design/adapters/storybook/behavior-checks/error-summary.js#summary-focus-after-submit`
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-error-summary autofocus>` takes focus when it renders, and `focus()` moves it there after
 an insert. Before this rule the host had to give the summary `tabindex="-1"` and call `focus()` itself.
 **Refs.** [GOV.UK Design System, Error summary](https://design-system.service.gov.uk/components/error-summary/); WCAG 3.3.1, 2.4.3.
 **Status.** Stable.
-**Evidence.** The check covers the `autofocus` path. Whether a host calls `focus()` after inserting one is the
-host's, and not tested.
-
+**Evidence.** Two paths are checked: `autofocus` on arrival, and the sequence a host runs after a failed submit
+(insert the summary, then call `focus()`), which the "After a submit" story runs in its own script. That script
+stands in for a host. Whether a real host calls `focus()` is the host's.
 ### CMP-072 · Each summary item links to its field
 
 **Rule.** Each item in the summary is a link to the answer it describes: the control itself for a single field,
@@ -1359,6 +1366,7 @@ Every field with an error has an item.
 keyboard user Tab through the whole form to find the field.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/error-summary.js#summary-links`
+- audit: `bin/design/adapters/storybook/behavior-checks/error-summary.js#summary-link-focuses-field`
 **Decide.** Nothing: holds as written.
 **Default.** The host writes each `<li>` as `<a href="#field-id">…</a>`; the component cannot, because it does not
 know the fields. The list's line height is 1.75 so that links stacked one per line stay 24px apart (WCAG 2.5.8; axe
@@ -1366,9 +1374,8 @@ failed the first version of the linked story on target size). Before this rule `
 underlined links that is not a reason a generic spec can keep.
 **Refs.** [GOV.UK Design System, Error summary](https://design-system.service.gov.uk/components/error-summary/); WCAG 2.4.1, 3.3.1.
 **Status.** Stable.
-**Evidence.** The check reads the story's own markup, so it shows the pattern works and that the story follows
-it, and not that any particular host does.
-
+**Evidence.** One check reads the story's markup. The other presses Submit, follows each link and reads where focus
+lands, so a link that points nowhere fails. The script in the story stands in for a host.
 ### CMP-073 · The summary uses the same words as the message beside the field
 
 **Rule.** Each summary item's text is identical to the message shown beside its field.
@@ -1380,6 +1387,8 @@ for one error make the person wonder if they are two errors.
 **Default.** The host passes one string to both. The check reads the story's markup.
 **Refs.** [GOV.UK Design System, Error summary](https://design-system.service.gov.uk/components/error-summary/).
 **Status.** Stable.
+**Evidence.** The check runs on the markup of two stories and on the live result of a submit in a third. The script in
+the story stands in for a host.
 
 ## Combobox
 

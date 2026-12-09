@@ -1458,6 +1458,14 @@
           "ref": "bin/design/adapters/storybook/behavior-checks/pagination.js",
           "run": true,
           "stack": null
+        },
+        {
+          "check": "next-stays-put",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/pagination.js",
+          "run": true,
+          "stack": null
         }
       ],
       "wcag": [
@@ -1753,6 +1761,22 @@
           "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "popover-no-placeholder",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/popover.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "fixture_tested": false,
+          "kind": "axe",
+          "ref": "aria-dialog-name",
           "run": true,
           "stack": null
         }
@@ -2406,6 +2430,14 @@
           "ref": "bin/design/adapters/storybook/behavior-checks/error-summary.js",
           "run": true,
           "stack": null
+        },
+        {
+          "check": "summary-focus-after-submit",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/error-summary.js",
+          "run": true,
+          "stack": null
         }
       ],
       "wcag": [
@@ -2423,6 +2455,14 @@
       "verify": [
         {
           "check": "summary-links",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/error-summary.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "summary-link-focuses-field",
           "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/error-summary.js",
