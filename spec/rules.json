@@ -2243,6 +2243,218 @@
       "wcag": []
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-066",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A field's label is a real label tied to its control",
+      "verify": [
+        {
+          "check": "label-for",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "label-click",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.1",
+        "3.3.2",
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-067",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A required field is marked to the eye and in code",
+      "verify": [
+        {
+          "check": "field-required",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "field-optional",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.1",
+        "3.3.2",
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-068",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "An error is text, tied to its field, and the field says it is invalid",
+      "verify": [
+        {
+          "check": "field-invalid",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "field-error-text",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "field-error-cleared",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "no-invalid-without-error",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.1",
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-069",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A hint and an error are both described, and the control's own description stays",
+      "verify": [
+        {
+          "check": "field-describedby-kept",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.3.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-070",
+      "status": "Stable",
+      "tier": "manual",
+      "title": "A failed submit shows a summary at the top, even for one error",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#cmp-070",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "3.3.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-071",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Focus moves to the summary after a failed submit",
+      "verify": [
+        {
+          "check": "summary-focus",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/error-summary.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.4.3",
+        "3.3.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-072",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "Each summary item links to its field",
+      "verify": [
+        {
+          "check": "summary-links",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/error-summary.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.4.1",
+        "3.3.1"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-073",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "The summary uses the same words as the message beside the field",
+      "verify": [
+        {
+          "check": "summary-same-words",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/error-summary.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

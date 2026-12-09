@@ -449,7 +449,323 @@ automatically.
 | `label` | text | |
 | `required` | boolean | Renders a red `<abbr title="required">*</abbr>` in the label. |
 | `optional` | boolean | Mark optional fields too on a form that mixes both — design.md's rule: a lone asterisk convention leaves every unmarked field ambiguous. |
+| `hint` | text | Renders a hint under the label and lists it in `aria-describedby` before any error. |
 | `error` | text | Renders the message (neutral-700 text, danger-colored glyph — "the glyph signals and the sentence reads") and wires `aria-invalid`/`aria-describedby`. |
+
+The control's own `aria-describedby` (a note the page added) is kept: the field adds its hint and error ids and
+takes away only its own. Before 0.2.0 it deleted the attribute whenever there was no error (CMP-069 in
+`spec/components.md`). The asterisk is the default required marker; GOV.UK advises "(optional)" on the optional
+fields instead, and the spec leaves the choice to you (CMP-067).
+
+`<rfg-error-summary>` is the page-level counterpart: `role="alert"`, a heading, and the host's own message
+list. Each message is a link to its field (`<a href="#field-id">`, written by the host), uses the same words as the
+message beside the field, and the summary takes keyboard focus after a failed submit: put `autofocus` on it when the
+page reloads with errors, or call `focus()` after inserting one. Changed in 0.2.0: before, the summary's messages
+were plain text and the host had to move focus itself, on a house rule about underlined links; GOV.UK's error
+summary guidance (CMP-071 and CMP-072 in `spec/components.md`) asks for both. An upgrade is a link around each
+message and an `autofocus` attribute.
+
+**Found by axe-core, fixed, not assumed:** the four semantic tones (info/success/warning/danger)
+render `neutral-900` text, not the tone color — those tokens are measured to clear WCAG AA 4.5:1
+against *pure* white (danger by a 0.01 margin, see `tokens/README.md`), and any background tint
+drops below that. The tone still shows in the background; `neutral` and `brand` are unaffected
+(their tokens have a larger margin) and keep tone-colored text.
+
+## `<rfg-icon-tile>` and `<rfg-avatar>`
+
+Implements "Icon tiles and avatars" — two separate elements, not one with a `shape` switch,
+because design.md reserves two visual vocabularies ("a stat or status" vs. "a person") and says
+never let them overlap.
+
+`<rfg-icon-tile>` (`tone`: `brand` default \| `neutral` \| `info` \| `success` \| `warning` \|
+`danger`; `size`: `md` default \| `sm`, reusing `<rfg-button>`'s size names) holds one icon in its
+default slot, always `aria-hidden` — it's always paired with a heading/figure that already names
+it.
+
+`<rfg-avatar>` (`name`, `size`) computes initials from `name` and, unlike the icon tile, carries
+an accessible name *by default* (`aria-label`, falling back to `name`) — design.md's own example
+uses a bare avatar as an account-menu trigger with no visible name nearby, so it can't be
+unconditionally decorative. Set `aria-hidden="true"` on the host when embedding it inside a
+control that already announces the person's name (see the `Decorative` story) — and if that
+control's own label doesn't contain the avatar's *visible* initials text, a voice-control user
+saying the visible label won't match it (WCAG 2.5.3 Label in Name, found the same way, via
+axe-core against that exact story). design.md describes the decorative-avatar-inside-a-named-control shape but
+doesn't yet address this label-in-name detail; worth folding into design.md if the pattern gets
+used for real.
+
+## `<rfg-card>`
+
+Implements "Cards": the shared surface (hairline border, one elevation step), plus an optional
+header (`heading`/`subtitle` attributes, an `actions` slot) and `footer` slot — each rendered only
+when there's something in it, via `slotchange`, not assumed from attributes alone.
+
+| Attribute | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `heading` / `subtitle` | text | — | Header renders only if either is set or `actions` has content. |
+| `padded` | `"false"` to turn off | on | `padded="false"` when the body (e.g. a table) should meet the card edges. (Fixed in v0.1.3: before, `padded="false"` left padding on; only setting the `.padded` property worked.) |
+
+Slots: default (body), `actions` (header, right-aligned), `footer`.
+
+design.md separates the bare surface (`.card-surface`, visual-only) from the full component on
+purpose — something that only needs the look shouldn't be forced through a header it doesn't want.
+This element doesn't yet expose that lighter surface-only primitive separately; reach for the
+default slot with no `heading`/`subtitle`/`actions` in the meantime (see the `SurfaceOnly` story).
+
+## `<rfg-flash-message>`
+
+Implements "Flash messages": severity decides the ARIA role (`warning`/`danger` → `role="alert"`,
+interrupts; `info`/`success` → `role="status"`, announces politely), and an optional auto-dismiss
+timer pauses on hover and on focus, so a reader still reading is not cut off. That pause is a courtesy and
+not a WCAG 2.2.1 mechanism. A message that is the only copy of its information has to meet 2.2.1 some other way (turn the limit off, adjust it, or let the user extend it); the simplest is to not set a timer (see the judgment call below).
+
+| Attribute | Values | Default | Notes |
+| --- | --- | --- | --- |
+| `tone` | `info` \| `success` \| `warning` \| `danger` | `info` | |
+| `dismissible` | boolean | `true` | Shows a close button; firing it dispatches `rfg-dismiss`. |
+| `dismiss-after` | milliseconds | — | Absent = stays until dismissed. See below before setting it. |
+
+Dispatches `rfg-dismiss` (detail: `{ reason: "manual" \| "auto" }`) for the host to remove the
+element from the DOM / a Turbo frame — removal itself is silent for sighted users, only arrival is
+worth interrupting for.
+
+**Judgment call this component does not make for you:** design.md's rule is that whether a message
+may auto-dismiss depends on whether its *content* stays needed for as long as the timer runs, not
+its tone — a "success" message carrying a one-time credential must not auto-dismiss even though
+success messages usually can. Decide per message, not per tone, before setting `dismiss-after`.
+
+**Same `color-mix` contrast fix as the status pill**, for the same reason: message text is
+`neutral-900`, not the tone color; the tone shows in the background tint and a left border.
+
+## `<rfg-page-header>`
+
+Implements "Page header". Owns the page's only `<h1>` — a host shouldn't render its own elsewhere.
+
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `heading` | text | — |
+| `subtitle` | text | — |
+| `back-href` / `back-label` | a URL / text | — |
+
+The back link and title sit as one block with an 8px gap. (Fixed in v0.1.3: it measured 16px, because a flex gap and a margin both added 8px.)
+
+Slot: `actions` (right-aligned). Alignment is derived from whether `subtitle` is set, not a
+separate attribute to keep in sync by hand: no subtitle aligns the row to `flex-end` (a 40px
+action button sits on the `h1`'s baseline); a subtitle aligns it to `flex-start` (so the action
+can't be dragged down to the subtitle's baseline instead) — design.md's own measured shape rule.
+
+## `<rfg-tabs>` + `<rfg-tab-panel>`, and `<rfg-page-tabs>`
+
+Implements "Tabs" — design.md documents **two** components here, not one, and using the wrong
+one for a given case is an accessibility bug, not a style choice: `role="tab"` promises assistive
+tech that activating it swaps a panel in the current document, so a tab that actually navigates
+must not use it (it would also steal arrow keys from what should be a plain link list).
+
+`<rfg-tabs>` (wrapping `<rfg-tab-panel>` children, each with a `label` attribute) is the real ARIA
+Tabs pattern for **panel tabs** — panels swap in place, same URL: a true tablist, roving tabindex,
+arrow keys move *and* activate (automatic activation, the shape Ant Design/Material/Carbon's own
+Tabs components use), Home/End jump to the first/last tab.
+
+`<rfg-page-tabs>` is a styled `<nav>` of real `<a>` links for **page tabs** — each tab its own
+URL. No ARIA tab roles, no keyboard management: it's just a `<nav>`, and the host sets
+`aria-current="page"` on whichever link is current (this element has no way to know the current
+URL itself).
+
+**Found by axe-core, fixed, not assumed:** `<rfg-tabs>` renders into **light DOM**
+(`createRenderRoot()` returns `this`), not a shadow root. A first version rendered the tablist in
+shadow DOM with `aria-controls`/`aria-labelledby` pointing at the light-DOM `<rfg-tab-panel>`
+elements (which must stay in light DOM so their content can be arbitrary host markup) — axe-core's
+`aria-valid-attr-value` check failed, because an ID reference can't reliably cross the shadow
+boundary. Rendering the tabs themselves into light DOM puts both ends of every ID reference in one
+scope; styles are scoped by a `.rfg-tabs` wrapper class instead of `:host`.
+
+## `<rfg-segmented-control>`
+
+A connected row of real `<button>`s that switch between a few views **without navigating** —
+ported from a real, in-production Human Essentials pattern
+(`/distributions/schedule`'s calendar range/layout switches, `essentials_view_toggle_classes`),
+not designed from scratch.
+
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `label` | text | `"View options"` (the group's `aria-label`) |
+| `value` | any segment's own `value` | the first segment's, if unset |
+
+Slot: default (the segment buttons — real `<button type="button" value="...">` elements, any
+count).
+
+**A radio group** (`role="radiogroup"`, with `role="radio"` and `aria-checked` on each segment, one
+Tab stop on the checked segment, and arrow keys that move and check, wrapping at the ends). Changed in
+0.2.0: before that it was `role="group"` with `aria-pressed` buttons, each its own Tab stop and no arrow
+keys. The WAI-ARIA Authoring Practices define a toggle button as a two-state on/off button, and a radio
+group as a set where only one can be checked, which is what choosing one view of several is
+(CMP-026 in `spec/components.md`). To upgrade: a test or style that looked for `aria-pressed="true"`
+should look for `aria-checked="true"`, and keyboard users now arrow between segments instead of
+tabbing through each.
+
+**The component dispatches `rfg-change`; it does not own what the choice means** —
+`<rfg-date-range-picker>`'s own precedent, a plain event the host turns into whatever it needs (a
+URL parameter, in the reference implementation's own case, so the view stays bookmarkable — the
+same argument design.md already settled for page tabs).
+
+**Renders into light DOM**, the same `<rfg-button>` fix, for the same reason: this owns the full
+connected-segments visual treatment (shared border, a divider between segments, only the outer
+corners rounded), which means moving real button children into one rendered container rather than
+leaving them to a shadow `<slot>`.
+
+**Found by actually clicking through the built story, not assumed working:** the self-triggered-
+resync guard this borrows from `<rfg-button>` checked whether anything at all was left among this
+element's direct children after a move — but a template literal's own whitespace between tags
+becomes real, un-moved, un-excluded text nodes once the buttons move into the group, so that check
+was never actually true once any real-world markup had whitespace in it. Every click after the
+first looked like "found zero buttons, but I already have some — ignore it," silently wiping
+tracking and leaving every subsequent `aria-pressed` update a no-op. Fixed by checking whether any
+*button* was found, not whether anything was found at all.
+
+## `<rfg-modal>`
+
+Implements "Modals": wraps native `<dialog>` + `showModal()` rather than reimplementing focus
+trapping, Escape handling, background inertness and top-layer stacking — all of which `<dialog>`
+gives correctly for free. Public API mirrors what it wraps: `.show()` / `.close()`, not an `open`
+attribute a host toggles (a plain attribute can't invoke `showModal()`, which is what actually
+grants the top-layer/focus-trap behavior).
+
+| Attribute | Default |
+| --- | --- |
+| `heading` | — |
+
+Slots: default (body, scrollable — `tabindex="0"` for WCAG 2.1.1 keyboard reachability), `footer`
+(renders only if it has content). Clicking the backdrop closes it; so does Escape, natively.
+Dispatches `rfg-close` (re-dispatched from the native, non-composed `close` event so it's audible
+from outside the shadow root).
+
+design.md's one documented gotcha for this pattern — a global CSS reset's `margin: 0` defeating
+`<dialog>`'s own centering `margin: auto` — can't actually happen here: the shadow boundary already
+isolates this element's `<dialog>` from whatever reset the host page runs.
+
+## `<rfg-popover>`
+
+Implements "Popovers": an anchored floating panel (the account menu, a filter) sharing one
+interaction contract — Escape closes and returns focus to the trigger; an outside click closes
+*without* moving focus (the click already put focus wherever the user meant); expanded state is a
+real `aria-expanded` attribute; the panel is actually removed from the accessibility tree while
+closed (`hidden`, not just visually hidden); it repositions (flips/shifts) to stay inside the
+viewport; and it portals to `<body>` while open.
+
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `label` | text | `"Popover"` (the panel's `aria-label`) |
+| `placement` | any Floating UI placement (`bottom-start`, `bottom-end`, …) | `bottom-start` |
+| `role` | `dialog` \| `menu` \| `listbox` | `dialog` |
+
+Slots: `trigger` (the host's own button, marked `slot="trigger"` — `aria-haspopup`/`aria-expanded`/
+`aria-controls` are proxied onto it, the same pattern `<rfg-button>` uses for `aria-label`) and
+default (the panel body).
+
+**Renders into light DOM, not a shadow root** — found necessary while building the portal fix
+below, not for any of the reasons `<rfg-button>`/`<rfg-field>`/`<rfg-tabs>` already needed it: a
+`<slot>` only projects its assigned content while it stays inside the physical DOM subtree of its
+own shadow host, so moving the panel to `<body>` while it still contained one silently broke
+projection entirely — real content (a date-range-picker's calendar inputs, a filter's checkboxes)
+rendered nothing once the panel moved, even though the panel `<div>` itself still opened,
+positioned, and painted. Follows `<rfg-button>`'s established fix for the same shape of problem:
+real children are captured once and moved (never mirrored, never slot-projected) into marker
+positions — a real node can be relocated anywhere in the document and keep working; a `<slot>`
+cannot.
+
+**Portals to `<body>` while open.** design.md's Row actions section names the exact failure this
+fixes, found against a real frozen table column: `position: fixed` escapes an ancestor's
+`overflow`, but not its *stacking context* — a `position: sticky` actions cell put this panel's
+`z-30` behind a sibling the sticky cell itself created, even though nothing about the panel's own
+markup changed. "The only reliable escape from an ancestor you do not control is not to be inside
+it." A comment node marks the panel's original position so it returns there on close;
+`disconnectedCallback` removes a still-portalled panel so a Turbo-equivalent render can't strand
+one on `<body>`.
+
+**`role`, generalizing what this panel (and what its trigger's `aria-haspopup`) actually is.**
+Defaults to `dialog`, this element's original and only shape — zero change for a direct consumer.
+`<rfg-menu>` sets it to `menu`; `<rfg-combobox>` sets it to `listbox`. `aria-haspopup`'s value is
+required to name the popup's own role, so the two can't be decided independently.
+
+**Not a modal**, and the distinction is functional, not visual: it must never trap focus or make
+the rest of the page inert, since a popover's point is usually to stay in context with what it's
+acting on.
+
+**First new dependency beyond `lit`:** `@floating-ui/dom`, for the viewport flip/shift math.
+design.md's own reasoning for `<dialog>` over a hand-rolled modal — prefer a correct, maintained
+implementation over reimplementing a known-hard problem — applies just as directly to collision
+detection; Floating UI is the maintained successor to Popper and what Shoelace/Radix use for the
+same thing.
+
+## `<rfg-menu>`
+
+Implements design.md's Row actions section's kebab/overflow menu: a trigger that opens a list of
+real `role="menuitem"` controls, following the WAI-ARIA menu-button pattern.
+
+**Extends `RfgPopover` as a real JS subclass**, rather than composing an instance of it as a nested
+child — the first version tried composing, and a `<slot>` re-exposed through a second, nested
+`<slot>` (to forward `<rfg-popover>`'s own `trigger`/default slots out through this element's
+shadow root) stopped projecting the moment the panel portalled, for the identical reason
+`<rfg-popover>`'s own header comment above describes. Subclassing means there is only ever one
+shadow boundary (none, since `RfgPopover` already renders into light DOM) and one real set of
+tracked content nodes — no forwarding chain for the portal to break. Inherits every attribute and
+slot `<rfg-popover>` has (`label`, `placement`, `trigger`); `role` is forced to `menu` in the
+constructor rather than exposed as a settable property, since a menu that rendered as anything else
+wouldn't be this component any more.
+
+Adds, on top of the inherited popover behavior: arrow-key navigation between items (Up/Down/Home/
+End), ArrowDown/ArrowUp on the trigger opening straight to the first/last item (the WAI-ARIA APG
+menu-button pattern's own recommendation), and closing on selecting an item.
+
+**Items are plain light-DOM children, any real markup** — real `<a role="menuitem">`/
+`<button role="menuitem">`/a disabled `<span role="menuitem" aria-disabled="true">`, not a
+declarative `<rfg-menu-item>` sub-component. Same split already used for `<rfg-table>` ("Portable
+wrapper, Local markup"): design.md's row-actions case study has per-item logic this component has
+no business knowing — ghost vs. ghost_danger tone, a disabled *form* action rendered as a real
+disabled `<button>` vs. a disabled *link* rendered as a focusable `aria-disabled` `<span>` with
+visible reason text.
+
+**Items have a default look** (v0.1.9; regular weight since v0.1.10): 8px 12px, 14px, gray text with a gray hover, full
+width, an `aria-disabled` item grayed out. An item inside a `<form>` (Rails' `button_to`, a sign-out)
+spans the menu. The rules sit in the `base` cascade layer, so they beat Tailwind's preflight but
+lose to an app's own classes: an app that already styles its items keeps its look. The panel takes
+`--radius-control` (8px, the token for menus), not the 16px surface radius. Added after SkillRx
+shipped its account menu with no item styles: "Sign out" rendered as a bare button in a rounded
+bubble.
+
+**Keyboard focus lands on a disabled item, rather than skipping it** — a deliberate departure from
+the plain WAI-ARIA APG menu default. design.md's own "inert on arrival" rule, already applied
+elsewhere to a disabled link in `<rfg-button>`, is that a control which costs something to reason
+about stays reachable and explains itself rather than vanishing. Selecting a disabled item
+(Enter/Space/click) does nothing and does not close the menu.
+
+
+**Use `aria-disabled="true"` for a disabled item, never the `disabled` attribute.** A natively
+disabled button can't take focus, so the arrow keys skip it and nobody using a keyboard or screen
+reader can find out why it's unavailable. `aria-disabled` keeps it reachable, and the menu ignores
+clicks on it. Corrected 2026-11-23: the "Disabled items with a reason" story used `disabled` on its
+button while its description said both items stayed reachable.
+## `<rfg-field>` and `<rfg-error-summary>`
+
+Implements "Forms: required fields and validation errors" — one of design.md's densest,
+most-portable sections (form validation UX barely varies by framework).
+
+`<rfg-field>` wraps a host-provided native control (any `<input>`, `<select>`, `<textarea>` — not
+a reimplemented one; the spec's job here is the label/marker/error conventions *around* a
+control). `aria-required`, `aria-invalid`, and `aria-describedby` are proxied onto the control
+automatically.
+
+| Attribute | Values | Notes |
+| --- | --- | --- |
+| `label` | text | |
+| `required` | boolean | Renders a red `<abbr title="required">*</abbr>` in the label. |
+| `optional` | boolean | Mark optional fields too on a form that mixes both — design.md's rule: a lone asterisk convention leaves every unmarked field ambiguous. |
+| `hint` | text | Renders a hint under the label and lists it in `aria-describedby` before any error. |
+| `error` | text | Renders the message (neutral-700 text, danger-colored glyph — "the glyph signals and the sentence reads") and wires `aria-invalid`/`aria-describedby`. |
+
+The control's own `aria-describedby` (a note the page added) is kept: the field adds its hint and error ids and
+takes away only its own. Before 0.2.0 it deleted the attribute whenever there was no error (CMP-069 in
+`spec/components.md`). The asterisk is the default required marker; GOV.UK advises "(optional)" on the optional
+fields instead, and the spec leaves the choice to you (CMP-067).
 
 `<rfg-error-summary>` is the page-level counterpart (`essentials_error_summary`): `role="alert"`,
 a heading, and the host's own message list (plain `<li>` text, deliberately **not** links —

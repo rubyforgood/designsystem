@@ -26,6 +26,12 @@ const STYLES = css`
 
   /* A semantic abbr[title] carries its own browser default styling that can fight your own —
      style by this class, never by the literal text content (which also breaks on l10n). */
+  .rfg-field .hint {
+    margin: -0.125rem 0 0.375rem;
+    font-size: 0.875rem;
+    color: var(--color-neutral-700);
+  }
+
   .rfg-field .required-marker {
     color: var(--color-danger);
     text-decoration: none;
@@ -82,6 +88,8 @@ export class RfgField extends LitElement {
     required: { type: Boolean },
     /** Marks the field optional instead, for forms where most fields are required. */
     optional: { type: Boolean },
+    /** Hint text shown under the label, connected to the control by `aria-describedby`. */
+    hint: { type: String },
     /** Validation error text, associated to the control via `aria-describedby`/`aria-invalid`. */
     error: { type: String },
   };
@@ -118,13 +126,16 @@ export class RfgField extends LitElement {
     const found = this.querySelector("input, select, textarea");
     if (!found || found === this._control) return;
     this._control = found;
+    // Whatever the host already pointed the control at (a note of its own, say) is kept. This
+    // element adds its hint and error ids to those and takes away only its own.
+    this._hostDescribedBy = (found.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
     if (!this._control.id) this._control.id = this._idBase();
     this._applyToControl();
     this.requestUpdate();
   }
 
   updated(changed) {
-    if (changed.has("required") || changed.has("error")) this._applyToControl();
+    if (changed.has("required") || changed.has("error") || changed.has("hint")) this._applyToControl();
     // Rendering into light DOM means a pre-existing child (the control, present before this
     // element's first render) isn't reordered by the template the way a shadow <slot> would
     // project it — it stays wherever it originally was, which left it after the whole rendered
@@ -142,18 +153,25 @@ export class RfgField extends LitElement {
     if (this.required) control.setAttribute("aria-required", "true");
     else control.removeAttribute("aria-required");
 
-    if (this.error) {
-      control.setAttribute("aria-invalid", "true");
-      control.setAttribute("aria-describedby", this._errorId());
-    } else {
-      control.removeAttribute("aria-invalid");
-      control.removeAttribute("aria-describedby");
-    }
+    // The hint comes before the error, the order GOV.UK's example markup uses.
+    const ids = [
+      ...(this._hostDescribedBy || []),
+      ...(this.hint ? [this._hintId()] : []),
+      ...(this.error ? [this._errorId()] : []),
+    ];
+    if (ids.length) control.setAttribute("aria-describedby", ids.join(" "));
+    else control.removeAttribute("aria-describedby");
+    if (this.error) control.setAttribute("aria-invalid", "true");
+    else control.removeAttribute("aria-invalid");
   }
 
   _idBase() {
     if (!this._uid) this._uid = Math.random().toString(36).slice(2, 8);
     return `rfg-field-${this._uid}`;
+  }
+
+  _hintId() {
+    return `${this._idBase()}-hint`;
   }
 
   _errorId() {
@@ -175,6 +193,7 @@ export class RfgField extends LitElement {
               </label>
             `
           : null}
+        ${this.hint ? html`<p class="hint" id=${this._hintId()}>${this.hint}</p>` : null}
         <span class="rfg-field-control-position"></span>
         ${this.error
           ? html`

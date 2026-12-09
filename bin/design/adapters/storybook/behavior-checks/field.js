@@ -47,16 +47,24 @@ const checkStatic = (all) => {
     detail: all.map((f) => `${f.label}:${f.labelFor}`).join(", "),
   });
   const reqBad = all.filter((f) => (f.ariaRequired === "true") !== f.required || f.marker !== f.required);
+  // CHECK field-required
   out.push({
     name: "required fields, and only those, get aria-required and the marker",
     ok: reqBad.length === 0,
     detail: all.map((f) => `${f.label}: required=${f.required} aria-required=${f.ariaRequired} marker=${f.marker}`).join("; "),
   });
   const optBad = all.filter((f) => f.optional !== (f.optionalText.trim() === "(optional)"));
+  // CHECK field-optional
   out.push({
     name: "optional fields, and only those, show \"(optional)\"",
     ok: optBad.length === 0,
     detail: all.map((f) => `${f.label}:"${f.optionalText.trim()}"`).join(", "),
+  });
+  // CHECK no-invalid-without-error
+  out.push({
+    name: "a field with no error carries no aria-invalid",
+    ok: all.filter((f) => !f.error).every((f) => f.ariaInvalid === null),
+    detail: all.map((f) => `${f.label}: error=${!!f.error} aria-invalid=${f.ariaInvalid}`).join("; "),
   });
   return out;
 };
@@ -72,6 +80,7 @@ const base = async (page) => {
     const control = document.querySelector("rfg-field").querySelector("input, select, textarea");
     return document.activeElement === control;
   });
+  // CHECK label-click
   out.push({ name: "clicking the label focuses the control", ok: focused, detail: String(focused) });
   return { all, out };
 };
@@ -82,7 +91,9 @@ const runError = async (page) => {
   const { all, out } = await base(page);
   if (all.length === 0) return out;
   const f = all[0];
+  // CHECK field-invalid
   out.push({ name: "an error sets aria-invalid on the control", ok: f.ariaInvalid === "true", detail: String(f.ariaInvalid) });
+  // CHECK field-error-text
   out.push({
     name: "aria-describedby points at a visible element holding the error text",
     ok: !!f.error && f.describedText !== null && f.describedText.includes(f.error) && f.describedVisible,
@@ -100,6 +111,7 @@ const runError = async (page) => {
       errorShown: !!field.querySelector(".error"),
     };
   });
+  // CHECK field-error-cleared
   out.push({
     name: "clearing the error removes aria-invalid, aria-describedby and the message",
     ok: cleared.invalid === null && cleared.describedBy === null && !cleared.errorShown,
@@ -108,9 +120,38 @@ const runError = async (page) => {
   return out;
 };
 
+// A hint and an error together, and the control's own aria-describedby: all three are kept in order,
+// and clearing the error takes away only the error.
+const runHint = async (page) => {
+  const { all, out } = await base(page);
+  if (all.length === 0) return out;
+  const r = await page.evaluate(async () => {
+    const field = document.querySelector("rfg-field");
+    const control = field.querySelector("input, select, textarea");
+    const texts = () =>
+      (control.getAttribute("aria-describedby") || "")
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((id) => (document.getElementById(id) ? document.getElementById(id).textContent.trim() : `(missing ${id})`));
+    const both = texts();
+    const want = { hint: field.hint, error: field.error };
+    field.error = "";
+    await field.updateComplete;
+    return { both, after: texts(), ...want, note: document.getElementById("email-note").textContent.trim() };
+  });
+  // CHECK field-describedby-kept
+  out.push({
+    name: "the control's own description, the hint and the error are all described, and clearing the error keeps the other two",
+    ok: r.both.join("|") === [r.note, r.hint, r.error].join("|") && r.after.join("|") === [r.note, r.hint].join("|"),
+    detail: `with error: ${JSON.stringify(r.both)}; after clearing: ${JSON.stringify(r.after)}`,
+  });
+  return out;
+};
+
 module.exports = [
   { id: "components-field--default", tag: "rfg-field", run },
   { id: "components-field--with-error", tag: "rfg-field", run: runError },
+  { id: "components-field--with-hint-and-error", tag: "rfg-field", run: runHint },
   { id: "components-field--with-select-control", tag: "rfg-field", run },
   { id: "components-field--mixed-required-and-optional", tag: "rfg-field", run },
 ];

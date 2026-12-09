@@ -79,6 +79,12 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-062 | Beta | No source. | A source or accept as practice. |
 | CMP-063 | Beta | The attribute rule is verified with axe only; the announcement problem is unsolved. | A tested way to announce a revealed field. |
 | CMP-065 | Beta | No source; the checks cannot see a flash. | A frame-level capture of first paint. |
+| CMP-067 | Beta | GOV.UK states "never asterisks" with no research cited; the asterisk is our default. | Research on required-field marking, or a decision to flip the default. |
+| CMP-068 | Stable | `aria-describedby` and `aria-invalid` are in use, but MDN points to `aria-errormessage`, untested here. | A screen-reader comparison. |
+| CMP-069 | Beta | Order read from GOV.UK's example markup only. | Nothing more. |
+| CMP-071 | Stable | The check covers only the `autofocus` path. | A host-level check. |
+| CMP-072 | Stable | The check reads the story's markup, not a real host. | A host-level check. |
+| CMP-073 | Stable | The check reads the story's markup. | A host-level check. |
 
 ## Not rules, but also unfinished
 

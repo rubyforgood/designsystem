@@ -1,24 +1,25 @@
-// `<rfg-error-summary>` — implements design.md's `essentials_error_summary`: sits above the
-// form, `role="alert"`, naming every failing field in one place. Deliberately **not** GOV.UK's
-// linked-error-summary pattern (each message a link to its field) — design.md borrows the
-// pattern's reasoning, not its implementation, because this system's own established rule (no
-// underline on block-level links) would turn the links into an unrelated third accent color.
-// The functional benefit (getting to the field) is preserved another way instead: every message
-// is also duplicated at its own field via `<rfg-field>`'s `aria-describedby`, so nothing is lost
-// by not linking.
+// `<rfg-error-summary>` — a box above a form that names every failing field in one place, with
+// `role="alert"` so that a summary inserted after a failed submit is announced, and a `focus()`
+// method (and an `autofocus` attribute) so that a summary on a page that reloaded can take focus.
+// GOV.UK's error summary asks for both: focus moves to the summary, and each message is a link to
+// the field it is about.
 //
-// The host supplies the message list as plain content (typically a `<ul>` of `<li>` text, no
-// anchors) in the default slot; this element only supplies the role=alert wrapper, the heading,
-// and the glyph-in-its-own-column layout.
+// The host supplies the message list as plain content in the default slot: a `<ul>` of `<li>`,
+// each holding a link (`<a href="#field-id">`) to its field. This element supplies the alert
+// wrapper, the heading and the glyph-in-its-own-column layout; it cannot write the links itself,
+// because it does not know the fields. An earlier version of this comment said links were
+// deliberately left out, on a house rule about underlines on block-level links; GOV.UK's
+// guidance (every item links to its answer) is the better reason, and the underline is a
+// styling question for the page's own link style.
 import { LitElement, html, css } from "lit";
 
 /**
- * Sits above a form, `role="alert"`, naming every failing field in one place — design.md's
- * `essentials_error_summary`. Each message is also duplicated at its own field via
- * `<rfg-field>`'s `aria-describedby`, so nothing is lost by not linking (GOV.UK's pattern).
+ * Sits above a form, `role="alert"`, naming every failing field in one place. Each message is a
+ * link to its field (the host writes them), the wording matches the message beside the field, and
+ * `focus()` (or the `autofocus` attribute) moves keyboard focus to the summary after a failed submit.
  *
  * @element rfg-error-summary
- * @slot - The message list, typically a `<ul>` of `<li>` text (no anchors).
+ * @slot - The message list: a `<ul>` of `<li>`, each holding a link to its field.
  */
 export class RfgErrorSummary extends LitElement {
   static properties = {
@@ -39,6 +40,11 @@ export class RfgErrorSummary extends LitElement {
       border: 1px solid var(--color-danger);
       border-radius: var(--radius-control);
       font-family: var(--font-sans);
+    }
+
+    .summary:focus {
+      outline: 2px solid var(--color-brand-600);
+      outline-offset: 2px;
     }
 
     .icon {
@@ -65,13 +71,26 @@ export class RfgErrorSummary extends LitElement {
       margin: 0;
       padding-left: 1.125rem;
       font-size: 0.875rem;
+      /* Links stacked one per line need 24px between their centers, or axe's target-size rule
+         (WCAG 2.5.8) fails them: 0.875rem at 1.75 is 24.5px. */
+      line-height: 1.75;
       color: var(--color-neutral-700);
     }
   `;
 
+  // Moves keyboard focus to the summary, as GOV.UK asks after a failed submit. The summary's own
+  // box takes it (tabindex -1), so a screen reader reads the heading and the messages.
+  focus(options) {
+    this.renderRoot.querySelector(".summary")?.focus(options);
+  }
+
+  firstUpdated() {
+    if (this.hasAttribute("autofocus")) this.focus();
+  }
+
   render() {
     return html`
-      <div class="summary" role="alert">
+      <div class="summary" role="alert" tabindex="-1">
         <svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
           <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 3a1 1 0 011 1v4a1 1 0 01-2 0V5a1 1 0 011-1zm0 8.5a1 1 0 110-2 1 1 0 010 2z" />
         </svg>

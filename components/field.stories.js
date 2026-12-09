@@ -30,7 +30,7 @@ export default {
     },
   },
   render: (args) => html`
-    <rfg-field label=${args.label} ?required=${args.required} ?optional=${args.optional} error=${args.error || undefined}>
+    <rfg-field label=${args.label} ?required=${args.required} ?optional=${args.optional} hint=${args.hint || undefined} error=${args.error || undefined}>
       <input type="text" />
     </rfg-field>
   `,
@@ -44,12 +44,16 @@ export default {
       control: "boolean",
       description: "Marks the field optional instead — for forms where most fields are required and marking every one would be noise.",
     },
+    hint: {
+      control: "text",
+      description: "Hint text shown under the label and connected to the control with `aria-describedby`, before any error.",
+    },
     error: {
       control: "text",
       description: "Validation error text, associated to the control via `aria-describedby` and `aria-invalid`.",
     },
   },
-  args: { label: "Project name", required: false, optional: false, error: "" },
+  args: { label: "Project name", required: false, optional: false, hint: "", error: "" },
 };
 
 export const Default = {};
@@ -59,6 +63,23 @@ export const Optional = { args: { optional: true } };
 export const WithError = {
   name: "With an error",
   args: { required: true, error: "Project name can't be blank" },
+};
+
+export const WithHintAndError = {
+  name: "With a hint and an error",
+  parameters: {
+    docs: {
+      description: {
+        story: "A hint and an error on one field. Both are connected to the control with `aria-describedby`, hint first, and the control keeps the `aria-describedby` the page gave it (here, a note above the field).",
+      },
+    },
+  },
+  render: () => html`
+    <p id="email-note" style="font-family: var(--font-sans); font-size: 0.875rem; margin: 0 0 0.75rem;">We keep email addresses private.</p>
+    <rfg-field label="Email" required hint="For example, name@example.org" error="Enter an email address in the correct format">
+      <input type="email" aria-describedby="email-note" />
+    </rfg-field>
+  `,
 };
 
 export const WithSelectControl = {

@@ -1236,3 +1236,147 @@ component that hides first and corrects after mount flashes the wrong state.
 **Status.** Beta.
 **Evidence.** No published source. The checks prove the state is shown when the story is read, not that
 there was no flash before it.
+
+## Field
+
+### CMP-066 · A field's label is a real label tied to its control
+
+**Rule.** The visible label of a field is a native `<label>` bound to its control with `for` and `id`, so
+that clicking the label focuses the control and the label is the control's accessible name.
+**Why.** A label that is only placed next to a control tells a sighted mouse user what it is and gives a
+screen-reader user and a click target nothing. The platform's own `<label for>` does all three. A label rendered
+in a shadow root cannot reference a control outside it, because an id reference does not cross the boundary.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#label-for`
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#label-click`
+**Decide.** The label text.
+**Default.** `<rfg-field label="…">` renders the `<label for>` in light DOM, around the host's own `<input>`,
+`<select>` or `<textarea>`, and gives the control an id if it has none. See also
+[A11Y-006](accessibility.md#a11y-006--every-control-has-an-accessible-name) and
+[A11Y-007](accessibility.md#a11y-007--native-label-association-is-not-enough-on-custom-controls).
+**Refs.** WCAG 1.3.1, 3.3.2, 4.1.2.
+**Status.** Stable.
+
+### CMP-067 · A required field is marked to the eye and in code
+
+**Rule.** A required field is marked visibly, in its label, and programmatically, with `aria-required="true"`
+or the native `required` attribute. A field marked only one of those ways is half marked.
+**Why.** WCAG 3.3.2 asks for labels or instructions when input is required. A mark that is only visual is not
+there for a screen-reader user, and one that is only in code is not there for a sighted one.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-required`
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-optional`
+**Decide.** Whether to mark the required fields (an asterisk) or the optional ones ("(optional)"). On a form
+where most fields are required, marking the few optional ones is the lighter choice.
+**Default.** `<rfg-field required>` adds a red `*` (an `<abbr title="required">`) and `aria-required`;
+`<rfg-field optional>` adds "(optional)". The asterisk is the default and GOV.UK advises against it: "Never mark
+mandatory fields with asterisks", and "add '(optional)' to the labels of optional fields".
+**Refs.** [GOV.UK Design System, Question pages](https://design-system.service.gov.uk/patterns/question-pages/); WCAG 1.3.1, 3.3.2, 4.1.2.
+**Status.** Beta.
+**Evidence.** GOV.UK states its advice without giving research for it on that page. The asterisk is kept as the
+default because changing it would change every adopter's forms, not because a source prefers it.
+
+### CMP-068 · An error is text, tied to its field, and the field says it is invalid
+
+**Rule.** A validation error is shown as text beside the field (with an icon, never color alone). While the
+error stands, the control carries `aria-invalid="true"` and `aria-describedby` pointing at the message; when
+the error clears, all three go. A field with no error carries no `aria-invalid`.
+**Why.** WCAG 3.3.1: an input error is identified and "the error is described to the user in text"; color and
+images are fine as extras but errors must also be identified by text. MDN on `aria-invalid`: set it and tell
+the user there is an error, and "Do not set `aria-invalid="true"` on empty required elements until after the user
+attempts to submit the form", since they may still be filling it in.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-invalid`
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-error-text`
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-error-cleared`
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#no-invalid-without-error`
+**Decide.** When an error is first shown (on submit, or on leaving the field), and its wording.
+**Default.** `<rfg-field error="…">` does all of this when the host sets `error`, and the host decides when.
+**Refs.** [WCAG 2.2, Understanding 3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html); [GOV.UK Design System, Error message](https://design-system.service.gov.uk/components/error-message/); [MDN, aria-invalid](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid); WCAG 1.3.1, 4.1.2.
+**Status.** Stable.
+**Evidence.** GOV.UK connects the message to the field with `aria-describedby` in its example markup and does not
+use `aria-invalid`. MDN's page points to `aria-errormessage` for the link and does not mention
+`aria-describedby`. Both are in use; this system uses `aria-describedby` and `aria-invalid`, and has not tested
+`aria-errormessage`.
+
+### CMP-069 · A hint and an error are both described, and the control's own description stays
+
+**Rule.** A control's `aria-describedby` lists its hint and then its error. A description the page gave the
+control itself is not removed when an error appears or clears.
+**Why.** GOV.UK's example markup lists the hint's id first and the error's second. A component that rewrites
+the attribute throws away whatever else it pointed at, which for a hint is the instruction that would have
+prevented the error.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-describedby-kept`
+**Decide.** The hint. GOV.UK keeps one to a single short sentence without full stops, and no links in it.
+**Default.** `<rfg-field hint="…">` renders the hint under the label and adds it to `aria-describedby` before
+the error. Before this rule, `<rfg-field>` deleted the control's `aria-describedby` whenever there was no
+error, which removed a hint the page had added itself; found by this chapter's check.
+**Refs.** [GOV.UK Design System, Error message](https://design-system.service.gov.uk/components/error-message/); [Question pages](https://design-system.service.gov.uk/patterns/question-pages/); WCAG 1.3.1.
+**Status.** Beta.
+**Evidence.** The order is read from GOV.UK's example markup, not from its prose.
+
+## Error summary
+
+### CMP-070 · A failed submit shows a summary at the top, even for one error
+
+**Rule.** When a submit fails validation, the page shows an error summary at the top of the main content,
+below any breadcrumbs or back link and above the page heading, even when there is only one error. Each field
+with an error also shows its own message (CMP-068).
+**Why.** GOV.UK: "Always show an error summary when there is a validation error, even if there's only one."
+The summary is where a keyboard or screen-reader user finds out the submit failed and what to fix.
+**Verify.**
+- manual: [submit an invalid form and look for the summary](manual-checks.md#cmp-070)
+**Decide.** The heading. GOV.UK's reads "There is a problem".
+**Default.** `<rfg-error-summary heading="…">`, with the heading defaulting to "There is a problem". Where it
+goes on the page is the host's.
+**Refs.** [GOV.UK Design System, Error summary](https://design-system.service.gov.uk/components/error-summary/); WCAG 3.3.1.
+**Status.** Stable.
+**Evidence.** GOV.UK's page does not cover errors that belong to no field.
+
+### CMP-071 · Focus moves to the summary after a failed submit
+
+**Rule.** After a failed submit, keyboard focus moves to the error summary.
+**Why.** GOV.UK: "Focus must move to the summary". Without it a keyboard or screen-reader user is left on the
+submit button, below the form, and learns nothing. `role="alert"` announces a summary inserted into the page,
+but a page that reloaded with the summary already there has nothing new to announce, so focus does the work.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/error-summary.js#summary-focus`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-error-summary autofocus>` takes focus when it renders, and `focus()` moves it there after
+an insert. Before this rule the host had to give the summary `tabindex="-1"` and call `focus()` itself.
+**Refs.** [GOV.UK Design System, Error summary](https://design-system.service.gov.uk/components/error-summary/); WCAG 3.3.1, 2.4.3.
+**Status.** Stable.
+**Evidence.** The check covers the `autofocus` path. Whether a host calls `focus()` after inserting one is the
+host's, and not tested.
+
+### CMP-072 · Each summary item links to its field
+
+**Rule.** Each item in the summary is a link to the answer it describes: the control itself for a single field,
+the first field with an error for an answer split across several, the first option for radios or checkboxes.
+Every field with an error has an item.
+**Why.** GOV.UK: each item is a link to the answer it describes. A list of errors that cannot be followed makes a
+keyboard user Tab through the whole form to find the field.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/error-summary.js#summary-links`
+**Decide.** Nothing: holds as written.
+**Default.** The host writes each `<li>` as `<a href="#field-id">…</a>`; the component cannot, because it does not
+know the fields. The list's line height is 1.75 so that links stacked one per line stay 24px apart (WCAG 2.5.8; axe
+failed the first version of the linked story on target size). Before this rule `<rfg-error-summary>` told hosts to use plain text, on a house rule about
+underlined links that is not a reason a generic spec can keep.
+**Refs.** [GOV.UK Design System, Error summary](https://design-system.service.gov.uk/components/error-summary/); WCAG 2.4.1, 3.3.1.
+**Status.** Stable.
+**Evidence.** The check reads the story's own markup, so it shows the pattern works and that the story follows
+it, and not that any particular host does.
+
+### CMP-073 · The summary uses the same words as the message beside the field
+
+**Rule.** Each summary item's text is identical to the message shown beside its field.
+**Why.** GOV.UK: "Summary messages must use the same wording as the messages beside the inputs." Two wordings
+for one error make the person wonder if they are two errors.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/error-summary.js#summary-same-words`
+**Decide.** Nothing: holds as written.
+**Default.** The host passes one string to both. The check reads the story's markup.
+**Refs.** [GOV.UK Design System, Error summary](https://design-system.service.gov.uk/components/error-summary/).
+**Status.** Stable.

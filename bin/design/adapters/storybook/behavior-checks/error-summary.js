@@ -53,7 +53,60 @@ const check = async () => {
   return out;
 };
 
+// GOV.UK: focus moves to the summary after a failed submit. With `autofocus`, the summary's own
+// box (inside its shadow root) is the focused element as soon as it renders.
+const focusCheck = async () => {
+  const host = document.querySelector("rfg-error-summary");
+  if (!host) return [{ name: "story renders an error summary", ok: false, detail: "missing" }];
+  await host.updateComplete;
+  const box = host.shadowRoot.querySelector(".summary");
+  const inside = document.activeElement === host && host.shadowRoot.activeElement === box;
+  // CHECK summary-focus
+  return [{ name: "with autofocus, keyboard focus is on the summary when it renders", ok: inside, detail: inside ? "focused" : `active element is ${document.activeElement.tagName.toLowerCase()}` }];
+};
+
+// Each item is one link to a control (or to the wrapper of one) on the page, there is an item for every
+// field that has an error, and the link's words are the words beside the field. This reads the story's
+// own markup: the component cannot write the links, because it does not know the fields.
+const linksCheck = async () => {
+  const host = document.querySelector("rfg-error-summary");
+  if (!host) return [{ name: "story renders an error summary", ok: false, detail: "missing" }];
+  await host.updateComplete;
+  const CONTROL = "input, select, textarea";
+  const items = [...host.querySelectorAll(":scope > ul > li")];
+  const failing = [...document.querySelectorAll("rfg-field[error]")];
+  const rows = items.map((li) => {
+    const links = [...li.querySelectorAll("a[href^='#']")];
+    const target = links.length === 1 ? document.getElementById(links[0].getAttribute("href").slice(1)) : null;
+    const control = target && (target.matches(CONTROL) ? target : target.querySelector(CONTROL));
+    const field = control && control.closest("rfg-field");
+    const inline = field && field.querySelector(".error");
+    return {
+      text: li.textContent.trim(),
+      links: links.length,
+      resolves: !!control,
+      inline: inline ? inline.textContent.trim() : null,
+    };
+  });
+  // CHECK summary-links
+  const out = [{
+    name: "each item is one link to a form control, and every field with an error has an item",
+    ok: rows.length > 0 && rows.every((r) => r.links === 1 && r.resolves) && rows.length === failing.length,
+    detail: `${rows.length} item(s), ${failing.length} failing field(s): ` + rows.map((r) => `${r.links} link(s), resolves=${r.resolves}`).join("; "),
+  }];
+  // CHECK summary-same-words
+  out.push({
+    name: "each item uses the same words as the message beside its field",
+    ok: rows.length > 0 && rows.every((r) => r.inline !== null && r.text === r.inline),
+    detail: rows.map((r) => `${JSON.stringify(r.text)} vs ${JSON.stringify(r.inline)}`).join("; "),
+  });
+  return out;
+};
+
 module.exports = [
   { id: "components-error-summary--default", tag: "rfg-error-summary", check },
+  { id: "components-error-summary--default", tag: "rfg-error-summary", check: linksCheck },
   { id: "components-error-summary--single-error", tag: "rfg-error-summary", check },
+  { id: "components-error-summary--single-error", tag: "rfg-error-summary", check: linksCheck },
+  { id: "components-error-summary--focused-on-arrival", tag: "rfg-error-summary", check: focusCheck },
 ];

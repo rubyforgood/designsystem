@@ -455,3 +455,10 @@ line. Remove it. Repeat for the second product or audience.
 **How.** Choose each revealing answer and look at what appears.
 **Pass.** Each reveals one short question. None is attached to an inline yes/no pair, none holds several fields or non-question content, and anything larger sits on the next page.
 
+<a id="cmp-070"></a>
+## CMP-070 · The summary on a failed submit
+
+**Look at.** Every form that validates.
+**How.** Submit it empty, then with a single error.
+**Pass.** In both cases a summary appears at the top of the main content, below any breadcrumbs or back link and above the page heading, and each field with an error also shows its own message.
+
