@@ -13,6 +13,25 @@ fixed comes out in the same commit as the fix, with a row in [changelog.md](chan
 
 
 
+## Weak rules: what is still open after the sweep of 2026-12-09
+
+[`docs/portability/weak-rules.md`](portability/weak-rules.md) lists the rules that are weaker than the rest
+(86 as of 2026-12-09). On 2026-12-09 two groups of them were worked on: the ones a script could settle,
+and the ones missing a published source. The groups below are what that sweep did not cover, so none of
+them is forgotten.
+
+- **Screen-reader tests.** Rules that depend on what VoiceOver, NVDA, JAWS or TalkBack say, which a browser
+  run cannot show: CMP-008, 010, 016, 020, 026, 047, 063, 068, 078, 081, 084 and COPY-007, among others.
+  Needs a test sheet (rule, story to open, phrase expected) and someone with the readers to run it once.
+  Each rule then becomes confirmed or is rewritten to match. Claude cannot run a screen reader.
+- **Decisions only the owner can make.** CMP-086 (silent swap of an inverted date range: keep, announce or
+  show an error), CMP-023 (ship the surface-only card primitive or soften the rule; see the entry below),
+  CMP-082 (make the tag input's separator a Decide slot), CMP-043, 075 and 080 (which default), COPY-016
+  (spec or Adopting chapter).
+- **Rows that need nothing more.** Rows marked "Nothing more", "stays a slot" or "keep the manual procedure"
+  (for example CMP-041, 051, 054, 057, 058, COPY-006, 010, 011) only lengthen the list. Remove them, or mark
+  them "accepted", so the list shows open work only.
+
 ## Row actions are not written yet
 
 The archived spec's Row actions section holds rules that are not about one component: a varying action set
