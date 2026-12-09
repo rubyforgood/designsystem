@@ -1820,6 +1820,137 @@
       "rules": [
         "PAT-010"
       ]
+    },
+    {
+      "audit": "button-audit.js",
+      "checks": [
+        "one-primary"
+      ],
+      "runs": [
+        {
+          "page": "PAT-023/fail.html",
+          "expect": "fail",
+          "contains": "more than one primary"
+        },
+        {
+          "page": "PAT-023/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-023"
+      ]
+    },
+    {
+      "audit": "button-audit.js",
+      "checks": [
+        "actions-at-most-three"
+      ],
+      "runs": [
+        {
+          "page": "PAT-024/fail.html",
+          "expect": "fail",
+          "contains": "more than three actions"
+        },
+        {
+          "page": "PAT-024/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-024/pass-menu.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-024"
+      ]
+    },
+    {
+      "audit": "button-audit.js",
+      "checks": [
+        "primary-last"
+      ],
+      "runs": [
+        {
+          "page": "PAT-025/fail.html",
+          "expect": "fail",
+          "contains": "primary is not last"
+        },
+        {
+          "page": "PAT-025/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-025/pass-none.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-025/fail.html",
+          "env": {
+            "PAGE_ACTIONS_ALIGN": "left"
+          },
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-025/pass.html",
+          "env": {
+            "PAGE_ACTIONS_ALIGN": "left"
+          },
+          "expect": "fail",
+          "contains": "primary is not first"
+        }
+      ],
+      "rules": [
+        "PAT-025"
+      ]
+    },
+    {
+      "audit": "button-audit.js",
+      "checks": [
+        "destructive-not-last"
+      ],
+      "runs": [
+        {
+          "page": "PAT-026/fail.html",
+          "expect": "fail",
+          "contains": "a destructive action in the last slot"
+        },
+        {
+          "page": "PAT-026/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-026/pass-primary.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-026"
+      ]
+    },
+    {
+      "audit": "button-audit.js",
+      "checks": [
+        "actions-only-actions"
+      ],
+      "runs": [
+        {
+          "page": "PAT-028/fail.html",
+          "expect": "fail",
+          "contains": "text among the actions that is not an action"
+        },
+        {
+          "page": "PAT-028/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-028/pass-form.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-028"
+      ]
     }
   ]
 }

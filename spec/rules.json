@@ -4688,6 +4688,190 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-022",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A control goes where its scope is",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-022",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-023",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A page has at most one primary action",
+      "verify": [
+        {
+          "check": "one-primary",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "button-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-023",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-024",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A page header has at most three actions, and the rest sit in a menu named for what it holds",
+      "verify": [
+        {
+          "check": "actions-at-most-three",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "button-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-024",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-025",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "The primary action is the one nearest the edge the row is aligned to",
+      "verify": [
+        {
+          "check": "primary-last",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "button-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-025",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-026",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A page does not need a primary action, and a destructive one never takes its slot",
+      "verify": [
+        {
+          "check": "destructive-not-last",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "button-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-026",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-027",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A menu that would hold one item is a button",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-027",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-028",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A status or a count is not an action",
+      "verify": [
+        {
+          "check": "actions-only-actions",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "button-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-028",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-029",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "An action that starts something is always offered; one that uses existing content is offered when there is some",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-029",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }

@@ -32,6 +32,14 @@ const { chromium } = require("playwright");
 const adapter = require("./targets");
 const { targets, signIn, visit, RUNS, PRIMARY, BASE, PRIMARY_ALT_EMAIL } = adapter;
 
+// The element that holds a page header's actions. An adapter can export its own PAGE_ACTIONS selector;
+// the default is the origin app's `data-page-header="actions"`. A page that has none reads as "a header
+// carrying no action", which is not a finding here.
+const PAGE_ACTIONS = adapter.PAGE_ACTIONS || '[data-page-header="actions"]';
+// Which edge the header's actions are aligned to. The primary is the one nearest that edge: last in a
+// right-aligned row (the default), first in a left-aligned one. An adapter says "left" in PAGE_ACTIONS_ALIGN.
+const ALIGN = adapter.PAGE_ACTIONS_ALIGN === "left" ? "left" : "right";
+
 // How to read a button's variant back from the page: [class it contains, variant], first match
 // wins. An adapter can export its own BUTTON_VARIANTS; this default is the origin app's Tailwind
 // strings. Without an adapter's own list, another app's buttons all read "unknown" (found running
@@ -54,10 +62,10 @@ async function auditPage(page, path) {
 
   return {
     path,
-    ...(await page.evaluate((variantClasses) => {
+    ...(await page.evaluate(({ variantClasses, actionsSelector }) => {
       // The container is only rendered when there are actions, so its absence means "a header
       // carrying none" rather than "no header" -- which is a different defect, and page-audit's.
-      const box = document.querySelector('[data-page-header="actions"]');
+      const box = document.querySelector(actionsSelector);
       if (!box) return { header: !!document.querySelector("h1"), noActions: true };
 
       // The variant survives only in the classes the helper emitted, so it is read back from them.
@@ -85,14 +93,26 @@ async function auditPage(page, path) {
         .map((el) => Math.round(el.getBoundingClientRect().height))
         .filter((h) => h > 2 && h !== 38);
 
+      // Anything in the container that is text and not a control: a status, a count, a note. The
+      // container is for actions, and a word set among buttons reads as a button that is switched off.
+      const strays = [];
+      const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const text = n.textContent.replace(/\s+/g, " ").trim();
+        if (!text) continue;
+        if (n.parentElement.closest('a, button, [role="menu"], label, select, summary, script, style')) continue;
+        strays.push(text.slice(0, 40));
+      }
+
       return {
         header: true,
+        strays,
         count: actions.length,
         variants: actions.map(variantOf),
         offHeight,
         labels: actions.map((el) => el.textContent.trim().replace(/\s+/g, " ").slice(0, 44))
       };
-    }, BUTTON_VARIANTS))
+    }, { variantClasses: BUTTON_VARIANTS, actionsSelector: PAGE_ACTIONS }))
   };
 }
 
@@ -120,15 +140,21 @@ async function auditPage(page, path) {
   await browser.close();
 
   const seen = results.filter((r) => r.header && !r.noActions);
+  // CHECK actions-at-most-three
   const tooMany = seen.filter((r) => r.count > 3);
+  // CHECK one-primary
   const manyPrimary = seen.filter((r) => r.variants.filter((v) => v === "primary").length > 1);
+  // CHECK primary-last
   const primaryNotLast = seen.filter(
-    (r) => r.variants.includes("primary") && r.variants[r.variants.length - 1] !== "primary"
+    (r) => r.variants.includes("primary") && r.variants[ALIGN === "left" ? 0 : r.variants.length - 1] !== "primary"
   );
+  // CHECK actions-only-actions
+  const withStrays = seen.filter((r) => r.strays.length);
   const unknown = seen.filter((r) => r.variants.includes("unknown"));
   // design.md, "not every page needs a primary": with no primary, the most destructive action
   // must not inherit the last slot, where the main action belongs (/product_drives/:id had
   // [Export] [Make a correction] [Delete], read as the buttons being reversed).
+  // CHECK destructive-not-last
   const destructiveLast = seen.filter((r) => /danger/.test(r.variants[r.variants.length - 1] || ""));
   const wrongHeight = results.filter((r) => r.offHeight && r.offHeight.length);
 
@@ -144,12 +170,13 @@ async function auditPage(page, path) {
 
   report("more than three actions", tooMany, (r) => `${r.count}: ${r.labels.join(" | ")}`);
   report("more than one primary", manyPrimary, (r) => r.labels.join(" | "));
-  report("primary is not last", primaryNotLast, (r) => `${r.variants.join(",")} -- ${r.labels.join(" | ")}`);
+  report(ALIGN === "left" ? "primary is not first" : "primary is not last", primaryNotLast, (r) => `${r.variants.join(",")} -- ${r.labels.join(" | ")}`);
   report("a destructive action in the last slot", destructiveLast, (r) => `${r.variants.join(",")} -- ${r.labels.join(" | ")}`);
+  report("text among the actions that is not an action", withStrays, (r) => r.strays.join(" | "));
   report("a variant the helper never emits", unknown, (r) => r.labels.join(" | "));
   report("not the 38px control height", wrongHeight, (r) => `${r.offHeight.join(", ")}px`);
 
-  const bad = tooMany.length + manyPrimary.length + primaryNotLast.length + destructiveLast.length + unknown.length +
+  const bad = tooMany.length + manyPrimary.length + primaryNotLast.length + destructiveLast.length + withStrays.length + unknown.length +
     wrongHeight.length;
   console.log(`\n${bad} finding(s)`);
   process.exit(0);

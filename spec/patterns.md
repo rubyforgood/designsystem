@@ -460,3 +460,164 @@ or row; it does not find a name that is different but unhelpful. A table of rows
 row, with each control named by that heading alone, fails the audit, because its controls cannot be told apart. MoJ says nothing about where focus goes after a row is added
 or removed, and no source found does, so that is not a rule here.
 
+
+## Page actions
+
+Where a page's controls go, how many there are and which one leads. The pieces are [Button](components.md#button),
+[Page header](components.md#page-header) and [Menu](components.md#menu); this section is how a page uses them. The
+audit is [`button-audit.js`](../bin/design/README.md), which reads the actions in each page header.
+
+### PAT-022 · A control goes where its scope is
+
+**Rule.** A control sits in the part of the page it acts on. One that acts on the page or record as a whole (new,
+export, deactivate) is in the page header. One that changes only one card's or section's contents (add another row,
+view all, a pager) is in that card or section. One that commits or abandons the whole form is after the form's last
+field ([PAT-008](#pat-008--a-forms-actions-come-after-its-last-field-and-line-up-with-its-fields)). The test is
+whether pressing it would be the last thing done on the page: if so, it is a form action; if it only changes one
+card, it stays in the card.
+**Why.** Shopify Polaris, for the page header: "Include page actions in the header only if they are relevant to the
+entire page." A control placed by where it looks tidy, and not by what it acts on, makes a person guess what it will
+change.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-022)
+**Decide.** Where each scope's controls sit.
+**Default.** The page header, to the right of the title; the card's header or footer; below the form's last field.
+**Refs.** [Shopify Polaris, Page](https://shopify.dev/docs/api/app-home/polaris-web-components/structure/page).
+**Status.** Beta.
+**Evidence.** Polaris states the page half. The card half, the form half and the last-thing test are this system's
+reasoning; PAT-008 carries the study for the form. Polaris also says "Don't include any actions at the bottom of the
+page", which it says of page actions; a form's own actions follow its fields (PAT-008). No audit can check this,
+because what a control acts on is a fact about the product.
+
+### PAT-023 · A page has at most one primary action
+
+**Rule.** At most one control in a page header is the primary one, the action the page is for. Every other action is
+secondary, or quieter.
+**Why.** Carbon: "Each page should have only one primary button." Primer: "Only use one primary Button on a page,
+whenever possible, to indicate its emphasis relative to other actions." GOV.UK: "Avoid using multiple default
+buttons on a single page." Polaris: "Include no more than one primary action and 3 secondary actions per page." Two
+filled buttons side by side tell the person nothing about which to choose.
+**Verify.**
+- audit: `button-audit.js#one-primary`
+- manual: [procedure](manual-checks.md#pat-023)
+**Decide.** Which variant is the primary, and so what the audit reads (its adapter's `BUTTON_VARIANTS`).
+**Default.** One filled button.
+**Refs.** [Carbon, Button usage](https://carbondesignsystem.com/components/button/usage/); [Primer, Button guidelines](https://primer.style/product/components/button/guidelines/); [GOV.UK Design System, Button](https://design-system.service.gov.uk/components/button/); [Shopify Polaris, Page](https://shopify.dev/docs/api/app-home/polaris-web-components/structure/page).
+**Status.** Stable.
+**Evidence.** Four systems agree. Carbon allows an exception for temporary flows. The audit counts primary actions in
+the page header's actions container; a second primary in a card or a form is not found by it.
+
+### PAT-024 · A page header has at most three actions, and the rest sit in a menu named for what it holds
+
+**Rule.** A page header shows at most three actions. More than that are grouped in a menu, and the menu counts as one
+action however many items it holds. The menu's name says what is in it ("Export"), not only that something is
+("More actions").
+**Why.** Carbon: "Any more than three actions should be grouped meaningfully using menu buttons." Polaris sets
+one primary and three secondary, four in all. A name that says what is inside tells the person what they get before
+they open it; a generic one says only that something is there ([CMP-052](components.md#cmp-052--a-menu-is-a-named-menu-of-menu-items-opened-by-a-button-that-says-so)).
+**Verify.**
+- audit: `button-audit.js#actions-at-most-three`
+- manual: [procedure](manual-checks.md#pat-024)
+**Decide.** The number (three is Carbon's; Polaris's is four) and what a menu is named.
+**Default.** Three, with overflow in a menu.
+**Refs.** [Carbon, Button usage](https://carbondesignsystem.com/components/button/usage/); [Shopify Polaris, Page](https://shopify.dev/docs/api/app-home/polaris-web-components/structure/page).
+**Status.** Beta.
+**Evidence.** The two sources differ by one, so the number is a decision. That the menu counts as one action, and
+that its name says its contents, are this system's. When a fourth action appears, it is often a section of the page
+asking for an action of its own: move it into the card it changes (PAT-022). The audit counts the visible controls
+in the actions container, not the items inside a menu.
+
+### PAT-025 · The primary action is the one nearest the edge the row is aligned to
+
+**Rule.** In a row of actions, the primary action is the one nearest the edge the row is aligned to: last in a
+right-aligned page header, first in a left-aligned form row. It is the same rule both times.
+**Why.** Primer: "Do place primary buttons at the end of a ButtonGroup" and "Don't place primary buttons at the start of
+a ButtonGroup". Carbon, for a full-page layout: "a primary button will be left-aligned and positioned to the left of
+the secondary/tertiary button". GOV.UK: "Align the primary action button to the left edge of your form." Read together
+they put the primary at the edge its row aligns to.
+**Verify.**
+- audit: `button-audit.js#primary-last`
+- manual: [procedure](manual-checks.md#pat-025)
+**Decide.** Which edge the header's actions are aligned to (right is the default; a left-aligned header says so in
+the adapter's `PAGE_ACTIONS_ALIGN`).
+**Default.** Right-aligned header, primary last.
+**Refs.** [Primer, Button guidelines](https://primer.style/product/components/button/guidelines/); [Carbon, Button usage](https://carbondesignsystem.com/components/button/usage/); [GOV.UK Design System, Button](https://design-system.service.gov.uk/components/button/).
+**Status.** Beta.
+**Evidence.** The sources disagree on whether the primary is first or last, and do not say what their rows are
+aligned to; reading them as one rule is this system's. The audit checks the page header. The form half is
+[PAT-008](#pat-008--a-forms-actions-come-after-its-last-field-and-line-up-with-its-fields), which checks that the form's row is aligned, not which action leads.
+
+### PAT-026 · A page does not need a primary action, and a destructive one never takes its slot
+
+**Rule.** A page with no natural main action shows none. The destructive action is never in the slot the primary
+would take, which is the last one in a right-aligned header.
+**Why.** The rules above say "at most one", and Primer adds "whenever possible"; none of them says a page must
+have one. Forcing a primary onto a page that has none pushes some other action into its slot, and the one left
+over is often the destructive one: a page with [Export] [Edit] [Delete] and no primary shows Delete where the
+main action belongs.
+**Verify.**
+- audit: `button-audit.js#destructive-not-last`
+- manual: [procedure](manual-checks.md#pat-026)
+**Decide.** Which actions are destructive, and so what the audit reads (`BUTTON_VARIANTS`).
+**Default.** The destructive action first, or in a menu.
+**Refs.** [Primer, Button guidelines](https://primer.style/product/components/button/guidelines/).
+**Status.** Experimental.
+**Evidence.** No source says a page may have no primary, or that a destructive action must not be last; the first is
+read from "at most one", the second is reasoning from a page that showed it. Primer's guidance on destructive buttons
+was not found on the page read.
+
+### PAT-027 · A menu that would hold one item is a button
+
+**Rule.** A menu of related actions that has only one item shows that item as a plain button, labeled with the menu's
+name, which is the verb.
+**Why.** A menu with one item costs a click to reach one thing, and hides that thing's own label behind the menu's.
+The menu's name fits any one of its items only because a menu is named for its contents ("Export" for "Requests as
+CSV").
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-027)
+**Decide.** Nothing: holds as written.
+**Default.** One item is a secondary button; two or more are a menu.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** No source found. It is reasoning, and it matters when the items are conditional (an item that exists
+only while something is outstanding), because a person then sees a menu on some days and a button on others. It has
+no automated check, because which items exist is data.
+
+### PAT-028 · A status or a count is not an action
+
+**Rule.** A status or a count is not placed among a page's actions. Where it goes depends on whether the page's
+heading names the thing it describes: if so, the status rides the title line; if the heading names the page itself
+(a dashboard), there is no subject to attach it to, so it is a [callout](components.md#callout-and-flash-message) that states the
+consequence, or nothing. A count goes in explanatory text, only where it says something the content below does not
+already show, and says whether it is the whole or part.
+**Why.** GOV.UK's tag guidance records people taking a tag for a button: "some users perceived these as buttons and
+tried to click on them" ([CMP-005](components.md#cmp-005--a-status-pill-states-it-never-acts)). A word set among the
+buttons reads as one of them, or as one switched off. A count that restates the length of the list beneath it
+adds nothing, and one that is a page's size shown as a total is wrong ([CMP-032](components.md#cmp-032--pagination-says-what-is-shown-and-how-much-there-is)).
+**Verify.**
+- audit: `button-audit.js#actions-only-actions`
+- manual: [procedure](manual-checks.md#pat-028)
+**Decide.** Where a status sits when the heading names the page.
+**Default.** On the title line when the title names the thing; a callout otherwise.
+**Refs.** [GOV.UK Design System, Tag](https://design-system.service.gov.uk/components/tag/).
+**Status.** Beta.
+**Evidence.** GOV.UK supports the confusion; the placement by what the heading names, and the test for a count, are
+this system's. The audit finds text in the actions container that is not inside a link, a button, a menu or a
+form control. It does not find a status placed somewhere else that is wrong, and it does not judge a count.
+
+### PAT-029 · An action that starts something is always offered; one that uses existing content is offered when there is some
+
+**Rule.** The action that starts something (create, import) is offered whether or not the list has anything in it. An
+action that works on existing content (export) is offered only when there is content.
+**Why.** Gating the starting action behind content makes it unreachable in the state where it is most needed, an
+empty list, and again as soon as the list has one row. Nielsen Norman Group's empty-state guidance asks for "a direct
+pathway for the key task" ([CMP-014](components.md#cmp-014--an-empty-collection-says-why-it-is-empty-and-what-to-do-next)). An empty export is not a useful file.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-029)
+**Decide.** Which actions start something and which use content.
+**Default.** Import, then export, then new, with the primary last.
+**Refs.** [Nielsen Norman Group, Designing empty states](https://www.nngroup.com/articles/empty-state-interface-design/).
+**Status.** Experimental.
+**Evidence.** NN/g supports a way forward from an empty list, not the conditional export. The rest is reasoning from
+a page where the importer vanished once a list had one row. It has no automated check, because it needs a list that
+is empty and a list that is not.

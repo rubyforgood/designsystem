@@ -41,8 +41,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013) and Saving (PAT-014 to PAT-021: autosave, repeated rows). **To come:** page actions (placement by scope, a bounded count with one primary,
-status and counts are not actions, import and export); tables and filtering (the row-actions rules below, page
+structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013) Saving (PAT-014 to PAT-021: autosave, repeated rows) and Page actions (PAT-022 to PAT-029). **To come:** tables and filtering (the row-actions rules below, page
 size bands, export and config scope, sorting, selection, pinned columns, live filtering); navigation and the app
 shell (a persistent navigation item stays marked on every tab, the sidebar, the auth shell, the tenant shown
 everywhere); page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
@@ -54,6 +53,18 @@ and 006, and COPY-018 (error wording), on a real page, with fixture pages and a 
 the reference app that it passes and broken copies of it that it reports. Form structure (PAT-007 to 010, nested
 forms included) is checked the same way. What is still open: screen readers: PAT-004's "not read twice" half and the other screen-reader rules need a person
 with VoiceOver or NVDA and a test sheet, which is the first item in the weak-rules entry above.
+
+## Page actions: what was not ported, and what is open
+
+Written 2026-12-09 (PAT-022 to PAT-029). Not ported from the archive: the form wraps the card and not the reverse
+(an implementation of PAT-008, specific to that app's templates); that a label such as "Make a correction" implies the
+record is wrong (a Copy matter, and the instance is that app's); the app's helper names and the 38px control height
+(`button-audit.js` still checks the height only where an app's markup has the origin app's classes). Open: a
+source for the card half of PAT-022; whether Carbon and Primer align their button rows the way PAT-025 reads them;
+a source on destructive buttons (Primer's page was truncated when read); a conditional export (PAT-029). No reference
+story was written: the rules are about what a page puts in the header's slot, which the component cannot enforce, and
+the audit reads real pages instead. The page-level count of primaries is checked in the header only; a second
+primary in a card is not found.
 
 ## Row actions are not written yet
 

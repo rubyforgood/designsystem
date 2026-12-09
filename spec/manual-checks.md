@@ -600,3 +600,60 @@ the keyboard, and the page never says "saved". Back online, pressing it saves an
 **Pass.** Each control's name, with its group, says which row it is in. The remove control is in the same place in every
 row.
 
+<a id="pat-022"></a>
+## PAT-022 · A control goes where its scope is
+
+**Look at.** Every button and link that does something, on each kind of page.
+**How.** For each, ask what it changes: the page, one card, or the form. Then ask whether it is where that part is.
+**Pass.** Page-wide controls are in the header, a card's own controls are in that card, and a form's save and cancel are
+after its last field. A control that only changes one card is not in the header.
+
+<a id="pat-023"></a>
+## PAT-023 · One primary action
+
+**Look at.** Each page, in every role that sees it.
+**How.** Count the filled buttons.
+**Pass.** There is at most one in the header. Where a card or form has its own, the page still shows one main action.
+
+<a id="pat-024"></a>
+## PAT-024 · Three actions, then a named menu
+
+**Look at.** Each page header, in every role.
+**How.** Count the actions, then open each menu.
+**Pass.** Three or fewer show. A menu is named for what it holds, and every item in it does what the name says.
+
+<a id="pat-025"></a>
+## PAT-025 · The primary is at the aligned edge
+
+**Look at.** Each page header and form row with a primary and another action.
+**How.** Note which edge the row aligns to.
+**Pass.** The primary is the control nearest that edge, on every page.
+
+<a id="pat-026"></a>
+## PAT-026 · No primary invented, no destructive in its slot
+
+**Look at.** Each page header with no primary action.
+**How.** Look at the last slot.
+**Pass.** It is not a destructive action. A page that has no main action shows none.
+
+<a id="pat-027"></a>
+## PAT-027 · A menu of one is a button
+
+**Look at.** Every menu whose items depend on data.
+**How.** Reduce it to one item (sign in as a person who sees one).
+**Pass.** It shows a plain button labeled with the menu's name.
+
+<a id="pat-028"></a>
+## PAT-028 · Status and counts are not actions
+
+**Look at.** Each page header and card header, and every number shown beside a list.
+**How.** Look for a pill, a badge or a number among the buttons; compare each count with the list beneath it.
+**Pass.** None is among the buttons. A status is on the title line, or a callout, or absent. A count says something the list
+does not, and says whether it is the whole.
+
+<a id="pat-029"></a>
+## PAT-029 · Starting actions are always offered
+
+**Look at.** Each list page, empty and with one row.
+**How.** Compare the actions in the two states.
+**Pass.** Import and new are in both. Export is only where there is something to export.

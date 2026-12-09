@@ -800,6 +800,13 @@ be `new`. A form whose empty submit changes nothing is listed as not exercised a
 exits 1 on a finding. `spec/fixtures/PAT-*` hold a fail page and a pass page for each check, and
 `fixture-tests.js --mutants` disables each check in turn to show those pages notice.
 
+`button-audit.js` also checks the Patterns chapter's "Page actions" rules (PAT-023 to 026 and 028) in each page header: at
+most one primary, at most three actions (a menu counts as one), the primary nearest the edge the row aligns to, no
+destructive action in the last slot, and nothing but controls in the actions container. It reads the container from
+the adapter's `PAGE_ACTIONS` selector (default `[data-page-header="actions"]`), the variants from `BUTTON_VARIANTS`, and
+the alignment from `PAGE_ACTIONS_ALIGN` ("right" by default). It reports and exits 0; fixtures and the reference
+app's broken copies are the evidence that each check fires.
+
 `undefined-classes.py` reports every class token in the views *and the helpers* that the compiled
 stylesheet does not define. A class nothing defines renders as nothing, and this is the only check
 that finds one on a page no sweep visits.

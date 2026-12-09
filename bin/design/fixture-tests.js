@@ -108,6 +108,13 @@ const PROFILES = {
     fail: /\d+ form\(s\) with findings/,
   },
   // address-audit.js reads the fields whose names say they are part of an address. "N screen(s)" is the page count and "M address fields" what it looked at; a page with none would read zero, which is a vacuous pass and is reported as one.
+  // button-audit.js reads the actions in each page header. "N page headers checked" is the page count; a page with no
+  // actions container reads zero, which is a vacuous pass and is reported as one.
+  "button-audit.js": {
+    examined: (out) => (out.match(/page headers checked:\s+(\d+)/) || [])[1],
+    pass: /\n0 finding\(s\)/,
+    fail: /\n[1-9]\d* finding\(s\)/,
+  },
   "address-audit.js": {
     examined: (out) => (out.match(/(\d+) screen\(s\) with address fields/) || [])[1],
     looked: (out) => (out.match(/(\d+) address fields/) || [])[1],
@@ -135,6 +142,11 @@ const PROFILES = {
 // Each mutation disables exactly one check in a copy of the audit. `find` must occur exactly once, so
 // a mutation that silently does nothing is an error and not a pass.
 const MUTANTS = [
+  { audit: "button-audit.js", check: "actions-at-most-three", find: "seen.filter((r) => r.count > 3)", replace: "seen.filter((r) => false)" },
+  { audit: "button-audit.js", check: "one-primary", find: 'filter((v) => v === "primary").length > 1', replace: 'filter((v) => v === "primary").length > 99' },
+  { audit: "button-audit.js", check: "primary-last", find: 'r.variants.includes("primary") && r.variants[ALIGN === "left" ? 0 : r.variants.length - 1] !== "primary"', replace: "false" },
+  { audit: "button-audit.js", check: "destructive-not-last", find: "seen.filter((r) => /danger/.test(", replace: "seen.filter((r) => false && /danger/.test(" },
+  { audit: "button-audit.js", check: "actions-only-actions", find: "seen.filter((r) => r.strays.length)", replace: "seen.filter((r) => false)" },
   { audit: "address-audit.js", check: "address-autocomplete", find: "if (f.autocomplete !== want.token && !(want.alsoOneLine", replace: "if (false && !(want.alsoOneLine" },
   { audit: "address-audit.js", check: "address-named", find: "if (!named) bad.push(", replace: "if (false) bad.push(" },
   { audit: "address-audit.js", check: "postal-not-number", find: 'if (f.role === "zip" && f.type === "number") {', replace: "if (false) {" },

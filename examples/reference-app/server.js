@@ -59,6 +59,9 @@ function layout(role, title, body) {
   table { border-collapse: collapse; width: 100%; }
   th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
   .icon-btn { width: 28px; height: 28px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .btn { display: inline-block; padding: 8px 14px; border: 1px solid #888; background: #fff; color: #111; text-decoration: none; border-radius: 6px; }
+  .btn-primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
   .reveal { margin-left: 16px; padding-left: 4px; border-left: 2px solid #ddd; }
 </style>
 </head>
@@ -108,7 +111,13 @@ function dashboardPage(role) {
       </td>
     </tr>`).join("");
   return layout(role, "Dashboard", `
-    <h1>Dashboard</h1>
+    <div class="head">
+      <h1>Dashboard</h1>
+      <div data-page-header="actions">
+        <a class="btn btn-secondary" href="/addresses/new">Add address</a>
+        <a class="btn btn-primary" href="/projects/new">New project</a>
+      </div>
+    </div>
     <table>
       <caption class="sr-only">Items</caption>
       <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>

@@ -57,6 +57,12 @@ const FORMS = () => true;
 // Form flow audit: which edge the actions line up with; a run can name another in FORM_ACTIONS_ALIGN.
 const FORM_ACTIONS_ALIGN = process.env.FORM_ACTIONS_ALIGN;
 
+// Button audit: a fixture's buttons are `.btn` plus `btn-primary`, `btn-danger`, `btn-secondary` or `btn-ghost`; the page
+// header's actions sit in the element the audit looks for by default, `[data-page-header="actions"]`.
+// Which edge the header's actions line up with; a run can name another in PAGE_ACTIONS_ALIGN.
+const PAGE_ACTIONS_ALIGN = process.env.PAGE_ACTIONS_ALIGN;
+const BUTTON_VARIANTS = [["btn-primary", "primary"], ["btn-danger", "danger"], ["btn-secondary", "secondary"], ["btn-ghost", "ghost"]];
+
 // Address audit: a run declares its decisions as JSON in ADDRESS (unset: none declared).
 const ADDRESS = process.env.ADDRESS ? JSON.parse(process.env.ADDRESS) : {};
 const ADDRESS_LABELS = ADDRESS.labels;
@@ -64,4 +70,4 @@ const ADDRESS_STATE_SELECT = ADDRESS.stateSelect;
 const ADDRESS_PARTS_ONLY = ADDRESS.partsOnly;
 const ADDRESS_POSTAL_NUMERIC = ADDRESS.postalNumeric;
 
-module.exports = { ADDRESS_LABELS, ADDRESS_STATE_SELECT, ADDRESS_PARTS_ONLY, ADDRESS_POSTAL_NUMERIC, FORM_ACTIONS_ALIGN, FORMS, COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+module.exports = { PAGE_ACTIONS_ALIGN, BUTTON_VARIANTS, ADDRESS_LABELS, ADDRESS_STATE_SELECT, ADDRESS_PARTS_ONLY, ADDRESS_POSTAL_NUMERIC, FORM_ACTIONS_ALIGN, FORMS, COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

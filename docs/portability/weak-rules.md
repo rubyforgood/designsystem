@@ -114,6 +114,13 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-019 | Experimental | WCAG 3.2.2 is read, not quoted, for a replaced container. | Find a source for keeping focus through a recalculation. |
 | PAT-020 | Experimental | No source found; reasoning. Manual only. | Accept. |
 | PAT-021 | Beta | One source (MoJ Add another); no source on focus after adding or removing a row. | Research focus management after row removal. |
+| PAT-022 | Beta | One source for the page half (Polaris); the card half, the form half and the last-thing test are reasoning. | Find a source for the card half. |
+| PAT-024 | Beta | Carbon says three and Polaris four; the menu counting as one and its naming are this system's. | Accept, or find a source on menu naming. |
+| PAT-025 | Beta | Three sources that disagree on first or last; reading them as an alignment rule is this system's. | Check how Carbon and Primer align their rows. |
+| PAT-026 | Experimental | No source says a page may have no primary or that a destructive action must not be last. | Find Primer's or another system's destructive-button guidance. |
+| PAT-027 | Experimental | No source found; reasoning. Manual only. | Accept. |
+| PAT-028 | Beta | GOV.UK supports the confusion; the placement rule and the count test are this system's. | Accept. |
+| PAT-029 | Experimental | NN/g supports a path from an empty list, not the conditional export. Manual only. | Find a source on conditional actions. |
 
 ## Not rules, but also unfinished
 

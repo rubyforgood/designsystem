@@ -228,6 +228,26 @@ The reference app gained `/addresses/new`: street, city, state and a ZIP, each w
 The clean result is weak in the same way as the form's: four text fields, built by the person who wrote the audit.
 The state field is a text box here because `ADDRESS_STATE_SELECT` is not exported by this adapter.
 
+## Added 2026-12-09: page header actions on the reference app (PAT-023 to PAT-028)
+
+`button-audit.js` read one thing from the adapter, the Rails app's `data-page-header="actions"` and its Tailwind
+variant classes; on the reference app it examined no header at all. It now takes `PAGE_ACTIONS` (the container's
+selector; the default is the Rails one), `BUTTON_VARIANTS` and `PAGE_ACTIONS_ALIGN` ("right" by default) from the
+adapter, and gained `actions-only-actions` (text in the container that is not inside a link, a button, a menu or a form
+control). The reference app's dashboard header now holds `Add address` (secondary) and `New project` (primary), and the
+audit reports "page headers checked: 1 across 2 roles", 0 findings. Five broken copies of the dashboard are each
+reported once, and by the right check:
+
+| Break | Finding |
+| --- | --- |
+| four actions | more than three actions: 4 |
+| two primary buttons | more than one primary |
+| the primary first | primary is not last |
+| a danger button in the last slot, no primary | a destructive action in the last slot |
+| a word (`Approved`) among the buttons | text among the actions that is not an action |
+
+The audit still exits 0 whatever it finds; the printed report is what is read, as the fixtures do.
+
 ## Added 2026-12-09: repeated rows on the reference form (PAT-021)
 
 `form-flow-audit.js` gained `row-controls-named-apart`: two controls in a form with the same accessible name that sit

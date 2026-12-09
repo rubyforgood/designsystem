@@ -79,8 +79,12 @@ async function visit(page, urlPath, { timeout = 30000 } = {}) {
 
 // Forms that are not routes in ROUTES: form-flow-audit.js submits each. See the comment above
 // projectPage in examples/reference-app/server.js for why this one is not a screen.
+// Button audit: the reference app's buttons are `.btn` links with `btn-primary` or `btn-secondary`; its page header
+// actions sit in the default `[data-page-header="actions"]` element.
+const BUTTON_VARIANTS = [["btn-primary", "primary"], ["btn-danger", "danger"], ["btn-secondary", "secondary"]];
+
 const FORM_PAGES = ["/projects/new"];
 // Address audit: pages that are not routes, for the same reason. The postal code here is a US ZIP, so numeric.
 const ADDRESS_PAGES = ["/addresses/new"];
 
-module.exports = { ADDRESS_PAGES, FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+module.exports = { BUTTON_VARIANTS, ADDRESS_PAGES, FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
