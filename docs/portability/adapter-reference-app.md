@@ -183,7 +183,7 @@ reference app has three screens.
 
 The Patterns chapter's "Forms and validation" rules (PAT-001, 002, 003, 004, 006) needed an audit that looks at
 a real server-rendered form, so `form-flow-audit.js` was written and the reference app gained one: `/projects/new`,
-which posts to `/projects`, validates on the server and sends the whole page back. It is served but deliberately
+which posts to `/projects`, validates on the server and sends the whole page back. A first run of the actions-aligned check reported this form, because its labels sit beside the inputs and the check measured the inputs' edge; the check was changed to count a field's label (PAT-008), which is the column. It is served but deliberately
 not in `ROUTES`, so every other row in this document still describes three screens; the adapter lists it as
 `FORM_PAGES`, the way a modal is listed in `MODALS`.
 
@@ -195,8 +195,13 @@ not in `ROUTES`, so every other row in this document still describes three scree
 | Against a copy that does not mark the invalid fields | One finding: "2 of 2 empty required field(s) not flagged invalid". |
 | Against a copy that raises a second alert | One finding: "2 alerts for one failed submit". |
 | Against a copy whose message reads "Project name can't be blank" (COPY-018) | One finding: "error message reads like a framework default or blames the person". |
+| Against a copy with the radio group's fieldset removed (PAT-007) | One finding: "1 group(s) of radios or checkboxes with no fieldset and legend". |
+| Against a copy with the submit control after the closing `</form>` (PAT-009) | One finding: "1 submit control(s) that belong to no form". |
+| Against a copy with the actions row before the fields (PAT-008) | One finding: "the form's actions come before its last field". |
+| Against a copy with the actions row right-aligned (PAT-008) | One finding: "do not line up with the left edge of the fields". |
+| Against a copy with a form written inside another (PAT-010) | One finding: "a <form> is written inside another <form> in the page source". |
 
-The five breaks are the check's negative controls on a real server, beside the fixture pages in `spec/fixtures/PAT-*`
+The ten breaks are the check's negative controls on a real server, beside the fixture pages in `spec/fixtures/PAT-*`
 (which test the same checks on static pages). The clean result is weak in the way every result here is weak: one
-form of three fields, built by the person who wrote the audit. `known-outcomes.js` pins the clean exit.
+form of three text fields and a radio group, built by the person who wrote the audit. `known-outcomes.js` pins the clean exit.
 

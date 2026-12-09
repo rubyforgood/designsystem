@@ -173,7 +173,12 @@ function projectPage(role, values = {}, errors = []) {
     ${summary}
     <form method="post" action="/projects" novalidate>
       ${fields}
-      <button type="submit">Save</button>
+      <fieldset>
+        <legend>Visibility</legend>
+        <label><input type="radio" name="visibility" value="team" checked> Team</label>
+        <label><input type="radio" name="visibility" value="public"> Public</label>
+      </fieldset>
+      <div><button type="submit">Save</button> <a href="/dashboard">Cancel</a></div>
     </form>`);
 }
 

@@ -100,6 +100,10 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-004 | Experimental | No source states one announcement per failure; screen-reader behavior is not tested. | A screen-reader run of the manual procedure (see docs/todo.md). |
 | PAT-005 | Experimental | Generalized from one application's practice; no published source states the split. | Accept, or find a published source for state failures. |
 | PAT-006 | Experimental | No source states it; it follows from WCAG 3.3.2 and 4.1.2. | Accept. |
+| PAT-007 | Beta | One source for the grouping; the group-requirement half is this system's practice. | Accept, or find a source for marking a group required. |
+| PAT-008 | Beta | One study; the right-aligned practice of other design systems was not read. | Read a right-aligned system's own guidance, or a second study. |
+| PAT-009 | Beta | Reasoning from the HTML specification's definition of the form owner. | Accept. |
+| PAT-011 | Beta | One source. | Accept. |
 
 ## Not rules, but also unfinished
 

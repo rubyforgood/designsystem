@@ -40,21 +40,20 @@ them is forgotten.
 
 ## Patterns chapter: what is written and what is next
 
-Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006). **To
-come:** form structure and saving (fieldset and legend for groups, where a button goes, the form-page skeleton,
-field width, address fields, line item rows, autosave); tables and filtering (the row-actions rules below, page
+Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
+structure (PAT-007 to PAT-011). **To come:** form inputs and saving (address fields and `autocomplete`, a postal
+code is text, line item rows, autosave); page actions (placement by scope, a bounded count with one primary,
+status and counts are not actions, import and export); tables and filtering (the row-actions rules below, page
 size bands, export and config scope, sorting, selection, pinned columns, live filtering); navigation and the app
 shell (a persistent navigation item stays marked on every tab, the sidebar, the auth shell, the tenant shown
 everywhere); page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
 band, a record's details as a `<dl>`, a message raised after the page loaded, print); and the two sweeps
 (a component sets no outer margin; its styles survive the page's CSS reset).
 
-**Verification, forms: done 2026-12-09 except two things.** `form-flow-audit.js` checks PAT-001, 002, 003, 004
+**Verification, forms: done 2026-12-09 except one thing.** `form-flow-audit.js` checks PAT-001, 002, 003, 004
 and 006, and COPY-018 (error wording), on a real page, with fixture pages and a mutant for each, and a form on
-the reference app that it passes and five broken copies of it that it reports. What is still open: (1) nested
-forms (a button helper that renders its own `<form>` inside another) cannot be seen in the DOM, because the
-parser drops the inner tag; it needs a check on the raw HTML, and becomes a rule with the form-structure
-increment; (2) screen readers: PAT-004's "not read twice" half and the other screen-reader rules need a person
+the reference app that it passes and broken copies of it that it reports. Form structure (PAT-007 to 010, nested
+forms included) is checked the same way. What is still open: screen readers: PAT-004's "not read twice" half and the other screen-reader rules need a person
 with VoiceOver or NVDA and a test sheet, which is the first item in the weak-rules entry above.
 
 ## Row actions are not written yet

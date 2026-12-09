@@ -54,5 +54,7 @@ const COPY = process.env.COPY ? JSON.parse(process.env.COPY) : undefined;
 
 // Form flow audit: every fixture page is a form to submit.
 const FORMS = () => true;
+// Form flow audit: which edge the actions line up with; a run can name another in FORM_ACTIONS_ALIGN.
+const FORM_ACTIONS_ALIGN = process.env.FORM_ACTIONS_ALIGN;
 
-module.exports = { FORMS, COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+module.exports = { FORM_ACTIONS_ALIGN, FORMS, COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

@@ -18,12 +18,17 @@
  *   PAT-004  one failed submit raises one alert, not two
  *   PAT-006  every field marked required that was left empty is flagged invalid
  *   COPY-018 the error messages say what to do, not what a framework found wrong
+ *   PAT-007  a group of radios or checkboxes is a fieldset with a legend (or a named group)
+ *   PAT-008  the form's actions come after the last field, and line up with the fields
+ *   PAT-009  every submit control belongs to a form, and the form it belongs to is the one with the fields
+ *   PAT-010  no `<form>` is written inside another `<form>` in the page source
  *
  * It reads only what any page exposes: `novalidate`, `aria-invalid`, `role=alert` (looking inside shadow
  * roots) and field values. It does not depend on a class name, so it runs unmodified against any adapter.
  * An adapter can export `FORMS`, a predicate on a target, to say which targets are forms to submit; without
  * it a target's action must be `new`, which is a Rails convention and the only one this file assumes. It can
- * also export `FORM_PAGES`, paths of forms that are not routes.
+ * also export `FORM_PAGES`, paths of forms that are not routes, and `FORM_ACTIONS_ALIGN`: "left" (the default)
+ * or "any", for a team that chose another placement for the actions (PAT-008 leaves that to the team).
  */
 const { chromium } = require("playwright");
 const adapter = require("./targets");
@@ -59,7 +64,36 @@ for (const [text, expected] of [
   }
 }
 
+// PAT-010. The browser's parser drops a <form> opened inside another, so the DOM never shows it; only the
+// page source does. Comments and the bodies of script, style, textarea, template and title are skipped, so a
+// "<form" inside a string or a code sample is not read as markup.
+function nestedForm(html) {
+  const cleaned = html.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style|textarea|template|title)\b[\s\S]*?<\/\1\s*>/gi, "");
+  let depth = 0;
+  for (const m of cleaned.matchAll(/<(\/?)form\b[^>]*>/gi)) {
+    if (m[1]) depth = Math.max(0, depth - 1);
+    else { if (depth > 0) return true; depth++; }
+  }
+  return false;
+}
+for (const [html, expected] of [
+  ["<form><input></form>", false],
+  ["<form><form><button>x</button></form></form>", true],
+  ["<form>\n<FORM action=\"/x\"><button>Remove</button></FORM>\n</form>", true],
+  ["<form></form><form></form>", false],
+  ["<form><script>var s = '<form>'</script></form>", false],
+  ["<form><!-- <form> --></form>", false],
+  ["<form><textarea><form></textarea></form>", false],
+  ["<formal><form></form></formal>", false],
+]) {
+  if (nestedForm(html) !== expected) {
+    console.error(`form-flow-audit.js: the nested-form check is wrong. ${JSON.stringify(html)} => ${!expected}, expected ${expected}`);
+    process.exit(2);
+  }
+}
+
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
+const ALIGN = adapter.FORM_ACTIONS_ALIGN || "left";
 const isForm = adapter.FORMS || ((t) => t.action === "new");
 // A form is not always a route (a modal never is), so an adapter can also list form pages by path, the way
 // it lists modals: FORM_PAGES.
@@ -81,7 +115,51 @@ const readForm = () => {
     value: f.value,
   }));
   form.setAttribute("data-flow-probe", "1");
+
+  // PAT-007: each group of two or more radios, or of checkboxes, sharing a name.
+  const named = (e) => !!((e.getAttribute("aria-label") || "").trim() || (e.getAttribute("aria-labelledby") || "").trim());
+  const groups = [];
+  const seen = {};
+  for (const c of controls(form).filter((f) => f.type === "radio" || f.type === "checkbox")) {
+    if (!c.name) continue;
+    (seen[c.type + ":" + c.name] ||= []).push(c);
+  }
+  for (const [key, members] of Object.entries(seen)) {
+    if (members.length < 2) continue;
+    const fs = members[0].closest("fieldset");
+    const legend = fs && fs.querySelector("legend");
+    const together = members.every((m) => m.closest("fieldset") === fs);
+    const role = members[0].closest('[role="group"], [role="radiogroup"]');
+    groups.push({ name: key.split(":")[1], ok: (together && !!legend && !!legend.textContent.trim()) || (!!role && named(role) && members.every((m) => role.contains(m))) });
+  }
+
+  // PAT-009: a submit control with no form, and the signature of a form split in two by the parser (one with
+  // the fields and no submit, one with the submit and no fields).
+  const submits = [...document.querySelectorAll("button, input[type=submit]")].filter((b) => visible(b) && (b.tagName === "INPUT" || (b.getAttribute("type") || "submit") === "submit"));
+  // Only a control that says it submits: a <button> with no type outside a form is the page's own script's.
+  const orphanSubmits = submits.filter((b) => !b.form && (b.tagName === "INPUT" || b.getAttribute("type") === "submit")).length;
+  const allForms = [...document.querySelectorAll("form")].filter(visible);
+  const hasSubmit = (f) => submits.some((b) => b.form === f);
+  const split = allForms.some((f) => hasSubmit(f) && !controls(f).length) && allForms.some((f) => !hasSubmit(f) && controls(f).length > 0);
+
+  // PAT-008: the first submit that belongs to this form, against the fields.
+  const own = submits.filter((b) => b.form === form);
+  let actions = null;
+  const textual = controls(form).filter((f) => !["radio", "checkbox"].includes(f.type));
+  if (own.length && textual.length) {
+    const r = own[0].getBoundingClientRect();
+    const row = [...(own[0].parentElement ? own[0].parentElement.children : [])].filter((e) => visible(e) && e.matches("button, a[href], input[type=submit]"));
+    const items = (row.length ? row : [own[0]]).map((e) => e.getBoundingClientRect());
+    // A field's left edge is its label's or its control's, whichever is further left: a label beside the
+    // control puts the column at the label.
+    const rects = textual.flatMap((f) => [f, ...(f.labels || [])]).filter(visible).map((e) => e.getBoundingClientRect());
+    actions = {
+      below: r.top >= Math.max(...controls(form).map((f) => f.getBoundingClientRect().bottom)) - 1,
+      leftGap: Math.abs(Math.min(...items.map((i) => i.left)) - Math.min(...rects.map((x) => x.left))),
+    };
+  }
   return {
+    groups, orphanSubmits, split, actions,
     novalidate: form.noValidate,
     blocks: !form.checkValidity(),
     fields,
@@ -144,9 +222,11 @@ const readAfter = () => {
     await signIn(page, email).catch(() => {});
     for (const t of TARGETS) {
       if (!belongs(t.path)) continue;
+      let source = "";
       try {
         const r = await page.goto(BASE + t.path, { waitUntil: "domcontentloaded", timeout: 40000 });
         if (!r || r.status() >= 400) continue;
+        source = await r.text().catch(() => "");
       } catch { continue; }
       await page.waitForTimeout(400);
       const form = await page.evaluate(readForm);
@@ -154,6 +234,23 @@ const readAfter = () => {
       formsChecked++;
       fieldsRead += form.fields.length;
       const found = [];
+
+      // CHECK fieldset-legend
+      const loose = form.groups.filter((g) => !g.ok);
+      if (loose.length) found.push(`${loose.length} group(s) of radios or checkboxes with no fieldset and legend: ${loose.slice(0, 3).map((g) => g.name).join(", ")}`);
+
+      // CHECK form-owns-its-submit
+      if (form.orphanSubmits) found.push(`${form.orphanSubmits} submit control(s) that belong to no form`);
+      // CHECK form-owns-its-submit
+      if (form.split) found.push("the form is split: one form holds the fields and another holds the submit control");
+
+      // CHECK actions-after-fields
+      if (form.actions && !form.actions.below) found.push("the form's actions come before its last field");
+      // CHECK actions-aligned
+      if (form.actions && ALIGN === "left" && form.actions.leftGap > 4) found.push(`the form's actions do not line up with the left edge of the fields (${Math.round(form.actions.leftGap)}px off)`);
+
+      // CHECK no-nested-form
+      if (nestedForm(source)) found.push("a <form> is written inside another <form> in the page source");
 
       // CHECK form-novalidate
       if (!form.novalidate) found.push(`no novalidate: the browser can raise its own messages${form.blocks ? " (and would have blocked the submit)" : ""}`);

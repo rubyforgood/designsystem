@@ -139,3 +139,105 @@ words, as [CMP-060](components.md#cmp-060--a-conditional-field-is-shown-only-whi
 **Status.** Experimental.
 **Evidence.** No source states this; it follows from the two criteria. A mark and a rule that come from one list
 cannot disagree.
+
+## Form structure
+
+How a form is put together: its groups, where its actions go, what it owns, how wide its fields are. The audit
+that checks most of it is [`form-flow-audit.js`](../bin/design/README.md), which reads real pages.
+
+### PAT-007 · A group of related controls is a fieldset with a legend
+
+**Rule.** Radios, or checkboxes, that answer one question are one `<fieldset>` with a `<legend>` that states the
+question (or an element with `role="group"` or `radiogroup` and a name). A requirement that belongs to the group,
+such as "choose one" or "a phone or an email is required", is stated once, on the legend, and not copied onto each
+control's label.
+**Why.** GOV.UK: "Group radios together in a `<fieldset>` with a `<legend>` that describes them", a legend that is
+"usually a question, like ‘Where do you live?’". A label sits beside one control; the question belongs to all of
+them, and the group's name is how assistive technology connects each option to it. A requirement copied onto
+every control makes each name longer and says the same thing again.
+**Verify.**
+- audit: `form-flow-audit.js#fieldset-legend`
+- manual: [procedure](manual-checks.md#pat-007)
+**Decide.** Nothing: holds as written. A single checkbox is not a group and needs no fieldset.
+**Default.** A native `<fieldset>` and `<legend>`.
+**Refs.** [GOV.UK Design System, Radios](https://design-system.service.gov.uk/components/radios/); WCAG 1.3.1.
+**Status.** Beta.
+**Evidence.** GOV.UK states the grouping and says nothing about marking a group required; that half is this
+system's practice. The audit finds a group with no fieldset or group role. It does not judge whether the legend
+says anything.
+
+### PAT-008 · A form's actions come after its last field and line up with its fields
+
+**Rule.** The controls that finish the form (save, cancel) come after the last field, as one row, lined up with the
+left edge of the fields (their labels included), with the one that commits first. They belong to the form, not to
+whichever section of it holds the last field: if pressing a control would be the last thing done on the page, it
+is a form action.
+**Why.** An eye-tracking and usability study by Luke Wroblewski with Etre, on 23 participants shown six designs,
+concluded that "left-alignment of these two options is the best design choice", "especially when the form
+controls above are also left aligned"; placing them on the left meant "people’s eyes had less distance to
+travel", and "primary actions directly aligned with input fields tend to increase completion rates".
+**Verify.**
+- audit: `form-flow-audit.js#actions-after-fields`
+- audit: `form-flow-audit.js#actions-aligned`
+- manual: [procedure](manual-checks.md#pat-008)
+**Decide.** The alignment (left is the default; a team that right-aligns its actions says so, in the adapter's
+`FORM_ACTIONS_ALIGN`, and keeps one placement everywhere) and the order of the actions.
+**Default.** A row below the last field, left-aligned, the commit action first.
+**Refs.** [LukeW, Primary and secondary actions in web forms](https://lukew.com/ff/entry.asp?571=).
+**Status.** Beta.
+**Evidence.** One study. A search turned up design systems that right-align the actions; those pages could not be
+read, so they are not relied on here, and the alignment stays a Decide slot. The audit checks the position, not
+which action is the primary one.
+
+### PAT-009 · Every submit control belongs to the form it submits
+
+**Rule.** A submit control is inside the form it submits, or names it with the `form` attribute. A form holds its
+fields and its submit control together, never the fields in one form and the control in another.
+**Why.** HTML: a form-associated element "is, by default, associated with its nearest ancestor form element", and
+"if a form-associated element is not associated with a form element, its form owner is said to be null". A submit
+control with no form owner does nothing. Malformed markup can also make the parser close one form and open
+another, so each half works on its own and the page looks right; no request test and no glance sees it.
+**Verify.**
+- audit: `form-flow-audit.js#form-owns-its-submit`
+**Decide.** Nothing: holds as written.
+**Default.** The submit control is the last thing inside the `<form>`.
+**Refs.** [WHATWG HTML, form-associated elements](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-owner).
+**Status.** Beta.
+**Evidence.** The first sentences are the specification's; the rule is reasoning from them. The audit looks at the
+rendered page, where a `<button>` with no type outside a form is the page's own script's and is left alone.
+
+### PAT-010 · A form is never written inside another form
+
+**Rule.** No `<form>` appears inside another `<form>` in the page source. A control that must submit somewhere else
+uses the `form` attribute to name a form that is outside.
+**Why.** The HTML content model of `form` is "Flow content, but with no `form` element descendants". The parser
+drops an inner form's opening tag without a word, so the inner button submits the outer form with the outer form's
+action and method. It is correct in the source, shows no error, and a test that posts straight to the intended route
+passes, because it skips the parser that makes the fault.
+**Verify.**
+- audit: `form-flow-audit.js#no-nested-form`
+**Decide.** Nothing: holds as written.
+**Default.** A helper that renders a whole form for one button is not placed inside another form.
+**Refs.** [WHATWG HTML, the form element](https://html.spec.whatwg.org/multipage/forms.html#the-form-element).
+**Status.** Stable.
+**Evidence.** The audit reads the page's source text, not its DOM, because the DOM never contains the inner form;
+comments and the bodies of script, style, textarea and template are skipped.
+
+### PAT-011 · A field takes the width of its column unless its content has a known length
+
+**Rule.** A text field fills its column by default. It is narrowed only for content of a known length, such as a
+postcode or a phone number, and then to the size of that content.
+**Why.** GOV.UK: "By default, the width of text inputs is fluid and will fit the full width of the container they
+are placed into", and "Use fixed width inputs for content that has a specific, known length", sized so that
+"postcode inputs should be postcode-sized, phone number inputs should be phone number-sized". Width tells people
+how much is wanted; free text such as a name or a comment has no known length and takes its column.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-011)
+**Decide.** Which fields have a known length, and the widths. Fixed widths are not a requirement of the rule.
+**Default.** Fluid, the width of the column.
+**Refs.** [GOV.UK Design System, Text input](https://design-system.service.gov.uk/components/text-input/).
+**Status.** Beta.
+**Evidence.** One source. Whether a narrow field standing alone reads as unfinished, and whether a fixed width fails
+to line up with a fluid grid at some viewport, are design judgments this chapter has no source for, so neither is
+part of the rule.
+

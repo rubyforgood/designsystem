@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>New project</title>
+<style>label, input[type=text] { display: block; } fieldset label { display: inline; }</style>
 <!-- Fixture for PAT-004 (pass). A stand-in for a server: submitting re-renders the whole form from the
      values sent, the way a page reload does. Pass: one alert, beside an empty alert region and a polite status that announce nothing urgent. -->
 </head>
 <body>
 <main id="app"></main>
 <script>
-var CFG = {"novalidate": true, "nativeRequired": false, "keepValues": true, "extraAlert": false, "quietRegions": true, "errorOnBlur": false, "wording": "instruction", "flag": ["name", "due"]};
+var CFG = {"group": "none", "actions": "after", "submit": "inside", "lookalike": false, "nested": false, "novalidate": true, "nativeRequired": false, "keepValues": true, "extraAlert": false, "quietRegions": true, "errorOnBlur": false, "wording": "instruction", "flag": ["name", "due"]};
 var FIELDS = [
   { name: "name", label: "Project name", required: true },
   { name: "due", label: "Due date", required: true },
@@ -17,6 +18,8 @@ var FIELDS = [
 ];
 var app = document.getElementById("app");
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+var ACTIONS = '<div class="actions"' + (CFG.actions === "right" ? ' style="text-align:right"' : "") + '><button type="submit">Save</button> <a href="#">Cancel</a></div>';
+var LOOKALIKE = '<p><button>Print this page</button> <button type="button">Help</button></p>';
 function msg(f) { return CFG.wording === "default" ? f.label + " can't be blank" : "Enter " + f.label.toLowerCase(); }
 function view(values, errors) {
   var h = "";
@@ -28,6 +31,7 @@ function view(values, errors) {
   }
   if (CFG.quietRegions) h += '<div role="alert"></div><p role="status">Draft saved</p>';
   h += '<form method="post"' + (CFG.novalidate ? " novalidate" : "") + ">";
+  if (CFG.actions === "before") h += ACTIONS;
   FIELDS.forEach(function (f) {
     var bad = errors.indexOf(f) >= 0 && CFG.flag.indexOf(f.name) >= 0;
     h += '<div><label for="' + f.name + '">' + f.label + (f.required ? ' <abbr title="required">*</abbr>' : "") + "</label>";
@@ -37,7 +41,13 @@ function view(values, errors) {
       (bad ? ' aria-invalid="true" aria-describedby="' + f.name + '-error"' : "") +
       ' value="' + esc(values[f.name] || "") + '"></div>';
   });
-  return h + '<button type="submit">Save</button></form>';
+  if (CFG.group === "bare") h += '<div><span>Visibility</span> <label><input type="radio" name="vis" value="public"> Public</label> <label><input type="radio" name="vis" value="private"> Private</label></div>';
+  if (CFG.group === "fieldset") h += '<fieldset><legend>Visibility</legend> <label><input type="radio" name="vis" value="public"> Public</label> <label><input type="radio" name="vis" value="private"> Private</label></fieldset>';
+  if (CFG.group === "single") h += '<div><label><input type="checkbox" name="notify" value="1"> Email me updates</label></div>';
+  if (CFG.submit === "orphan") return h + "</form>" + ACTIONS;
+  if (CFG.submit === "split") return h + "</form><form>" + ACTIONS + "</form>";
+  if (CFG.actions === "before") return h + "</form>" + (CFG.lookalike ? LOOKALIKE : "");
+  return h + ACTIONS + "</form>" + (CFG.lookalike ? LOOKALIKE : "");
 }
 function mount(values, errors) {
   app.innerHTML = view(values, errors);

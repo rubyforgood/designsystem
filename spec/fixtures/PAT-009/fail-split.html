@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New project</title>
+<style>label, input[type=text] { display: block; } fieldset label { display: inline; }</style>
+<!-- Fixture for PAT-009 (fail-split). A stand-in for a server: submitting re-renders the whole form from the
+     values sent, the way a page reload does. Fail: the fields are in one form and the submit control in another, the shape a parser makes of malformed markup. -->
+</head>
+<body>
+<main id="app"></main>
+<script>
+var CFG = {"group": "none", "actions": "after", "submit": "split", "lookalike": false, "nested": false, "novalidate": true, "nativeRequired": false, "keepValues": true, "extraAlert": false, "quietRegions": false, "errorOnBlur": false, "wording": "instruction", "flag": ["name", "due"]};
+var FIELDS = [
+  { name: "name", label: "Project name", required: true },
+  { name: "due", label: "Due date", required: true },
+  { name: "notes", label: "Notes", required: false }
+];
+var app = document.getElementById("app");
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+var ACTIONS = '<div class="actions"' + (CFG.actions === "right" ? ' style="text-align:right"' : "") + '><button type="submit">Save</button> <a href="#">Cancel</a></div>';
+var LOOKALIKE = '<p><button>Print this page</button> <button type="button">Help</button></p>';
+function msg(f) { return CFG.wording === "default" ? f.label + " can't be blank" : "Enter " + f.label.toLowerCase(); }
+function view(values, errors) {
+  var h = "";
+  if (errors.length) {
+    h += '<div role="alert"><h2>There is a problem</h2><ul>';
+    errors.forEach(function (f) { h += '<li><a href="#' + f.name + '">' + msg(f) + '</a></li>'; });
+    h += "</ul></div>";
+    if (CFG.extraAlert) h += '<div role="alert">We could not save this project.</div>';
+  }
+  if (CFG.quietRegions) h += '<div role="alert"></div><p role="status">Draft saved</p>';
+  h += '<form method="post"' + (CFG.novalidate ? " novalidate" : "") + ">";
+  if (CFG.actions === "before") h += ACTIONS;
+  FIELDS.forEach(function (f) {
+    var bad = errors.indexOf(f) >= 0 && CFG.flag.indexOf(f.name) >= 0;
+    h += '<div><label for="' + f.name + '">' + f.label + (f.required ? ' <abbr title="required">*</abbr>' : "") + "</label>";
+    if (bad) h += '<p id="' + f.name + '-error">' + msg(f) + "</p>";
+    h += '<input id="' + f.name + '" name="' + f.name + '" type="text"' +
+      (f.required ? ' aria-required="true"' + (CFG.nativeRequired ? " required" : "") : "") +
+      (bad ? ' aria-invalid="true" aria-describedby="' + f.name + '-error"' : "") +
+      ' value="' + esc(values[f.name] || "") + '"></div>';
+  });
+  if (CFG.group === "bare") h += '<div><span>Visibility</span> <label><input type="radio" name="vis" value="public"> Public</label> <label><input type="radio" name="vis" value="private"> Private</label></div>';
+  if (CFG.group === "fieldset") h += '<fieldset><legend>Visibility</legend> <label><input type="radio" name="vis" value="public"> Public</label> <label><input type="radio" name="vis" value="private"> Private</label></fieldset>';
+  if (CFG.group === "single") h += '<div><label><input type="checkbox" name="notify" value="1"> Email me updates</label></div>';
+  if (CFG.submit === "orphan") return h + "</form>" + ACTIONS;
+  if (CFG.submit === "split") return h + "</form><form>" + ACTIONS + "</form>";
+  if (CFG.actions === "before") return h + "</form>" + (CFG.lookalike ? LOOKALIKE : "");
+  return h + ACTIONS + "</form>" + (CFG.lookalike ? LOOKALIKE : "");
+}
+function mount(values, errors) {
+  app.innerHTML = view(values, errors);
+  var form = app.querySelector("form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = {};
+    FIELDS.forEach(function (f) { v[f.name] = form.elements[f.name].value; });
+    var bad = FIELDS.filter(function (f) { return f.required && !v[f.name].trim(); });
+    mount(CFG.keepValues ? v : {}, bad);
+  });
+  form.addEventListener("focusout", function (e) {
+    var el = e.target;
+    if (!el.name) return;
+    el.setAttribute("data-touched", "true");
+    if (CFG.errorOnBlur && el.getAttribute("aria-required") === "true" && !el.value.trim()) el.setAttribute("aria-invalid", "true");
+  });
+}
+mount({}, []);
+</script>
+</body>
+</html>

@@ -773,12 +773,16 @@ It knows three things a naive version gets wrong: a radio or checkbox group is m
 has no `aria-required`; and a form that accepts an empty submit had no errors to show, which is
 not the same as failing to show them.
 
-`form-flow-audit.js` checks the Patterns chapter's "Forms and validation" rules (PAT-001, 002, 003, 004 and
-006) and Copy's COPY-018 on a real page. It visits each form, leaves every field with the keyboard, fills the optional text
+`form-flow-audit.js` checks the Patterns chapter's "Forms and validation" rules (PAT-001 to 004, 006 to 010) and Copy's COPY-018 on a real page. It visits each form, leaves every field with the keyboard, fills the optional text
 fields with a marker value, submits with the required ones empty, and reads what came back: the form carries
 `novalidate`; nothing complained before the submit; the marker values are still there; every empty required
 field is flagged `aria-invalid`; one failed submit raised one alert (looking inside shadow roots); and no error
 message reads like a framework default ("can't be blank", "is invalid") or blames the person (COPY-018).
+It also reads the form's structure (PAT-007 to 010): a group of radios or checkboxes is a fieldset with a legend; the
+actions come after the last field and line up with the left edge of the fields (an adapter exports
+`FORM_ACTIONS_ALIGN = "any"` to opt out of the alignment); every submit control belongs to a form, and no form
+holds the fields while another holds the submit; and no `<form>` is written inside another in the page source
+(the one check that reads the source and not the DOM, because the parser drops the inner tag).
 
 ```bash
 pw bin/design/form-flow-audit.js

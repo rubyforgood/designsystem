@@ -1361,6 +1361,122 @@
       "rules": [
         "COPY-018"
       ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "fieldset-legend"
+      ],
+      "runs": [
+        {
+          "page": "PAT-007/fail.html",
+          "expect": "fail",
+          "contains": "no fieldset and legend"
+        },
+        {
+          "page": "PAT-007/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-007/pass-single.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-007"
+      ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "actions-after-fields"
+      ],
+      "runs": [
+        {
+          "page": "PAT-008/fail.html",
+          "expect": "fail",
+          "contains": "come before its last field"
+        },
+        {
+          "page": "PAT-008/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-008"
+      ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "actions-aligned"
+      ],
+      "runs": [
+        {
+          "page": "PAT-008/fail-right.html",
+          "expect": "fail",
+          "contains": "do not line up with the left edge"
+        },
+        {
+          "page": "PAT-008/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-008/fail-right.html",
+          "env": {
+            "FORM_ACTIONS_ALIGN": "any"
+          },
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-008"
+      ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "form-owns-its-submit"
+      ],
+      "runs": [
+        {
+          "page": "PAT-009/fail.html",
+          "expect": "fail",
+          "contains": "belong to no form"
+        },
+        {
+          "page": "PAT-009/fail-split.html",
+          "expect": "fail",
+          "contains": "the form is split"
+        },
+        {
+          "page": "PAT-009/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-009"
+      ]
+    },
+    {
+      "audit": "form-flow-audit.js",
+      "checks": [
+        "no-nested-form"
+      ],
+      "runs": [
+        {
+          "page": "PAT-010/fail.html",
+          "expect": "fail",
+          "contains": "inside another"
+        },
+        {
+          "page": "PAT-010/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-010"
+      ]
     }
   ]
 }

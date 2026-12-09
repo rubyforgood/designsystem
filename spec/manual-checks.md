@@ -520,3 +520,28 @@ label.
 item and the message beside the field are word for word the same. None names the attribute, says "valid" or
 "invalid", or apologizes. A message that is the same for two different problems ("Select an option") is rewritten.
 
+<a id="pat-007"></a>
+## PAT-007 · What a group's requirement says
+
+**Look at.** Every group of radios or checkboxes, and every pair of fields where one or the other is required.
+**How.** Read the legend, then each control's label.
+**Pass.** The legend states the question and any requirement that belongs to the group. No control's own label
+repeats it.
+
+<a id="pat-008"></a>
+## PAT-008 · The last thing you do
+
+**Look at.** Every form, and every section on a page that has its own button.
+**How.** For each button, ask whether pressing it would be the last thing done on the page.
+**Pass.** If yes, it is in the form's own row after the last field, whatever section holds the last field. If it only
+changes what is in one section (add a row, expand a list), it stays in that section. The commit action comes first
+in the row.
+
+<a id="pat-011"></a>
+## PAT-011 · Widths
+
+**Look at.** Every text field narrower than its column.
+**How.** For each, name what it holds.
+**Pass.** Each holds a value of a known length (a postcode, a phone number, a short code) and is about that wide.
+Free text fills its column.
+
