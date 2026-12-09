@@ -37,6 +37,7 @@ export class RfgTagInput extends LitElement {
     values: { type: Array },
     /** @ignore */
     _draft: { state: true },
+    _status: { state: true },
   };
 
   static styles = css`
@@ -108,6 +109,18 @@ export class RfgTagInput extends LitElement {
       outline-offset: 1px;
     }
 
+    /* Visually hidden, still read: the live region that announces adds, removals and refusals. */
+    .status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     input {
       flex: 1;
       min-width: 6rem;
@@ -123,6 +136,7 @@ export class RfgTagInput extends LitElement {
     super();
     this.values = [];
     this._draft = "";
+    this._status = "";
     this._internals = this.attachInternals();
   }
 
@@ -137,22 +151,39 @@ export class RfgTagInput extends LitElement {
     this._internals.setFormValue(this.values.join(","));
   }
 
+  // Says what just happened to assistive technology, politely, without moving focus. Cleared and
+  // set again so that the same words twice in a row are still announced.
+  async _announce(message) {
+    this._status = "";
+    await this.updateComplete;
+    this._status = message;
+  }
+
   _commit(raw) {
-    const value = raw.trim();
-    if (!value) return;
-    const exists = this.values.some((v) => v.toLowerCase() === value.toLowerCase());
-    if (exists) {
-      this._draft = "";
-      return;
+    // The form submits the values joined by commas, so a value cannot contain one: pasted text
+    // such as "a,b" becomes two values, not one that reads back as two.
+    const added = [];
+    const refused = [];
+    for (const piece of raw.split(",")) {
+      const value = piece.trim();
+      if (!value) continue;
+      const exists = [...this.values, ...added].some((v) => v.toLowerCase() === value.toLowerCase());
+      (exists ? refused : added).push(value);
     }
-    this.values = [...this.values, value];
     this._draft = "";
-    this.dispatchEvent(new CustomEvent("rfg-change", { detail: { values: this.values }, bubbles: true, composed: true }));
+    if (added.length) {
+      this.values = [...this.values, ...added];
+      this.dispatchEvent(new CustomEvent("rfg-change", { detail: { values: this.values }, bubbles: true, composed: true }));
+    }
+    if (refused.length) this._announce(`${refused.join(", ")} is already added`);
+    else if (added.length) this._announce(`Added ${added.join(", ")}`);
   }
 
   _removeAt(i) {
+    const removed = this.values[i];
     this.values = this.values.filter((_, idx) => idx !== i);
     this.dispatchEvent(new CustomEvent("rfg-change", { detail: { values: this.values }, bubbles: true, composed: true }));
+    this._announce(`Removed ${removed}`);
   }
 
   _onKeydown(e) {
@@ -173,6 +204,7 @@ export class RfgTagInput extends LitElement {
     return html`
       ${this.label ? html`<label for=${id}>${this.label}</label>` : null}
       ${this.hint ? html`<p class="hint" id="tag-input-hint">${this.hint}</p>` : null}
+      <span class="status" role="status" aria-live="polite" aria-atomic="true">${this._status}</span>
       <div class="box">
         ${this.values.map(
           (v, i) => html`

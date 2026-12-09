@@ -2455,6 +2455,373 @@
       "wcag": []
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-074",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "The text box is the combobox, and focus stays on it",
+      "verify": [
+        {
+          "check": "combobox-roles",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-no-stray-aria",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-expanded",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-activedescendant",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-aria-selected",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "fixture_tested": false,
+          "kind": "axe",
+          "ref": "aria-allowed-attr",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-075",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "The keyboard opens, moves, picks, closes and leaves",
+      "verify": [
+        {
+          "check": "combobox-filter",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-enter-picks",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-escape",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-leave-closes",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-076",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "The wrapped select is still the value",
+      "verify": [
+        {
+          "check": "combobox-select-sync",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-077",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "In a multi-select each choice is a chip you can remove",
+      "verify": [
+        {
+          "check": "combobox-multi-remove",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-multi-backspace",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.5.8"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-078",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "An empty result still leaves a valid list",
+      "verify": [
+        {
+          "check": "combobox-empty-list",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "fixture_tested": false,
+          "kind": "axe",
+          "ref": "aria-required-children",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-079",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "Enter, a comma or Tab adds a value; a duplicate is refused",
+      "verify": [
+        {
+          "check": "tag-add",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "tag-duplicate",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "tag-no-comma-values",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-080",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A chip can be removed with the keyboard",
+      "verify": [
+        {
+          "check": "tag-remove",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "2.5.8"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-081",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Each change is announced without moving focus",
+      "verify": [
+        {
+          "check": "tag-announce",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.3"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-082",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "The values submit as one comma-separated field",
+      "verify": [
+        {
+          "check": "tag-form",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-083",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A preset is a complete answer",
+      "verify": [
+        {
+          "check": "drp-preset-commits",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "drp-trigger",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-084",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "The current preset is marked",
+      "verify": [
+        {
+          "check": "drp-current",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-085",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "Custom dates commit once, after a pause",
+      "verify": [
+        {
+          "check": "drp-debounce",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "drp-stays-open",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-086",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "An inverted range is swapped",
+      "verify": [
+        {
+          "check": "drp-swap",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

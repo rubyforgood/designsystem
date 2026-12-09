@@ -57,21 +57,51 @@ const single = async (page) => {
   await page.locator(INPUT).focus();
   await page.waitForTimeout(100);
   let s = await state(page);
+  // CHECK combobox-expanded
   out.push({ name: "focusing the textbox opens the listbox (aria-expanded true)", ok: s.open && s.expanded === "true", detail: `open=${s.open} aria-expanded=${s.expanded}` });
+  const rs = await page.evaluate(() => {
+    const cb = document.querySelector("rfg-combobox");
+    const input = cb.querySelector(".rfg-combobox-input");
+    const panel = document.getElementById(input.getAttribute("aria-controls"));
+    return {
+      role: input.getAttribute("role"),
+      auto: input.getAttribute("aria-autocomplete"),
+      controlsRole: panel ? panel.getAttribute("role") : null,
+      panelName: panel ? panel.getAttribute("aria-label") || panel.getAttribute("aria-labelledby") || "" : "",
+      stateOn: [...cb.querySelectorAll("[aria-expanded], [aria-haspopup], [aria-controls]")].map((e) => e.className || e.tagName.toLowerCase()),
+    };
+  });
+  // CHECK combobox-roles
+  out.push({
+    name: "the textbox is role=combobox with aria-autocomplete, controlling a named listbox",
+    ok: rs.role === "combobox" && ["list", "both", "none"].includes(rs.auto) && rs.controlsRole === "listbox" && rs.panelName !== "",
+    detail: `role=${rs.role} autocomplete=${rs.auto} controls a ${rs.controlsRole} named "${rs.panelName}"`,
+  });
+  // CHECK combobox-no-stray-aria
+  out.push({
+    name: "the combobox state (aria-expanded, aria-haspopup, aria-controls) is on the textbox and nowhere else",
+    ok: rs.stateOn.length > 0 && rs.stateOn.every((c) => c === "rfg-combobox-input"),
+    detail: `on: ${rs.stateOn.join(", ")}`,
+  });
 
   await press(page, "ArrowDown");
   s = await press(page, "ArrowDown");
+  // CHECK combobox-activedescendant
   out.push({ name: "Down Arrow moves the highlighted option via aria-activedescendant, focus staying in the textbox", ok: s.activeText === "Annual report" && s.activeMarked && s.focusOnInput, detail: `active=${s.activeText} marked=${s.activeMarked} focusOnInput=${s.focusOnInput}` });
 
   s = await press(page, "Enter");
+  // CHECK combobox-enter-picks
   out.push({ name: "Enter picks the option into the wrapped <select>", ok: s.selectValues.join() === "2", detail: `select value=${s.selectValues.join()}` });
+  // CHECK combobox-select-sync
   out.push({ name: "picking fires a real change on the <select> and rfg-change", ok: s.events.includes("change") && s.events.includes("rfg-change"), detail: s.events.join(",") || "none" });
   out.push({ name: "picking closes a single-select and the textbox shows the choice", ok: !s.open && s.expanded === "false" && s.inputValue === "Annual report", detail: `open=${s.open} text="${s.inputValue}"` });
 
   await press(page, "ArrowDown");
   s = await state(page);
+  // CHECK combobox-aria-selected
   out.push({ name: "aria-selected marks the option the <select> holds", ok: s.ariaSelected.join() === "Annual report", detail: s.ariaSelected.join(", ") || "none" });
   s = await press(page, "Escape");
+  // CHECK combobox-escape
   out.push({ name: "Escape closes the listbox", ok: !s.open && s.expanded === "false", detail: `open=${s.open} aria-expanded=${s.expanded}` });
 
   // The documented jQuery path: set the <select>'s value from outside, then fire `change`.
@@ -83,6 +113,7 @@ const single = async (page) => {
   });
   await page.waitForTimeout(50);
   s = await state(page);
+  // CHECK combobox-select-sync
   out.push({ name: "a change made to the <select> from outside shows in the textbox", ok: s.inputValue === "Spring newsletter", detail: `text="${s.inputValue}"` });
   return out;
 };
@@ -94,12 +125,14 @@ const filter = async (page) => {
   await page.waitForTimeout(100);
   const s = await state(page);
   const ok = s.optionTexts.length === 3 && s.optionTexts.every((t) => t.toLowerCase().includes("annual"));
+  // CHECK combobox-filter
   return [{ name: "typing filters the options to those containing the text", ok, detail: `${s.optionTexts.length} shown: ${s.optionTexts.join(", ")}` }];
 };
 
 const preselected = async (page) => {
   await prepare(page);
   const s = await state(page);
+  // CHECK combobox-select-sync
   return [{ name: "the textbox shows the <select>'s pre-selected option on load", ok: s.inputValue === "Annual report", detail: `text="${s.inputValue}"` }];
 };
 
@@ -108,6 +141,11 @@ const multi = async (page) => {
   await prepare(page);
   let s = await state(page);
   out.push({ name: "one chip per selected <option>", ok: s.chips.join("|") === s.selectTexts.join("|") && s.chips.length === 2, detail: `chips: ${s.chips.join(", ")}; selected: ${s.selectTexts.join(", ")}` });
+  const rb = await page.evaluate(() =>
+    [...document.querySelectorAll("rfg-combobox .rfg-combobox-chip")].map((c) => [c.textContent.trim(), (c.querySelector("button") || { getAttribute: () => null }).getAttribute("aria-label")]),
+  );
+  // CHECK combobox-multi-remove
+  out.push({ name: "each chip has a button named Remove and the chip's text", ok: rb.length > 0 && rb.every(([t, l]) => l === `Remove ${t}`), detail: rb.map(([t, l]) => `${t}:${l}`).join("; ") });
 
   await page.locator(INPUT).focus();
   await press(page, "ArrowDown");
@@ -117,13 +155,55 @@ const multi = async (page) => {
 
   const before = s.selectTexts.length;
   s = await press(page, "Backspace");
+  // CHECK combobox-multi-backspace
   out.push({ name: "Backspace in the empty textbox removes the last chip from the <select>", ok: s.selectTexts.length === before - 1 && s.chips.length === s.selectTexts.length, detail: `selected: ${s.selectTexts.join(", ")}; chips: ${s.chips.join(", ")}` });
   return out;
+};
+
+// Leaving a half-typed box: Tab out closes the list and a single-select shows its selection again,
+// and the next open starts from the whole list.
+const leaving = async (page) => {
+  await prepare(page);
+  const out = [];
+  await page.locator(INPUT).focus();
+  await page.keyboard.type("Spr");
+  await page.waitForTimeout(100);
+  await page.keyboard.press("Tab");
+  await page.waitForTimeout(250);
+  let s = await state(page);
+  const chosen = await page.evaluate(() => document.querySelector("rfg-combobox select").selectedOptions[0].textContent.trim());
+  // CHECK combobox-leave-closes
+  out.push({ name: "Tab out of a half-typed box closes the list and shows the selection again", ok: !s.open && s.expanded === "false" && s.inputValue === chosen, detail: `open=${s.open} aria-expanded=${s.expanded} text="${s.inputValue}" selection="${chosen}"` });
+  await page.locator(INPUT).focus();
+  await page.waitForTimeout(100);
+  s = await state(page);
+  const total = await page.evaluate(() => document.querySelectorAll("rfg-combobox select option").length);
+  // CHECK combobox-leave-closes
+  out.push({ name: "reopening after that lists every option", ok: s.optionTexts.length === total, detail: `${s.optionTexts.length} of ${total} option(s)` });
+  return out;
+};
+
+// A search with no match still leaves a valid listbox: every child is an option.
+const emptyList = async (page) => {
+  await prepare(page);
+  await page.locator(INPUT).focus();
+  await page.keyboard.type("zzzq");
+  await page.waitForTimeout(100);
+  const r = await page.evaluate(() => {
+    const input = document.querySelector("rfg-combobox .rfg-combobox-input");
+    const panel = document.getElementById(input.getAttribute("aria-controls"));
+    const kids = [...panel.children];
+    return { shown: !panel.hidden, kids: kids.map((k) => k.getAttribute("role")), text: panel.textContent.trim() };
+  });
+  // CHECK combobox-empty-list
+  return [{ name: "with no match the listbox holds only role=option children and says so", ok: r.shown && r.kids.length > 0 && r.kids.every((k) => k === "option") && /no matches/i.test(r.text), detail: `children: ${r.kids.join(",")}; "${r.text}"` }];
 };
 
 module.exports = [
   { id: "components-combobox--single-select", tag: "rfg-combobox", run: single },
   { id: "components-combobox--long-list", tag: "rfg-combobox", run: filter },
+  { id: "components-combobox--single-select", tag: "rfg-combobox", run: leaving },
+  { id: "components-combobox--single-select", tag: "rfg-combobox", run: emptyList },
   { id: "components-combobox--single-select-pre-selected", tag: "rfg-combobox", run: preselected },
   { id: "components-combobox--multi-select", tag: "rfg-combobox", run: multi },
   // WCAG 1.4.11: the field's edge is 3:1 against the page (../field-edge.js).

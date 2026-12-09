@@ -85,6 +85,18 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-071 | Stable | The check covers only the `autofocus` path. | A host-level check. |
 | CMP-072 | Stable | The check reads the story's markup, not a real host. | A host-level check. |
 | CMP-073 | Stable | The check reads the story's markup. | A host-level check. |
+| CMP-075 | Beta | Opening on focus and "contains" matching are this component's choices; the pattern does not specify them. | A usability check of focus-opens against open-on-Down. |
+| CMP-076 | Beta | A design choice with no published rule. | Nothing; it stays a choice. |
+| CMP-077 | Experimental | Chip removal and Backspace-on-empty have no published source. | A published pattern, or a screen-reader test. |
+| CMP-078 | Beta | Whether a screen reader announces a disabled "No matches" option usefully is untested. | A screen-reader test. |
+| CMP-079 | Experimental | No standard defines a tag input; keys come from a web search of common implementations. | A published pattern or a read of a mature implementation's docs. |
+| CMP-080 | Experimental | Convention only; immediate removal on Backspace loses a value on a stray press. | A usability check of one-step against two-step removal. |
+| CMP-081 | Beta | Reading an add or remove as a 4.1.3 status message is ours; no screen reader was run. | A screen-reader test. |
+| CMP-082 | Beta | A compatibility choice for the app it was extracted from. | Move the separator to a Decide slot, or retire. |
+| CMP-083 | Experimental | House practice; no published source covers a preset range picker. | A published pattern. |
+| CMP-084 | Experimental | `aria-current` on a button has no tested screen-reader outcome; `aria-pressed` may serve better. | A screen-reader test. |
+| CMP-085 | Experimental | The 350 ms delay is a guess; no guidance covers native date fields. | Measure; or a source for a delay. |
+| CMP-086 | Experimental | GOV.UK's guidance is an error, and the swap is silent. | A decision: error, announced swap, or keep. |
 
 ## Not rules, but also unfinished
 

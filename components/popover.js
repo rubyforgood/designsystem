@@ -261,6 +261,13 @@ export class RfgPopover extends LitElement {
     return `rfg-popover-${this._uid}`;
   }
 
+  // Where the open/closed state is written. The trigger, unless a subclass keeps the state on a
+  // different element (`<rfg-combobox>` keeps it on its text box, which is not the node this
+  // class treats as the trigger).
+  _setExpanded(open) {
+    this._trigger?.setAttribute("aria-expanded", String(open));
+  }
+
   // Public, read-only — a consumer wiring its own behavior to this element (a Stimulus controller
   // on the same host, say) needs to ask "is this open right now" without reaching into `_open`,
   // which is a Lit-internal convention (the leading underscore), not a contract. Named `isOpen`,
@@ -272,7 +279,7 @@ export class RfgPopover extends LitElement {
   async open() {
     if (this._open || !this._trigger) return;
     this._open = true;
-    this._trigger.setAttribute("aria-expanded", "true");
+    this._setExpanded(true);
     await this.updateComplete;
     this._portal();
     await this._reposition();
@@ -295,7 +302,7 @@ export class RfgPopover extends LitElement {
   close({ returnFocus = true } = {}) {
     if (!this._open) return;
     this._open = false;
-    this._trigger?.setAttribute("aria-expanded", "false");
+    this._setExpanded(false);
     this._removeDocListeners();
     this._unportal();
     // Outside-click closing must not move focus — the click that closed it already put focus

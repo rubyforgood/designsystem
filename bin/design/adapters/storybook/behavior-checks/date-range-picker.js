@@ -46,6 +46,7 @@ const preset = async (page) => {
   const out = [];
   await prepare(page);
   let s = await state(page);
+  // CHECK drp-trigger
   out.push({ name: "with no range the trigger asks for one", ok: s.label === "Select a date range", detail: `"${s.label}"` });
 
   await openPanel(page);
@@ -53,15 +54,18 @@ const preset = async (page) => {
   await page.waitForTimeout(50);
   s = await state(page);
   const d = s.events[0] || {};
+  // CHECK drp-preset-commits
   out.push({
     name: "choosing a preset fires one rfg-change with { start, end, label }",
     ok: s.events.length === 1 && d.start === "2026-11-12" && d.end === "2026-11-19" && d.label === "Last 7 days",
     detail: JSON.stringify(s.events),
   });
+  // CHECK drp-preset-commits
   out.push({ name: "choosing a preset closes the panel and renames the trigger", ok: !s.open && s.label === "Last 7 days", detail: `open=${s.open} label="${s.label}"` });
 
   await openPanel(page);
   s = await state(page);
+  // CHECK drp-current
   out.push({ name: "aria-current marks the chosen preset, and only it", ok: s.current.join("|") === "Last 7 days", detail: s.current.join(", ") || "none" });
 
   await page.keyboard.press("Escape");
@@ -101,7 +105,9 @@ const selected = async (page) => {
   await openPanel(page);
   const s = await state(page);
   return [
+    // CHECK drp-trigger
     { name: "a range matching a preset shows the preset's name on the trigger", ok: s.label === "Last 30 days", detail: `"${s.label}"` },
+    // CHECK drp-current
     { name: "aria-current marks the matching preset on load", ok: s.current.join("|") === "Last 30 days", detail: s.current.join(", ") || "none" },
   ];
 };
@@ -111,10 +117,12 @@ const custom = async (page) => {
   await prepare(page);
   let s = await state(page);
   // Formatted with the runtime locale, so check it's the dates, not their exact spelling.
+  // CHECK drp-trigger
   out.push({ name: "a range matching no preset shows its dates on the trigger", ok: /2026/.test(s.label) && s.label.includes("–"), detail: `"${s.label}"` });
 
   await openPanel(page);
   s = await state(page);
+  // CHECK drp-current
   out.push({ name: "no preset is aria-current for a custom range", ok: s.current.length === 0, detail: s.current.join(", ") || "none" });
 
   // Set From after To (inverted), then To, within the debounce window.
@@ -123,12 +131,16 @@ const custom = async (page) => {
   await inputs.nth(1).fill("2026-10-01");
   await page.waitForTimeout(150);
   s = await state(page);
+  // CHECK drp-debounce
   out.push({ name: "custom edits don't commit before the pause", ok: s.events.length === 0, detail: `${s.events.length} rfg-change after 150ms` });
   await page.waitForTimeout(500);
   s = await state(page);
   const d = s.events[0] || {};
+  // CHECK drp-debounce
   out.push({ name: "two quick edits commit once", ok: s.events.length === 1, detail: `${s.events.length} rfg-change` });
+  // CHECK drp-swap
   out.push({ name: "an inverted range is swapped, not rejected", ok: d.start === "2026-10-01" && d.end === "2026-10-05", detail: JSON.stringify(d) });
+  // CHECK drp-stays-open
   out.push({ name: "the panel stays open while custom dates are edited", ok: s.open, detail: `open=${s.open}` });
   out.push(await fieldEdge(page, () => document.querySelector('.rfg-drp-custom input[type="date"]'), "custom range date fields have a 3:1 edge (WCAG 1.4.11)"));
   return out;

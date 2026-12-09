@@ -1380,3 +1380,233 @@ for one error make the person wonder if they are two errors.
 **Default.** The host passes one string to both. The check reads the story's markup.
 **Refs.** [GOV.UK Design System, Error summary](https://design-system.service.gov.uk/components/error-summary/).
 **Status.** Stable.
+
+## Combobox
+
+A text box with a list of options beside it, for choosing one or several from a list too long for a plain
+select. `<rfg-combobox>` wraps a real `<select>`, which stays the control that submits.
+
+### CMP-074 · The text box is the combobox, and focus stays on it
+
+**Rule.** The text box has `role="combobox"`, `aria-expanded`, `aria-controls` pointing at a listbox, and
+`aria-autocomplete`. The listbox is named. Its options are `role="option"` and carry `aria-selected`. Focus stays
+in the text box while the arrow keys move a highlight, which the text box exposes with `aria-activedescendant`.
+The state attributes are on the text box and on no other element.
+**Why.** The WAI-ARIA Authoring Practices combobox pattern puts these roles and states on the text box and keeps
+DOM focus there, so a person can keep typing while a screen reader reports the highlighted option. The first
+version of `<rfg-combobox>` also wrote `aria-expanded` onto the `<div>` that surrounds the text box; axe reports
+that as `aria-allowed-attr`.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-roles`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-no-stray-aria`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-expanded`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-activedescendant`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-aria-selected`
+- axe: `aria-allowed-attr`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-combobox>`. `aria-autocomplete` is `list`: the list is filtered by what is typed, and the text
+box is not completed inline.
+**Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/); WCAG 4.1.2.
+**Status.** Stable.
+
+### CMP-075 · The keyboard opens, moves, picks, closes and leaves
+
+**Rule.** Typing narrows the options to those containing the text. Down Arrow and Up Arrow move the highlight
+(Down Arrow opens a closed list). Enter picks the highlighted option. Escape closes the list. Tab, or leaving the
+box any other way, closes the list and drops what was typed, so a single-select shows its selection again and the
+next open lists every option.
+**Why.** The Authoring Practices combobox pattern specifies the arrow keys and Escape. Closing on Tab is how a
+text box behaves anywhere else on a page: a list left open over the next field hides it. Before this rule, Tab left
+the list open with the half-typed text still in the box (measured).
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-filter`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-enter-picks`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-escape`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-leave-closes`
+**Decide.** Whether focusing the box opens the list. `<rfg-combobox>` opens it on focus. The Authoring Practices
+pattern does not say it should, and a list that opens on every focus covers what is below it for a person tabbing
+through the form.
+**Default.** Opens on focus. Matching is a case-insensitive "contains".
+**Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
+**Status.** Beta.
+**Evidence.** Opening on focus and "contains" matching are this component's choices, not the pattern's.
+
+### CMP-076 · The wrapped select is still the value
+
+**Rule.** The value submits through a real `<select>`, which the combobox wraps and hides from assistive
+technology. Choosing an option sets it on the select and fires a real `change` on it. A `change` or a value set
+on the select from outside (a script, another widget) shows in the text box.
+**Why.** A form, its validation and any script already written against the select keep working when the
+combobox is added. A combobox that kept its own value would drift from the select the server reads.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-select-sync`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-combobox>` takes the select as its child and keeps it as the source of truth; it also fires
+`rfg-change`.
+**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
+**Status.** Beta.
+**Evidence.** A design choice, not a published rule. No standard says how a combobox relates to a native control.
+
+### CMP-077 · In a multi-select each choice is a chip you can remove
+
+**Rule.** In a multi-select, each selected option shows as a chip with its own remove button named "Remove" plus the
+option's text. Backspace in the empty text box removes the last chip. Picking an option leaves the list open.
+**Why.** Backspace can only remove the last chip, so a button is how any other one is removed with the keyboard,
+and naming each button lets a screen reader tell them apart. Backspace on an empty box is a convention that other tag and chip
+inputs share, and it is not in the Authoring Practices.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-multi-remove`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-multi-backspace`
+**Decide.** Nothing: holds as written.
+**Default.** The remove button is 24 by 24 px (WCAG 2.5.8).
+**Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/); WCAG 2.5.8.
+**Status.** Experimental.
+**Evidence.** The chip and Backspace behavior has no published source; it is common practice.
+
+### CMP-078 · An empty result still leaves a valid list
+
+**Rule.** When nothing matches, the list stays open and says "No matches". Every child of a listbox is an option,
+including that message.
+**Why.** A listbox may contain only options (or groups of them). axe reports `aria-required-children` when the
+message is a plain element, which the first version of this component was.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-empty-list`
+- axe: `aria-required-children`
+**Decide.** The words. "No matches" is the default.
+**Default.** The message is an option with `aria-disabled="true"`, so it cannot be picked.
+**Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
+**Status.** Beta.
+**Evidence.** The fix is the one axe's rule asks for. Whether screen readers announce a disabled option as a
+useful "no results" message is not tested.
+
+## Tag input
+
+A free-text box that turns each entry into a chip, for values a list cannot predict. `<rfg-tag-input>` is form
+associated and submits the values joined by commas, the way the plain text field it replaces did.
+
+### CMP-079 · Enter, a comma or Tab adds a value; a duplicate is refused
+
+**Rule.** Enter, a comma, or Tab adds what is typed as a chip and clears the box. Tab moves on as well. A value
+already present, in any letter case, is refused. A value never contains a comma: pasted text with commas becomes
+one chip per piece.
+**Why.** Enter and comma are what people expect to end an entry. The form value is the chips joined by commas, so
+a chip that contained one would read back as two on the server.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-add`
+- audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-duplicate`
+- audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-no-comma-values`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-tag-input>` fires `rfg-change` with the new `values` on each add.
+**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
+**Status.** Experimental.
+**Evidence.** No published standard defines a tag input. The keys are what common implementations do, from a
+web search of them, not from a source this system has read in full.
+
+### CMP-080 · A chip can be removed with the keyboard
+
+**Rule.** Each chip has a remove button named "Remove" plus its text. Backspace in the empty text box removes the
+last chip.
+**Why.** The button is a way to remove any chip, not only the last. Other tag inputs describe a two-step
+Backspace (first marks the chip, second removes it); this one removes at once, so a stray Backspace on an empty
+box loses a value.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-remove`
+**Decide.** Whether Backspace removes at once or asks twice.
+**Default.** Removes at once. The remove button is 24 by 24 px (WCAG 2.5.8).
+**Refs.** WCAG 2.5.8.
+**Status.** Experimental.
+**Evidence.** Convention only.
+
+### CMP-081 · Each change is announced without moving focus
+
+**Rule.** Adding a value, removing one, and refusing a duplicate are each said to assistive technology in a polite
+status region, in words that name the value: "Added …", "Removed …", "… is already added".
+**Why.** WCAG 4.1.3: a status message must be exposed to assistive technology without receiving focus. A refused
+duplicate that changes nothing on screen is silent to a person who cannot see the chips unless it is announced.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-announce`
+**Decide.** The words.
+**Default.** A visually hidden `role="status"` with `aria-live="polite"`. Before this rule a refused duplicate
+was silent.
+**Refs.** WCAG 4.1.3; [Understanding SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
+**Status.** Beta.
+**Evidence.** That an add or remove is a "status message" in the sense of 4.1.3 is our reading. The check reads
+the region's text. It does not run a screen reader.
+
+### CMP-082 · The values submit as one comma-separated field
+
+**Rule.** The component submits under the field's `name`, as one string of the values joined by commas.
+**Why.** The field it replaces was a plain text input with that value, so the server needs no change.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-form`
+**Decide.** The separator, if the server expects another.
+**Default.** A comma.
+**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
+**Status.** Beta.
+**Evidence.** A compatibility choice for the app it was extracted from, not a rule that generalizes.
+
+## Date range picker
+
+One trigger showing the current range, and a popover with presets beside two native date fields.
+
+### CMP-083 · A preset is a complete answer
+
+**Rule.** Choosing a preset commits at once, with one `rfg-change` carrying `{ start, end, label }`, closes the
+popover, and puts the preset's name on the trigger. With no range the trigger asks for one. A range that matches
+no preset shows its dates.
+**Why.** A preset needs no second step. Showing the dates for a custom range, and the name for a preset, tells
+the person what is applied without opening the popover.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-preset-commits`
+- audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-trigger`
+**Decide.** The presets and what each means; the host supplies them as data.
+**Default.** `<rfg-date-range-picker>` takes `presets` as an array.
+**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
+**Status.** Experimental.
+**Evidence.** House practice. No published source covers a range picker with presets.
+
+### CMP-084 · The current preset is marked
+
+**Rule.** The preset that matches the range is marked with `aria-current="true"`, and no preset is marked when
+none matches.
+**Why.** MDN defines `aria-current` as marking the current item within a set, and allows `true` where no more
+specific value (`page`, `step`, `date`) fits. A range is none of those, so `true` is the value that is left.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-current`
+**Decide.** Nothing: holds as written.
+**Default.** `aria-current` on the matching preset button, styled with the brand tint.
+**Refs.** [MDN, aria-current](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current).
+**Status.** Experimental.
+**Evidence.** MDN names `aria-selected` for selected options and `aria-pressed` is the usual attribute for
+toggles. Which screen readers announce `aria-current` on a button, and whether `aria-pressed` would serve better,
+is not tested.
+
+### CMP-085 · Custom dates commit once, after a pause
+
+**Rule.** Editing the From or To field commits after a pause (350 ms), not on every edit, so setting both costs
+one change and not two. The popover stays open while they are edited.
+**Why.** Without the pause, setting From and then To sends the host a range that is wrong in between. The
+popover stays open because the second field is the next step.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-debounce`
+- audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-stays-open`
+**Decide.** The delay.
+**Default.** 350 ms. The fields are native `<input type="date">`, each with a visible label.
+**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
+**Status.** Experimental.
+**Evidence.** The delay is a guess, not derived. GOV.UK's date input component does not cover
+native date fields at all (it uses three text fields), so there is no published guidance on them here.
+
+### CMP-086 · An inverted range is swapped
+
+**Rule.** When the end is before the start, the picker swaps them and commits the corrected range.
+**Why.** The range has one sensible reading, so asking the person to fix it costs more than it saves.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-swap`
+**Decide.** Swap or show an error. GOV.UK's guidance for an end date before a start date is an error message
+("must be the same as or after …"), and the swap is silent: nothing tells the person the dates moved.
+**Default.** Swap, silently.
+**Refs.** [GOV.UK Design System, Date input](https://design-system.service.gov.uk/components/date-input/).
+**Status.** Experimental.
+**Evidence.** GOV.UK's guidance points the other way. A silent change to what someone typed is the weakest
+part of this rule, and it is listed in [weak-rules.md](../docs/portability/weak-rules.md).

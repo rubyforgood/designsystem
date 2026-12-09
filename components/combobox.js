@@ -284,6 +284,13 @@ export class RfgCombobox extends RfgPopover {
     if (input && !this._wired) {
       this._wired = true;
       input.addEventListener("focus", () => this.open());
+      // Leaving the combobox (Tab, or a click elsewhere that does not fire the popover's own
+      // outside-press handler first) closes the list. A chip's remove button, which is inside
+      // this element, does not count as leaving.
+      input.addEventListener("blur", (e) => {
+        if (e.relatedTarget && this.contains(e.relatedTarget)) return;
+        this.close({ returnFocus: false });
+      });
     }
   }
 
@@ -334,6 +341,18 @@ export class RfgCombobox extends RfgPopover {
     if (this._panelEl && this._trigger) {
       this._panelEl.style.width = `${this._trigger.getBoundingClientRect().width}px`;
     }
+  }
+
+  // The text box carries `aria-expanded`, rendered from `_open` above. `this._trigger` here is the
+  // box around the chips and the text box, a plain `<div>`, on which `aria-expanded` is not allowed
+  // (axe: aria-allowed-attr, found with the list open), so the inherited write is skipped.
+  _setExpanded() {}
+
+  // Closing, by any route, forgets what was typed: a single-select shows its selection again and
+  // the next open starts from the whole list.
+  close(opts) {
+    this._query = "";
+    super.close(opts);
   }
 
   _onInput(e) {
@@ -454,9 +473,10 @@ export class RfgCombobox extends RfgPopover {
         aria-multiselectable=${this._multiple}
         id=${this._panelId()}
         ?hidden=${!this._open}
+        @mousedown=${(e) => e.preventDefault()}
       >
         ${options.length === 0
-          ? html`<div class="rfg-combobox-empty">No matches</div>`
+          ? html`<div class="rfg-combobox-empty" role="option" aria-disabled="true" aria-selected="false">No matches</div>`
           : options.map(
               (opt, i) => html`
                 <div
