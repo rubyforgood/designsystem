@@ -41,8 +41,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035). **To come:** the rest of tables and filtering (page
-size bands, export and config scope, sorting, selection, pinned columns, live filtering); navigation and the app
+structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041). **To come:** the rest of tables and filtering (selection, pinned columns and the scroll signal, live filtering, a table control on the filter row); navigation and the app
 shell (a persistent navigation item stays marked on every tab, the sidebar, the auth shell, the tenant shown
 everywhere); page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
 band, a record's details as a `<dl>`, a message raised after the page loaded, print); and the two sweeps
@@ -77,6 +76,17 @@ system, PAT-032's threshold at the source of PatternFly and Ant Design, PAT-033 
 exits 1 on the reference app for that reason (see `docs/portability/adapter-reference-app.md`); `native-dialog-audit.js` replaces
 it for adopters. `native-dialog-audit.js` does not press a control inside a closed menu: a menu-aware version would need the
 adapter to say how to open one.
+
+## Paging, export and sorting: what was not ported, and what is open
+
+Written 2026-12-10 (PAT-036 to PAT-041). Not ported from the archive, with the reason: the three named bands and the helper that
+carries them (an app's own constant); the pager's per-page markup, `Kaminari` partials and the footer helper (a stack's
+implementation; the portable half is CMP-031 to CMP-034); the disabled-link contrast figures (Local measurements); the flash
+allow-list and the URL-rebuild lesson as rules of their own (the second is folded into PAT-038's Why, the first belongs with
+"a message raised after the page loaded" in page composition). Open: a published source for PAT-036's row-height bands, PAT-038's
+scope wording, PAT-039's long downloads, PAT-040's second-press reversal, and PAT-041. `export-scope-audit.js` does not click, so
+it does not find an export that is a form post or a script; it counts rows and cannot find the right number of the wrong rows.
+`table-sort-audit.js` presses only the first sortable column and does not check the rows changed order.
 
 ## No surface-only card primitive
 

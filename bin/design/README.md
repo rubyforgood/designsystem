@@ -806,6 +806,15 @@ is a finding; a menu of two or fewer is advisory), and no filled button. `native
 the adapter marks as asking for a confirmation (`CONFIRM_TRIGGERS`) and reports a native `confirm()` or no dialog at all; it never
 accepts. Both exit 1 on a finding, and read their pages from the adapter (`TABLE_PAGES`, `CONFIRM_PAGES`).
 
+`export-scope-audit.js` (PAT-037, PAT-038) follows each list's export link, downloads it, parses the CSV and compares its record
+count with the total the list states ("Showing 31-45 of 272 projects"). An export that holds only the rows on the page is one
+finding and one that ignores the filters in force is the other. It reads its pages from `EXPORT_PAGES` (each with the filters and
+page it is to run under), the control from `EXPORT_LINKS`, the rows from `LIST_ROWS`, and the total from `LIST_TOTAL`; a page with
+no export link or no stated total is named as not examined. It does not click, so an export that is a form post is not found.
+`table-sort-audit.js` (PAT-040) reads each table's sort controls (`SORT_CONTROLS`), checks that at most one column says it is the
+sort order, that `aria-sort` is on a column header, that each sort control has a name, and then presses the first sortable
+column twice, expecting the column to be marked and the second press to reverse it. Both exit 1 on a finding.
+
 `button-audit.js` also checks the Patterns chapter's "Page actions" rules (PAT-023 to 026 and 028) in each page header: at
 most one primary, at most three actions (a menu counts as one), the primary nearest the edge the row aligns to, no
 destructive action in the last slot, and nothing but controls in the actions container. It reads the container from

@@ -128,6 +128,20 @@ const PROFILES = {
     pass: /none -- every confirmation opened/,
     fail: /not the app's own dialog \([1-9]/,
   },
+  // export-scope-audit.js downloads each list's export and counts its rows against the list's stated total. "N page(s) read" is the page count and "M export(s) compared" what it looked at; a page whose list states no total, or has no export link, is named as not examined and counts toward neither.
+  "export-scope-audit.js": {
+    examined: (out) => (out.match(/(\d+) page\(s\) read/) || [])[1],
+    looked: (out) => (out.match(/(\d+) export\(s\) compared/) || [])[1],
+    pass: /none -- every export held as many rows/,
+    fail: /exports that do not match their list \([1-9]/,
+  },
+  // table-sort-audit.js presses a sort control twice. "on N page(s)" is the page count and "N sort press(es)" what it looked at; tables with no sort control press nothing, which is a vacuous pass and is reported as one.
+  "table-sort-audit.js": {
+    examined: (out) => (out.match(/on (\d+) page\(s\)/) || [])[1],
+    looked: (out) => (out.match(/(\d+) sort press/) || [])[1],
+    pass: /none -- every sorted table says/,
+    fail: /sorting that does not say so \([1-9]/,
+  },
   "address-audit.js": {
     examined: (out) => (out.match(/(\d+) screen\(s\) with address fields/) || [])[1],
     looked: (out) => (out.match(/(\d+) address fields/) || [])[1],
@@ -168,6 +182,14 @@ const MUTANTS = [
   { audit: "row-actions-audit.js", check: "actions-quiet", find: "withActions.filter((t) => t.filled.length)", replace: "withActions.filter((t) => false)" },
   { audit: "native-dialog-audit.js", check: "no-native-dialog", find: "if (natives.length) findings.push(", replace: "if (false) findings.push(" },
   { audit: "native-dialog-audit.js", check: "confirm-opens-own-dialog", find: "else if (!own) findings.push(", replace: "else if (false) findings.push(" },
+  { audit: "export-scope-audit.js", check: "export-whole-list", find: "if (exported < total && exported === shown)", replace: "if (false)" },
+  { audit: "export-scope-audit.js", check: "export-keeps-filters", find: "else if (exported !== total)", replace: "else if (false)" },
+  { audit: "table-sort-audit.js", check: "sort-one-column", find: "if (t.sorted.length > 1)", replace: "if (false)" },
+  { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (t.misplaced.length)", replace: "if (false)" },
+  { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (once && once.misplaced.length && !t.misplaced.length)", replace: "if (false)" },
+  { audit: "table-sort-audit.js", check: "sort-control-named", find: "if (t.names.some((x) => !x))", replace: "if (false)" },
+  { audit: "table-sort-audit.js", check: "sort-marks-sorted-column", find: "if (!once || !head(once))", replace: "if (false)" },
+  { audit: "table-sort-audit.js", check: "sort-toggles-direction", find: "if (twice && head(twice) === head(once))", replace: "if (false)" },
   { audit: "address-audit.js", check: "address-autocomplete", find: "if (f.autocomplete !== want.token && !(want.alsoOneLine", replace: "if (false && !(want.alsoOneLine" },
   { audit: "address-audit.js", check: "address-named", find: "if (!named) bad.push(", replace: "if (false) bad.push(" },
   { audit: "address-audit.js", check: "postal-not-number", find: 'if (f.role === "zip" && f.type === "number") {', replace: "if (false) {" },
@@ -238,7 +260,7 @@ const MUTANTS = [
     find: "const WIDTH = Number(process.env.WIDTH || 1280);", replace: "const WIDTH = 1280;" },
 ];
 
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json" };
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".csv": "text/csv" };
 
 function serve() {
   const server = http.createServer((req, res) => {

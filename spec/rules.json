@@ -5036,6 +5036,164 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-036",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A page's size comes from how tall that table's rows are",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-036",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-037",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "An export holds the whole list, not the page",
+      "verify": [
+        {
+          "check": "export-whole-list",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "export-scope-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-038",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "An export keeps the filters in force, and says what it covers",
+      "verify": [
+        {
+          "check": "export-keeps-filters",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "export-scope-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-038",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-039",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A long export does not hold the page",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-039",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-040",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A column that sorts is a control in its header, and the table says which column is sorted",
+      "verify": [
+        {
+          "check": "sort-one-column",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "table-sort-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "sort-on-header",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "table-sort-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "sort-control-named",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "table-sort-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "sort-marks-sorted-column",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "table-sort-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "sort-toggles-direction",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "table-sort-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "fixture_tested": false,
+          "kind": "axe",
+          "ref": "aria-allowed-attr",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-041",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "Sort is not a filter",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-041",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }

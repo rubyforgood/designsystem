@@ -2117,6 +2117,155 @@
       "rules": [
         "PAT-034"
       ]
+    },
+    {
+      "audit": "export-scope-audit.js",
+      "checks": [
+        "export-whole-list"
+      ],
+      "runs": [
+        {
+          "page": "PAT-037/fail.html",
+          "expect": "fail",
+          "contains": "the 2 on this page"
+        },
+        {
+          "page": "PAT-037/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-037"
+      ]
+    },
+    {
+      "audit": "export-scope-audit.js",
+      "checks": [
+        "export-keeps-filters"
+      ],
+      "runs": [
+        {
+          "page": "PAT-038/fail.html",
+          "expect": "fail",
+          "contains": "filters in force are not the export's"
+        },
+        {
+          "page": "PAT-038/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-038"
+      ]
+    },
+    {
+      "audit": "table-sort-audit.js",
+      "checks": [
+        "sort-one-column"
+      ],
+      "runs": [
+        {
+          "page": "PAT-040/fail-two.html",
+          "expect": "fail",
+          "contains": "2 columns say they are the sort order"
+        },
+        {
+          "page": "PAT-040/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-040"
+      ]
+    },
+    {
+      "audit": "table-sort-audit.js",
+      "checks": [
+        "sort-on-header"
+      ],
+      "runs": [
+        {
+          "page": "PAT-040/fail-misplaced.html",
+          "expect": "fail",
+          "contains": "belongs on the column header"
+        },
+        {
+          "page": "PAT-040/fail-misplaced-after.html",
+          "expect": "fail",
+          "contains": "after a press; it belongs on the column header"
+        },
+        {
+          "page": "PAT-040/pass-button.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-040"
+      ]
+    },
+    {
+      "audit": "table-sort-audit.js",
+      "checks": [
+        "sort-control-named"
+      ],
+      "runs": [
+        {
+          "page": "PAT-040/fail-unnamed.html",
+          "expect": "fail",
+          "contains": "a sort control has no name"
+        },
+        {
+          "page": "PAT-040/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-040"
+      ]
+    },
+    {
+      "audit": "table-sort-audit.js",
+      "checks": [
+        "sort-marks-sorted-column"
+      ],
+      "runs": [
+        {
+          "page": "PAT-040/fail-unmarked.html",
+          "expect": "fail",
+          "contains": "did not mark that column with aria-sort"
+        },
+        {
+          "page": "PAT-040/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-040/pass-button.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-040"
+      ]
+    },
+    {
+      "audit": "table-sort-audit.js",
+      "checks": [
+        "sort-toggles-direction"
+      ],
+      "runs": [
+        {
+          "page": "PAT-040/fail-same.html",
+          "expect": "fail",
+          "contains": "a second press should reverse it"
+        },
+        {
+          "page": "PAT-040/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-040"
+      ]
     }
   ]
 }

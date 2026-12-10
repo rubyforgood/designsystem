@@ -95,12 +95,38 @@ function signInPage(error) {
 </html>`;
 }
 
-function dashboardPage(role) {
-  const rows = [
-    { name: "First item", status: "Active" },
-    { name: "Second item", status: "Active" },
-    { name: "Third item", status: "Archived" }
-  ];
+const ITEMS = [
+  { name: "First item", status: "Active" },
+  { name: "Second item", status: "Active" },
+  { name: "Third item", status: "Archived" }
+];
+
+// The list the person is looking at: filtered by ?status=, ordered by ?sort= (name, status, or either with a leading
+// "-" to reverse). Paging is separate (see dashboardPage) so the export can use the whole of what this returns.
+function dashboardItems(q) {
+  const key = (q.sort || "").replace(/^-/, "");
+  const items = ITEMS.filter((r) => !q.status || r.status === q.status);
+  if (key === "name" || key === "status") {
+    items.sort((a, b) => a[key].localeCompare(b[key]) * (q.sort[0] === "-" ? -1 : 1));
+  }
+  return items;
+}
+
+function dashboardCsv(q) {
+  return "Name,Status\n" + dashboardItems(q).map((r) => `${r.name},${r.status}`).join("\n") + "\n";
+}
+
+function dashboardPage(role, q = {}) {
+  const all = dashboardItems(q);
+  const per = Number(q.per) || 25, pageNo = Number(q.page) || 1;
+  const rows = all.slice((pageNo - 1) * per, pageNo * per);
+  const keep = (extra) => new URLSearchParams(Object.entries({ status: q.status, sort: q.sort, ...extra }).filter(([, v]) => v)).toString();
+  const head = (key, label) => {
+    const on = (q.sort || "").replace(/^-/, "") === key;
+    const dir = on ? (q.sort[0] === "-" ? "descending" : "ascending") : null;
+    return `<th scope="col"${dir ? ` aria-sort="${dir}"` : ""}><a href="/dashboard?${keep({ sort: on && dir === "ascending" ? "-" + key : key, page: "" })}">${label}</a></th>`;
+  };
+  const first = all.length ? (pageNo - 1) * per + 1 : 0, last = Math.min(all.length, pageNo * per);
   const tableRows = rows.map((r) => `
     <tr>
       <td>${r.name}</td>
@@ -118,9 +144,11 @@ function dashboardPage(role) {
         <a class="btn btn-primary" href="/projects/new">New project</a>
       </div>
     </div>
+    <p>Showing ${first}\u2013${last} of ${all.length} items</p>
+    <p><a href="/dashboard.csv${keep({}) ? "?" + keep({}) : ""}" download>Export CSV</a></p>
     <table>
       <caption class="sr-only">Items</caption>
-      <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <thead><tr>${head("name", "Name")}${head("status", "Status")}<th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>${tableRows}</tbody>
     </table>
     <dialog id="confirm" aria-labelledby="confirm-title">
@@ -245,7 +273,8 @@ module.exports.ROUTES = ROUTES;
 
 if (require.main === module) {
   const server = http.createServer(async (req, res) => {
-    const { pathname } = new URL(req.url, `http://${req.headers.host}`);
+    const { pathname, searchParams } = new URL(req.url, `http://${req.headers.host}`);
+    const query = Object.fromEntries(searchParams);
     const cookies = parseCookies(req);
     const role = cookies.session && USERS[cookies.session] ? USERS[cookies.session].role : null;
     const identity = cookies.session;
@@ -280,6 +309,12 @@ if (require.main === module) {
       return res.end(projectPage(role, values, errors));
     }
 
+    if (pathname === "/dashboard.csv" && req.method === "GET") {
+      if (!identity) { res.writeHead(302, { Location: "/sign-in" }); return res.end(); }
+      res.writeHead(200, { "Content-Type": "text/csv" });
+      return res.end(dashboardCsv(query));
+    }
+
     if (pathname === "/sign-out") {
       res.writeHead(302, { "Set-Cookie": "session=; Path=/; Max-Age=0", Location: "/sign-in" });
       return res.end();
@@ -301,7 +336,7 @@ if (require.main === module) {
 
     res.writeHead(200, { "Content-Type": "text/html" });
     if (pathname === "/sign-in") return res.end(signInPage());
-    if (pathname === "/dashboard") return res.end(dashboardPage(role));
+    if (pathname === "/dashboard") return res.end(dashboardPage(role, query));
     if (pathname === "/settings") return res.end(settingsPage(role));
     if (pathname === "/admin") return res.end(adminPage(role));
     res.end("<h1>404</h1>");

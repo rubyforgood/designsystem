@@ -700,3 +700,31 @@ Note whether the row header is read when focus lands on a control; record it on 
 **How.** Press one that cannot succeed for a record. Look at each disabled control.
 **Pass.** The answer says why and what to do, and no confirmation came first. A disabled control is one that does not apply to the person, with its reason visible.
 
+
+<a id="pat-036"></a>
+## PAT-036 · Page size follows the row
+
+**Look at.** Every table that is paged.
+**How.** At a desktop width, open a full page and scroll from the top of the table to the pager.
+**Pass.** A full page is about two to three screens. A table of tall rows shows fewer per page than a table of short ones, and the count is written where the table is built.
+
+<a id="pat-038"></a>
+## PAT-038 · An export says what it covers
+
+**Look at.** Every export control on a list that can be filtered.
+**How.** Filter the list to a few rows, press the export, open the file and count the rows. Read the control, or the dialog it opens, for what it says it exports.
+**Pass.** The file holds the rows the list shows under the filter, and the words name the set ("Export 2 items") wherever a second set could be meant.
+
+<a id="pat-039"></a>
+## PAT-039 · A long export does not hold the page
+
+**Look at.** Every export that can take more than a few seconds, on a list large enough to make it.
+**How.** Press it with a screen reader on, and watch the page.
+**Pass.** The page answers at once and stays usable. A message says the file is being prepared, and the screen reader reads it without focus moving. The file arrives without the person pressing anything else, or the message says how it will reach them.
+
+<a id="pat-041"></a>
+## PAT-041 · Clearing filters keeps the order
+
+**Look at.** Every list that has a sort and filters.
+**How.** Choose a sort other than the default, set a filter, and press the control that clears the filters. Then fold the filters away, if they fold.
+**Pass.** The order is as chosen. The sort control is still in the row. The list does not read as filtered because of the sort.

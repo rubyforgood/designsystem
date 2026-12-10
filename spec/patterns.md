@@ -760,3 +760,151 @@ shows it makes the user interface easier to understand" leave room, which is wha
 rest is reasoning from one product's experience, where a disabled action with its reason hidden from sighted people was
 reported as confusing. It costs a click before the answer. It has no automated check, because whether an action can
 fail is a fact about the product.
+
+## Tables: paging, export and sorting
+
+What a table of many records does as it grows: how many rows a page holds, what an export holds, and how the order
+is changed and read. The pieces are [Table](components.md#table) and [Pagination](components.md#pagination); the
+pager's landmark, its range label and its inert controls are already rules there
+([CMP-031](components.md#cmp-031--pagination-is-a-named-landmark-the-current-page-is-marked-skipped-pages-are-not-links)
+to [CMP-034](components.md#cmp-034--break-a-list-into-pages-when-showing-it-whole-would-hurt)). The audits are
+[`export-scope-audit.js`](../bin/design/README.md), which downloads each export and counts its rows against the
+list's own total, and [`table-sort-audit.js`](../bin/design/README.md), which reads each table's sort controls and
+presses one twice.
+
+### PAT-036 · A page's size comes from how tall that table's rows are
+
+**Rule.** The number of rows on a page is chosen for each table from the height of its rows, so a full page is a
+few screens whatever the table holds: a table whose rows wrap to several lines shows fewer per page than one whose
+rows stay on one line. It is written where the table is built, even when it equals the library's own default.
+**Why.** One count for every list gives pages of very different length, because rows differ in height by several
+times once any cell wraps. Elastic's design system recommends one default, 25 rows, as "a balance between a long
+enough usable list and any performance concerns", and says "it should be possible for the user to customize this
+setting to match their needs"; it does not vary the default by the height of the rows, which is the part this rule adds. A
+value left to a library's default is indistinguishable from one nobody chose, and changes when the library does.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-036)
+**Decide.** The size for each table, and so the bands. A full page of about two to three screens is the default
+target.
+**Default.** Measure a full page at a desktop width, and choose the count that lands it at two to three screens.
+**Refs.** [Elastic UI, Table pagination](https://eui.elastic.co/docs/patterns/tables/table-pagination/).
+**Status.** Experimental.
+**Evidence.** Elastic's page was read in part (its first section; the rest was not retrievable), and says one
+default and a user setting, not a measured range. The target of two to three screens is one app's measurement of what
+still felt like reading one page; no published source gives a range. It has no automated check, because the right
+count depends on the rows of the table.
+
+### PAT-037 · An export holds the whole list, not the page
+
+**Rule.** The export of a list holds every row the list holds across all its pages. It is built from a query of its
+own, and the page number and page size do not reach it. An export of only the page, or of a selection, is a named
+choice the person makes.
+**Why.** A list's rows come from a paged collection, and an export built from the same collection holds only the page
+the person was on: a data-loss bug that looks like a working feature in every test that does not count rows. Shopify's
+export dialog treats the page as one choice among several: "To export variants from the current page, select Current
+page", "To export all variants, select All variants", and likewise for the selected variants and for those that match
+a search.
+**Verify.**
+- audit: `export-scope-audit.js#export-whole-list`
+**Decide.** Whether the export offers the page or a selection as well, and how the choice is worded.
+**Default.** One export control, holding every row under the filters in force ([PAT-038](#pat-038--an-export-keeps-the-filters-in-force-and-says-what-it-covers)).
+**Refs.** [Shopify Help Center, Export inventory to a CSV file](https://help.shopify.com/en/manual/inventory-and-locations/setup/inventory-csv).
+**Status.** Beta.
+**Evidence.** Shopify's page offers "Current page" as an option; it does not say that "all" is the default, and it is
+one product's admin, not a design system. That a page-only export is a defect unless chosen is this system's
+reasoning. The audit follows the export's link and counts its records against the total the list states. It does not
+click, so an export that is a form post or a script is reported as not examined; and it counts rows, so an export of
+the right number of the wrong rows passes.
+
+### PAT-038 · An export keeps the filters in force, and says what it covers
+
+**Rule.** The export of a filtered or sorted list holds the rows the list holds under that filter and that order,
+not every row. Where more than one set is possible, the control or the dialog it opens says which it exports
+("Export 2 items", not "Export").
+**Why.** An export button that rebuilds its link from a subset of the page's own parameters drops the ones it does not
+know, and a parameter can go missing long after the code that needed it was reviewed. Shopify's export dialog lists the
+sets as separate choices, among them "variants that match your search". A person who filtered to forty rows and
+downloaded four thousand has been told nothing.
+**Verify.**
+- audit: `export-scope-audit.js#export-keeps-filters`
+- manual: [procedure](manual-checks.md#pat-038)
+**Decide.** The wording of the scope, and whether an export that is not the list is offered.
+**Default.** The export link carries the same filter and sort parameters as the page, and the control names its count.
+**Refs.** [Shopify Help Center, Export inventory to a CSV file](https://help.shopify.com/en/manual/inventory-and-locations/setup/inventory-csv).
+**Status.** Beta.
+**Evidence.** The first half rests on the same Shopify page as PAT-037 and on reasoning; the second (the control names
+its scope) is this system's practice, and is the manual half. The audit finds the filters in force by comparing the
+export's row count with the list's stated total; it needs the list to state one ([CMP-032](components.md#cmp-032--pagination-says-what-is-shown-and-how-much-there-is))
+and reports a page that does not as not examined.
+
+### PAT-039 · A long export does not hold the page
+
+**Rule.** An export that takes more than a few seconds does not leave the person on a page that has stopped
+responding. The request is answered at once with the list and a status message that the file is being prepared, and
+the file arrives separately: a download that starts when it is ready, or a link, or a message.
+**Why.** Nielsen: 1 second is the "limit for users feeling that they are freely navigating the command space without
+having to unduly wait for the computer", and 10 seconds the "limit for users keeping their attention on the task";
+beyond it, "percent-done progress indicators should be used for operations taking more than about 10 seconds". A
+synchronous download shows nothing at all while it waits. WCAG 4.1.3 asks that status messages "can be programmatically
+determined through role or properties such that they can be presented to the user by assistive technologies without
+receiving focus", and its Understanding page lists "Searching..." and "18 results returned" among them.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-039)
+**Decide.** How long is too long, how the file reaches the person, and the words of the message.
+**Default.** Redirect to the list with a status message at once, and start the download from the page when the file is
+ready.
+**Refs.** [NN/g, Response Times: The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/); [WCAG 2.2, Understanding 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
+**Status.** Beta.
+**Evidence.** Nielsen's limits are about response time in general, and say a progress indicator; whether a download
+counts, and whether a message with no progress is enough, is this system's reading. One app's big CSV exports looked
+like a hung page until they moved to this shape. It has no automated check, because it needs an export that is
+slow.
+
+### PAT-040 · A column that sorts is a control in its header, and the table says which column is sorted
+
+**Rule.** A column that can be sorted has a button in its header cell (a link, where sorting loads a new page) with a
+name. The header of the sorted column, and no other, carries `aria-sort` set to `ascending` or `descending`; when the
+sort changes, it moves to the new column. Pressing the sorted column's control again reverses the order.
+**Why.** The Authoring Practices sortable table sets `aria-sort` "on the column header of the currently sorted
+column", wraps "the header text of sortable columns" in a button, and says that when the sorted column changes the
+attribute "is removed and set on the newly sorted column". A header that sorts but is not a control cannot be reached
+without a pointer, and a list that has been reordered with nothing to say by what leaves a screen-reader user
+guessing.
+**Verify.**
+- audit: `table-sort-audit.js#sort-one-column`
+- audit: `table-sort-audit.js#sort-on-header`
+- audit: `table-sort-audit.js#sort-control-named`
+- audit: `table-sort-audit.js#sort-marks-sorted-column`
+- audit: `table-sort-audit.js#sort-toggles-direction`
+- axe: `aria-allowed-attr`
+**Decide.** Whether sorting is by button (in the page) or by link (a new page), and which columns sort.
+**Default.** A button in the `th`, with a direction shown by an icon that is hidden from assistive technology
+because `aria-sort` says it.
+**Refs.** [W3C APG, Sortable Table Example](https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/); [Carbon Design System, Data table](https://carbondesignsystem.com/components/data-table/usage/).
+**Status.** Beta.
+**Evidence.** The example's page states the placement and the button; it does not say the attribute is on one column
+only (it says "set on the currently sorted column", and the moving rule implies it) and does not say what a second
+press does. The reversal is this system's behavior, and Carbon says only that columns "can be sorted in ascending or
+descending order". A link in place of a button where the sort is a page load is this system's extension of the
+example. A table with no sort in force carries no `aria-sort`. The audit presses the control in the first sortable column,
+twice; the other sortable columns are read for `aria-sort` but not pressed, and it does not check that the rows
+themselves changed order.
+
+### PAT-041 · Sort is not a filter
+
+**Rule.** The control that orders a list is kept apart from the filters that narrow it. It does not fold away with
+them, it is not counted when judging whether a list looks filtered
+([CMP-096](components.md#cmp-096--a-filter-that-is-set-is-never-hidden)), and clearing the filters leaves the order as
+it was.
+**Why.** A filter changes which records are listed; a sort changes only their order. A person who chose "Oldest first"
+and cleared a language filter still wants oldest first, and a sort folded among the filters adds a control to the panel
+whose absence from the row is not a sign that the list is filtered.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-041)
+**Decide.** Where the sort sits, and whether it is a control in the row or a header.
+**Default.** At the far end of the filter row, outside the folded panel.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** No published source read. The rule comes from a report on one list where sort folded among six filters
+wrapped the panel and "Clear filters" reset the order. Which controls count as filters is a fact about the product, so
+it has no automated check.

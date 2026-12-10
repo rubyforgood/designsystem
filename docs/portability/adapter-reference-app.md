@@ -272,6 +272,30 @@ opened"). It is the portable successor to `confirm-audit.js`, which is Rails-cou
 confirmations, `confirm-audit.js` finds them and fails on the Rails dialog's markup, so its pinned outcome moved from 0 to 1
 (coupling, not a defect).
 
+## Added 2026-12-10: export and sorting on the reference app (PAT-037, 038, 040)
+
+The dashboard now filters (`?status=`), sorts (`?sort=name`, `?sort=-name`, `status`), pages (`?per=`, `?page=`), states its
+total ("Showing 1-3 of 3 items"), and links to `/dashboard.csv`, which holds the whole filtered and sorted list. Its Name and Status
+headers are links that move `aria-sort` and reverse on a second press.
+
+`export-scope-audit.js` compares four exports with their lists (everything, filtered, a later page, filtered and sorted) and finds
+nothing. Two broken copies of the server:
+
+| Break | The audit reports |
+| --- | --- |
+| the export honors `page` and `per`, so it holds only the page | 1 finding: the export holds 1 row, the 1 on this page, and the list says 3 |
+| the export link drops the filters | 2 findings: the export holds 3 rows and the list says 2 |
+
+`table-sort-audit.js` presses Name twice and finds nothing. Five broken copies, one finding each:
+
+| Break | The audit reports |
+| --- | --- |
+| Status always claims `aria-sort` | 2 columns say they are the sort order |
+| no `aria-sort` anywhere | pressing the control did not mark the column |
+| a second press does not reverse | a second press should reverse it |
+| `aria-sort` on the link instead of the header | pressing the control did not mark the column |
+| the sort links hold an icon with no name | a sort control has no name |
+
 ## Added 2026-12-09: repeated rows on the reference form (PAT-021)
 
 `form-flow-audit.js` gained `row-controls-named-apart`: two controls in a form with the same accessible name that sit

@@ -127,6 +127,12 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-033 | Experimental | No source found. | Accept. |
 | PAT-034 | Beta | MDN states the behavior; "unstyleable" is not quoted. | Accept. |
 | PAT-035 | Experimental | GOV.UK for avoiding disabled controls; the rest is reasoning from one product. Manual only. | Find a source on offering an action and explaining a refusal. |
+| PAT-036 | Experimental | Elastic gives one default (25) and a user setting; the row-height bands and the two-to-three-screen target are one app's measurement. Manual only. | Find a source that varies page size by row height. |
+| PAT-037 | Beta | Shopify's export dialog offers "current page" as a choice; no source says all is the default. | Accept, or read other products' export dialogs. |
+| PAT-038 | Beta | The filters half rests on Shopify and reasoning; "the control names its count" is this system's practice. | Find a source on naming an export's scope. |
+| PAT-039 | Beta | NN/g's response-time limits, applied to a download by this system. Manual only. | Find guidance on long-running downloads. |
+| PAT-040 | Beta | APG states the placement and the button; the reversal on a second press is this system's behavior, and a link in place of a button is its extension. | Read other systems' sortable-table pages for the second press. |
+| PAT-041 | Experimental | No source found; one report. Manual only. | Read other systems' list pages for where sort sits. |
 
 ## Not rules, but also unfinished
 

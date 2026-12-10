@@ -30,6 +30,8 @@ const EXPECTED = {
   "table-audit.js": { exit: 0, why: "vacuous pass -- .data-table class coupling, not a real clean bill of health" },
   "row-actions-audit.js": { exit: 0, why: "clean on the dashboard's table (1 table, 2 actions a row); five deliberate breaks of it were each reported" },
   "native-dialog-audit.js": { exit: 0, why: "clean: the dashboard's three Delete buttons each open the page's own dialog; two deliberate breaks (a native confirm(), no dialog) were reported" },
+  "export-scope-audit.js": { exit: 0, why: "clean: the dashboard's export holds the whole filtered list from the first page, a later page and a sorted view (4 exports compared); two deliberate breaks (page only, filters dropped) were reported" },
+  "table-sort-audit.js": { exit: 0, why: "clean: pressing Name marks it ascending, pressing it again descending; five deliberate breaks of it were each reported" },
   "copy-audit.js": { exit: 1, why: "catches the two deliberately planted copy violations" },
   "icon-audit.js": { exit: 1, why: "crash -- missing icon-lexicon.json, a content dependency, not adapter coupling" },
   "tooltip-audit.js": { exit: 1, why: "crash -- hardcoded /donations path plus an unguarded null deref" },
