@@ -28,14 +28,15 @@ const EXPECTED = {
   "wcag-audit.js": { exit: 0, why: "genuinely portable, 0 axe violations" },
   "disclosure-audit.js": { exit: 1, why: "detection portable, Local pixel thresholds flag this app's different-but-reasonable CSS" },
   "table-audit.js": { exit: 0, why: "vacuous pass -- .data-table class coupling, not a real clean bill of health" },
-  "row-actions-audit.js": { exit: 0, why: "same vacuous pass, same cause" },
+  "row-actions-audit.js": { exit: 0, why: "clean on the dashboard's table (1 table, 2 actions a row); five deliberate breaks of it were each reported" },
+  "native-dialog-audit.js": { exit: 0, why: "clean: the dashboard's three Delete buttons each open the page's own dialog; two deliberate breaks (a native confirm(), no dialog) were reported" },
   "copy-audit.js": { exit: 1, why: "catches the two deliberately planted copy violations" },
   "icon-audit.js": { exit: 1, why: "crash -- missing icon-lexicon.json, a content dependency, not adapter coupling" },
   "tooltip-audit.js": { exit: 1, why: "crash -- hardcoded /donations path plus an unguarded null deref" },
 
   // Second batch -- docs/portability/adapter-reference-app.md's "second batch" section.
   "address-audit.js": { exit: 0, why: "clean on the one address form (/addresses/new); four deliberate breaks of it were each reported" },
-  "confirm-audit.js": { exit: 0, why: "vacuous pass -- no destructive/confirm actions on this app" },
+  "confirm-audit.js": { exit: 1, why: "changed 2026-12-09 -- the dashboard's Delete buttons now carry data-confirm, so it finds them and then looks for the Rails app's own dialog markup (`data-confirm-dialog-target`), which this app does not have: 3 findings that are coupling, not defects. native-dialog-audit.js is the portable version" },
   "flash-of-hidden-audit.js": { exit: 0, why: "clean -- no client-side JS to cause a flash" },
   "layout-shift-audit.js": { exit: 0, why: "clean -- every screen under Chrome's 0.02 CLS noise floor" },
   "overlay-audit.js": { exit: 0, why: "vacuous pass -- no dialogs/popovers on this app" },

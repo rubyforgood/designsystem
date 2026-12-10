@@ -121,6 +121,12 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-027 | Experimental | No source found; reasoning. Manual only. | Accept. |
 | PAT-028 | Beta | GOV.UK supports the confusion; the placement rule and the count test are this system's. | Accept. |
 | PAT-029 | Experimental | NN/g supports a path from an empty list, not the conditional export. Manual only. | Find a source on conditional actions. |
+| PAT-030 | Beta | One design system (Carbon) and WCAG 2.1.1, which does not mention hover. | Read other systems' row-menu pages. |
+| PAT-031 | Beta | WCAG 2.4.4 is about links; whether a screen reader says the row header on Tab is unknown. | Screen-reader test sheet. |
+| PAT-032 | Beta | Carbon's threshold; the varying-set rule is this system's. | Read PatternFly's and Ant Design's own pages for a number. |
+| PAT-033 | Experimental | No source found. | Accept. |
+| PAT-034 | Beta | MDN states the behavior; "unstyleable" is not quoted. | Accept. |
+| PAT-035 | Experimental | GOV.UK for avoiding disabled controls; the rest is reasoning from one product. Manual only. | Find a source on offering an action and explaining a refusal. |
 
 ## Not rules, but also unfinished
 

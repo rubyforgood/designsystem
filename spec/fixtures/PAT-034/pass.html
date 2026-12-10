@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PAT-034 pass</title></head>
+<body><main><!-- Pass: the page's own dialog opens. --><h1>Item 7</h1>
+<button type="button" data-confirm="Delete item 7?" onclick="document.getElementById('c').showModal()">Delete item 7</button>
+<dialog id="c" aria-labelledby="ct"><h2 id="ct">Delete item 7?</h2><p>This cannot be undone.</p><button type="button" onclick="document.getElementById('c').close()">Delete</button> <button type="button" onclick="document.getElementById('c').close()">Cancel</button></dialog>
+</main></body></html>

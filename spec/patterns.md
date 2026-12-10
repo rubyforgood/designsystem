@@ -621,3 +621,142 @@ pathway for the key task" ([CMP-014](components.md#cmp-014--an-empty-collection-
 **Evidence.** NN/g supports a way forward from an empty list, not the conditional export. The rest is reasoning from
 a page where the importer vanished once a list had one row. It has no automated check, because it needs a list that
 is empty and a list that is not.
+
+## Tables: row actions
+
+The controls in a table's own rows: how they are drawn, named, grouped and confirmed. The pieces are
+[Table](components.md#table), [Menu](components.md#menu) and [Modal](components.md#modal). The audits are
+[`row-actions-audit.js`](../bin/design/README.md), which reads the actions column of each table, and
+[`native-dialog-audit.js`](../bin/design/README.md), which presses each control that asks for a confirmation.
+
+### PAT-030 · A row action is drawn without hover, or it also appears on focus and on touch
+
+**Rule.** A row's actions are drawn at rest. A table that shows them only when the row is hovered also shows them
+when focus is inside the row, and always draws them on a device that cannot hover. A control that is `display:none`
+until hover is never allowed, because focus cannot reach it.
+**Why.** Carbon's data table draws the row menu all the time by default ("By default, the overflow menu icons are
+persistent on each row."). It offers a hover version that "only show[s] the overflow menu on hover and focus", and on
+touch devices the table will "persist the overflow menus even if the `overflowMenuOnHover` prop is enabled". WCAG 2.1.1
+asks that "All functionality of the content is operable through a keyboard interface": a control that exists only
+under the pointer cannot be reached from the keyboard.
+**Verify.**
+- audit: `row-actions-audit.js#actions-visible-without-hover`
+- manual: [procedure](manual-checks.md#pat-030)
+**Decide.** Whether row actions are always drawn (the default) or drawn on hover and focus.
+**Default.** Drawn at rest.
+**Refs.** [Carbon, Data table usage](https://carbondesignsystem.com/components/data-table/usage/); [WCAG 2.2, Understanding 2.1.1](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
+**Status.** Beta.
+**Evidence.** Carbon is the one design system read; WCAG 2.1.1 says nothing about hover, and its text is applied
+here. The audit finds a control that is not drawn at rest, moves focus to the first one and waits half a second,
+then reads the same page with a touch device emulated. It does not find a control that is revealed by hover on a
+page where nothing is hidden at rest, and it reads the first control only on focus.
+
+### PAT-031 · A row action's name says which row it is for
+
+**Rule.** Two row actions with the same label in different rows have different names: the name includes what names
+the row ("Edit Item A", "More actions for Item A"), or the row has a row header cell. What names the row is something
+no two rows share; a placeholder shown for a record with no name does not name it.
+**Why.** WCAG 2.4.4 asks that "the purpose of each link can be determined from the link text alone or from the link
+text together with its programmatically determined link context", and its Understanding page says "it helps for links
+with different purposes and destinations to have link text that is different". It counts context that is "in a table
+header cell that is associated with the table cell that contains the link". A person tabbing down a column of "Edit,
+button" hears nothing that tells one row from the next.
+**Verify.**
+- audit: `row-actions-audit.js#actions-named-by-row`
+- manual: [procedure](manual-checks.md#pat-031)
+**Decide.** What names a row (a name, a number, an identifier), and so what the names read.
+**Default.** An `aria-label` of the action and the row's name.
+**Refs.** [WCAG 2.2, Understanding 2.4.4](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html).
+**Status.** Beta.
+**Evidence.** 2.4.4 is about links; applying it to a button is this system's reading. It accepts a row header as
+context, and so does the audit; whether a screen reader says the row header when focus lands on a control by Tab is
+not something a source read says, and is on the screen-reader test sheet. The audit finds the same name, in more than
+one row, with no row header to tell them apart. It does not find a name that differs and says nothing, and it is the
+table's version of [PAT-021](#pat-021--controls-in-repeated-rows-can-be-told-apart).
+
+### PAT-032 · A table's actions column holds still
+
+**Rule.** A table's row actions are in its last column. Reading down the column, the actions do not change shape: if
+any row can reach three actions, every row's actions are one menu; if which actions exist depends on a row's state or on
+the person's role, every row's actions are one menu, however few; below that they are inline, the same in every row.
+Whether a set varies is judged from what the code can produce, not from the rows on one screen.
+**Why.** Carbon: "Each row is accompanied by an overflow menu that contains actions that are related specifically to
+that row", and "When the overflow menu contains fewer than three options, keep the actions inline as icon buttons
+instead. This approach reduces a click and makes available actions visible at a glance." PatternFly: "If a row includes
+actions (like an options menu), they should always be placed in the final column." A menu trigger is the same size
+whatever is inside it, so the column stops moving.
+**Verify.**
+- audit: `row-actions-audit.js#actions-menu-at-three`
+- audit: `row-actions-audit.js#actions-stable`
+- manual: [procedure](manual-checks.md#pat-032)
+**Decide.** The threshold (three is Carbon's), and which actions vary.
+**Default.** Inline up to two, a menu from three or when the set can vary.
+**Refs.** [Carbon, Data table usage](https://carbondesignsystem.com/components/data-table/usage/); [PatternFly, Table design guidelines](https://www.patternfly.org/components/table/design-guidelines).
+**Status.** Beta.
+**Evidence.** The threshold is Carbon's; the rule that a varying set forces the menu is this system's. A search turned
+up the same threshold attributed to PatternFly, Ant Design and SAP Fiori in issue threads; those were not read at the
+source, and PatternFly's table page gives no number. The audit sees the rows on the page it reads: it finds rows that
+disagree about how many actions they carry, and three or more inline. A menu holding one or two is reported as advisory,
+not a finding, because it is right when the set varies and the audit cannot see the code.
+
+### PAT-033 · A row's actions are all quiet
+
+**Rule.** Every action in a table row uses the quietest treatment; none is a filled primary button. The primary
+action belongs to the page ([PAT-023](#pat-023--a-page-has-at-most-one-primary-action)). A destructive row action is
+quiet until it is hovered or focused.
+**Why.** A table is read down a column. A filled button in every row says each row has a main action, and so the page
+has as many as it has rows.
+**Verify.**
+- audit: `row-actions-audit.js#actions-quiet`
+- manual: [procedure](manual-checks.md#pat-033)
+**Decide.** Which variant is quiet (see [CMP-001](components.md#cmp-001--variant-is-what-the-action-means-size-is-where-it-sits)).
+**Default.** The quiet variant, and its quiet destructive form.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** No source found. The audit reads a control's variant from its classes through the adapter's
+`BUTTON_VARIANTS` and finds a filled one (primary or danger); an app that styles a quiet and a filled action with the
+same class cannot be read.
+
+### PAT-034 · A confirmation is the app's own dialog, never the browser's
+
+**Rule.** A control that asks for confirmation before it deletes or changes something opens the app's own dialog
+([CMP-035](components.md#cmp-035--a-modal-dialog-is-modal)), never the browser's `confirm()`. The control that asks
+for a confirmation must open something: a click that opens nothing means the action may have run.
+**Why.** MDN: `confirm()` "instructs the browser to display a dialog ... and to wait until the user either confirms or
+cancels the dialog", and "Under some conditions — for example, when the user switches tabs — the browser may not
+actually display a dialog, or may not wait for the user to confirm or cancel the dialog." Where a browser ignores
+in-page dialogs, "the returned value is always `false`". MDN adds that "a `<dialog>` element can be used for
+confirmations". The app's own dialog can be styled, tested and labeled.
+**Verify.**
+- audit: `native-dialog-audit.js#no-native-dialog`
+- audit: `native-dialog-audit.js#confirm-opens-own-dialog`
+- manual: [procedure](manual-checks.md#pat-034)
+**Decide.** Which actions ask for a confirmation ([CMP-039](components.md#cmp-039--use-a-modal-only-when-the-interruption-is-worth-it)), and which controls the audit presses (the adapter's `CONFIRM_TRIGGERS`).
+**Default.** A control with `data-confirm` is pressed; the dialog is a `<dialog>` opened with `showModal()`.
+**Refs.** [MDN, Window.confirm()](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm).
+**Status.** Beta.
+**Evidence.** MDN supports each half; "unstyleable" is a fact of the box and not a quote. The audit presses each
+control it is told about and never accepts; it does not find a confirmation that is not marked, and does not press a
+control in a closed menu, which it counts as skipped. It reads whether a dialog is open, not what it says.
+
+### PAT-035 · An action that might fail is offered, and the refusal says what to do; a control is disabled only when there is no request to make
+
+**Rule.** A row action that cannot succeed because of the record's state (an item that still has stock cannot be
+deactivated) is still offered. When it is pressed, the answer says why and what to do next ("Move or distribute the
+remaining stock, then deactivate it"). No confirmation comes first, because nothing is about to happen to guard. A
+control is disabled, with a visible reason, only when the action does not apply to the person (they cannot change their
+own role), because then there is no request to make.
+**Why.** GOV.UK: "Disabled buttons have poor contrast and can confuse some users, so avoid them if possible." A disabled
+control tells everyone that something is unavailable, and only some people reach the reason. The refusal is a failure
+the person can fix, so it follows [COPY-018](copy.md#copy-018--an-error-message-says-what-to-do-in-the-words-of-the-field).
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-035)
+**Decide.** Which actions are disabled for who the person is, and the words of each reason.
+**Default.** Offered; disabled only for who the person is, with the reason visible.
+**Refs.** [GOV.UK Design System, Button](https://design-system.service.gov.uk/components/button/); [CMP-057](components.md#cmp-057--a-disabled-menu-item-stays-focusable-and-cannot-be-activated).
+**Status.** Experimental.
+**Evidence.** GOV.UK supports avoiding a disabled control; "if possible" and "only use disabled buttons if research
+shows it makes the user interface easier to understand" leave room, which is what the who-you-are exception uses. The
+rest is reasoning from one product's experience, where a disabled action with its reason hidden from sighted people was
+reported as confusing. It costs a click before the answer. It has no automated check, because whether an action can
+fail is a fact about the product.

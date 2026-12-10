@@ -41,7 +41,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013) Saving (PAT-014 to PAT-021: autosave, repeated rows) and Page actions (PAT-022 to PAT-029). **To come:** tables and filtering (the row-actions rules below, page
+structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035). **To come:** the rest of tables and filtering (page
 size bands, export and config scope, sorting, selection, pinned columns, live filtering); navigation and the app
 shell (a persistent navigation item stays marked on every tab, the sidebar, the auth shell, the tenant shown
 everywhere); page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
@@ -66,13 +66,17 @@ story was written: the rules are about what a page puts in the header's slot, wh
 the audit reads real pages instead. The page-level count of primaries is checked in the header only; a second
 primary in a card is not found.
 
-## Row actions are not written yet
+## Row actions: what was not ported, and what is open
 
-The archived spec's Row actions section holds rules that are not about one component: a varying action set
-forces the menu, an action's visibility cannot depend on hover, a row action is named by its row, and
-destructive actions are confirmed through the app's own UI. They belong with the table, so they are
-planned for the Patterns chapter's table section, not the Components chapter. The menu itself (CMP-052 to
-CMP-057) and the tooltip (CMP-046 to CMP-051) are done. Noted 2026-12-09.
+Written 2026-12-09 (PAT-030 to PAT-035). Not ported from the archive, with the reason: a row's actions are one unit and do not
+wrap (measured on one app, no source, and its fix is the table's own scroll); the portalled fixed panel that escapes a sticky
+column's stacking context (an implementation of a popover, CMP-044 holds the portable half); the app's confirm dialog being wired
+by intercepting the click in the capture phase (a Rails/UJS detail); the legacy helper shims; and a chart's series count and
+table-per-chart (they belong in a chart section, not here, and Charts are not ported). Open: sources for PAT-030's second design
+system, PAT-032's threshold at the source of PatternFly and Ant Design, PAT-033 and PAT-035. `confirm-audit.js` stays Rails-coupled and
+exits 1 on the reference app for that reason (see `docs/portability/adapter-reference-app.md`); `native-dialog-audit.js` replaces
+it for adopters. `native-dialog-audit.js` does not press a control inside a closed menu: a menu-aware version would need the
+adapter to say how to open one.
 
 ## No surface-only card primitive
 

@@ -107,7 +107,7 @@ function dashboardPage(role) {
       <td>${r.status}</td>
       <td>
         <button class="icon-btn" data-tooltip="Edit ${r.name}" aria-label="Edit ${r.name}">&#9998;</button>
-        <button class="icon-btn" data-tooltip="Delete ${r.name}" aria-label="Delete ${r.name}">&#10005;</button>
+        <button class="icon-btn" data-confirm="Delete ${r.name}? This cannot be undone." data-tooltip="Delete ${r.name}" aria-label="Delete ${r.name}">&#10005;</button>
       </td>
     </tr>`).join("");
   return layout(role, "Dashboard", `
@@ -123,6 +123,25 @@ function dashboardPage(role) {
       <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>${tableRows}</tbody>
     </table>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Delete this item?</h2>
+      <p id="confirm-message"></p>
+      <button type="button" id="confirm-yes">Delete</button>
+      <button type="button" id="confirm-no">Cancel</button>
+    </dialog>
+    <script>
+      // A control that carries data-confirm asks in the app's own dialog, never the browser's confirm().
+      const dialog = document.getElementById("confirm");
+      document.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-confirm]");
+        if (!trigger) return;
+        e.preventDefault();
+        document.getElementById("confirm-message").textContent = trigger.dataset.confirm;
+        dialog.showModal();
+      });
+      document.getElementById("confirm-no").addEventListener("click", () => dialog.close());
+      document.getElementById("confirm-yes").addEventListener("click", () => dialog.close());
+    </script>
   `);
 }
 

@@ -800,6 +800,12 @@ be `new`. A form whose empty submit changes nothing is listed as not exercised a
 exits 1 on a finding. `spec/fixtures/PAT-*` hold a fail page and a pass page for each check, and
 `fixture-tests.js --mutants` disables each check in turn to show those pages notice.
 
+`row-actions-audit.js` checks the Patterns chapter's "Row actions" rules (PAT-030 to 033) on each table's actions column: not
+hidden until hover unless focus and touch show it, named by row, a column that holds still (three inline, or a count that varies,
+is a finding; a menu of two or fewer is advisory), and no filled button. `native-dialog-audit.js` (PAT-034) presses each control
+the adapter marks as asking for a confirmation (`CONFIRM_TRIGGERS`) and reports a native `confirm()` or no dialog at all; it never
+accepts. Both exit 1 on a finding, and read their pages from the adapter (`TABLE_PAGES`, `CONFIRM_PAGES`).
+
 `button-audit.js` also checks the Patterns chapter's "Page actions" rules (PAT-023 to 026 and 028) in each page header: at
 most one primary, at most three actions (a menu counts as one), the primary nearest the edge the row aligns to, no
 destructive action in the last slot, and nothing but controls in the actions container. It reads the container from

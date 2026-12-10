@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PAT-032 pass-menu</title>
+<style>body{font-family:sans-serif;margin:24px}table{border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}
+.btn{display:inline-block;padding:4px 10px;border:1px solid #888;background:#fff;font:inherit}
+.btn-primary{background:#1d4ed8;color:#fff}.btn-ghost{border-color:transparent}
+</style></head>
+<body><main><!-- Pass: every row has the same menu trigger, whatever is inside. --><h1>Items</h1>
+<table><caption>Items</caption>
+<thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col"><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>
+<tr><td>Item A</td><td>Active</td><td><div class="actions"><button type="button" class="btn btn-ghost" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for Item A">More</button><div role="menu" aria-label="Actions for Item A" hidden><a role="menuitem" href="/e">Edit</a><a role="menuitem" href="/a">Archive</a><a role="menuitem" href="/d">Delete</a></div></div></td></tr>
+<tr><td>Item B</td><td>Active</td><td><div class="actions"><button type="button" class="btn btn-ghost" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for Item B">More</button><div role="menu" aria-label="Actions for Item B" hidden><a role="menuitem" href="/e">Edit</a><a role="menuitem" href="/a">Archive</a><a role="menuitem" href="/d">Delete</a></div></div></td></tr>
+<tr><td>Item C</td><td>Active</td><td><div class="actions"><button type="button" class="btn btn-ghost" aria-haspopup="menu" aria-expanded="false" aria-label="More actions for Item C">More</button><div role="menu" aria-label="Actions for Item C" hidden><a role="menuitem" href="/e">Edit</a><a role="menuitem" href="/a">Archive</a><a role="menuitem" href="/d">Delete</a></div></div></td></tr>
+</tbody></table></main></body></html>

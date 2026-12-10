@@ -115,6 +115,19 @@ const PROFILES = {
     pass: /\n0 finding\(s\)/,
     fail: /\n[1-9]\d* finding\(s\)/,
   },
+  // row-actions-audit.js reads the actions column of each table. "N tables" is the page count; a page whose table has no actions column reads zero, which is a vacuous pass and is reported as one.
+  "row-actions-audit.js": {
+    examined: (out) => (out.match(/(\d+) tables,/) || [])[1],
+    pass: /every actions column is consistent/,
+    fail: /\d+ finding\(s\) across/,
+  },
+  // native-dialog-audit.js presses each control that asks for a confirmation. "on N page(s)" is the page count and "N confirmation(s) pressed" what it looked at; a page where every control sat in a closed menu would press none, which is a vacuous pass and is reported as one.
+  "native-dialog-audit.js": {
+    examined: (out) => (out.match(/on (\d+) page\(s\)/) || [])[1],
+    looked: (out) => (out.match(/(\d+) confirmation\(s\) pressed/) || [])[1],
+    pass: /none -- every confirmation opened/,
+    fail: /not the app's own dialog \([1-9]/,
+  },
   "address-audit.js": {
     examined: (out) => (out.match(/(\d+) screen\(s\) with address fields/) || [])[1],
     looked: (out) => (out.match(/(\d+) address fields/) || [])[1],
@@ -147,6 +160,14 @@ const MUTANTS = [
   { audit: "button-audit.js", check: "primary-last", find: 'r.variants.includes("primary") && r.variants[ALIGN === "left" ? 0 : r.variants.length - 1] !== "primary"', replace: "false" },
   { audit: "button-audit.js", check: "destructive-not-last", find: "seen.filter((r) => /danger/.test(", replace: "seen.filter((r) => false && /danger/.test(" },
   { audit: "button-audit.js", check: "actions-only-actions", find: "seen.filter((r) => r.strays.length)", replace: "seen.filter((r) => false)" },
+  { audit: "row-actions-audit.js", check: "actions-menu-at-three", find: "!t.menu && Math.max(...t.counts) >= 3", replace: "false" },
+  { audit: "row-actions-audit.js", check: "actions-stable", find: "acting(t).length > 1", replace: "false" },
+  { audit: "row-actions-audit.js", check: "actions-visible-without-hover", find: "t.hidden && t.focusHidden", replace: "false" },
+  { audit: "row-actions-audit.js", check: "actions-visible-without-hover", find: "t.hidden && t.touchHidden", replace: "false" },
+  { audit: "row-actions-audit.js", check: "actions-named-by-row", find: "new Set(named).size < named.length", replace: "false" },
+  { audit: "row-actions-audit.js", check: "actions-quiet", find: "withActions.filter((t) => t.filled.length)", replace: "withActions.filter((t) => false)" },
+  { audit: "native-dialog-audit.js", check: "no-native-dialog", find: "if (natives.length) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "native-dialog-audit.js", check: "confirm-opens-own-dialog", find: "else if (!own) findings.push(", replace: "else if (false) findings.push(" },
   { audit: "address-audit.js", check: "address-autocomplete", find: "if (f.autocomplete !== want.token && !(want.alsoOneLine", replace: "if (false && !(want.alsoOneLine" },
   { audit: "address-audit.js", check: "address-named", find: "if (!named) bad.push(", replace: "if (false) bad.push(" },
   { audit: "address-audit.js", check: "postal-not-number", find: 'if (f.role === "zip" && f.type === "number") {', replace: "if (false) {" },
@@ -324,7 +345,7 @@ const axeMutants = (manifest) => manifest.fixtures.filter((f) => f.axe).flatMap(
 async function mutants(manifest, base, tmp) {
   const lines = [];
   let bad = 0;
-  const ALL = [...MUTANTS, ...axeMutants(manifest)];
+  const ALL = [...MUTANTS, ...axeMutants(manifest)].filter((m) => !process.env.AUDIT || m.audit === process.env.AUDIT);
   for (const m of ALL) {
     const src = fs.readFileSync(path.join(__dirname, m.audit), "utf8");
     const n = src.split(m.find).length - 1;
@@ -371,7 +392,8 @@ async function main() {
     process.exit(b ? 1 : 0);
   }
 
-  for (const f of manifest.fixtures) {
+  // AUDIT=row-actions-audit.js narrows a run to one audit while it is being written. A full run leaves it unset.
+  for (const f of manifest.fixtures.filter((f) => !process.env.AUDIT || f.audit === process.env.AUDIT)) {
     for (const run of f.runs) {
       total++;
       // The selftest inverts every expectation. If the runner can tell pass from fail, every run

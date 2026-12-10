@@ -1951,6 +1951,172 @@
       "rules": [
         "PAT-028"
       ]
+    },
+    {
+      "audit": "row-actions-audit.js",
+      "checks": [
+        "actions-visible-without-hover"
+      ],
+      "runs": [
+        {
+          "page": "PAT-030/fail.html",
+          "expect": "fail",
+          "contains": "hidden until the row is hovered"
+        },
+        {
+          "page": "PAT-030/fail-display.html",
+          "expect": "fail",
+          "contains": "hidden until the row is hovered"
+        },
+        {
+          "page": "PAT-030/fail-touch.html",
+          "expect": "fail",
+          "contains": "still hidden on a touch device"
+        },
+        {
+          "page": "PAT-030/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-030/pass-focus.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-030"
+      ]
+    },
+    {
+      "audit": "row-actions-audit.js",
+      "checks": [
+        "actions-named-by-row"
+      ],
+      "runs": [
+        {
+          "page": "PAT-031/fail.html",
+          "expect": "fail",
+          "contains": "the same name in more than one row"
+        },
+        {
+          "page": "PAT-031/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-031/pass-rowheader.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-031"
+      ]
+    },
+    {
+      "audit": "row-actions-audit.js",
+      "checks": [
+        "actions-menu-at-three"
+      ],
+      "runs": [
+        {
+          "page": "PAT-032/fail-three.html",
+          "expect": "fail",
+          "contains": "3+ inline, no menu"
+        },
+        {
+          "page": "PAT-032/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-032/pass-menu.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-032"
+      ]
+    },
+    {
+      "audit": "row-actions-audit.js",
+      "checks": [
+        "actions-stable"
+      ],
+      "runs": [
+        {
+          "page": "PAT-032/fail-vary.html",
+          "expect": "fail",
+          "contains": "varies row to row"
+        },
+        {
+          "page": "PAT-032/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-032/pass-menu.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-032"
+      ]
+    },
+    {
+      "audit": "row-actions-audit.js",
+      "checks": [
+        "actions-quiet"
+      ],
+      "runs": [
+        {
+          "page": "PAT-033/fail.html",
+          "expect": "fail",
+          "contains": "filled: approve"
+        },
+        {
+          "page": "PAT-033/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-033"
+      ]
+    },
+    {
+      "audit": "native-dialog-audit.js",
+      "checks": [
+        "no-native-dialog"
+      ],
+      "runs": [
+        {
+          "page": "PAT-034/fail.html",
+          "expect": "fail",
+          "contains": "a native browser dialog opened"
+        },
+        {
+          "page": "PAT-034/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-034"
+      ]
+    },
+    {
+      "audit": "native-dialog-audit.js",
+      "checks": [
+        "confirm-opens-own-dialog"
+      ],
+      "runs": [
+        {
+          "page": "PAT-034/fail-none.html",
+          "expect": "fail",
+          "contains": "no dialog opened"
+        },
+        {
+          "page": "PAT-034/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-034"
+      ]
     }
   ]
 }

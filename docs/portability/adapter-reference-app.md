@@ -115,7 +115,7 @@ evidence of anything).
 | Audit | Outcome | Why |
 | --- | --- | --- |
 | `address-audit.js` | **Clean, 4 address fields on 1 screen**, 0 findings (changed 2026-12-09; it was a vacuous pass, 0 fields). | The reference app now has an address form, `/addresses/new`, served but not in `ROUTES` and listed in the adapter's `ADDRESS_PAGES` (for the reason `/projects/new` is in `FORM_PAGES`). Four deliberate breaks of it are reported: see the section at the end. |
-| `confirm-audit.js` | **Vacuous pass.** 0 confirmations on 0 pages. | Reference app has no destructive/`data-confirm` actions. Genuine absence, not coupling. |
+| `confirm-audit.js` | **Exit 1, changed 2026-12-09** (it was a vacuous pass, 0 confirmations). The dashboard's three Delete buttons now carry `data-confirm`, so it finds them, and it then looks for the Rails app's own dialog markup (`data-confirm-dialog-target`), which this app does not have: 3 findings that are coupling, not defects. | It is not portable and was only passing because there was nothing to find. `native-dialog-audit.js` is the portable version (see the section at the end). |
 | `flash-of-hidden-audit.js` | **Clean.** 3 pages checked, nothing painted then hidden. | No client-side JS on the reference app to cause a flash — real, if unexciting, clean result. |
 | `layout-shift-audit.js` | **Clean.** Every screen under Chrome's 0.02 noise floor. | Genuinely portable measurement (Cumulative Layout Shift is a browser-native metric, not a Local value). |
 | `overlay-audit.js` | **Vacuous pass.** 0 dialogs/popovers opened across 3 screens (0 with anything to open). | No modal/overlay UI on the reference app. Same "nothing there to check" shape as `address-audit.js`. |
@@ -247,6 +247,30 @@ reported once, and by the right check:
 | a word (`Approved`) among the buttons | text among the actions that is not an action |
 
 The audit still exits 0 whatever it finds; the printed report is what is read, as the fixtures do.
+
+## Added 2026-12-09: row actions and confirmations (PAT-030 to PAT-034)
+
+`row-actions-audit.js` was a vacuous pass here (it looked for `table.data-table`). It now reads the adapter's `TABLES`,
+`ROW_ACTIONS_HEADER`, `TABLE_PAGES` and `BUTTON_VARIANTS`, with the Rails app's values as the defaults, and gained
+`actions-visible-without-hover` (hidden at rest must mean shown on focus and drawn on touch), `actions-named-by-row` and
+`actions-quiet`; its two older checks became `actions-menu-at-three` and `actions-stable`. The dashboard's table (three
+rows, an Edit and a Delete each, named by row) is clean: "1 tables, 1 with row actions". Five broken copies were each
+reported by the right check:
+
+| Break | Finding |
+| --- | --- |
+| the buttons are `opacity: 0` until the row is hovered | hidden at rest, not on focus; hidden at rest, not on touch |
+| every `aria-label` is just "Edit" or "Delete" | not named by row: edit, delete |
+| the first row has no Delete | varies row to row [1,2] |
+| a third action in every row, no menu | 3+ inline, no menu |
+| a filled (`btn-primary`) Edit | a filled action in a row |
+
+`native-dialog-audit.js` is new. The dashboard's three Delete buttons carry `data-confirm` and open a `<dialog>`; the audit
+presses each, never accepts, and reports "3 confirmation(s) pressed on 1 page(s)", none a finding. Two broken copies: one
+calls `confirm()` (three findings, "a native browser dialog opened") and one opens nothing (three findings, "no dialog
+opened"). It is the portable successor to `confirm-audit.js`, which is Rails-coupled: now that the reference app has
+confirmations, `confirm-audit.js` finds them and fails on the Rails dialog's markup, so its pinned outcome moved from 0 to 1
+(coupling, not a defect).
 
 ## Added 2026-12-09: repeated rows on the reference form (PAT-021)
 

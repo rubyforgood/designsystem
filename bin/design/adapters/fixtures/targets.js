@@ -63,6 +63,14 @@ const FORM_ACTIONS_ALIGN = process.env.FORM_ACTIONS_ALIGN;
 const PAGE_ACTIONS_ALIGN = process.env.PAGE_ACTIONS_ALIGN;
 const BUTTON_VARIANTS = [["btn-primary", "primary"], ["btn-danger", "danger"], ["btn-secondary", "secondary"], ["btn-ghost", "ghost"]];
 
+// Row actions audit: every fixture page holds one `table`, headed "Actions" in its last column, and is read as the one person.
+const TABLES = "table";
+const TABLE_PAGES = () => targets().map((t) => t.path);
+
+// Native dialog audit: a fixture's confirming controls carry data-confirm, and every fixture page is read.
+const CONFIRM_TRIGGERS = "[data-confirm]";
+const CONFIRM_PAGES = () => targets().map((t) => t.path);
+
 // Address audit: a run declares its decisions as JSON in ADDRESS (unset: none declared).
 const ADDRESS = process.env.ADDRESS ? JSON.parse(process.env.ADDRESS) : {};
 const ADDRESS_LABELS = ADDRESS.labels;
@@ -70,4 +78,4 @@ const ADDRESS_STATE_SELECT = ADDRESS.stateSelect;
 const ADDRESS_PARTS_ONLY = ADDRESS.partsOnly;
 const ADDRESS_POSTAL_NUMERIC = ADDRESS.postalNumeric;
 
-module.exports = { PAGE_ACTIONS_ALIGN, BUTTON_VARIANTS, ADDRESS_LABELS, ADDRESS_STATE_SELECT, ADDRESS_PARTS_ONLY, ADDRESS_POSTAL_NUMERIC, FORM_ACTIONS_ALIGN, FORMS, COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+module.exports = { CONFIRM_TRIGGERS, CONFIRM_PAGES, TABLES, TABLE_PAGES, PAGE_ACTIONS_ALIGN, BUTTON_VARIANTS, ADDRESS_LABELS, ADDRESS_STATE_SELECT, ADDRESS_PARTS_ONLY, ADDRESS_POSTAL_NUMERIC, FORM_ACTIONS_ALIGN, FORMS, COPY, FOUNDATIONS, ICON_SCHEME, ICON_DIRECTION, ICON_LEXICON, SIGNED_OUT, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

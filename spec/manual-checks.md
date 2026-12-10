@@ -657,3 +657,46 @@ does not, and says whether it is the whole.
 **Look at.** Each list page, empty and with one row.
 **How.** Compare the actions in the two states.
 **Pass.** Import and new are in both. Export is only where there is something to export.
+
+<a id="pat-030"></a>
+## PAT-030 · Row actions without hover
+
+**Look at.** Every table with row actions.
+**How.** Put the pointer away and look. Tab into a row. On a phone, or with touch emulated, look again.
+**Pass.** The actions are drawn at rest; or they appear when focus enters the row, and are drawn on touch.
+
+<a id="pat-031"></a>
+## PAT-031 · Row actions named by row
+
+**Look at.** Every table with row actions, with a screen reader on.
+**How.** Tab down the actions column.
+**Pass.** Each action says which row it is for, by its name or, for a link, by the row header the screen reader reads.
+Note whether the row header is read when focus lands on a control; record it on the screen-reader sheet.
+
+<a id="pat-032"></a>
+## PAT-032 · The actions column holds still
+
+**Look at.** Every table with row actions, as every role that sees it.
+**How.** Read down the column. Then read the code that builds a row's actions: which can be absent?
+**Pass.** The column has one shape. A set that can vary by state or role is a menu in every row.
+
+<a id="pat-033"></a>
+## PAT-033 · Quiet row actions
+
+**Look at.** Every table with row actions.
+**Pass.** No row has a filled button.
+
+<a id="pat-034"></a>
+## PAT-034 · The app's own confirmation
+
+**Look at.** Every control that deletes or changes something and asks first, in every place it appears (a menu, a row, a page).
+**How.** Press it and cancel.
+**Pass.** The app's own dialog opens, and canceling does nothing. No browser box appears.
+
+<a id="pat-035"></a>
+## PAT-035 · Offered, or disabled for who you are
+
+**Look at.** Every row action that can fail, and every disabled control.
+**How.** Press one that cannot succeed for a record. Look at each disabled control.
+**Pass.** The answer says why and what to do, and no confirmation came first. A disabled control is one that does not apply to the person, with its reason visible.
+

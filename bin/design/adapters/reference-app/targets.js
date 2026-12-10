@@ -83,8 +83,15 @@ async function visit(page, urlPath, { timeout = 30000 } = {}) {
 // actions sit in the default `[data-page-header="actions"]` element.
 const BUTTON_VARIANTS = [["btn-primary", "primary"], ["btn-danger", "danger"], ["btn-secondary", "secondary"]];
 
+// Native dialog audit: the Delete buttons in the dashboard's table carry data-confirm.
+const CONFIRM_PAGES = () => ["/dashboard"];
+
+// Row actions audit: the one table is on the dashboard, and is a plain `table`.
+const TABLES = "table";
+const TABLE_PAGES = () => ["/dashboard"];
+
 const FORM_PAGES = ["/projects/new"];
 // Address audit: pages that are not routes, for the same reason. The postal code here is a US ZIP, so numeric.
 const ADDRESS_PAGES = ["/addresses/new"];
 
-module.exports = { BUTTON_VARIANTS, ADDRESS_PAGES, FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+module.exports = { CONFIRM_PAGES, TABLES, TABLE_PAGES, BUTTON_VARIANTS, ADDRESS_PAGES, FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

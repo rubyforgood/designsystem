@@ -4872,6 +4872,170 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-030",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A row action is drawn without hover, or it also appears on focus and on touch",
+      "verify": [
+        {
+          "check": "actions-visible-without-hover",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "row-actions-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-030",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-031",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A row action's name says which row it is for",
+      "verify": [
+        {
+          "check": "actions-named-by-row",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "row-actions-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-031",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-032",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A table's actions column holds still",
+      "verify": [
+        {
+          "check": "actions-menu-at-three",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "row-actions-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "actions-stable",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "row-actions-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-032",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-033",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A row's actions are all quiet",
+      "verify": [
+        {
+          "check": "actions-quiet",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "row-actions-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-033",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-034",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A confirmation is the app's own dialog, never the browser's",
+      "verify": [
+        {
+          "check": "no-native-dialog",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "native-dialog-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "confirm-opens-own-dialog",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "native-dialog-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-034",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-035",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "An action that might fail is offered, and the refusal says what to do; a control is disabled only when there is no request to make",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-035",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }
