@@ -41,3 +41,4 @@ ID. The map from the archived spec to these chapters, section by section, is
 | [Responsive behavior](spec/responsive.md): reflow at 320, target size, containers, layout tiers, scans per layout, overlays, short viewports, clipped text and collapsed navigation, 12 rules | In progress |
 | [Auditing](spec/auditing.md): how every rule is checked, and how the checks are checked, 13 rules | In progress |
 | [Adopting](spec/adopting.md): decide, record, adapt, audit, migrate, 14 rules | In progress |
+| [Governance](spec/governance.md): stable IDs, weak rules, evidence, citations, versioning, the cold read, 14 rules | In progress |

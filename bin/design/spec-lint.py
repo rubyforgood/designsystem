@@ -34,6 +34,8 @@ What it checks:
             exist, or a check the rule's Verify does not list, or has no fail-and-pass pair, or a
             fail run with no `contains` text, or a check with no mutant in fixture-tests.js. The lint checks the manifest's structure; running the
             fixtures is `node bin/design/fixture-tests.js`, which also proves each check is needed
+  E-WEAK    a Beta or Experimental rule with no row in docs/portability/weak-rules.md, or a row for a rule that
+            does not exist. Skipped when that file is not among those read
   E-STALE   spec/rules.json or spec/coverage.md is not what the spec generates
 
 Usage:
@@ -193,6 +195,7 @@ def lint(files, root=ROOT, check_leak=True):
             if pre not in prefixes:
                 errs.append(("E-PREFIX", path, line, f"{rid}: prefix {pre} is not in spec/README.md's table"))
             if rid in seen:
+                # CHECK id-unique
                 errs.append(("E-DUP", path, line, f"{rid} is also defined in {seen[rid]}"))
             seen[rid] = path
             fields, order = parse_fields(body)
@@ -347,6 +350,7 @@ def lint(files, root=ROOT, check_leak=True):
     for pre, nums in by_prefix.items():
         for want in range(1, max(nums) + 1):
             if want not in nums:
+                # CHECK id-gap
                 errs.append(("E-GAP", "spec", 0, f"{pre}-{want:03d} is missing: IDs are never reused, so retire a rule instead of deleting it"))
     # the coverage table must list every one of the 55 criteria
     a11y = files.get("spec/accessibility.md")
@@ -366,7 +370,23 @@ def lint(files, root=ROOT, check_leak=True):
                 for pat in LEAK_TERMS:
                     m = re.search(pat, line, re.I)
                     if m:
+                        # CHECK leak-scan
                         errs.append(("E-LEAK", path, n, f"Human Essentials content in normative text: {m.group(0)!r}"))
+    weak = files.get("docs/portability/weak-rules.md")
+    if weak is not None and rules:
+        # CHECK weak-listed
+        listed = {}
+        for line in weak.split("\n"):
+            m = re.match(r"\|\s*([A-Z0-9]+-\d{3})\s*\|\s*(\w+)\s*\|", line)
+            if m:
+                listed[m.group(1)] = m.group(2)
+        status = {r["id"]: r["status"] for r in rules}
+        for rid, st in sorted(status.items()):
+            if st in ("Beta", "Experimental") and rid not in listed:
+                errs.append(("E-WEAK", "docs/portability/weak-rules.md", 0, f"{rid} is {st} and has no row: add one in the commit that wrote the rule"))
+        for rid, st in sorted(listed.items()):
+            if rid not in status:
+                errs.append(("E-WEAK", "docs/portability/weak-rules.md", 0, f"{rid} has a row but is no rule"))
     if not rules:
         # CHECK none-examined
         errs.append(("E-NONE", "spec", 0, "examined no rules at all"))
@@ -380,7 +400,7 @@ def _glob_match(path, pattern):
 
 def load_files(root=ROOT):
     files = {}
-    for pat in ["design.md", "spec/**/*.md", "docs/adopting/**/*.md", "spec/fixtures/manifest.json"]:
+    for pat in ["design.md", "spec/**/*.md", "docs/adopting/**/*.md", "spec/fixtures/manifest.json", "docs/portability/weak-rules.md"]:
         for p in glob.glob(os.path.join(root, pat), recursive=True):
             files[os.path.relpath(p, root)] = open(p, encoding="utf-8").read()
     return files
@@ -454,6 +474,7 @@ def check(root=ROOT):
         p = os.path.join(root, name)
         have = open(p, encoding="utf-8").read() if os.path.exists(p) else None
         if have != want:
+            # CHECK generated-fresh
             errs.append(("E-STALE", name, 0, "is not what the spec generates; run `python3 bin/design/spec-lint.py --write`"))
     if errs:
         print(f"{len(errs)} problem(s):")
@@ -522,6 +543,12 @@ def selftest():
     expect("baseline", base, None)
     # positive controls: broken the way the code is about; it must report
     expect("duplicate id", with_rule(GOOD + "\n" + GOOD), "E-DUP")
+    weak_ok = "| TST-001 | Beta | one product | a source |\n"
+    beta = GOOD.replace("**Status.** Stable.", "**Status.** Beta.")
+    expect("weak: a beta rule with no row", with_rule(beta, **{"docs/portability/weak-rules.md": "| Rule | Status |\n"}), "E-WEAK")
+    expect("weak: a beta rule with its row", with_rule(beta, **{"docs/portability/weak-rules.md": weak_ok}), None)
+    expect("weak: a stable rule needs no row", with_rule(GOOD, **{"docs/portability/weak-rules.md": "| Rule | Status |\n"}), None)
+    expect("weak: a row for a rule that does not exist", with_rule(GOOD, **{"docs/portability/weak-rules.md": "| TST-009 | Beta | x | y |\n"}), "E-WEAK")
     expect("missing field", with_rule(GOOD.replace("**Why.** Because.\n", "")), "E-FIELD")
     expect("empty field", with_rule(GOOD.replace("**Why.** Because.", "**Why.**")), "E-FIELD")
     swapped = GOOD.replace("**Why.** Because.\n" + VERIFY_BLOCK, VERIFY_BLOCK + "**Why.** Because.\n")

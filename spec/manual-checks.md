@@ -1008,3 +1008,73 @@ Note whether the row header is read when focus lands on a control; record it on 
 **Look at.** The test suite and CI for a recent page change.
 **How.** Find the test that loads the page in a browser, and the audit run against it.
 **Pass.** Both exist and ran on that change.
+
+<a id="gov-005"></a>
+## GOV-005 · Rule lines
+
+**Look at.** Each chapter's Rule lines.
+**How.** Read them for a framework, a class name, a helper or a pixel value.
+**Pass.** None appears; each is in Default.
+
+<a id="gov-006"></a>
+## GOV-006 · Figures
+
+**Look at.** Every number added in the last change.
+**How.** For each, find how it was counted or measured, and the conditions.
+**Pass.** Each was produced in that session and says where; an attributed figure is marked recalled or was read.
+
+<a id="gov-007"></a>
+## GOV-007 · Citations
+
+**Look at.** Every claim that cites two or more other systems.
+**How.** For each, find the specific behavior and open each system's page.
+**Pass.** Each system is named with something a reader can look up, or the claim says it is observed, and no absolute is unchecked.
+
+<a id="gov-008"></a>
+## GOV-008 · Quotations
+
+**Look at.** Every passage in quotation marks in a Why or Evidence.
+**How.** Open the source and find the sentence.
+**Pass.** Each is the source's exact words, and none is a note from the tool that fetched it.
+
+<a id="gov-009"></a>
+## GOV-009 · Corrections
+
+**Look at.** The last correction made to a claim.
+**How.** Find the claim.
+**Pass.** The correction is beside it and says what was claimed, what was measured and which is right; a decision record is superseded, not edited.
+
+<a id="gov-010"></a>
+## GOV-010 · Versioning
+
+**Look at.** The last release's notes.
+**How.** Compare the number with the change.
+**Pass.** A breaking change is a minor release and is listed with what an app changes; a patch contains none.
+
+<a id="gov-011"></a>
+## GOV-011 · The plugin's version
+
+**Look at.** The last commit that touched `plugin/skills/`.
+**How.** Check whether `plugin/.claude-plugin/plugin.json` changed in it.
+**Pass.** The version was raised in the same commit.
+
+<a id="gov-012"></a>
+## GOV-012 · Releases
+
+**Look at.** `.github/workflows/release.yml`.
+**How.** Find the step that compares the tag with the manifest's version.
+**Pass.** It fails the build on a mismatch.
+
+<a id="gov-013"></a>
+## GOV-013 · The cold read
+
+**Look at.** A chapter and the person who reads it, who did not write it.
+**How.** They go through the chapter, its procedures and its audits.
+**Pass.** What they could not follow or verify is fixed or recorded, and the chapter's status says it was read.
+
+<a id="gov-014"></a>
+## GOV-014 · Owner decisions
+
+**Look at.** The list of open owner decisions.
+**How.** For each, find its rule.
+**Pass.** Each rule's Decide names it, and the list holds the options and what each costs.

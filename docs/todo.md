@@ -29,8 +29,8 @@ Each is detailed in its own section below where it has one.
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
-- **Chapters still to write:** Governance (changelog, a new ADR, README, a final cold read, a possible
-  plugin version bump).
+- **Governance chapter written** (GOV-001 to GOV-014). Still to do: a new ADR (18), the README and CONTRIBUTING brought in line with the spec, the
+  CLAUDE.md status paragraph, a final cold read of every chapter, a possible plugin version bump.
 
 ## Weak rules: what is still open after the sweep of 2026-12-09
 
@@ -209,6 +209,17 @@ and others); the Rails adapter template, which stays in the plugin. Open:
 - The chapter does not say how to assess whether to adopt, or how to install the tokens and components; the README does, and the plugin's skill. The chapter's Verify entries
   are manual for all but ADP-005, ADP-006 and ADP-012.
 - The migration skill's merge-from-upstream, error-state and copy references are not rules here.
+
+## Governance: what was not ported, and what is open
+
+Written 2026-12-11 (GOV-001 to GOV-014), with one new lint check, `E-WEAK` in `spec-lint.py` (GOV-002): every Beta or Experimental rule needs a row in
+`weak-rules.md`. Its first run found CMP-098 and CMP-099 without rows (added). Not ported from the archive: the Backlog (a historical list of one app's
+open items), the changelog's per-commit table (one app's history), and the "Citing another system" section's measurement examples (kept as Evidence). Open:
+
+- GOV-011 (plugin version) and GOV-013 (the cold read) have no check and no history; GOV-012's version guard has not been run against a mismatched tag.
+- `weak-rules.md` has a row, "Beta", for COPY-016 although that rule is Stable: the check does not flag a row left behind when a rule changes status, because the list also holds rows for Stable rules.
+- `citation-audit.py` does not scan the chapters in CI.
+- Nothing finds a number in a Rule line (GOV-005), or a quotation that is not the source's words (GOV-008).
 
 ## Auditing: what was not ported, and what is open
 

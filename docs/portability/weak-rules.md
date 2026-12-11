@@ -95,6 +95,8 @@ needs a decision: find the source, measure it, or drop it.
 | CMP-095 | Experimental | The threshold of two is one app's measurement. | Accept, or a source. |
 | CMP-096 | Experimental | Practitioner blog posts from a search, none read in full. | A published guide (Baymard, NN/g). |
 | CMP-097 | Experimental | Measured on one story; no published rule. | Accept. |
+| CMP-098 | Beta | Two practitioners' posts agree; no standard says it. | Accept, or a source from a design system that publishes the rule. |
+| CMP-099 | Beta | The cascade sentences are read; the reset used is shaped like Tailwind's preflight, not run through every reset in use. | Run the sweep against a second reset. |
 | PAT-001 | Beta | One published source; GOV.UK also says not to add `required`, which this system does not follow. | Accept, or read the research GOV.UK says it lacks on screen readers and `required`. |
 | PAT-002 | Beta | One published source; other guidance recommends checking some fields on leaving them. | Accept as the default; the Decide slot holds the exceptions. |
 | PAT-004 | Experimental | No source states one announcement per failure; screen-reader behavior is not tested. | A screen-reader run of the manual procedure (see docs/todo.md). |
@@ -199,6 +201,20 @@ needs a decision: find the source, measure it, or drop it.
 | ADP-012 | Beta | One app's record; Rails paths only, no fixtures. | Port it or write fixtures. |
 | ADP-013 | Beta | One app's practice; no published source. | Accept. |
 | ADP-014 | Beta | One app's record; no published source. | Accept. |
+| GOV-001 | Beta | This repository's convention; the lint cannot see a rule deleted from the end of a prefix. | Accept. |
+| GOV-002 | Beta | This repository's policy; no published source. | Accept. |
+| GOV-003 | Beta | ADR 17; a leak in words not on the list is not found. | Accept. |
+| GOV-004 | Beta | This repository's practice; no published source. | Accept. |
+| GOV-005 | Beta | This repository's way of writing; nothing looks for a value in a Rule line. | A check for a pixel value in a Rule line. |
+| GOV-006 | Beta | One app's record; no published source. | Accept. |
+| GOV-007 | Beta | One app's record; the audit reads two documents and not the chapters in CI. | Add the chapters to the citation audit's scan. |
+| GOV-008 | Beta | This repository's practice. | Accept. |
+| GOV-009 | Beta | One page read on decision records; the rule for a claim in a spec is this system's practice. | Accept. |
+| GOV-010 | Beta | Two sentences of Semantic Versioning read; the patch promise is this repository's own and stricter. | Accept. |
+| GOV-011 | Experimental | Stated in CONTRIBUTING.md, never tested; nothing checks it. | Test that an unchanged version is not updated, or a check that a skill edit bumps it. |
+| GOV-012 | Beta | The guard is read, not run against a mismatched tag. | Run it. |
+| GOV-013 | Experimental | No chapter has been read cold yet. | The first cold read. |
+| GOV-014 | Beta | This repository's practice; no published source. | Accept. |
 
 ## Not rules, but also unfinished
 

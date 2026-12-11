@@ -4671,6 +4671,278 @@
       ]
     },
     {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-001",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A rule's ID is permanent",
+      "verify": [
+        {
+          "check": "id-unique",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "spec-lint.py",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "id-gap",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "spec-lint.py",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-002",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A rule that rests on weak ground is not Stable, and is listed",
+      "verify": [
+        {
+          "check": "weak-listed",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "spec-lint.py",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-003",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Normative text is about no single app",
+      "verify": [
+        {
+          "check": "leak-scan",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "spec-lint.py",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-004",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "What the spec generates is what is committed",
+      "verify": [
+        {
+          "check": "generated-fresh",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "spec-lint.py",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-005",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A rule states what holds on any stack, and the implementation goes in Default",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-005",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-006",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A figure belongs to whoever measured it, and was measured when it was written",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-006",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-007",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A citation names the artifact, and checks the specific behavior",
+      "verify": [
+        {
+          "check": "baseline-ratchet",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "citation-audit.py",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-007",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-008",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A quotation is the source's own words",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-008",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-009",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A wrong claim is corrected in place, by annotation",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-009",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-010",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "The version number says whether an upgrade can break an app",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-010",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-011",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A change to what an installed skill says bumps the plugin's version",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-011",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-012",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A release is cut from a tag that matches the package's version",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-012",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-013",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A chapter is read cold by someone who did not write it before it is called settled",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-013",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-014",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A decision only the owner can make is recorded with its options, and the rule says so",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#gov-014",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/patterns.md",
       "fixture_tested": true,
       "id": "PAT-001",
