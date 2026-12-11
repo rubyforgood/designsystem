@@ -209,5 +209,5 @@ either a fault in the audit's assumption or a real difference between engines, a
 **Evidence.** Measured on 2026-12-11. The first CI run of the 340 fixture runs in Playwright's engines on Linux gave 7 failures in Firefox and 5 in WebKit, none in Chromium. They were three real
 engine differences and two assumptions in the harness. Real: Firefox sends the click that Space makes with `shiftKey` false while Shift is held (PAT-044); Playwright's WebKit reports
 no box-shadow on a native-appearance button (A11Y-012); and WebKit scrolls a focused control into view on the next rendering update, not during `focus()`, so an audit that
-reads geometry straight after `focus()` reads it too early (PAT-046 and PAT-048, fixed in the audit). Harness: the fixtures' first navigation in Firefox was refused once, and is retried once. After the
+reads geometry straight after `focus()` reads it too early (PAT-046 and PAT-048, fixed in the audit). Harness: Firefox in CI refuses a navigation now and then (three pages in two runs, each loading in the runs either side), so the fixtures adapter tries a navigation up to three times and prints the error if all fail. After the
 fixes all 340 runs behave as in Chromium in both engines, in CI. That is the fixtures, not the audits run against an app, and Safari and Firefox on other systems were not tried. No published source was read.

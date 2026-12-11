@@ -242,8 +242,8 @@ Started and sorted 2026-12-11. The audits take `BROWSER=firefox` or `BROWSER=web
 fixture suite in each engine. Its first run gave 7 failures in Firefox and 5 in WebKit of 340 runs, none in Chromium. Three were real engine differences, now in the rules' Evidence: Firefox's
 click from Space carries `shiftKey` false while Shift is held (PAT-044, whose Default and fixtures now track Shift from the keys); Playwright's WebKit reports no box-shadow on a native-appearance
 button (A11Y-012, whose pass fixture now sets `appearance: none`); and WebKit scrolls a focused control into view on the next rendering update, so `pinned-columns-audit.js` waits two frames after
-`focus()` (PAT-046, PAT-048; the earlier note that `scroll-padding` did not clear a focused control in WebKit was this timing, and `scroll-padding` works there). Two were the harness: the first navigation
-in Firefox refused once (the fixtures adapter retries a thrown navigation once), and the focus-visible check's timing. All 340 runs now behave as in Chromium in both engines in CI, and the job blocks.
+`focus()` (PAT-046, PAT-048; the earlier note that `scroll-padding` did not clear a focused control in WebKit was this timing, and `scroll-padding` works there). Two were the harness: Firefox
+refuses a navigation now and then in CI, on different pages each time (the fixtures adapter tries a navigation up to three times and prints the error if all fail), and the focus-visible check's timing. All 340 runs behaved as in Chromium in both engines in CI on `ab6004d`; on `86de12b` two Firefox runs failed on a refused navigation, which the three tries are for. The job blocks.
 
 Open:
 
