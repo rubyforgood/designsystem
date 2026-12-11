@@ -17,10 +17,8 @@ fixed comes out in the same commit as the fix, with a row in [changelog.md](chan
 
 Each is detailed in its own section below where it has one.
 
-- **CI for `0a4e7da` and the Auditing commit:** read both `checks` runs when they finish (about 35 minutes each), and relay any red job.
-- **Engines:** read the `engines` job's output (Firefox: the selection pass page fails on PAT-043 and PAT-044; WebKit on Linux: the
-  pinned-column pass pages and A11Y-012's focus-visible pass page). Sort each difference into a fixture or harness assumption (fix) or a
-  real engine difference (record in the rule's Evidence), then make the job blocking. See [Engines](#engines-what-is-known-and-what-is-open).
+- **CI:** read the `checks` run of each push when it finishes (about 35 minutes) and relay any red job.
+- **Engines:** sorted for the fixtures and blocking; open for the audits run against an app and for Safari and Firefox themselves. See [Engines](#engines-sorted-for-the-fixtures-open-for-the-audits-against-an-app).
 - **Screen-reader sheet:** [T1 to T7](../spec/screen-reader-sheet.md) need a person with VoiceOver and with NVDA; until they are run,
   no rule says "heard". See [Screen-reader sheet](#screen-reader-sheet-written-not-run).
 - **Release hold:** the 0.2.0 version bump and the adopter notice stay held until the chapters are done.
@@ -238,21 +236,20 @@ fails), and its first run found two audits with no declaration (`spelling-audit.
   of a check (break the output as well as the detection) and on caches no older than their inputs are not yet rules.
 - The `audit-suite` skill's "six ways a check lies" and "measure before optimizing" are in the skill, not the spec.
 
-## Engines: what is known, and what is open
+## Engines: sorted for the fixtures, open for the audits against an app
 
-Started 2026-12-11. Every audit ran in Chromium only. The audits now take `BROWSER=firefox` or `BROWSER=webkit` (one line at the
-top of each, `require("playwright")[process.env.BROWSER || "chromium"]`), and `.github/workflows/checks.yml` has an `engines` job that
-runs the whole fixture suite in each, not blocking yet. Known so far, all from a local run of the 283 fixtures in Playwright's WebKit
-on macOS: 275 behave as in Chromium and 8 do not (the skip-link fail and pass pages, the focus-visible pass page, A11Y-014's fail
-page, the PAT-046 pass page on two checks, and the PAT-048 pass and pass-right pages). Only the pinned-column ones were looked into.
-There, `focus()` on a control scrolled out of view under a column pinned left, with `scroll-padding-left: 150px` on the container,
-left the control at 13 to 71px with the pinned column's edge at 180px and `scrollLeft` unchanged, where Chromium scrolled it to 188px;
-so PAT-048's Default (`scroll-padding`, WCAG technique C43) was not shown to work in WebKit. Also measured: in that build, Shift+Tab
-from the last link went to the scroll region and skipped the links, as Safari does by default, so the Tab-driven audits cannot be read
-from a macOS run of it and the Linux run in CI may differ. Firefox would not start in this session's sandbox ("Could not find profile
-folder"), so it has not been run anywhere yet. Open: read the `engines` job's results, sort each difference into a fixture or harness
-assumption (fix it) or a real engine difference (record it in the rule's Evidence), then make the job blocking; PAT-044's Shift+Space in
-Firefox and Safari.
+Started and sorted 2026-12-11. The audits take `BROWSER=firefox` or `BROWSER=webkit` (one line at the top of each), and `.github/workflows/checks.yml`'s `engines` job runs the whole
+fixture suite in each engine. Its first run gave 7 failures in Firefox and 5 in WebKit of 340 runs, none in Chromium. Three were real engine differences, now in the rules' Evidence: Firefox's
+click from Space carries `shiftKey` false while Shift is held (PAT-044, whose Default and fixtures now track Shift from the keys); Playwright's WebKit reports no box-shadow on a native-appearance
+button (A11Y-012, whose pass fixture now sets `appearance: none`); and WebKit scrolls a focused control into view on the next rendering update, so `pinned-columns-audit.js` waits two frames after
+`focus()` (PAT-046, PAT-048; the earlier note that `scroll-padding` did not clear a focused control in WebKit was this timing, and `scroll-padding` works there). Two were the harness: the first navigation
+in Firefox refused once (the fixtures adapter retries a thrown navigation once), and the focus-visible check's timing. All 340 runs now behave as in Chromium in both engines in CI, and the job blocks.
+
+Open:
+
+- The fixtures are not the audits run against an app. Running the reference-app harness (`known-outcomes.js`) under `BROWSER=firefox` and `BROWSER=webkit` is not done.
+- Only Playwright's builds were run, on Linux in CI and WebKit on macOS locally. Safari and Firefox themselves were not. On macOS, Playwright's WebKit also fails the skip-link fixtures (probably because Tab skips links by default there, as Safari does; not confirmed), which CI's Linux build does not; Firefox could not start in the sandbox this was written in.
+- Tab-driven audits run in WebKit on macOS should not be trusted until that is confirmed.
 
 ## Selection and pinned columns: what was not ported, and what is open
 

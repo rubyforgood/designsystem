@@ -186,7 +186,7 @@ needs a decision: find the source, measure it, or drop it.
 | AUD-010 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
 | AUD-011 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
 | AUD-012 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
-| AUD-013 | Experimental | A local WebKit measurement; Firefox never run. | Sort the engine differences. |
+| AUD-013 | Beta | Fixtures pass in Playwright's Firefox and WebKit on Linux; not Safari, and not the audits against an app. | Run the audits against the reference app in each engine. |
 | ADP-001 | Beta | This repository's practice; no published source. | Accept. |
 | ADP-002 | Beta | The method is one app's; no published source. | Accept. |
 | ADP-003 | Beta | Nygard writes about architecture decisions, applied here to design decisions. | Accept. |

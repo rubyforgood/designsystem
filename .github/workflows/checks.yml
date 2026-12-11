@@ -251,14 +251,12 @@ jobs:
       - name: Fixtures notice each check being disabled
         run: node bin/design/fixture-tests.js --mutants
 
-  # The same fixtures in Firefox and WebKit. Every audit runs in Chromium; this asks which fixtures behave differently in
-  # the other two engines. It does not fail the build yet: the first runs are for finding out what differs (see
-  # docs/todo.md, "Engines"), and each difference is then either fixed in the fixture or harness, or recorded in the
-  # rule's Evidence. Once the differences are sorted this job becomes blocking.
+  # The same fixtures in Firefox and WebKit (AUD-013). Every audit runs in Chromium; this asks which fixtures behave differently in
+  # the other two engines. The differences found on 2026-12-11 were each fixed in the fixture or harness, or recorded in the rule's
+  # Evidence (docs/todo.md, "Engines"), and the job passes, so it blocks: a new difference is either fixed or recorded.
   engines:
-    name: spec fixtures in ${{ matrix.engine }} (not blocking yet)
+    name: spec fixtures in ${{ matrix.engine }}
     runs-on: ubuntu-latest
-    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:

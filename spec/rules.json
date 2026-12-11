@@ -1185,7 +1185,7 @@
       "file": "spec/auditing.md",
       "fixture_tested": false,
       "id": "AUD-013",
-      "status": "Experimental",
+      "status": "Beta",
       "tier": "manual",
       "title": "An audit runs in each browser engine the product supports",
       "verify": [
