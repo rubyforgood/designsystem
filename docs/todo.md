@@ -13,6 +13,25 @@ fixed comes out in the same commit as the fix, with a row in [changelog.md](chan
 
 
 
+## Open as of 2026-12-11, in one place
+
+Each is detailed in its own section below where it has one.
+
+- **CI for `2c48e59` and `ddb2735`:** read both `checks` runs when they finish (about 35 minutes each), and relay any red job.
+- **Engines:** read the `engines` job's output (Firefox: the selection pass page fails on PAT-043 and PAT-044; WebKit on Linux: the
+  pinned-column pass pages and A11Y-012's focus-visible pass page). Sort each difference into a fixture or harness assumption (fix) or a
+  real engine difference (record in the rule's Evidence), then make the job blocking. See [Engines](#engines-what-is-known-and-what-is-open).
+- **Screen-reader sheet:** [T1 to T7](../spec/screen-reader-sheet.md) need a person with VoiceOver and with NVDA; until they are run,
+  no rule says "heard". See [Screen-reader sheet](#screen-reader-sheet-written-not-run).
+- **Release hold:** the 0.2.0 version bump and the adopter notice stay held until the chapters are done.
+- **Owner decisions** in this file: CMP-086, 023, 082, 043, 075, 080, FND-017 and COPY-016.
+- **Rules without a published source:** about 40 are Beta or Experimental with a [weak-rules](portability/weak-rules.md) row.
+- **Selection across pages** needs a rule decision (see Selection and pinned columns).
+- **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
+- **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
+- **Chapters still to write:** Responsive, Auditing, Adopting, Governance (changelog, a new ADR, README, a final cold read, a possible
+  plugin version bump).
+
 ## Weak rules: what is still open after the sweep of 2026-12-09
 
 [`docs/portability/weak-rules.md`](portability/weak-rules.md) lists the rules that are weaker than the rest
