@@ -10,7 +10,7 @@
 //
 // Install once:  npm install --no-save --prefix /tmp/axe axe-core
 // Run:           pw bin/design/wcag-audit.js [--json]
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const fs = require("fs");
 const adapter = require("./targets");
 const { signIn, targets: allTargets, BASE, RUNS, PRIMARY, SECONDARY, ADMIN } = adapter;

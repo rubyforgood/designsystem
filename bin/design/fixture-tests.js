@@ -325,7 +325,7 @@ function exec(cmd, args, opts) {
 // Calls one exported check of an audit against the one fixture page. The check records through
 // `captureInto`, so what it reports is read directly, without the rest of the audit's run.
 const harness = (audit, fn) => `
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const audit = require("./${audit}");
 const found = [];
 audit.captureInto((criterion, where, detail) => found.push({ criterion, where, detail }));

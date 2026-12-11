@@ -12,7 +12,7 @@
 // controller may reveal; it should not have to hide something that was wrong to draw.
 //
 // Usage: pw bin/design/flash-of-hidden-audit.js
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 
 
 // Pages carrying a controller that hides something in `connect()`.

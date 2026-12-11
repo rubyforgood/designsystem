@@ -17,7 +17,7 @@
  * or 3.2.1 On focus. The header used to list those, and a `walk()` function that was meant to, but
  * nothing ever called it; both were removed rather than left to read as coverage.
  */
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { execSync } = require("child_process");
 const { signIn, targets, BASE, RUNS, PRIMARY, SECONDARY } = require("./targets");
 

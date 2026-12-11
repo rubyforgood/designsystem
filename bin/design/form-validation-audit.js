@@ -19,7 +19,7 @@
  *   aria-invalid / aria-describedby   the field itself carries its error, so a screen reader
  *                                     hears it on focus rather than only in a summary
  */
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { execSync } = require("child_process");
 const { signIn, targets, BASE, RUNS, PRIMARY, SECONDARY, MODALS: ADAPTER_MODALS } = require("./targets");
 

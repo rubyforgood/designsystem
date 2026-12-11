@@ -22,7 +22,7 @@
  *
  * Exit 0 when nothing is found, 1 when something is.
  */
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { signIn, targets, visit, RUNS } = require("./targets");
 
 const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;

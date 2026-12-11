@@ -17,7 +17,7 @@
 //                  default '[role="status"], [aria-live="polite"], [aria-live="assertive"]'
 // A table with fewer than three row boxes cannot show "some" or a range, and is counted and named as skipped, so a run
 // that ticked nothing reads as looked-at-nothing and not as a pass.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const adapter = require("./targets");
 const { targets, signIn, BASE, RUNS } = adapter;
 

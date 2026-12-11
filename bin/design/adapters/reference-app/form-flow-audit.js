@@ -31,7 +31,7 @@
  * also export `FORM_PAGES`, paths of forms that are not routes, and `FORM_ACTIONS_ALIGN`: "left" (the default)
  * or "any", for a team that chose another placement for the actions (PAT-008 leaves that to the team).
  */
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const adapter = require("./targets");
 const { signIn, targets, BASE, RUNS } = adapter;
 

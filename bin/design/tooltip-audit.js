@@ -24,7 +24,7 @@
 // `route-targets.rb` knows about now, and reads every control whose visible text is empty.
 //
 // Usage: bin/rails runner bin/design/route-targets.rb > /tmp/targets.json && pw bin/design/tooltip-audit.js
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const fs = require("fs");
 const adapter = require("./targets");
 const { signIn, targets, BASE, RUNS, TOOLTIP_BEHAVIOR } = adapter;

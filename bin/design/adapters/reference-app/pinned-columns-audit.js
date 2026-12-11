@@ -20,7 +20,7 @@
 //   TABLES        selector for the tables          default "table.data-table"
 //   PINNED_PAGES  () => paths to read               default: TABLE_PAGES, then every target
 // A table with no pinned cell is counted and not read, so a run that found nothing pinned reads as looked-at-nothing.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const adapter = require("./targets");
 const { targets, signIn, BASE, RUNS } = adapter;
 

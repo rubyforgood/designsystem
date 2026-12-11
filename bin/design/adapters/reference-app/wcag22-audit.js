@@ -21,7 +21,7 @@
 // 4.1.1 Parsing was **removed** in 2.2 and is deliberately not checked.
 //
 // Usage: bin/rails runner bin/design/route-targets.rb > /tmp/targets.json && pw bin/design/wcag22-audit.js
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const fs = require("fs");
 const { signIn, targets, BASE, RUNS: runs, PRIMARY } = require("./targets");
 

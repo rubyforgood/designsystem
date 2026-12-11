@@ -89,6 +89,22 @@ it does not find an export that is a form post or a script; it looks each shown 
 `table-sort-audit.js` reads the rows of the page only, so a sort that is right on page 1 and wrong across pages is not seen, and
 a sort reachable only by a gesture other than a click is not pressed.
 
+## Engines: what is known, and what is open
+
+Started 2026-12-11. Every audit ran in Chromium only. The audits now take `BROWSER=firefox` or `BROWSER=webkit` (one line at the
+top of each, `require("playwright")[process.env.BROWSER || "chromium"]`), and `.github/workflows/checks.yml` has an `engines` job that
+runs the whole fixture suite in each, not blocking yet. Known so far, all from a local run of the 283 fixtures in Playwright's WebKit
+on macOS: 275 behave as in Chromium and 8 do not (the skip-link fail and pass pages, the focus-visible pass page, A11Y-014's fail
+page, the PAT-046 pass page on two checks, and the PAT-048 pass and pass-right pages). Only the pinned-column ones were looked into.
+There, `focus()` on a control scrolled out of view under a column pinned left, with `scroll-padding-left: 150px` on the container,
+left the control at 13 to 71px with the pinned column's edge at 180px and `scrollLeft` unchanged, where Chromium scrolled it to 188px;
+so PAT-048's Default (`scroll-padding`, WCAG technique C43) was not shown to work in WebKit. Also measured: in that build, Shift+Tab
+from the last link went to the scroll region and skipped the links, as Safari does by default, so the Tab-driven audits cannot be read
+from a macOS run of it and the Linux run in CI may differ. Firefox would not start in this session's sandbox ("Could not find profile
+folder"), so it has not been run anywhere yet. Open: read the `engines` job's results, sort each difference into a fixture or harness
+assumption (fix it) or a real engine difference (record it in the rule's Evidence), then make the job blocking; PAT-044's Shift+Space in
+Firefox and Safari.
+
 ## Selection and pinned columns: what was not ported, and what is open
 
 Written 2026-12-10 (PAT-042 to PAT-048). Not ported from the archive, with the reason: the selection bar's markup, the Stimulus

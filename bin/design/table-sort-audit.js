@@ -15,7 +15,7 @@
 //   SORT_CONTROLS  selector for the controls that sort      default 'th a[href*="sort"], th a[href*="order"], th button[data-sort], th[aria-sort] a, th[aria-sort] button'
 // A page whose tables have no sort control is counted but not pressed, so a run that pressed nothing reads as
 // looked-at-nothing and not as a pass.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const adapter = require("./targets");
 const { targets, signIn, BASE, RUNS } = adapter;
 

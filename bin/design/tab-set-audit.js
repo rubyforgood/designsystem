@@ -18,7 +18,7 @@
 //      on /partner_groups or /item_categories left *nothing* active and shut the whole section.
 //
 // Usage: pw bin/design/tab-set-audit.js
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { targets, signIn, visit, PRIMARY, BASE, RUNS } = require("./targets");
 
 const PASSWORD = process.env.SEED_PASSWORD || "password!";

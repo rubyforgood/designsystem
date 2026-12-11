@@ -14,7 +14,7 @@
  * Widths are Tailwind's breakpoints plus the two that bracket them. 320 is not arbitrary: WCAG
  * 1.4.10 Reflow is defined at 320 CSS px, which is also 1280px at 400% zoom.
  */
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { execSync } = require("child_process");
 const { signIn, targets, BASE, RUNS, PRIMARY, SECONDARY } = require("./targets");
 

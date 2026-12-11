@@ -18,7 +18,7 @@
 // A team adopting this could reinstate it by convention (e.g. `[data-hint]`) if they want it.
 //
 // Usage: pw bin/design/copy-audit.js [--verbose]
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { targets, signIn, visit, RUNS, BASE } = require("./targets");
 
 const VERBOSE = process.argv.includes("--verbose");

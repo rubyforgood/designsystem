@@ -8,7 +8,7 @@
 // filled button; the variant only becomes visible once the classes are on the element.
 //
 // Run against a seeded development server: bin/start, then `pw bin/design/table-audit.js`.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 
 
 /*

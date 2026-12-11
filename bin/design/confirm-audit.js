@@ -18,7 +18,7 @@
 // native one, which is dismissed through Playwright's dialog handler.
 //
 // Run against a seeded development server: bin/start, then `pw bin/design/confirm-audit.js`.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const fs = require("fs");
 const { signIn, targets, BASE, RUNS: runs } = require("./targets");
 

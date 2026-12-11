@@ -21,7 +21,7 @@
 // Usage: pw bin/design/layout-shift-audit.js
 //        pw bin/design/layout-shift-audit.js --all          list every page, not only the offenders
 //        pw bin/design/layout-shift-audit.js --width=390    a phone, where tables stack into cards
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { signIn, targets: allTargets, BASE, RUNS, PRIMARY, SECONDARY } = require("./targets");
 
 const PASSWORD = process.env.SEED_PASSWORD || "password!";

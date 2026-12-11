@@ -245,3 +245,36 @@ jobs:
         run: node bin/design/fixture-tests.js --selftest
       - name: Fixtures notice each check being disabled
         run: node bin/design/fixture-tests.js --mutants
+
+  # The same fixtures in Firefox and WebKit. Every audit runs in Chromium; this asks which fixtures behave differently in
+  # the other two engines. It does not fail the build yet: the first runs are for finding out what differs (see
+  # docs/todo.md, "Engines"), and each difference is then either fixed in the fixture or harness, or recorded in the
+  # rule's Evidence. Once the differences are sorted this job becomes blocking.
+  engines:
+    name: spec fixtures in ${{ matrix.engine }} (not blocking yet)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install the engine
+        run: npx playwright install --with-deps ${{ matrix.engine }} chromium
+
+      - name: Install axe-core at the path wcag-audit.js expects
+        run: npm install --no-save --prefix /tmp/axe axe-core@4.14.1
+
+      - name: Run the fixtures
+        run: node bin/design/fixture-tests.js
+        env:
+          BROWSER: ${{ matrix.engine }}

@@ -34,7 +34,7 @@
  *
  * Exit 0 when nothing is found, 1 when something is.
  */
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const fs = require("fs");
 const adapter = require("./targets");
 const { signIn, targets, visit, RUNS, BASE } = adapter;

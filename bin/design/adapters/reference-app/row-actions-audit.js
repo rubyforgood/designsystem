@@ -16,7 +16,7 @@
 //   menu for <=2         a menu where the actions would fit inline.
 //
 // Usage: pw bin/design/row-actions-audit.js
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { execSync } = require("child_process");
 const adapter = require("./targets");
 const { signIn, targets: allTargets, BASE, RUNS, PRIMARY, ADMIN } = adapter;

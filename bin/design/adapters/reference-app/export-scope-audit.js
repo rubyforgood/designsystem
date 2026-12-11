@@ -26,7 +26,7 @@
 //                  "Showing a-b of N" label, or "N results"
 // A page with no export control, or with no stated total to compare against, is counted and named, so a run in
 // which nothing was compared cannot read as a pass.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const adapter = require("./targets");
 const { targets, signIn, BASE, RUNS } = adapter;
 

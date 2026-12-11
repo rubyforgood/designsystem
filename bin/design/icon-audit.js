@@ -22,7 +22,7 @@
 //
 // Run against a seeded development server: bin/start, then `pw bin/design/icon-audit.js`.
 // `--list` prints the whole label -> glyph table rather than only the disagreements.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const fs = require("fs");
 const nodePath = require("path");
 const adapter = require("./targets");

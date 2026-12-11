@@ -20,7 +20,7 @@
 // shapes below. A source grep would miss a reveal built out of a target named something else.
 //
 // Usage: pw bin/design/disclosure-audit.js
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { targets, signIn, visit, RUNS } = require("./targets");
 
 /*

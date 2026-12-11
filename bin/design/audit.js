@@ -1,4 +1,4 @@
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 (async () => {
   const [path, width] = process.argv.slice(2);
   const browser = await chromium.launch();

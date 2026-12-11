@@ -15,7 +15,7 @@
 //   CONFIRM_PAGES     () => paths to read; default: every target
 // A control inside a closed menu is not pressed (it cannot be reached without opening the menu) and is counted as
 // skipped, so a page whose confirmations are all in menus reads as looked-at-nothing and not as a pass.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const adapter = require("./targets");
 const { targets, signIn, BASE, RUNS } = adapter;
 

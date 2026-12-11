@@ -17,7 +17,7 @@
 // come from one page's content, a wide table or a long unbroken string, so eight pages say almost
 // nothing about the other hundred and forty. Widening the cheap checks took 2.4.2 from "0 failures
 // on 8 pages" to 14 on 92, which is the same lesson arriving early.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { signIn, targets, BASE, RUNS: ROLES, SECONDARY, ADMIN } = require("./targets");
 
 // The expensive checks -- reflow, zoom, text spacing, a full tab traverse -- resize the viewport

@@ -26,7 +26,7 @@
 // and they cannot be left behind in a working tree.
 //
 // Usage: pw bin/design/audit-selftest.js
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const nodePath = require("path");
 
 const manual = require(nodePath.join(__dirname, "wcag-manual.js"));

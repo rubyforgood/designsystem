@@ -15,7 +15,7 @@
  *   2.4.7 Focus visible       the focused thing is visibly focused
  *   4.1.2 Name, Role, Value   a div that handles clicks is not a button
  */
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { execSync } = require("child_process");
 const { signIn, targets, BASE, RUNS, PRIMARY, SECONDARY } = require("./targets");
 

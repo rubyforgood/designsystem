@@ -14,7 +14,7 @@
 // real data. /requests shows three to an ORG_USER and four to an ORG_ADMIN.
 //
 // Run against a seeded development server: bin/start, then `pw bin/design/button-audit.js`.
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 
 
 /*

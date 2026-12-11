@@ -15,7 +15,7 @@
  * most controllers implement four -- not a defect. Those are reported separately from the
  * design findings so the two are not confused.
  */
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { execSync } = require("child_process");
 const { signIn, targets, BASE, RUNS, PRIMARY, SECONDARY } = require("./targets");
 

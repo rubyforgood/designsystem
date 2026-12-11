@@ -1,5 +1,5 @@
 // AUDIT-READS: RENDER
-const { chromium } = require("playwright");
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same audit in that engine
 const { signIn, targets: allTargets, BASE, RUNS, PRIMARY, SECONDARY } = require("./targets");
 
 // Every screen must be reachable *and* leavable. A page that is not in the sidebar and has no
