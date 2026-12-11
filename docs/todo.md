@@ -41,9 +41,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041) and Tables: selection and pinned columns (PAT-042 to PAT-048) and Filtering in place (PAT-049 to PAT-055). **To come:** navigation and the app
-shell (a persistent navigation item stays marked on every tab, the sidebar, the auth shell, the tenant shown
-everywhere); page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
+structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041) and Tables: selection and pinned columns (PAT-042 to PAT-048) and Filtering in place (PAT-049 to PAT-055) and Navigation and app shell (PAT-056 to PAT-063). **To come:** page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
 band, a record's details as a `<dl>`, a message raised after the page loaded, print); and the two sweeps
 (a component sets no outer margin; its styles survive the page's CSS reset).
 
@@ -88,6 +86,20 @@ scope wording, PAT-039's long downloads, PAT-040's second-press reversal, and PA
 it does not find an export that is a form post or a script; it looks each shown row up by its first cell only (2026-12-11).
 `table-sort-audit.js` reads the rows of the page only, so a sort that is right on page 1 and wrong across pages is not seen, and
 a sort reachable only by a gesture other than a click is not pressed.
+
+## Navigation and app shell: what was not ported, and what is open
+
+Written 2026-12-11 (PAT-056 to PAT-063). Not ported from the archive, with the reason: the sidebar's route-prefix matching and
+the controllers that mark an item (a Rails shape; PAT-056 checks the result by behavior); the auth shell's layout (a page
+with no navigation is a different page, and the skip link is A11Y-002); the Devise sign-in copy (Rails). Open:
+
+- Sidebar rules PAT-059 to PAT-063 are manual and Experimental: no published source was read for any of them.
+- PAT-057's audit needs the adapter to name the tenant, and cannot tell that a person can switch or that confirmations
+  repeat the name.
+- PAT-058 reads at 816 px without paper margins and does not make a PDF.
+- `nav-current-audit.js` finds a tab strip only as a `nav` inside `main` that holds a marked link; a strip built from
+  `role="tablist"` is not followed (CMP-028 says a link-based strip is not a tablist, so that is the intended case).
+- The reference app is changed: its navigation marks the current page, its header names the tenant, and it hides both in print.
 
 ## Filtering in place: what was not ported, and what is open
 

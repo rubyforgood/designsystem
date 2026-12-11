@@ -784,3 +784,38 @@ Note whether the row header is read when focus lands on a control; record it on 
 **Look at.** Every table with a control that acts on the whole table (totals, a column picker, a density toggle).
 **How.** Find the control.
 **Pass.** It is on the filter row, beside the filters, and not in a band of its own above the table.
+
+<a id="pat-059"></a>
+## PAT-059 · Icons mark one level
+
+**Look at.** The navigation, every level.
+**How.** Go down each level and note which items have an icon.
+**Pass.** One level has icons on every item (or none has any), and no other level has any.
+
+<a id="pat-060"></a>
+## PAT-060 · One glyph, one meaning
+
+**Look at.** The app's navigation, status marks, toolbars and help, together.
+**How.** List each distinct glyph and what it is used to mean.
+**Pass.** No glyph has two meanings.
+
+<a id="pat-061"></a>
+## PAT-061 · Weight follows depth
+
+**Look at.** The navigation with one group open and one item that goes straight to a page.
+**How.** Compare every item at the top level.
+**Pass.** They have one weight and one indent, whether they expand or not; nested items are lighter. No control is set in the all-capitals, small-type style of a static label.
+
+<a id="pat-062"></a>
+## PAT-062 · Group size
+
+**Look at.** Every group in the navigation.
+**How.** Count each group's items.
+**Pass.** No group is larger than the chosen limit (about seven), or the group is a page of its own.
+
+<a id="pat-063"></a>
+## PAT-063 · Order by use
+
+**Look at.** The navigation from top to bottom.
+**How.** Read the order against how often people use each item.
+**Pass.** The most used comes first, then the working groups, then reports, then account-level items last.

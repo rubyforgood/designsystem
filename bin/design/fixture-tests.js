@@ -142,6 +142,27 @@ const PROFILES = {
     pass: /none -- every sorted table says/,
     fail: /sorting that does not say so \([1-9]/,
   },
+  // nav-current-audit.js visits every page the persistent navigation links to. "N page(s) read" is the seed-page count and "N page(s) checked for the current item" what it looked at; a seed page with no persistent navigation is named as not examined, and a run that checked nothing is a vacuous pass reported as one.
+  "nav-current-audit.js": {
+    examined: (out) => (out.match(/(\d+) page\(s\) read/) || [])[1],
+    looked: (out) => (out.match(/(\d+) page\(s\) checked/) || [])[1],
+    pass: /none -- every page behind the navigation marks exactly one/,
+    fail: /navigation that does not say where you are \([1-9]/,
+  },
+  // tenant-shown-audit.js looks for the tenant's name in each signed-in page's banner. "N page(s) read" is the page count and "N page(s) checked for the tenant" what it looked at; an adapter that names no tenant examines nothing and says so.
+  "tenant-shown-audit.js": {
+    examined: (out) => (out.match(/(\d+) page\(s\) read/) || [])[1],
+    looked: (out) => (out.match(/(\d+) page\(s\) checked/) || [])[1],
+    pass: /none -- every signed-in page names the tenant/,
+    fail: /pages that do not say which tenant you are in \([1-9]/,
+  },
+  // print-audit.js reads each page as the browser prints it. "N page(s) read" is the page count and "N page(s) printed" what it looked at; an adapter that names no printed page examines nothing and says so.
+  "print-audit.js": {
+    examined: (out) => (out.match(/(\d+) page\(s\) read/) || [])[1],
+    looked: (out) => (out.match(/(\d+) page\(s\) printed/) || [])[1],
+    pass: /none -- every page prints its content/,
+    fail: /pages that do not print well \([1-9]/,
+  },
   // live-results-audit.js changes a select on a list that updates in place, then types into a text filter. "N page(s) read" is the page count and "N filter change(s) read" what it looked at; a page that reloads on change, or whose select changes nothing, is named as not examined, and a run that changed nothing is a vacuous pass reported as one.
   "live-results-audit.js": {
     examined: (out) => (out.match(/(\d+) page\(s\) read/) || [])[1],
@@ -214,6 +235,14 @@ const MUTANTS = [
   { audit: "live-results-audit.js", check: "live-text-debounced", find: "if (requests > 1 || r.changes > 1) add(", replace: "if (false) add(" },
   { audit: "live-results-audit.js", check: "live-url-in-step", find: "if (s0.selectName && new URL(r.url)", replace: "if (false && new URL(r.url)" },
   { audit: "live-results-audit.js", check: "live-export-follows", find: "if (!has(r.exportHref || \"\")) add(", replace: "if (false) add(" },
+  { audit: "nav-current-audit.js", check: "nav-marks-current", find: "if (r.marked.length === 0) add(", replace: "if (false) add(" },
+  { audit: "nav-current-audit.js", check: "nav-marks-current", find: "else if (r.marked.length > 1) add(", replace: "else if (false) add(" },
+  { audit: "nav-current-audit.js", check: "nav-marks-current", find: "[...r.links, ...r.tabs]", replace: "[...r.links]" },
+  { audit: "nav-current-audit.js", check: "nav-current-visible", find: "if (r.hidden.length) add(", replace: "if (false) add(" },
+  { audit: "tenant-shown-audit.js", check: "tenant-shown", find: "if (!text.toLowerCase().includes(String(name).toLowerCase())) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "print-audit.js", check: "print-hides-chrome", find: "if (r.stillPrints.length) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "print-audit.js", check: "print-main-shown", find: "if (!r.mainShown) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "print-audit.js", check: "print-fits-page", find: "if (r.wide > 1) findings.push(", replace: "if (false) findings.push(" },
   { audit: "table-sort-audit.js", check: "sort-one-column", find: "if (t.sorted.length > 1)", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (t.misplaced.length)", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (once && once.misplaced.length && !t.misplaced.length)", replace: "if (false)" },

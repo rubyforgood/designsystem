@@ -827,6 +827,14 @@ scrolled to its far end (a column held by script), at 1440, 1024 and 390px: it f
 that takes more than half of the scrolling area, and a focused control left wholly under the pinned column (it moves focus to the
 controls from each end of the scroll). It reads its pages from `PINNED_PAGES`. Both exit 1 on a finding.
 
+`nav-current-audit.js` (PAT-056) takes every link in the persistent navigation (outside `main`) and every link in a tab strip inside `main`
+that holds a marked link, visits each, and reads the navigation there: exactly one item carries `aria-current`, and it is visible
+(`checkVisibility`, so a shut `<details>` counts as hidden). A link that signs the audit out is skipped (`NAV_SKIP`). A seed page
+with no persistent navigation is named as not examined. `tenant-shown-audit.js` (PAT-057) looks for the adapter's `TENANT_NAME` in the
+banner of each signed-in page and examines nothing without one. `print-audit.js` (PAT-058) emulates the print media type at 816 px and
+reads whether the navigation, banner and complementary regions are gone, the main content is still there, and the page fits; it reads
+its pages from `PRINT_PAGES` and examines nothing without them. All three exit 1 on a finding.
+
 `live-results-audit.js` (PAT-049 to PAT-051, PAT-053, PAT-054) changes a select on a list that updates in place and reads what the
 page does: the status region says how many results there are now, focus stays on the select, the status element is the same one
 as before and is outside the replaced results, the results are not a live region, the address carries the new value, and the export

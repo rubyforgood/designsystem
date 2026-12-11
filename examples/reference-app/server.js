@@ -38,11 +38,13 @@ function parseBody(req) {
 }
 
 function layout(role, title, body) {
+  // The item for the page being shown says so (aria-current), so the navigation always tells the person where they are.
+  const here = (path, label) => `<a href="${path}"${title === label ? ' aria-current="page"' : ""}>${label}</a>`;
   const nav = role
     ? `<nav aria-label="Primary">
-         <a href="/dashboard">Dashboard</a>
-         <a href="/settings">Settings</a>
-         ${role === "admin" ? '<a href="/admin">Admin</a>' : ""}
+         ${here("/dashboard", "Dashboard")}
+         ${here("/settings", "Settings")}
+         ${role === "admin" ? here("/admin", "Admin") : ""}
          <a href="/sign-out">Sign out</a>
        </nav>`
     : "";
@@ -52,6 +54,7 @@ function layout(role, title, body) {
 <style>
   body { font-family: sans-serif; margin: 0; }
   a:focus, button:focus { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .app-header { display: flex; justify-content: space-between; padding: 8px 16px; border-bottom: 1px solid #ddd; }
   .layout { display: flex; min-height: 100vh; }
   .sidebar { width: 200px; padding: 16px; border-right: 1px solid #ddd; }
   .sidebar a { display: block; padding: 6px 0; }
@@ -66,11 +69,13 @@ function layout(role, title, body) {
   .pin { position: sticky; left: 0; background: #fff; width: 1%; min-width: 140px; white-space: nowrap; }
   .scroll { overflow-x: auto; scroll-padding-left: 170px; }
   .scroll table { min-width: 2000px; }
+  @media print { .app-header, .sidebar, .skip-link { display: none; } }
   .reveal { margin-left: 16px; padding-left: 4px; border-left: 2px solid #ddd; }
 </style>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
+${role ? '<header class="app-header"><span>Reference app</span> <span>Example Org</span></header>' : ""}
 <div class="layout">
   <div class="sidebar">${nav}</div>
   <main id="main">${body}</main>

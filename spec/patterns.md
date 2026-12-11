@@ -1224,3 +1224,150 @@ the rows, and a band with one control in it costs the table its height for nothi
 **Refs.** None.
 **Status.** Experimental.
 **Evidence.** One app's report, with measurements that are that app's own and are not carried here. No source was read.
+
+## Navigation and app shell
+
+The frame around every page: the persistent navigation, the banner, and what a page does when it is printed. The pieces are in
+[Accessibility](accessibility.md) (landmarks, [A11Y-001](accessibility.md#a11y-001--one-landmark-of-each-kind-uniquely-named);
+the skip link, [A11Y-002](accessibility.md#a11y-002--a-skip-link-is-the-first-focusable-element), which a page with nothing
+to skip does not need) and [Components](components.md) (page tabs, [CMP-028](components.md#cmp-028--a-tab-that-goes-to-another-url-is-a-link-not-an-aria-tab)
+and [CMP-029](components.md#cmp-029--the-tab-strip-stays-where-it-is)). Which destinations an app has, and how its
+navigation is divided, is the app's own information architecture; this section is the discipline that holds whatever it is.
+Reference: the reference app's layout.
+
+### PAT-056 · Persistent navigation says where you are, on every page behind it
+
+**Rule.** On every page the navigation links to, including every tab of a tabbed section, exactly one item in the persistent
+navigation is marked as the current one (`aria-current`), and that item is visible: a collapsible group that holds it is
+open when the page loads.
+**Why.** MDN: "Only mark one element in a set of elements as current with `aria-current`", and its `page` value
+"Represents the current page within a set of pages". WCAG 2.4.8 (Location, AAA) asks that "Information about the user's
+location within a set of web pages is available", and lists "G128: Indicating current location within navigation bars"
+and "ARIA26: Using aria-current to identify the current item in a set" as sufficient techniques. A page that marks nothing
+leaves the navigation claiming the person is nowhere, and a group that shuts around them takes their place away.
+**Verify.**
+- audit: `nav-current-audit.js#nav-marks-current`
+- audit: `nav-current-audit.js#nav-current-visible`
+**Decide.** How the current item looks, and whether a parent of the current item is marked too (the item itself is the only
+one `aria-current` names).
+**Default.** `aria-current="page"` on the link, styled off that attribute so the two cannot disagree, and the group that
+holds it open on load.
+**Refs.** [MDN, aria-current](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current); [WCAG 2.2, Understanding 2.4.8](https://www.w3.org/WAI/WCAG22/Understanding/location.html).
+**Status.** Beta.
+**Evidence.** The attribute, the one-only sentence and the techniques are read. That a group should open for the page inside
+it is this system's reasoning, from one app's report that a navigation shut underneath someone who moved to the second
+tab of a section: its list of controllers that mark an item named only the first tab's. 2.4.8 is AAA, so this system adds
+it to what AA asks. The audit takes every link in the persistent navigation (outside `main`) and every link in a tab strip,
+visits each, and reads the navigation there; a link that signs the audit out is skipped. It does not decide whether the
+marked item is the right one, only that there is one, and `tab-set-audit.js` reads the strip's height as well.
+
+### PAT-057 · Every signed-in page says which tenant the person is acting in
+
+**Rule.** Where one person can act in more than one organization, account or workspace, the current one is named in the
+banner of every signed-in page, not only where it is convenient.
+**Why.** A person who works across tenants and acts on a page that does not say which one it is can believe they are
+in another, and nothing on the page would correct them. The cost is a record created, changed or deleted in the wrong place,
+and a constant visible context prevents it structurally instead of relying on the person to remember.
+**Verify.**
+- audit: `tenant-shown-audit.js#tenant-shown`
+**Decide.** Where in the banner it sits, how a long name is shortened (so that two similar names stay apart), and how a person
+switches.
+**Default.** The tenant's name as text in the header, on every signed-in page.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** Reasoning from the cost of the mistake, and one app's rule. A web search for guidance found product blogs and an
+issue tracker that say the same thing; none was read in full, and no standard or design system was found that states it. The
+audit needs the adapter to name the signed-in account's tenant, looks for that text in the banner of each page, and reports
+nothing examined when it is not given one. It cannot tell that a person can switch, or that destructive confirmations
+repeat the name.
+
+### PAT-058 · A page that is printed prints its content and not its chrome
+
+**Rule.** A page that people print or save as a PDF hides, in print, the navigation, the banner and any complementary
+region, keeps its main content, and fits the width of the paper.
+**Why.** MDN: "The `print` media type sets the styles for printed media; these styles will only be used for printed content",
+and its example sets `display: none` on a header, a footer and a navigation for print. A page printed with its rail
+spends the paper on things that do nothing there, and a table wider than the paper loses its edge.
+**Verify.**
+- audit: `print-audit.js#print-hides-chrome`
+- audit: `print-audit.js#print-main-shown`
+- audit: `print-audit.js#print-fits-page`
+**Decide.** Which pages are printed, and what else is left off (buttons, filters). A page with its own print layout instead
+of print styles is also a valid answer.
+**Default.** `@media print` rules in the page's stylesheet; no separate print layout.
+**Refs.** [MDN, Printing](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing).
+**Status.** Experimental.
+**Evidence.** MDN shows hiding the navigation and does not say a page must. The audit emulates the print media type at 816
+CSS pixels (US Letter at 96 per inch, 8.5 inches), without the paper's margins, so a page 800 pixels wide passes where
+the printed page would be narrower; A4 is 794. It reads what is on the page and does not make a PDF. The adapter lists
+the pages that are printed, and with none the audit examines nothing and says so.
+
+### PAT-059 · Icons in a navigation mark one level of it, the same way throughout
+
+**Rule.** In a navigation with levels, the icons mark exactly one: the top level (a standalone item, a group header)
+has icons throughout or none has, and the items nested inside a group do not. A level is never half iconed.
+**Why.** An icon on some items and not others, or at two depths, gives the eye several columns of glyphs and stops any of them
+meaning anything; the origin app's rail was reported as busy until this was done.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-059)
+**Decide.** Which level has icons, or whether none does.
+**Default.** Icons on the top level; nested items indented, with none.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** One app's report, and its fix. No published source on mixing icons within a level was read.
+
+### PAT-060 · One glyph means one thing across the whole app
+
+**Rule.** A symbol used for one meaning in the navigation is not used for another meaning anywhere else in the app: the same
+glyph never marks "needs attention" in one place and "help" in another.
+**Why.** A person learns a glyph from where they first meet it, and a second meaning contradicts the first.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-060)
+**Decide.** The glyphs and their meanings; this system's icon set is in [Foundations](foundations.md).
+**Default.** A list of glyphs and meanings kept with the icon set, and a check of the whole app against it.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** One app's report (a circled question mark that meant both). No source was read.
+
+### PAT-061 · A navigation item's weight follows its depth, not whether it expands
+
+**Rule.** Every item at one level has one visual weight, whether it expands a group or goes straight to a page; nested items
+are lighter. Whether an item opens something is shown by a disclosure marker, and depth by weight and indent, and the two
+signals stay apart. A label that is a control does not borrow the convention of a static label (all capitals, small type).
+**Why.** An item that goes straight to a page, drawn at the weight and indent of a nested child, reads as a child that lost
+its parent. A convention that elsewhere means "not interactive" changes what it means when it is put on a control.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-061)
+**Decide.** The weights and the disclosure marker.
+**Default.** One weight for every top-level item, a lighter one for nested items, a chevron for "this opens".
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** One app's report. The origin app notes that several products mark disclosure by an affordance and depth by type;
+that was not checked here, and no source was read.
+
+### PAT-062 · A navigation group is small enough to be a group
+
+**Rule.** A group in a navigation has a size above which it stops being a group, and a group that reaches it becomes a page
+of its own, linked from the navigation.
+**Why.** A group of fifteen is a menu inside a menu, and a person has to open it to find out what is in it.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-062)
+**Decide.** The number.
+**Default.** About seven items.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** The number is the origin app's, where a group of fifteen was turned into a page. No source gives one.
+
+### PAT-063 · A navigation is ordered by how often its items are used
+
+**Rule.** The most visited destination comes first, then the groups of work by what they act on, then read-only and reporting
+views of that same work, then account-level items last.
+**Why.** People consult a report about their work less often than they do the work, so the reporting items sit below it.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-063)
+**Decide.** The order, and what counts as frequent for the app's people.
+**Default.** Dashboard first, working groups, reports, then the account item at the bottom.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** Reasoning. The origin app states that several products order a rail this way; that was not checked here, and
+no source was read.

@@ -2682,6 +2682,180 @@
       "rules": [
         "PAT-054"
       ]
+    },
+    {
+      "audit": "nav-current-audit.js",
+      "checks": [
+        "nav-marks-current"
+      ],
+      "runs": [
+        {
+          "page": "PAT-056/fail-none.html",
+          "expect": "fail",
+          "contains": "marks nothing as current"
+        },
+        {
+          "page": "PAT-056/fail-two.html",
+          "expect": "fail",
+          "contains": "marks 2 items as current"
+        },
+        {
+          "page": "PAT-056/fail-tab.html",
+          "expect": "fail",
+          "contains": "marks nothing as current"
+        },
+        {
+          "page": "PAT-056/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-056/pass-tab.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-056/pass-group.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-056"
+      ]
+    },
+    {
+      "audit": "nav-current-audit.js",
+      "checks": [
+        "nav-current-visible"
+      ],
+      "runs": [
+        {
+          "page": "PAT-056/fail-hidden.html",
+          "expect": "fail",
+          "contains": "is not visible"
+        },
+        {
+          "page": "PAT-056/pass-group.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-056/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-056"
+      ]
+    },
+    {
+      "audit": "tenant-shown-audit.js",
+      "checks": [
+        "tenant-shown"
+      ],
+      "rules": [
+        "PAT-057"
+      ],
+      "runs": [
+        {
+          "page": "PAT-057/fail.html",
+          "expect": "fail",
+          "contains": "and not the tenant",
+          "env": {
+            "TENANT_NAME": "Acme Org"
+          }
+        },
+        {
+          "page": "PAT-057/fail-nobanner.html",
+          "expect": "fail",
+          "contains": "has no banner",
+          "env": {
+            "TENANT_NAME": "Acme Org"
+          }
+        },
+        {
+          "page": "PAT-057/pass.html",
+          "expect": "pass",
+          "env": {
+            "TENANT_NAME": "Acme Org"
+          }
+        }
+      ]
+    },
+    {
+      "audit": "print-audit.js",
+      "checks": [
+        "print-hides-chrome"
+      ],
+      "runs": [
+        {
+          "page": "PAT-058/fail-chrome.html",
+          "expect": "fail",
+          "env": {
+            "PRINT_PAGES": "/PAT-058/fail-chrome.html"
+          },
+          "contains": "still prints"
+        },
+        {
+          "page": "PAT-058/pass.html",
+          "expect": "pass",
+          "env": {
+            "PRINT_PAGES": "/PAT-058/pass.html"
+          }
+        }
+      ],
+      "rules": [
+        "PAT-058"
+      ]
+    },
+    {
+      "audit": "print-audit.js",
+      "checks": [
+        "print-main-shown"
+      ],
+      "runs": [
+        {
+          "page": "PAT-058/fail-main.html",
+          "expect": "fail",
+          "env": {
+            "PRINT_PAGES": "/PAT-058/fail-main.html"
+          },
+          "contains": "main content does not print"
+        },
+        {
+          "page": "PAT-058/pass.html",
+          "expect": "pass",
+          "env": {
+            "PRINT_PAGES": "/PAT-058/pass.html"
+          }
+        }
+      ],
+      "rules": [
+        "PAT-058"
+      ]
+    },
+    {
+      "audit": "print-audit.js",
+      "checks": [
+        "print-fits-page"
+      ],
+      "runs": [
+        {
+          "page": "PAT-058/fail-wide.html",
+          "expect": "fail",
+          "env": {
+            "PRINT_PAGES": "/PAT-058/fail-wide.html"
+          },
+          "contains": "right edge is cut off"
+        },
+        {
+          "page": "PAT-058/pass.html",
+          "expect": "pass",
+          "env": {
+            "PRINT_PAGES": "/PAT-058/pass.html"
+          }
+        }
+      ],
+      "rules": [
+        "PAT-058"
+      ]
     }
   ]
 }

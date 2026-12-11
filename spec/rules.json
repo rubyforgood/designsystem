@@ -5548,6 +5548,177 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-056",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Persistent navigation says where you are, on every page behind it",
+      "verify": [
+        {
+          "check": "nav-marks-current",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "nav-current-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "nav-current-visible",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "nav-current-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-057",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "Every signed-in page says which tenant the person is acting in",
+      "verify": [
+        {
+          "check": "tenant-shown",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "tenant-shown-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-058",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A page that is printed prints its content and not its chrome",
+      "verify": [
+        {
+          "check": "print-hides-chrome",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "print-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "print-main-shown",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "print-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "print-fits-page",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "print-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-059",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "Icons in a navigation mark one level of it, the same way throughout",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-059",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-060",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "One glyph means one thing across the whole app",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-060",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-061",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A navigation item's weight follows its depth, not whether it expands",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-061",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-062",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A navigation group is small enough to be a group",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-062",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-063",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A navigation is ordered by how often its items are used",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-063",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }

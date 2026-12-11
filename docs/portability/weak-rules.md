@@ -147,6 +147,14 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-053 | Experimental | CMP-092's reasoning applied to the in-place case; no source read on updating the address. | Read the History API guidance. |
 | PAT-054 | Experimental | Reasoning from a defect one app had. | Accept. |
 | PAT-055 | Experimental | One app's report; no source. | Read other systems' filter rows. |
+| PAT-056 | Beta | MDN's one-only sentence and WCAG 2.4.8's techniques are read; 2.4.8 is AAA and the open-group half is this system's reasoning. | Read a design system's side-navigation page. |
+| PAT-057 | Experimental | Reasoning from the cost of the mistake; no standard or design system found that says it. | Find a design system's guidance on tenant context. |
+| PAT-058 | Experimental | MDN shows hiding navigation for print and does not say a page must; 816 px ignores paper margins. | Accept, or find print-layout guidance. |
+| PAT-059 | Experimental | One app's report; no source on icons within a level. | Read other systems' navigation pages. |
+| PAT-060 | Experimental | One app's report; no source. | Accept. |
+| PAT-061 | Experimental | One app's report; the disclosure-versus-depth claim was not checked. | Read other systems' navigation pages. |
+| PAT-062 | Experimental | The number seven is one app's; no source gives one. | Find guidance on menu size. |
+| PAT-063 | Experimental | Reasoning; the several-products claim was not checked. | Read other systems' navigation pages. |
 
 ## Not rules, but also unfinished
 

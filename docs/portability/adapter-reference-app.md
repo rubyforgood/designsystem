@@ -372,3 +372,12 @@ Fixtures cover a bare set of rows (fail) and the same rows with a legend, with a
 table with row headers (pass). The name the audit computes is an approximation of the browser's (labels,
 `aria-label`, `aria-labelledby`, a button's text); it does not run the full accessible-name algorithm.
 
+## Added 2026-12-11: navigation and app shell (PAT-056 to PAT-058)
+
+Three audits were run against the reference app before it was changed. `nav-current-audit.js` reported that neither
+`/dashboard` nor `/settings` marked anything as current; `tenant-shown-audit.js` (given `TENANT_NAME`) reported no banner on
+either; `print-audit.js` reported the sidebar and a banner still printing. The page was fixed rather than the audits: the
+navigation marks its current item with `aria-current`, a header names the tenant (`Example Org`), and print styles hide
+the header, the sidebar and the skip link. As built all three report nothing. Against broken copies: nothing marked, and
+everything marked, were each reported by the navigation audit, and a banner naming only the person by the tenant audit.
+The print audit's chrome and width checks are covered by fixtures only. `known-outcomes.js` holds all three (32 entries).
