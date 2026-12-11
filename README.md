@@ -7,8 +7,8 @@ scratch.
 
 Adopting it gets an app:
 
-- **A written spec** ([`design.md`](design.md)) for components, layout, copy and accessibility.
-  Each rule says whether it holds on any app or is just this system's default choice.
+- **A written spec** ([`design.md`](design.md), with its chapters in [`spec/`](spec/README.md)) for components, patterns,
+  layout, copy and accessibility. Each rule separates what holds on any app from this system's default answer, and says how it is checked.
 - **Design tokens** for color, type, spacing and so on, as plain CSS variables or a Tailwind v4
   theme.
 - **Twenty-nine ready-made components** as Web Components. They work in Rails views, plain HTML,
@@ -25,7 +25,7 @@ tokens, and swap in one component. [Migrating an app onto this system](#migratin
 covers the rest.
 
 **How it was built.** Most design systems start from principles and hope they hold up. This one
-was built the other way round: every rule in `design.md` started as a real defect, found on a real,
+was built the other way round: the rules started as real defects, found on a real,
 running application, fixed, and enforced with an executable check.
 `docs/field-notes.md` is the evidence trail; `docs/portability/` is the record of proving each rule
 portable beyond the app it was first found on, including where it turned out *not* to be, yet.
@@ -34,11 +34,11 @@ portable beyond the app it was first found on, including where it turned out *no
 
 | | |
 | --- | --- |
-| [`design.md`](design.md) | The spec. Every rule is tagged **Portable** (holds on any app) or **Local** (this project's own answer: the practice of deciding may transfer, the specific value doesn't). See [`docs/portability/design-md-tagging.md`](docs/portability/design-md-tagging.md) for the full breakdown. |
+| [`design.md`](design.md), [`spec/`](spec/README.md) | The spec: an index and nine chapters of rules with stable IDs. Each rule states what holds on any app, why, how it is checked, what an adopting team decides, and this system's default. |
 | [`tokens/`](tokens/) | Design tokens as a Tailwind v4 `@theme` block: color, type, spacing, radius, elevation, with the Portable rule and the Local default value stated separately for each. |
-| [`components/`](components/README.md) | An installable Web Components layer (Lit) implementing `design.md`'s Components section in code — `npm install`-able or copy a single standalone file. Twenty-nine components, every portable one in `design.md`'s catalog except Charts. See [ADR 14](docs/architecture/decisions/0014-add-an-installable-component-layer.md). |
+| [`components/`](components/README.md) | An installable Web Components layer (Lit) implementing the spec's Components chapter in code — `npm install`-able or copy a single standalone file. Twenty-nine components, every portable one in the spec's Components chapter except Charts. See [ADR 14](docs/architecture/decisions/0014-add-an-installable-component-layer.md). |
 | [Storybook](https://rubyforgood.github.io/designsystem/) | Every component, live and previewable in a browser — no clone required. Redeployed on every push to `main`. |
-| [`bin/design/`](bin/design/README.md) | ~40 executable audits (WCAG conformance, copy quality, dead code, and more) built on an adapter seam: point one small file (`targets.js`) at your app and most of the suite runs unmodified. |
+| [`bin/design/`](bin/design/README.md) | 54 executable audits (WCAG conformance, copy quality, dead code, and more) built on an adapter seam: point one small file (`targets.js`) at your app and most of the suite runs unmodified. |
 | [`examples/reference-app/`](examples/reference-app/) | A second, deliberately non-Rails adapter target: proof (and, honestly, some disproof) that the adapter claim holds. See [`docs/portability/adapter-reference-app.md`](docs/portability/adapter-reference-app.md). |
 | [`docs/field-notes.md`](docs/field-notes.md) | The evidence index: what's measured, what's historical, and the rule for not citing another app's own numbers as claims about your app. |
 | [`docs/portability/`](docs/portability/) | The genericization work itself: what's proven portable, what's still Local, what's an honest known gap. |
@@ -61,7 +61,7 @@ there.) The skills appear as `design-system:design-system-migration`, `design-sy
 updates later, run `/plugin marketplace update rubyforgood`.
 
 Then load the `design-system-migration` skill in Claude Code and point it at the app you're migrating.
-It works from `design.md` as the normative spec, researches how the app's current UI compares,
+It works from the spec (`design.md` and `spec/`) as the normative reference, researches how the app's current UI compares,
 previews changes before building them, applies fixes app-wide rather than screen-by-screen, and
 wires up an executable audit so a fixed defect can't silently come back. `audit-suite` and
 `wcag-conformance` are the supporting skills it leans on for building checks you can trust and for
@@ -184,47 +184,27 @@ before assuming one that hasn't been tested against a second adapter will just w
 
 ## Status
 
-**Docs in transition (2026-12-08).** The spec that described Human Essentials specifically has been archived to [`archive/human-essentials/`](archive/human-essentials/README.md), and [`design.md`](design.md) is being rewritten as a generic spec, chapter by chapter ([ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md)). Tokens, components, audits and the plugin are unaffected.
+Early, and honest about it. As of 2026-12-11:
 
-Early. `design.md` has been fully passed over once for the Portable/Local split; the audit suite
-has real, measured portability evidence for 22 of ~40 scripts (see
-[`docs/portability/adapter-reference-app.md`](docs/portability/adapter-reference-app.md)) and
-documented, not-yet-attempted plans for the rest. `.github/workflows/checks.yml` runs syntax
-checks, a doc-link audit, a regression check against the reference app, and (since the component
-layer) a components/Storybook build plus a real accessibility/keyboard audit run — all on every
-push. The
-component layer is newer still: twenty-nine components built — `button`, `status-pill`,
-`icon-tile`, `avatar`, `card`, `flash-message`, `page-header`, `tabs`/`page-tabs`,
-`segmented-control`, `modal`, `popover`, `menu`, `combobox`, `tooltip`, `field`, `error-summary`,
-`table`, `date-range-picker`, `stats`, `numbered-step`, `callout`, `disclosure`, `empty-state`,
-`breadcrumbs`, `conditional-reveal`, `filter-bar`, `pagination`, `tag-input` — every genuinely
-portable component in `design.md`'s catalog except Charts (deliberately not ported; it defers
-entirely to Highcharts itself, so there's no generic rule to extract beyond usage guidance).
-`menu`, `tooltip` and `segmented-control` are the newest kind of addition here: a Material/Carbon/
-Primer comparison sweep, followed by a targeted evidence pass over Human Essentials, found each
-one either already specified and audited here against a Local-only implementation (the
-Row-actions kebab menu, the icon-only tooltip) or already hand-built and reasoned about carefully
-but never written into this document at all (`/distributions/schedule`'s calendar range/layout
-switches) — promoted to portable components for the first time, not ported from a prior
-portable-but-unbuilt catalog entry the way the rest of this list was. The same sweep also
-surveyed a toggle switch, a progress bar and a grouped-accordion component and found no real
-evidence for any of the three in this app today — named, not built; see
-[ADR 14](docs/architecture/decisions/0014-add-an-installable-component-layer.md)'s own account.
-Each is verified in a real browser against the
-accessibility rules its own `design.md` section documents, previewable via Storybook
-(`npm run storybook`) with an axe-core a11y gate on every story, and audited for real —
-`wcag-audit.js` and `keyboard-audit.js` run against the built Storybook site in CI (a third
-adapter, `bin/design/adapters/storybook/`, see `docs/portability/adapter-storybook.md`). The same
-build is also hosted — **<https://rubyforgood.github.io/designsystem/>** — redeployed by
-`.github/workflows/deploy-storybook.yml` on every push to `main`, so there's a live link to browse
-without cloning. See `components/README.md` and
-[ADR 14](docs/architecture/decisions/0014-add-an-installable-component-layer.md).
-
-Published to the npm registry; the current version is **v0.1.10**
-(<https://www.npmjs.com/package/@rubyforgood/design-system>), cut through
-`.github/workflows/release.yml` ([ADR 15](docs/architecture/decisions/0015-publish-to-npm-via-a-tag-triggered-release-workflow.md)):
-pushing a `vX.Y.Z` tag builds and publishes. Each version's changes are in its [release
-notes](https://github.com/rubyforgood/designsystem/releases).
+- **The spec** is nine chapters (accessibility, foundations, components, patterns, copy, responsive behavior, auditing, adopting, governance) and 286
+  rules with stable IDs. 199 are checked by an executable audit, one on a single stack, and 86 by a written manual procedure.
+  [`spec/coverage.md`](spec/coverage.md) lists what no audit verifies. Rules that rest on no published source are Beta or Experimental and listed in
+  [`docs/portability/weak-rules.md`](docs/portability/weak-rules.md). No chapter has been read cold by someone who did not write it yet.
+  The version that described one app specifically is archived ([ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md),
+  [ADR 18](docs/architecture/decisions/0018-rewrite-the-spec-as-chapters-with-stable-rule-ids.md)).
+- **The audits** are 54 scripts behind an adapter seam. Two adapters run in CI beside the Rails one: the reference app, where
+  [`known-outcomes.js`](bin/design/adapters/reference-app/known-outcomes.js) pins 37 outcomes, and the built Storybook site. The scripts that check the
+  checks (fixtures with a mutant for each check, the pinned outcomes, the behavior checks) are described in [Auditing](spec/auditing.md). Engine
+  coverage is Chromium; Firefox and WebKit runs exist and are not yet blocking (see [`docs/todo.md`](docs/todo.md)).
+- **The components** are twenty-nine, every genuinely portable one in the spec's Components chapter except Charts (deliberately not ported: it defers
+  entirely to Highcharts). Each has a story that axe-core scans, a keyboard audit, and a behavior check with a mutant. See `components/README.md`,
+  [ADR 14](docs/architecture/decisions/0014-add-an-installable-component-layer.md) and the live Storybook,
+  **<https://rubyforgood.github.io/designsystem/>**, redeployed on every push to `main`.
+- **Releases.** Published to the npm registry; the current version is **v0.1.10**
+  (<https://www.npmjs.com/package/@rubyforgood/design-system>), cut through `.github/workflows/release.yml`
+  ([ADR 15](docs/architecture/decisions/0015-publish-to-npm-via-a-tag-triggered-release-workflow.md)): pushing a `vX.Y.Z` tag builds and publishes. Each
+  version's changes are in its [release notes](https://github.com/rubyforgood/designsystem/releases). Changes to components since v0.1.10 are not released yet;
+  one of them (a callout is no longer a live region by default) is breaking.
 
 ## History
 

@@ -30,7 +30,7 @@ export default {
           "**Sizes**",
           "- `md` (default) sits beside a figure or a regular heading. `sm` suits a compact card header. The size names match Button's.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#icon-tiles-and-avatars)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#icon-tile-and-avatar)",
         ].join("\n"),
       },
     },

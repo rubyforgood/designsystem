@@ -1,4 +1,4 @@
-// `<rfg-menu>` — implements design.md's Row actions section's kebab/overflow menu: a trigger that
+// `<rfg-menu>` — implements the spec's Menu rules, the kebab/overflow menu: a trigger that
 // opens a list of real `role="menuitem"` controls, following the WAI-ARIA menu-button pattern.
 //
 // **Extends `RfgPopover` (a real JS subclass) rather than composing an instance of it as a nested
@@ -19,7 +19,7 @@
 //
 // **Items are plain light-DOM children, any real markup** — not a declarative `<rfg-menu-item>`
 // sub-component. Same split already used for `<rfg-table>` ("Portable wrapper, Local markup") and
-// `<rfg-popover>`'s own panel content: design.md's row-actions case study has per-item logic this
+// `<rfg-popover>`'s own panel content: the spec's Tables: row actions rules have per-item logic this
 // component has no business knowing — ghost vs. ghost_danger tone, a disabled *form* action
 // rendered as a real disabled `<button>` vs. a disabled *link* rendered as a focusable
 // `aria-disabled` `<span>` with visible reason text. The host supplies real
@@ -137,8 +137,8 @@ function ensureMenuStylesInjected() {
 }
 
 /**
- * A kebab/overflow menu: a trigger that opens a list of `role="menuitem"` controls — design.md's
- * Row actions section. Extends `<rfg-popover role="menu">` for positioning, Escape,
+ * A kebab/overflow menu: a trigger that opens a list of `role="menuitem"` controls — the spec's Menu rules.
+ * Extends `<rfg-popover role="menu">` for positioning, Escape,
  * outside-click and the portal-to-body fix; adds arrow-key navigation and close-on-select.
  *
  * @element rfg-menu

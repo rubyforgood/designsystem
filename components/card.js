@@ -1,23 +1,23 @@
-// `<rfg-card>` — implements design.md's "Cards" section: the surface everything sits on (hairline
+// `<rfg-card>` — implements the spec's Card rules: the surface everything sits on (hairline
 // border, rounded, a single elevation step), plus the optional title/subtitle/actions header and
 // footer slots.
 //
-// design.md separates "the surface" (`.card-surface`, a bare visual treatment) from "the
+// The spec separates "the surface" (`.card-surface`, a bare visual treatment) from "the
 // component" (title/subtitle/actions structure) on purpose — something that only needs the look,
 // not the structure, shouldn't be forced through a header it doesn't want. This element always
 // renders the surface; the header and footer regions render only when there's something to put in
 // them (a `heading`/`subtitle` attribute, or actual content in the `actions`/`footer`/default
 // slots) — checked via `slotchange`, not assumed from whether the attribute was merely declared.
 //
-// Judgment call, not literally stated in design.md: the header gets a bottom divider only when
+// Judgment call, not literally stated in the spec: the header gets a bottom divider only when
 // `padded="false"` (the body meets the card edges, e.g. a table — the divider replaces the visual
 // separation padding would otherwise provide). A padded body relies on whitespace alone, matching
-// how design.md's own example cards read.
+// how the spec's own example cards read.
 
 import { LitElement, html, css } from "lit";
 
 /**
- * The surface everything sits on — design.md's "Cards" section: hairline border, rounded,
+ * The surface everything sits on — the spec's Card rules: hairline border, rounded,
  * single elevation step — plus an optional title/subtitle/actions header and footer. The
  * header and footer regions render only when there's something to put in them.
  *

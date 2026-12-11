@@ -1,5 +1,4 @@
-// `<rfg-tooltip>` — implements design.md's "Row actions" section's tooltip rules (anchored under
-// `#tooltips`): an icon-only control is named by a real `aria-label`, never `title` — `title` is
+// `<rfg-tooltip>` — implements the spec's Popover rules for a tooltip: an icon-only control is named by a real `aria-label`, never `title` — `title` is
 // browser chrome that MDN calls "highly problematic" for keyboard-only and touch-only users and for
 // screen readers and magnifiers. (It is not a WCAG 1.4.13 failure: that criterion's Note 1 names
 // `title` tooltips as the user-agent-controlled exception. An earlier version of this comment said
@@ -11,13 +10,13 @@
 // **The bubble is appended straight to `<body>`, never rendered through this element's own
 // template.** This isn't a workaround — it's simpler than the alternative. A shadow-root-rendered
 // bubble would face the exact `position: fixed`-trapped-by-a-sticky-ancestor's-stacking-context
-// problem design.md documents for the row-action menu (see `<rfg-popover>`'s portal fix), needing
+// problem the spec documents for the row-action menu (see `<rfg-popover>`'s portal fix), needing
 // the same portal-and-restore machinery. Managing the bubble as a plain, imperatively-created DOM
 // node that's never nested inside this component's own tree sidesteps the problem by construction
 // rather than solving it after the fact — exactly how `tooltip_controller.js` already does it.
 //
 // **The bubble's text comes from the trigger's own `aria-label`, not a second, separately-declared
-// string.** design.md says the bubble and the accessible name "carry the same string" — making
+// string.** the spec says the bubble and the accessible name "carry the same string" — making
 // that structural rather than a convention to remember matters, since this codebase has hit the
 // two-copies-of-one-string mistake before (`<rfg-button>`'s attribute proxy originally *copied*
 // instead of moved `data-confirm`, which broke `confirm_dialog_controller.js`'s replay step; see
@@ -68,8 +67,8 @@ function ensureStylesInjected() {
 }
 
 /**
- * Names and shows a bubble for an icon-only (or any) control on hover and focus — design.md's
- * tooltip rules under "Row actions": never `title`, hoverable and dismissible (WCAG 1.4.13), the
+ * Names and shows a bubble for an icon-only (or any) control on hover and focus — the spec's
+ * tooltip rules: never `title`, hoverable and dismissible (WCAG 1.4.13), the
  * bubble `aria-hidden` since the control's own `aria-label` already carries the same string.
  *
  * @element rfg-tooltip

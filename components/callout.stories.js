@@ -24,7 +24,7 @@ export default {
           "- For a callout you insert after the page has loaded, set `role=\"status\"` (announced politely) or `role=\"alert\"` (announced right away; use sparingly).",
           "- It never dismisses itself. The callout sets no margin, so you control its spacing.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#callouts)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#callout-and-flash-message)",
         ].join("\n"),
       },
     },

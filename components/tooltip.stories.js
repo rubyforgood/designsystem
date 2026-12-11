@@ -27,7 +27,7 @@ export default {
           "- The tooltip itself is hidden from screen readers, so the name isn't read twice.",
           "- You provide `text` and a focusable control (such as a button) as the child.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#tooltips)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#popover)",
         ].join("\n"),
       },
     },

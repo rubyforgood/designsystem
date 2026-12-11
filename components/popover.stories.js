@@ -27,7 +27,7 @@ export default {
           "- It doesn't trap focus or make the rest of the page inert.",
           "- Put your own button in the `trigger` slot, and give the panel a `label` that names it.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#popovers)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#popover)",
         ].join("\n"),
       },
     },

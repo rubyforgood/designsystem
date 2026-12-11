@@ -7,8 +7,8 @@ else's app. These rules keep that safe. Read [README.md](README.md) first for wh
 
 - **Report a problem.** Open an issue. The most useful report says which rule or component, which
   app, and what you saw. A screenshot or a failing audit is the best evidence.
-- **Correct a rule.** If [`design.md`](design.md) is wrong, or says something your app can't
-  follow, open an issue or a pull request against it. Don't work around it quietly in your app: if
+- **Correct a rule.** If a rule in [the spec](design.md) is wrong, or says something your app can't
+  follow, open an issue or pull request against it. Don't work around it quietly in your app: if
   it's wrong for you, it's probably wrong for someone else too.
 - **Add or change a component, token or audit.** Open a pull request, following the rules below.
 
@@ -18,12 +18,13 @@ Write in **US English spelling** (color, behavior, organize). CI's spelling audi
 (`bin/design/spelling-audit.rb`) fails on British spellings.
 
 
-1. **Change `design.md` in the same pull request** as any change to the UI it describes. The
-   spec comes first: a component that does something `design.md` doesn't describe is a gap in the
-   spec, so write the rule down too.
-2. **Tag every new rule** in `design.md` as **Portable** (holds on any app) or **Local** (this
-   system's default answer). See
-   [`docs/portability/design-md-tagging.md`](docs/portability/design-md-tagging.md).
+1. **Change the spec in the same pull request** as any change to the UI it describes. The spec comes first: a component that
+   does something the spec doesn't describe is a gap in the spec, so write the rule down too, in the chapter it belongs to
+   ([`spec/README.md`](spec/README.md)).
+2. **Write each new rule in the spec's format** (a stable ID, the rule, why, how it is checked, what an adopting team decides, and
+   this system's default; see [`spec/README.md`](spec/README.md)), then run `python3 bin/design/spec-lint.py --write` and
+   `python3 bin/design/spec-lint.py`. A rule that rests on no published source is Beta or Experimental, with a row in
+   [`docs/portability/weak-rules.md`](docs/portability/weak-rules.md) ([GOV-002](spec/governance.md)).
 3. **Components use tokens only**, never a hard-coded color, size or font. Each component needs a
    Storybook story, and the story must pass the accessibility check (`npm run storybook`).
 4. **Back up a claim with a measurement.** If a doc says something passes, or gives a number,

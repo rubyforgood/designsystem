@@ -5,7 +5,7 @@ commit as the work.** A stale document is worse than none, because the next pers
 
 | Document | Job | Update it when |
 | --- | --- | --- |
-| The **spec** (`design.md`) | Normative. What the UI *must* do | A component, token, layout or convention changes |
+| The **spec** (`design.md` and the chapters in `spec/`) | Normative. What the UI *must* do | A component, token, layout or convention changes |
 | The **change log** | What happened and when. One row per commit | Always |
 | The **decision log** | Why this and not the obvious alternative | A judgment call worth explaining |
 | The **domain model** | Models, associations, enums, roles | The data shape changes |

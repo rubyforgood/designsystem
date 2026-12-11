@@ -207,7 +207,7 @@ needs a decision: find the source, measure it, or drop it.
 | GOV-004 | Beta | This repository's practice; no published source. | Accept. |
 | GOV-005 | Beta | This repository's way of writing; nothing looks for a value in a Rule line. | A check for a pixel value in a Rule line. |
 | GOV-006 | Beta | One app's record; no published source. | Accept. |
-| GOV-007 | Beta | One app's record; the audit reads two documents and not the chapters in CI. | Add the chapters to the citation audit's scan. |
+| GOV-007 | Beta | One app's record; the audit finds claims by their form and cannot tell whether one is true. | Accept. |
 | GOV-008 | Beta | This repository's practice. | Accept. |
 | GOV-009 | Beta | One page read on decision records; the rule for a claim in a spec is this system's practice. | Accept. |
 | GOV-010 | Beta | Two sentences of Semantic Versioning read; the patch promise is this repository's own and stricter. | Accept. |

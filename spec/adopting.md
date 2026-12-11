@@ -25,7 +25,7 @@ audit reads. No published source was read.
 **Rule.** When the spec does not decide something a change needs, the change begins by finding what established systems do, naming them,
 and writing the rule. The code follows the rule.
 **Why.** A decision made only in the code is not a decision anyone can find or enforce, and the same question comes back from the next
-screen. "Best practice" cannot be disagreed with; "Carbon ships an `OverflowMenu` documented for table rows" can.
+screen. A claim of best practice cannot be disagreed with; a claim that Carbon ships an `OverflowMenu` documented for table rows can.
 **Verify.**
 - manual: [procedure](manual-checks.md#adp-002)
 **Decide.** Which systems count as precedent for this product.
@@ -53,18 +53,18 @@ system's practice, and is what its decision log and its annotated corrections do
 
 ### ADP-004 · A change is recorded in the same commit as the work
 
-**Rule.** A commit that changes what the UI does also changes the spec if a rule moved, the change log, and the decision log if a judgment
+**Rule.** A commit that changes what the UI does also changes the spec if a rule moved, the record of changes, and the decision log if a judgment
 call was made. They are not batched for later.
 **Why.** A document updated later is a document that is wrong in between, and a stale record is worse than none because the next reader trusts it.
 A changelog is, as its maintainers put it, "for humans, not machines": it answers when it arrived and what to blame, which a diff does not.
 **Verify.**
 - manual: [procedure](manual-checks.md#adp-004)
 **Decide.** Whether a tool refuses a commit that touches the UI and no record.
-**Default.** One row per commit, and a commit that moves a rule edits the chapter it moves in.
+**Default.** One entry per change in the record of changes (a change log, or the release notes), and a commit that moves a rule edits the chapter it moves in. This repository keeps the record of changes an adopter sees in `docs/unreleased.md` until a release, and in GitHub releases after; `docs/changelog.md` is the origin app's own history.
 **Refs.** [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 **Status.** Beta.
 **Evidence.** The quotation was read on the page. The same-commit practice is one app's; the skill records a working tree rolled back nine
-times without the branch moving, which only a committed record survives. No published source was read for the practice itself.
+times without the branch moving, which only a committed record survives. Chapter commits here change the spec and audits, which are not part of the package's release notes, so they leave `docs/unreleased.md` alone. No published source was read for the practice itself.
 
 ### ADP-005 · One file knows what framework the app is
 
@@ -80,7 +80,7 @@ closed menu and waited thirty seconds. Each was fixed once, in the seam.
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** One app's record, held by a baseline of zero since 2026-09-04. The check finds a private `signIn` function by its source text, so a
-copy under another name is not found.
+copy under another name is not found, and it looks at sign-in only: a private copy of the address, the screen list or the roles is not checked.
 
 ### ADP-006 · An adapter carries the contract, and describes an app the audits can walk
 
@@ -98,7 +98,7 @@ role that visits nothing is a run with nothing in it, and a screen no role claim
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** Measured here: the reference app's adapter reports 3 screens, two roles that visit 2 and 1, and a sign-in that loads `/dashboard`. The
-controls are broken adapters (a missing function, no screens, a repeated or relative path, a role that visits nothing, a screen no role visits) and two
+14 controls are a sound adapter, eleven broken ones (a missing function, no screens, a repeated or relative path, a role that visits nothing, a screen no role visits) and two
 benign look-alikes. The sign-in check needs a running app and a Chromium install, and is skipped, and says so, under `--static`. It does not check the
 optional exports any single audit reads.
 
@@ -118,14 +118,14 @@ to be blind.
 
 ### ADP-008 · One audit runs end to end before a second is written
 
-**Rule.** An adopting team gets one audit running against its own app, signed in and reading real screens, and puts the harness that checks the audits in CI,
+**Rule.** An adopting team gets one audit running against its own app, signed in and reading real screens, and puts the harness that pins each audit's outcome (AUD-010) in CI,
 before it writes or ports more.
 **Why.** A suite nobody can run is worth less than one check that runs on every commit, and a second audit written against an adapter nobody has proven
 inherits whatever is wrong with it.
 **Verify.**
 - manual: [procedure](manual-checks.md#adp-008)
 **Decide.** Which audit goes first.
-**Default.** `adapter-check.js`, then `wcag-audit.js`, which needs nothing from the adapter beyond the contract.
+**Default.** `adapter-check.js`, then `wcag-audit.js`, which needs nothing from the adapter beyond the contract; the pinned-outcome harness is `known-outcomes.js`, which an adopter writes for their own app or a reference app.
 **Refs.** None.
 **Status.** Experimental.
 **Evidence.** The skill's advice from one app's migration. This repository's reference app follows it: `known-outcomes.js` pins 37 audits and runs in CI. It has not been tried by a second adopter.
@@ -134,8 +134,7 @@ inherits whatever is wrong with it.
 
 **Rule.** A defect reported on one screen is answered by the rule, a sweep of every instance of the pattern, and a check that fails if it returns. A fix to
 the one screen alone is not a fix.
-**Why.** A one-screen fix is a future inconsistency, and the same report arrives next week from a different screen. The frustration that follows ("why do
-I need to point out elements individually on the same page?") is about the sweep, not the screen.
+**Why.** A one-screen fix is a future inconsistency, and the same report arrives next week from a different screen. The frustration that follows, of having to point out elements one at a time on the same page, is about the sweep and not the screen.
 **Verify.**
 - manual: [procedure](manual-checks.md#adp-009)
 **Decide.** Nothing: holds as written.
@@ -169,7 +168,7 @@ dead-class check below meaningful.
 **Verify.**
 - manual: [procedure](manual-checks.md#adp-011)
 **Decide.** The order of screens.
-**Default.** The order the rules in this spec are written in: Foundations, Components, Patterns.
+**Default.** The shell (the Navigation and app shell rules, PAT-056 to PAT-063), then the components (the Components chapter), then screens by how early people meet them.
 **Refs.** None.
 **Status.** Experimental.
 **Evidence.** One app's order, from the skill. Another app's constraints may differ, and nothing was read to support it.
@@ -183,10 +182,10 @@ sweep visits only the pages on its list. A merge from a mainline that is still w
 **Verify.**
 - audit: `undefined-classes.py#dead-class` [stack: Rails]
 **Decide.** Which classes are hooks and not styles.
-**Default.** The script reads the compiled stylesheet and the view and helper sources, proves its own extractor on known-good and known-dead classes before it reports, and separates out classes that are hooks for scripts or gems.
+**Default.** The script (its self-probes use the origin app's class names, and an adopter edits them) reads the compiled stylesheet and the view and helper sources, proves its own extractor on known-good and known-dead classes before it reports, and separates out classes that are hooks for scripts or gems.
 **Refs.** None.
 **Status.** Beta.
-**Evidence.** One app's record: the script found the last leftover classes of a retired framework. It reads Rails paths (`app/views`, `app/helpers`, `app/assets/builds/tailwind.css`) and has no fixtures here, so it is the only rule in this chapter checked on one stack.
+**Evidence.** One app's record: the script found the last leftover classes of a retired framework. It reads Rails paths (`app/views`, `app/helpers`, `app/assets/builds/tailwind.css`), expects its origin app's own classes in its probes, skips that app's mailer and static paths, has no fixtures here and cannot run in this repository, which has no `app/`. It is the only rule in this chapter checked on one stack.
 
 ### ADP-013 · What is deliberately not migrated is written down, with a reason
 

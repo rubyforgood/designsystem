@@ -30,7 +30,7 @@ export default {
           "- Give every control a visible `<label>`.",
           "- When folded, the controls sit behind a Disclosure button, which announces whether it is open.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#filter-bar)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#filter-bar)",
         ].join("\n"),
       },
     },

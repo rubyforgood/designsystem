@@ -957,7 +957,7 @@ Note whether the row header is read when focus lands on a control; record it on 
 ## ADP-004 · Same-commit record
 
 **Look at.** The last five commits that changed what the UI does.
-**How.** Check each for its change-log row, and its spec or decision-log edit where a rule or a judgment call was involved.
+**How.** Check each for its entry in the record of changes, and its spec or decision-log edit where a rule or a judgment call was involved.
 **Pass.** Every one carries its record; none is waiting for a later commit.
 
 <a id="adp-007"></a>
@@ -972,7 +972,7 @@ Note whether the row header is read when focus lands on a control; record it on 
 
 **Look at.** The adopter's CI configuration.
 **How.** Find the first audit and the harness that checks the audits.
-**Pass.** One audit runs against the app on every commit, and the harness runs with it.
+**Pass.** One audit runs against the app on every commit, and the harness that pins its outcome runs with it.
 
 <a id="adp-009"></a>
 ## ADP-009 · The pattern, not the page
@@ -1070,7 +1070,7 @@ Note whether the row header is read when focus lands on a control; record it on 
 
 **Look at.** A chapter and the person who reads it, who did not write it.
 **How.** They go through the chapter, its procedures and its audits.
-**Pass.** What they could not follow or verify is fixed or recorded, and the chapter's status says it was read.
+**Pass.** What they could not follow or verify is fixed or recorded, and the chapter's row in `design.md` says it was read.
 
 <a id="gov-014"></a>
 ## GOV-014 · Owner decisions

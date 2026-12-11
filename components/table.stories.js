@@ -26,7 +26,7 @@ export default {
           "- Use real `<th>` header cells.",
           "- Wide tables scroll horizontally instead of reflowing, which WCAG allows for data tables.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#tables)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#table)",
         ].join("\n"),
       },
     },

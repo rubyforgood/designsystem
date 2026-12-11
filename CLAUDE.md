@@ -13,27 +13,32 @@ fork-and-genericize decision, and
 [ADR 14](docs/architecture/decisions/0014-add-an-installable-component-layer.md) for the component
 layer and why it's Web Components rather than React/Vue.
 
-`design.md` is the normative reference document. Every rule in it is tagged **Portable** (holds on
-any app) or **Local** (this project's own specific answer — the practice of deciding may transfer,
-the value doesn't); see [`docs/portability/design-md-tagging.md`](docs/portability/design-md-tagging.md)
-for the full breakdown. Treat it the way [ADR 0010](docs/architecture/decisions/0010-adopt-a-documented-design-system.md)
+The spec (`design.md` and `spec/`) is the normative reference document. Each rule separates what holds
+on any app (its Rule) from this system's own answer (its Default), with the decision an adopting team
+makes between them; the older Portable/Local tagging is explained in
+[`docs/portability/design-md-tagging.md`](docs/portability/design-md-tagging.md). Treat it the way [ADR 0010](docs/architecture/decisions/0010-adopt-a-documented-design-system.md)
 and [ADR 0011](docs/architecture/decisions/0011-adopt-the-ruby-for-good-design-system.md) describe
 it: normative, and kept current in the same change that touches the UI it describes. Any
-contributor who introduces a pattern updates `design.md` in the same pull request; anyone who finds
+contributor who introduces a pattern updates the spec in the same pull request; anyone who finds
 a documented pattern wrong corrects it there rather than letting drift accumulate.
 
-**Status, 2026-12-08:** `design.md` is mid-rewrite. The version that described Human Essentials
+**Status, 2026-12-11:** the spec is rewritten. The version that described Human Essentials
 specifically was archived to [`archive/human-essentials/`](archive/human-essentials/README.md)
-(tag `he-design-md-final`), and the root `design.md` is a placeholder index while a generic spec
-with stable rule IDs is written chapter by chapter in `spec/`. See
-[ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md) for the decision
-and plan. Until a chapter lands, the archived spec's Portable/Local tags are the source of truth
-for what generalizes. Do not cite or link the archive from adopter-facing docs.
+(tag `he-design-md-final`). The root `design.md` is an index of nine chapters in `spec/` (286 rules
+with stable IDs: A11Y, FND, CMP, PAT, COPY, RSP, AUD, ADP, GOV), each held to one format by
+`bin/design/spec-lint.py` in CI. See [ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md)
+and [ADR 18](docs/architecture/decisions/0018-rewrite-the-spec-as-chapters-with-stable-rule-ids.md).
+No chapter has had a cold read yet, and the 0.2.0 release and adopter notice are held. Do not cite
+or link the archive from adopter-facing docs. A new rule goes in the chapter it belongs to, with all
+its fields, a typed Verify entry and, if it rests on no published source, Beta or Experimental with a
+row in `docs/portability/weak-rules.md`; run `python3 bin/design/spec-lint.py --write` and then
+`python3 bin/design/spec-lint.py`.
 
 ## Layout
 
-- `design.md` — the design system itself: components, patterns, copy conventions, accessibility
-  rules, backlog. Fully passed over once for the Portable/Local split.
+- `design.md` and `spec/` — the design system itself: an index, and nine chapters of rules with
+  stable IDs (`spec/README.md` has the format, `spec/coverage.md` what no audit verifies,
+  `spec/manual-checks.md` the manual procedures, `spec/fixtures/` the pages that test the audits).
 - `archive/human-essentials/` — **historical, not normative.** The Human Essentials-specific
   `design.md`, onboarding, domain model, migration map, table audit and 68 mockups, mirrored at
   their original paths. Kept as evidence and as the input to the generic rewrite; never the place
@@ -41,7 +46,7 @@ for what generalizes. Do not cite or link the archive from adopter-facing docs.
 - `tokens/` — design tokens as a Tailwind v4 `@theme` block (color, type, spacing, radius,
   elevation), with the Portable rule and the Local default value stated separately for each. See
   `tokens/README.md`.
-- `bin/design/` — the audit suite (~40 scripts: Ruby, JS/Playwright, Python), built on an
+- `bin/design/` — the audit suite (54 scripts: Ruby, JS/Playwright, Python), built on an
   **adapter seam**: a small `targets.js`-shaped file per app implements a nine-export contract
   (`BASE`, `PASSWORD`, `targets()`, `signIn()`, `visit()`, `RUNS`, `SECONDARY`, `ADMIN`, `PRIMARY`,
   plus optional per-audit exports like `PRIMARY_ALT_EMAIL`, `MODALS` or `TOOLTIP_BEHAVIOR`), and most of the JS audits
@@ -53,7 +58,7 @@ for what generalizes. Do not cite or link the archive from adopter-facing docs.
   via `npm run build` (`tsup.config.js`) into `dist/components/` (npm import, `lit` external) and
   `dist/standalone/` (single file, `lit` bundled in) — see `components/README.md`. Each component
   has a `*.stories.js` file (`npm run storybook`), with `@storybook/addon-a11y` running axe-core
-  against every story. Twenty-five exist — every genuinely portable component in `design.md`'s
+  against every story. Twenty-nine exist — every genuinely portable component in the spec's
   catalog except Charts, which is deliberately **not** ported (it defers entirely to Highcharts
   itself: "Local: Highcharts, through `shared/_highcharts`," so there's no generic rule to
   extract beyond usage guidance). `@floating-ui/dom` (popover positioning) is this layer's
@@ -72,7 +77,7 @@ for what generalizes. Do not cite or link the archive from adopter-facing docs.
   `keyboard-audit.js` bug this adapter found and fixed. It also holds
   `component-behavior-audit.js`, a Storybook-only check (also in CI) of what axe and the keyboard
   audit can't see: whether each component actually works. One file per component in
-  `behavior-checks/`, 446 checks across all 29 (as of 2026-11-25), each with a negative control. Writing them found
+  `behavior-checks/`, 840 checks across all 29 (as of 2026-12-11), each with a negative control. Writing them found
   seven real bugs (table and filter bar in v0.1.0; tooltip, date range picker, card, page header,
   and the menu story in v0.1.2), all fixed. A new component gets a file there too.
 - `examples/reference-app/` — a second, deliberately non-Rails, zero-framework Node adapter target

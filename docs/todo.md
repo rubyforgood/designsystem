@@ -29,8 +29,9 @@ Each is detailed in its own section below where it has one.
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
-- **Governance chapter written** (GOV-001 to GOV-014). Still to do: a new ADR (18), the README and CONTRIBUTING brought in line with the spec, the
-  CLAUDE.md status paragraph, a final cold read of every chapter, a possible plugin version bump.
+- **Chapters are all written** (GOV-001 to GOV-014 last). ADR 18, the README, CONTRIBUTING and CLAUDE.md are brought in line, the plugin is 0.1.1, and `docs/unreleased.md` drafts the 0.2.0
+  notes. Still to do: a cold read by a person of every chapter (a subagent read Auditing, Adopting and Governance on 2026-12-11 and its 21 findings were addressed; Foundations,
+  Components, Patterns, Copy, Responsive and Accessibility have not been read cold), and the 0.2.0 release and adopter notice, held.
 
 ## Weak rules: what is still open after the sweep of 2026-12-09
 
@@ -218,8 +219,10 @@ open items), the changelog's per-commit table (one app's history), and the "Citi
 
 - GOV-011 (plugin version) and GOV-013 (the cold read) have no check and no history; GOV-012's version guard has not been run against a mismatched tag.
 - `weak-rules.md` has a row, "Beta", for COPY-016 although that rule is Stable: the check does not flag a row left behind when a rule changes status, because the list also holds rows for Stable rules.
-- `citation-audit.py` does not scan the chapters in CI.
+- `citation-audit.py` read only `design.md` (now an index) and the decision log until 2026-12-11, so its clean count examined almost nothing; it now reads the chapters too (98 claims) and fails if it finds none.
 - Nothing finds a number in a Rule line (GOV-005), or a quotation that is not the source's words (GOV-008).
+- Stories and the components' README and comments cited `design.md` sections that no longer exist; 29 story links, about 90 code comments, `components/README.md`, `tokens/README.md`, `bin/design/README.md`, the root README and CONTRIBUTING now point at the spec's chapters. Nothing checks links to `spec/` in `.js` files (the doc-link audit reads Markdown).
+- `docs/changelog.md` is the origin app's own history; this package's record is GitHub releases and, until 0.2.0, `docs/unreleased.md`.
 
 ## Auditing: what was not ported, and what is open
 
@@ -233,7 +236,6 @@ fails), and its first run found two audits with no declaration (`spelling-audit.
 - AUD-011's tool is Ruby and its bundles (`RENDER`, `VIEWS`) name a Rails layout; an adopter must change them.
 - `audit-selftest.js` (plant a defect in a live page) cannot run here and is not a rule; the `audit-suite` skill's rules on the reporting arm
   of a check (break the output as well as the detection) and on caches no older than their inputs are not yet rules.
-- `citation-audit.py` reads only `design.md` and the decision log; the spec chapters are not scanned. Run against them it found 0 outstanding, 98 claims.
 - The `audit-suite` skill's "six ways a check lies" and "measure before optimizing" are in the skill, not the spec.
 
 ## Engines: what is known, and what is open

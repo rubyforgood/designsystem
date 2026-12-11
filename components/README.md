@@ -1,9 +1,9 @@
 # Components
 
-The installable implementation layer on top of `design.md`'s Components section — Web Components
+The installable implementation layer on top of the spec's Components section — Web Components
 built with [Lit](https://lit.dev), not a new design language. Each element implements a section
-`design.md` already documents; if building one surfaces a gap the written spec doesn't cover,
-that's a finding, and `design.md` gets updated in the same change, not after (see the
+the spec already documents; if building one surfaces a gap the written spec doesn't cover,
+that's a finding, and the spec gets updated in the same change, not after (see the
 `design-system-migration` skill's "spec first" rule).
 
 ## Why Web Components
@@ -47,7 +47,7 @@ import "@rubyforgood/design-system/components/button";
 
 ## `<rfg-button>`
 
-Implements `design.md`'s Buttons section (variant × size as two independent axes) and the
+Implements the spec's Buttons section (variant × size as two independent axes) and the
 link-vs-action distinction from "Where a button goes": with no `href`, it renders a real
 `<button>`; with `href`, a real `<a>` — never a styled link pretending to submit a form, or vice
 versa.
@@ -62,10 +62,10 @@ versa.
 | `reason` | a string | — | Link mode only, used with `disabled` (see below). |
 
 Slots: the default slot is the label; a named `icon` slot holds an icon graphic and is marked
-`aria-hidden` automatically (design.md's Iconography rule — an icon beside a label is decorative).
+`aria-hidden` automatically (the spec's Iconography rule — an icon beside a label is decorative).
 No icon set is bundled; any icon set works, same as the rest of this system.
 
-**`disabled` means different things in each mode, on purpose** (design.md's "inert on arrival"
+**`disabled` means different things in each mode, on purpose** (the spec's "inert on arrival"
 accessibility rule):
 - **Button mode** (`type="button"`/`submit`/`reset`, no `href`): `disabled` sets the native
   `disabled` attribute. Standard HTML, removed from the tab order.
@@ -73,7 +73,7 @@ accessibility rule):
   something to press needs to stay focusable and announce *why* rather than just vanish from the
   tab order — so `disabled` here renders a focusable `<span aria-disabled="true">` instead, with
   `reason` surfaced as visually-hidden text for assistive tech. Do not reach for this when pressing
-  the control again costs nothing (a calendar's "Today" when already on today) — design.md's rule
+  the control again costs nothing (a calendar's "Today" when already on today) — the spec's rule
   is that a no-op is a smaller cost than a disabled control someone has to reason about; this mode
   is for when pressing actually would cost something.
 
@@ -89,7 +89,7 @@ ancestor `<form>`'s submission, a tag/attribute-CSS-selector progressive-enhance
 shadow root at all. See the header comment in `button.js` for how each was confirmed.
 
 Two further values beyond the table above: `variant="ghost_danger"` (the same rest color as
-`ghost`, rose on hover and focus only — design.md's "a repeated destructive control shouldn't
+`ghost`, rose on hover and focus only — the spec's "a repeated destructive control shouldn't
 shout at rest"; the component had no CSS for this variant until a story exercised it) and
 `size="xs"`, a fixed icon-only square sized by `--rfg-button-xs-size` (default `1.75rem`) rather
 than a third point on the padding-based sm/md scale, which can't land on an exact box size.
@@ -104,7 +104,7 @@ can. Use `aria-label` with the label text directly until this is revisited with
 
 ## `<rfg-tooltip>`
 
-Implements design.md's tooltip rules (under "Row actions"): names and shows a bubble for an
+Implements the spec's tooltip rules (under "Row actions"): names and shows a bubble for an
 icon-only (or any) control on hover and focus — never `title`, which is browser chrome:
 which MDN calls "highly problematic" for keyboard-only and touch-only users and for screen readers
 and magnifiers. (A `title` tooltip is not a WCAG 1.4.13 failure, since that criterion exempts
@@ -119,7 +119,7 @@ Slot: default (the trigger element the tooltip is attached to).
 **The bubble's text comes from the trigger's own `aria-label`, not a second, separately-declared
 string** — if the slotted trigger has no accessible name of its own (no visible text, no existing
 `aria-label`/`aria-labelledby`), this writes `text` onto it as `aria-label` automatically, the same
-accessible-name check `<rfg-button>` already runs before it warns. design.md's own rule is that the
+accessible-name check `<rfg-button>` already runs before it warns. The spec's own rule is that the
 bubble and the accessible name "carry the same string"; making that structural, rather than a
 convention to remember, closes off the two-copies-of-one-string mistake this codebase has hit
 before (see `<rfg-button>`'s attribute-proxy history).
@@ -152,7 +152,7 @@ never looks pressable.
 | --- | --- | --- |
 | `tone` | `neutral` \| `info` \| `success` \| `warning` \| `danger` \| `brand` | `neutral` |
 
-Default slot is the label; a named `icon` slot is decorative (`aria-hidden`) and, per design.md,
+Default slot is the label; a named `icon` slot is decorative (`aria-hidden`) and, per the spec,
 "only earns its place when the pill itself is rare" — most pills should just be a tinted word.
 
 **Found by axe-core, fixed, not assumed:** the four semantic tones (info/success/warning/danger)
@@ -164,7 +164,7 @@ drops below that. The tone still shows in the background; `neutral` and `brand` 
 ## `<rfg-icon-tile>` and `<rfg-avatar>`
 
 Implements "Icon tiles and avatars" — two separate elements, not one with a `shape` switch,
-because design.md reserves two visual vocabularies ("a stat or status" vs. "a person") and says
+because the spec reserves two visual vocabularies ("a stat or status" vs. "a person") and says
 never let them overlap.
 
 `<rfg-icon-tile>` (`tone`: `brand` default \| `neutral` \| `info` \| `success` \| `warning` \|
@@ -173,14 +173,14 @@ default slot, always `aria-hidden` — it's always paired with a heading/figure 
 it.
 
 `<rfg-avatar>` (`name`, `size`) computes initials from `name` and, unlike the icon tile, carries
-an accessible name *by default* (`aria-label`, falling back to `name`) — design.md's own example
+an accessible name *by default* (`aria-label`, falling back to `name`) — the spec's own example
 uses a bare avatar as an account-menu trigger with no visible name nearby, so it can't be
 unconditionally decorative. Set `aria-hidden="true"` on the host when embedding it inside a
 control that already announces the person's name (see the `Decorative` story) — and if that
 control's own label doesn't contain the avatar's *visible* initials text, a voice-control user
 saying the visible label won't match it (WCAG 2.5.3 Label in Name, found the same way, via
-axe-core against that exact story). design.md describes the decorative-avatar-inside-a-named-control shape but
-doesn't yet address this label-in-name detail; worth folding into design.md if the pattern gets
+axe-core against that exact story). The spec describes the decorative-avatar-inside-a-named-control shape but
+doesn't yet address this label-in-name detail; worth folding into the spec if the pattern gets
 used for real.
 
 ## `<rfg-card>`
@@ -196,7 +196,7 @@ when there's something in it, via `slotchange`, not assumed from attributes alon
 
 Slots: default (body), `actions` (header, right-aligned), `footer`.
 
-design.md separates the bare surface (`.card-surface`, visual-only) from the full component on
+The spec separates the bare surface (`.card-surface`, visual-only) from the full component on
 purpose — something that only needs the look shouldn't be forced through a header it doesn't want.
 This element doesn't yet expose that lighter surface-only primitive separately; reach for the
 default slot with no `heading`/`subtitle`/`actions` in the meantime (see the `SurfaceOnly` story).
@@ -218,7 +218,7 @@ Dispatches `rfg-dismiss` (detail: `{ reason: "manual" \| "auto" }`) for the host
 element from the DOM / a Turbo frame — removal itself is silent for sighted users, only arrival is
 worth interrupting for.
 
-**Judgment call this component does not make for you:** design.md's rule is that whether a message
+**Judgment call this component does not make for you:** the spec's rule is that whether a message
 may auto-dismiss depends on whether its *content* stays needed for as long as the timer runs, not
 its tone — a "success" message carrying a one-time credential must not auto-dismiss even though
 success messages usually can. Decide per message, not per tone, before setting `dismiss-after`.
@@ -241,11 +241,11 @@ The back link and title sit as one block with an 8px gap. (Fixed in v0.1.3: it m
 Slot: `actions` (right-aligned). Alignment is derived from whether `subtitle` is set, not a
 separate attribute to keep in sync by hand: no subtitle aligns the row to `flex-end` (a 40px
 action button sits on the `h1`'s baseline); a subtitle aligns it to `flex-start` (so the action
-can't be dragged down to the subtitle's baseline instead) — design.md's own measured shape rule.
+can't be dragged down to the subtitle's baseline instead) — the spec's own measured shape rule.
 
 ## `<rfg-tabs>` + `<rfg-tab-panel>`, and `<rfg-page-tabs>`
 
-Implements "Tabs" — design.md documents **two** components here, not one, and using the wrong
+Implements "Tabs" — the spec documents **two** components here, not one, and using the wrong
 one for a given case is an accessibility bug, not a style choice: `role="tab"` promises assistive
 tech that activating it swaps a panel in the current document, so a tab that actually navigates
 must not use it (it would also steal arrow keys from what should be a plain link list).
@@ -295,7 +295,7 @@ tabbing through each.
 **The component dispatches `rfg-change`; it does not own what the choice means** —
 `<rfg-date-range-picker>`'s own precedent, a plain event the host turns into whatever it needs (a
 URL parameter, in the reference implementation's own case, so the view stays bookmarkable — the
-same argument design.md already settled for page tabs).
+same argument the spec already settled for page tabs).
 
 **Renders into light DOM**, the same `<rfg-button>` fix, for the same reason: this owns the full
 connected-segments visual treatment (shared border, a divider between segments, only the outer
@@ -328,7 +328,7 @@ Slots: default (body, scrollable — `tabindex="0"` for WCAG 2.1.1 keyboard reac
 Dispatches `rfg-close` (re-dispatched from the native, non-composed `close` event so it's audible
 from outside the shadow root).
 
-design.md's one documented gotcha for this pattern — a global CSS reset's `margin: 0` defeating
+The spec's one documented gotcha for this pattern — a global CSS reset's `margin: 0` defeating
 `<dialog>`'s own centering `margin: auto` — can't actually happen here: the shadow boundary already
 isolates this element's `<dialog>` from whatever reset the host page runs.
 
@@ -362,7 +362,7 @@ real children are captured once and moved (never mirrored, never slot-projected)
 positions — a real node can be relocated anywhere in the document and keep working; a `<slot>`
 cannot.
 
-**Portals to `<body>` while open.** design.md's Row actions section names the exact failure this
+**Portals to `<body>` while open.** the spec's Row actions section names the exact failure this
 fixes, found against a real frozen table column: `position: fixed` escapes an ancestor's
 `overflow`, but not its *stacking context* — a `position: sticky` actions cell put this panel's
 `z-30` behind a sibling the sticky cell itself created, even though nothing about the panel's own
@@ -381,14 +381,14 @@ the rest of the page inert, since a popover's point is usually to stay in contex
 acting on.
 
 **First new dependency beyond `lit`:** `@floating-ui/dom`, for the viewport flip/shift math.
-design.md's own reasoning for `<dialog>` over a hand-rolled modal — prefer a correct, maintained
+the spec's own reasoning for `<dialog>` over a hand-rolled modal — prefer a correct, maintained
 implementation over reimplementing a known-hard problem — applies just as directly to collision
 detection; Floating UI is the maintained successor to Popper and what Shoelace/Radix use for the
 same thing.
 
 ## `<rfg-menu>`
 
-Implements design.md's Row actions section's kebab/overflow menu: a trigger that opens a list of
+Implements the spec's Row actions section's kebab/overflow menu: a trigger that opens a list of
 real `role="menuitem"` controls, following the WAI-ARIA menu-button pattern.
 
 **Extends `RfgPopover` as a real JS subclass**, rather than composing an instance of it as a nested
@@ -409,7 +409,7 @@ menu-button pattern's own recommendation), and closing on selecting an item.
 **Items are plain light-DOM children, any real markup** — real `<a role="menuitem">`/
 `<button role="menuitem">`/a disabled `<span role="menuitem" aria-disabled="true">`, not a
 declarative `<rfg-menu-item>` sub-component. Same split already used for `<rfg-table>` ("Portable
-wrapper, Local markup"): design.md's row-actions case study has per-item logic this component has
+wrapper, Local markup"): the spec's row-actions case study has per-item logic this component has
 no business knowing — ghost vs. ghost_danger tone, a disabled *form* action rendered as a real
 disabled `<button>` vs. a disabled *link* rendered as a focusable `aria-disabled` `<span>` with
 visible reason text.
@@ -423,7 +423,7 @@ shipped its account menu with no item styles: "Sign out" rendered as a bare butt
 bubble.
 
 **Keyboard focus lands on a disabled item, rather than skipping it** — a deliberate departure from
-the plain WAI-ARIA APG menu default. design.md's own "inert on arrival" rule, already applied
+the plain WAI-ARIA APG menu default. The spec's own "inert on arrival" rule, already applied
 elsewhere to a disabled link in `<rfg-button>`, is that a control which costs something to reason
 about stays reachable and explains itself rather than vanishing. Selecting a disabled item
 (Enter/Space/click) does nothing and does not close the menu.
@@ -436,7 +436,7 @@ clicks on it. Corrected 2026-11-23: the "Disabled items with a reason" story use
 button while its description said both items stayed reachable.
 ## `<rfg-field>` and `<rfg-error-summary>`
 
-Implements "Forms: required fields and validation errors" — one of design.md's densest,
+Implements "Forms: required fields and validation errors" — one of the spec's densest,
 most-portable sections (form validation UX barely varies by framework).
 
 `<rfg-field>` wraps a host-provided native control (any `<input>`, `<select>`, `<textarea>` — not
@@ -448,7 +448,7 @@ automatically.
 | --- | --- | --- |
 | `label` | text | |
 | `required` | boolean | Renders a red `<abbr title="required">*</abbr>` in the label. |
-| `optional` | boolean | Mark optional fields too on a form that mixes both — design.md's rule: a lone asterisk convention leaves every unmarked field ambiguous. |
+| `optional` | boolean | Mark optional fields too on a form that mixes both — the spec's rule: a lone asterisk convention leaves every unmarked field ambiguous. |
 | `hint` | text | Renders a hint under the label and lists it in `aria-describedby` before any error. |
 | `error` | text | Renders the message (neutral-700 text, danger-colored glyph — "the glyph signals and the sentence reads") and wires `aria-invalid`/`aria-describedby`. |
 
@@ -474,7 +474,7 @@ drops below that. The tone still shows in the background; `neutral` and `brand` 
 ## `<rfg-icon-tile>` and `<rfg-avatar>`
 
 Implements "Icon tiles and avatars" — two separate elements, not one with a `shape` switch,
-because design.md reserves two visual vocabularies ("a stat or status" vs. "a person") and says
+because the spec reserves two visual vocabularies ("a stat or status" vs. "a person") and says
 never let them overlap.
 
 `<rfg-icon-tile>` (`tone`: `brand` default \| `neutral` \| `info` \| `success` \| `warning` \|
@@ -483,14 +483,14 @@ default slot, always `aria-hidden` — it's always paired with a heading/figure 
 it.
 
 `<rfg-avatar>` (`name`, `size`) computes initials from `name` and, unlike the icon tile, carries
-an accessible name *by default* (`aria-label`, falling back to `name`) — design.md's own example
+an accessible name *by default* (`aria-label`, falling back to `name`) — the spec's own example
 uses a bare avatar as an account-menu trigger with no visible name nearby, so it can't be
 unconditionally decorative. Set `aria-hidden="true"` on the host when embedding it inside a
 control that already announces the person's name (see the `Decorative` story) — and if that
 control's own label doesn't contain the avatar's *visible* initials text, a voice-control user
 saying the visible label won't match it (WCAG 2.5.3 Label in Name, found the same way, via
-axe-core against that exact story). design.md describes the decorative-avatar-inside-a-named-control shape but
-doesn't yet address this label-in-name detail; worth folding into design.md if the pattern gets
+axe-core against that exact story). The spec describes the decorative-avatar-inside-a-named-control shape but
+doesn't yet address this label-in-name detail; worth folding into the spec if the pattern gets
 used for real.
 
 ## `<rfg-card>`
@@ -506,7 +506,7 @@ when there's something in it, via `slotchange`, not assumed from attributes alon
 
 Slots: default (body), `actions` (header, right-aligned), `footer`.
 
-design.md separates the bare surface (`.card-surface`, visual-only) from the full component on
+The spec separates the bare surface (`.card-surface`, visual-only) from the full component on
 purpose — something that only needs the look shouldn't be forced through a header it doesn't want.
 This element doesn't yet expose that lighter surface-only primitive separately; reach for the
 default slot with no `heading`/`subtitle`/`actions` in the meantime (see the `SurfaceOnly` story).
@@ -528,7 +528,7 @@ Dispatches `rfg-dismiss` (detail: `{ reason: "manual" \| "auto" }`) for the host
 element from the DOM / a Turbo frame — removal itself is silent for sighted users, only arrival is
 worth interrupting for.
 
-**Judgment call this component does not make for you:** design.md's rule is that whether a message
+**Judgment call this component does not make for you:** the spec's rule is that whether a message
 may auto-dismiss depends on whether its *content* stays needed for as long as the timer runs, not
 its tone — a "success" message carrying a one-time credential must not auto-dismiss even though
 success messages usually can. Decide per message, not per tone, before setting `dismiss-after`.
@@ -551,11 +551,11 @@ The back link and title sit as one block with an 8px gap. (Fixed in v0.1.3: it m
 Slot: `actions` (right-aligned). Alignment is derived from whether `subtitle` is set, not a
 separate attribute to keep in sync by hand: no subtitle aligns the row to `flex-end` (a 40px
 action button sits on the `h1`'s baseline); a subtitle aligns it to `flex-start` (so the action
-can't be dragged down to the subtitle's baseline instead) — design.md's own measured shape rule.
+can't be dragged down to the subtitle's baseline instead) — the spec's own measured shape rule.
 
 ## `<rfg-tabs>` + `<rfg-tab-panel>`, and `<rfg-page-tabs>`
 
-Implements "Tabs" — design.md documents **two** components here, not one, and using the wrong
+Implements "Tabs" — the spec documents **two** components here, not one, and using the wrong
 one for a given case is an accessibility bug, not a style choice: `role="tab"` promises assistive
 tech that activating it swaps a panel in the current document, so a tab that actually navigates
 must not use it (it would also steal arrow keys from what should be a plain link list).
@@ -605,7 +605,7 @@ tabbing through each.
 **The component dispatches `rfg-change`; it does not own what the choice means** —
 `<rfg-date-range-picker>`'s own precedent, a plain event the host turns into whatever it needs (a
 URL parameter, in the reference implementation's own case, so the view stays bookmarkable — the
-same argument design.md already settled for page tabs).
+same argument the spec already settled for page tabs).
 
 **Renders into light DOM**, the same `<rfg-button>` fix, for the same reason: this owns the full
 connected-segments visual treatment (shared border, a divider between segments, only the outer
@@ -638,7 +638,7 @@ Slots: default (body, scrollable — `tabindex="0"` for WCAG 2.1.1 keyboard reac
 Dispatches `rfg-close` (re-dispatched from the native, non-composed `close` event so it's audible
 from outside the shadow root).
 
-design.md's one documented gotcha for this pattern — a global CSS reset's `margin: 0` defeating
+The spec's one documented gotcha for this pattern — a global CSS reset's `margin: 0` defeating
 `<dialog>`'s own centering `margin: auto` — can't actually happen here: the shadow boundary already
 isolates this element's `<dialog>` from whatever reset the host page runs.
 
@@ -672,7 +672,7 @@ real children are captured once and moved (never mirrored, never slot-projected)
 positions — a real node can be relocated anywhere in the document and keep working; a `<slot>`
 cannot.
 
-**Portals to `<body>` while open.** design.md's Row actions section names the exact failure this
+**Portals to `<body>` while open.** the spec's Row actions section names the exact failure this
 fixes, found against a real frozen table column: `position: fixed` escapes an ancestor's
 `overflow`, but not its *stacking context* — a `position: sticky` actions cell put this panel's
 `z-30` behind a sibling the sticky cell itself created, even though nothing about the panel's own
@@ -691,14 +691,14 @@ the rest of the page inert, since a popover's point is usually to stay in contex
 acting on.
 
 **First new dependency beyond `lit`:** `@floating-ui/dom`, for the viewport flip/shift math.
-design.md's own reasoning for `<dialog>` over a hand-rolled modal — prefer a correct, maintained
+the spec's own reasoning for `<dialog>` over a hand-rolled modal — prefer a correct, maintained
 implementation over reimplementing a known-hard problem — applies just as directly to collision
 detection; Floating UI is the maintained successor to Popper and what Shoelace/Radix use for the
 same thing.
 
 ## `<rfg-menu>`
 
-Implements design.md's Row actions section's kebab/overflow menu: a trigger that opens a list of
+Implements the spec's Row actions section's kebab/overflow menu: a trigger that opens a list of
 real `role="menuitem"` controls, following the WAI-ARIA menu-button pattern.
 
 **Extends `RfgPopover` as a real JS subclass**, rather than composing an instance of it as a nested
@@ -719,7 +719,7 @@ menu-button pattern's own recommendation), and closing on selecting an item.
 **Items are plain light-DOM children, any real markup** — real `<a role="menuitem">`/
 `<button role="menuitem">`/a disabled `<span role="menuitem" aria-disabled="true">`, not a
 declarative `<rfg-menu-item>` sub-component. Same split already used for `<rfg-table>` ("Portable
-wrapper, Local markup"): design.md's row-actions case study has per-item logic this component has
+wrapper, Local markup"): the spec's row-actions case study has per-item logic this component has
 no business knowing — ghost vs. ghost_danger tone, a disabled *form* action rendered as a real
 disabled `<button>` vs. a disabled *link* rendered as a focusable `aria-disabled` `<span>` with
 visible reason text.
@@ -733,7 +733,7 @@ shipped its account menu with no item styles: "Sign out" rendered as a bare butt
 bubble.
 
 **Keyboard focus lands on a disabled item, rather than skipping it** — a deliberate departure from
-the plain WAI-ARIA APG menu default. design.md's own "inert on arrival" rule, already applied
+the plain WAI-ARIA APG menu default. The spec's own "inert on arrival" rule, already applied
 elsewhere to a disabled link in `<rfg-button>`, is that a control which costs something to reason
 about stays reachable and explains itself rather than vanishing. Selecting a disabled item
 (Enter/Space/click) does nothing and does not close the menu.
@@ -746,7 +746,7 @@ clicks on it. Corrected 2026-11-23: the "Disabled items with a reason" story use
 button while its description said both items stayed reachable.
 ## `<rfg-field>` and `<rfg-error-summary>`
 
-Implements "Forms: required fields and validation errors" — one of design.md's densest,
+Implements "Forms: required fields and validation errors" — one of the spec's densest,
 most-portable sections (form validation UX barely varies by framework).
 
 `<rfg-field>` wraps a host-provided native control (any `<input>`, `<select>`, `<textarea>` — not
@@ -758,7 +758,7 @@ automatically.
 | --- | --- | --- |
 | `label` | text | |
 | `required` | boolean | Renders a red `<abbr title="required">*</abbr>` in the label. |
-| `optional` | boolean | Mark optional fields too on a form that mixes both — design.md's rule: a lone asterisk convention leaves every unmarked field ambiguous. |
+| `optional` | boolean | Mark optional fields too on a form that mixes both — the spec's rule: a lone asterisk convention leaves every unmarked field ambiguous. |
 | `hint` | text | Renders a hint under the label and lists it in `aria-describedby` before any error. |
 | `error` | text | Renders the message (neutral-700 text, danger-colored glyph — "the glyph signals and the sentence reads") and wires `aria-invalid`/`aria-describedby`. |
 
@@ -769,7 +769,7 @@ fields instead, and the spec leaves the choice to you (CMP-067).
 
 `<rfg-error-summary>` is the page-level counterpart (`essentials_error_summary`): `role="alert"`,
 a heading, and the host's own message list (plain `<li>` text, deliberately **not** links —
-design.md borrows GOV.UK's linked-error-summary *reasoning*, not its implementation, since
+the spec borrows GOV.UK's linked-error-summary *reasoning*, not its implementation, since
 underlined block-level links would violate this system's own established rule; every message is
 still reachable at its own field via `<rfg-field>`'s `aria-describedby`, so nothing is lost).
 
@@ -796,9 +796,8 @@ in development if the host's `<table>` has no `<caption>` (WCAG/semantics requir
 
 **Deliberately out of scope**, named rather than silently omitted: frozen/pinned columns, row
 selection with a batch-action bar, and the scroll rail's own affordances (edge shadows, overflow
-indicators). design.md's own tagging pass already calls the Row actions/Table sections "a single,
-fully-worked case study" rather than something to generalize wholesale — those pieces are measured
-against one app's specific layout (pixel-exact scroll offsets, a dark floating bar's `bottom-12`)
+indicators). The spec treats pinned columns and row selection as Patterns (PAT-042 to PAT-048), not part
+of this element — those pieces are measured against one app's specific layout (pixel-exact scroll offsets, a dark floating bar's `bottom-12`)
 and aren't a good first candidate to port as-is.
 
 The host supplies the actual `<table>` markup (caption, thead, tbody) via the default slot; this
@@ -852,7 +851,7 @@ Implements "Date range picker": one trigger showing the current range, a popover
 Dispatches `rfg-change` with `{ start, end, label }` (`label` is `null` for a custom range that
 doesn't match a preset).
 
-**Local in the original, made Portable here:** design.md's own implementation computes presets
+**Local in the original, made Portable here:** the spec's own implementation computes presets
 server-side and serializes them into Human Essentials' specific wire format
 (`filters[date_range]`, a single parsed string). None of that belongs in a generic component —
 `presets` is just data the host supplies, and `rfg-change` is generic; turning that into a
@@ -872,7 +871,7 @@ moves the panel to `<body>` while it's open, out of this element's shadow root, 
 browser's default button gray instead of `--color-brand-50`. Same class of bug as `<rfg-table>` in
 v0.1.0.
 
-design.md's documented fix for the From/To fields' `change` event bubbling into a wrapping filter
+The spec's documented fix for the From/To fields' `change` event bubbling into a wrapping filter
 form's own submit doesn't apply here: while the panel is open it lives in `<body>`, outside any
 form that wraps this element, so the inputs' `change` events can't reach that form's listeners.
 (Corrected 2026-11-23: this used to credit the shadow boundary, which stopped being true once the
@@ -891,7 +890,7 @@ section name, and a heading on it puts the figure in the page's navigable outlin
 
 A `gap-px` grid shows a neutral-200 backdrop through every pair of neighbors — rows as well as
 columns, which `divide-x` alone can't do once a band wraps to more than one row. The column count
-maps to figure count (1/2/3/4/5/6 figures get their own breakpoint schedule, design.md's own
+maps to figure count (1/2/3/4/5/6 figures get their own breakpoint schedule, the spec's own
 measured table) so a flat responsive class never orphans a lone cell at a breakpoint it actually
 ships — reflected as a `count` host attribute, since the per-count rules need `@media`, which a
 plain inline `style` binding can't contain at all (found by actually trying it).
@@ -904,7 +903,7 @@ too would announce the position twice. The host wraps instances in a real `<ol>`
 renders the number-plus-content row meant to sit *inside* an `<li>`, not as the list item itself.
 
 Deliberately a separate element from `<rfg-avatar>`, even though both are a short circular label —
-design.md keeps them apart on purpose: visual similarity alone isn't reason enough to share one
+the spec keeps them apart on purpose: visual similarity alone isn't reason enough to share one
 implementation when merging them would need a size-and-semantics argument at every call site.
 
 ## `<rfg-callout>`
@@ -923,7 +922,7 @@ no role.
 to the page by script, such as after a request) now needs an explicit `role="status"` or
 `role="alert"`. A callout that was rendered with the page needs nothing.
 
-**Placement is deliberately not this element's concern** — design.md: "a reusable component
+**Placement is deliberately not this element's concern** — the spec: "a reusable component
 shouldn't know or assume where it sits on the page; spacing relative to siblings stays the
 caller's responsibility." No margin is set here.
 
@@ -941,7 +940,7 @@ controls, never its current action or state** — the WAI-ARIA APG disclosure pa
 rule, and why this element takes a single `label` that stays constant across both states ("More
 filters", never "Show"/"Hide" toggling against `aria-expanded`, which already carries that state
 programmatically). There's deliberately no separate open/closed-label API, since that shape would
-invite exactly the mistake design.md calls out.
+invite exactly the mistake the spec calls out.
 
 | Attribute | Notes |
 | --- | --- |
@@ -954,7 +953,7 @@ Dispatches `rfg-toggle` with `{ open }`.
 
 Implements "Empty states": never bare empty collection chrome. `kind` (`cold-start` \|
 `no-results` \| `all-clear`) doesn't change rendering — there's nothing visually different between
-the three — it exists so a host's markup states which case it's handling, matching design.md's
+the three — it exists so a host's markup states which case it's handling, matching the spec's
 own three-flavor table (nothing exists yet → offer to create; a filter matched nothing → offer to
 clear it; genuinely nothing to do → reassurance, not an action), and so a future audit can check
 the right action is present for the right kind.
@@ -979,7 +978,7 @@ specific option — unmarked, it reads as belonging to every option in the group
 
 It sets no margin on itself: the page places it (the stories put 0.75rem above it).
 
-**Deliberately has no opinion on the trigger's ARIA at all** — design.md's own caution:
+**Deliberately has no opinion on the trigger's ARIA at all** — the spec's own caution:
 `aria-expanded` isn't valid on every role, so there's no single state attribute this element
 could apply uniformly to a trigger it doesn't control. The host wires whatever triggered it (a
 radio, a checkbox, a select) to this element's `shown` property directly.
@@ -988,7 +987,7 @@ radio, a checkbox, a select) to this element's `shown` property directly.
 
 Implements "Filter bar": filters submit as a real GET request — a filtered view is a shareable,
 bookmarkable URL, never client-only state — and a bar whose controls fit on one line shows them;
-only a bar that doesn't fold. Two is design.md's own measured threshold: a disclosure in front of
+only a bar that doesn't fold. Two is the spec's own measured threshold: a disclosure in front of
 one or two controls is a click that buys nothing.
 
 Composes `<rfg-disclosure>` for the folded case (reuse, not a second accordion implementation).
@@ -1060,16 +1059,16 @@ the way a plain native input would have. This is the modern, platform-native equ
 underlying control is exactly the control it always was," done through the browser's own
 form-participation API instead of a hidden input a host has to wire up.
 
-**Not a disguised `<select>`**, on purpose — design.md's own incident: a free-tagging control that
+**Not a disguised `<select>`**, on purpose — the spec's own incident: a free-tagging control that
 visually resembled select2 got clicked expecting a dropdown, and nothing opened. No chevron, no
 dropdown affordance anywhere in this element. Each chip's remove button is a real 24×24px target
-(WCAG 2.5.8), measured against the specific prior incident design.md records (9×21).
+(WCAG 2.5.8), measured against the specific prior incident the spec records (9×21).
 
 ## `<rfg-combobox>`
 
 A searchable, single- or multi-select dropdown, replacing the native `<select>`/`<select
 multiple>` it wraps — built to retire select2, still depended on for exactly this need in 14 Human
-Essentials views (design.md already names the friction: manual pixel-matching against
+Essentials views (the spec already names the friction: manual pixel-matching against
 `.select2-selection`, a stylesheet needing `!important` nothing else in the system does).
 
 | Attribute | Values | Default |
@@ -1143,10 +1142,10 @@ and `npm run build-storybook` both run `analyze` first; the manifest is gitignor
 on every build, not hand-maintained.
 
 This exists because before it, exactly one of 24 story files (`button.stories.js`) cross-linked
-back to design.md at all — nothing enforced that a documented variant had a story, or that a
+back to the spec at all — nothing enforced that a documented variant had a story, or that a
 component's Storybook entry said anything about *why* it's built the way it is. Every component's
 default export now also carries `parameters.docs.description.component` (one paragraph, sourced
-from that component's own header-comment description of what it implements in design.md) and a
+from that component's own header-comment description of what it implements in the spec) and a
 `component: "rfg-x"` field — the latter is what tells Storybook's web-components framework which
 tag to look up in the manifest; without it, `setCustomElementsManifest()` loads the data but
 nothing on the page ever reads it.

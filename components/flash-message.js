@@ -1,10 +1,10 @@
-// `<rfg-flash-message>` — implements design.md's "Flash messages" section: severity decides the
+// `<rfg-flash-message>` — implements the spec's Callout and flash message rules: severity decides the
 // ARIA role (info announces politely, warning/danger interrupt), and an auto-dismiss timer, if
 // used at all, pauses on hover and on focus. That pause is a courtesy to a reader still reading, not
 // one of WCAG 2.2.1's mechanisms (turn off, adjust, extend); whether a message may time out at all is
 // the host's call (see CMP-011 in spec/components.md).
 //
-// Judgment call the host must make, not this component: design.md's own rule is that whether a
+// Judgment call the host must make, not this component: The spec's own rule is that whether a
 // message may auto-dismiss depends on whether its *content* stays needed for as long as the timer
 // runs, not its tone — a "success" message carrying a one-time credential must not auto-dismiss
 // even though success messages usually can. This element only provides the mechanism
@@ -16,7 +16,7 @@ import { LitElement, html, css } from "lit";
 const TONES = new Set(["info", "success", "warning", "danger"]);
 
 /**
- * A one-time, per-event notice ("that worked") — design.md's "Flash messages" section.
+ * A one-time, per-event notice ("that worked") — the spec's Callout and flash message rules.
  * Severity decides the ARIA role; an auto-dismiss timer, if used, pauses on hover/focus (a courtesy
  * to a reader still reading, not a WCAG 2.2.1 mechanism).
  *
@@ -175,7 +175,7 @@ export class RfgFlashMessage extends LitElement {
 
   _dismiss(reason) {
     this._clearTimer();
-    // Removal itself stays silent for sighted users (design.md: "a message disappearing is not
+    // Removal itself stays silent for sighted users (the spec: "a message disappearing is not
     // new information worth interrupting anyone for") — this event is for the host to remove the
     // element from the DOM / Turbo frame, not an announcement.
     this.dispatchEvent(new CustomEvent("rfg-dismiss", { detail: { reason }, bubbles: true, composed: true }));

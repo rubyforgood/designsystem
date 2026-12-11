@@ -28,7 +28,7 @@ export default {
           "- Use the same words as the message beside the field.",
           "- You provide the messages as a list (`<ul>` of `<li>`). Write each one so it names the field and says what to fix.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#forms-required-fields-and-validation-errors)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#error-summary)",
         ].join("\n"),
       },
     },

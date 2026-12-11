@@ -1,4 +1,4 @@
-// `<rfg-empty-state>` — implements design.md's "Empty states" section: never bare empty
+// `<rfg-empty-state>` — implements the spec's Empty state rules: never bare empty
 // collection chrome (a table with headers and nothing else). Distinguishes the actual *cause* of
 // emptiness and messages each deliberately — one generic "no results" conflates three situations
 // that call for three different next steps.
@@ -6,15 +6,15 @@
 // `kind` doesn't change rendering here beyond documenting intent (there's nothing visually
 // different about "nothing exists yet" vs "a filter matched nothing" that this element should
 // hardcode) — it exists so a host's own markup states which case it's handling, consistent with
-// the three-flavor table design.md documents, and so a future audit can check the right action
+// the three-flavor table the spec documents, and so a future audit can check the right action
 // is present for the right kind (a create action for `cold-start`, not for `all-clear`).
 import { LitElement, html, css } from "lit";
 
 const KINDS = new Set(["cold-start", "no-results", "all-clear"]);
 
 /**
- * Never a bare empty collection (table headers and nothing else) — design.md's "Empty
- * states" section. Distinguishes the actual *cause* of emptiness, so each case gets its own
+ * Never a bare empty collection (table headers and nothing else) — the spec's Empty
+ * states rules. Distinguishes the actual *cause* of emptiness, so each case gets its own
  * message and next step.
  *
  * @element rfg-empty-state

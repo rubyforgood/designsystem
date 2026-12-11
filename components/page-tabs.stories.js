@@ -23,7 +23,7 @@ export default {
           "- Set `aria-current=\"page\"` on the link for the current page. The component can't know the current URL.",
           "- Set `label` to name the navigation landmark. It defaults to \"Page sections\".",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#tabs)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#tabs)",
         ].join("\n"),
       },
     },

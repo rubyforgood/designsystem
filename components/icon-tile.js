@@ -1,9 +1,9 @@
-// `<rfg-icon-tile>` — implements design.md's "Icon tiles and avatars" section, the tile half.
+// `<rfg-icon-tile>` — implements the spec's Icon tile and avatar rules, the tile half.
 // Reuses the button size vocabulary (sm/md) rather than inventing a second scale — "reuse the
 // same size vocabulary across related components" is the Portable rule this follows.
 //
 // Deliberately a separate element from `<rfg-avatar>` (icon-tile.js vs avatar.js), not one
-// element with a `shape` switch: design.md reserves two distinct visual vocabularies ("a stat or
+// element with a `shape` switch: The spec reserves two distinct visual vocabularies ("a stat or
 // status" vs. "a person") and says never let them overlap — giving them separate tags makes that
 // impossible to blur by accident at a call site.
 
@@ -13,7 +13,7 @@ const TONES = new Set(["brand", "neutral", "info", "success", "warning", "danger
 const SIZES = new Set(["sm", "md"]);
 
 /**
- * The icon half of design.md's "Icon tiles and avatars" section — reuses `<rfg-button>`'s
+ * The icon half of the spec's Icon tile and avatar rules — reuses `<rfg-button>`'s
  * size vocabulary rather than inventing a second scale. Deliberately a separate element from
  * `<rfg-avatar>`, so the two visual vocabularies can't blur together by accident.
  *
@@ -99,7 +99,7 @@ export class RfgIconTile extends LitElement {
     }
   }
 
-  // The tile's icon is decorative chrome, same reasoning as an icon beside a label (design.md's
+  // The tile's icon is decorative chrome, same reasoning as an icon beside a label (the spec's
   // Iconography rule) — the tile never carries meaning on its own that isn't already stated by
   // whatever heading/figure it sits beside.
   render() {

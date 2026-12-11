@@ -84,7 +84,7 @@ ported.
 
 ### Self-contained, no app coupling at all (1 file)
 
-`citation-audit.py` reads `design.md` and the decision log, not application source. Already
+`citation-audit.py` reads the spec's chapters, `design.md` and the decision log, not application source. Already
 portable as-is — it would work unmodified on any spec file following the same citation convention.
 
 ## Seam hygiene gaps found during this pass

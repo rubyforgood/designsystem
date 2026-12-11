@@ -34,7 +34,7 @@ export default {
           "- Figures are never headings. A number is data, not a section name.",
           "- Give the band a `heading`, and a `subtitle` for the period or scope it covers. A bare row of numbers is ambiguous.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#stats)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#stats)",
         ].join("\n"),
       },
     },

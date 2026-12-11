@@ -1,8 +1,8 @@
-// `<rfg-button>` — implements design.md's "Buttons" and "Where a button goes" sections
+// `<rfg-button>` — implements the spec's Button and Page actions rules
 // (variant × size as two independent axes, never decided per-button) and the "inert on arrival"
 // accessibility rule from the Accessibility section.
 //
-// Spec sources, reused rather than re-derived — see design.md:
+// Spec sources, reused rather than re-derived — see the spec (Button and Page actions, Accessibility, Foundations):
 //   - Buttons (variant/size table)
 //   - "Where a button goes" (the link-vs-action-vs-span distinction this component encodes)
 //   - Accessibility: "inert on arrival" (a link that costs something to press, when disabled,
@@ -264,7 +264,7 @@ function placeInOrder(nodes, marker) {
 
 /**
  * A button that renders as a real `<button>` or a real `<a>`, never a styled `<div>` —
- * design.md's "Buttons" and "Where a button goes" sections. Renders into light DOM so the
+ * The spec's "Buttons" and "Where a button goes" sections. Renders into light DOM so the
  * control participates in native form submission and is matchable by tag/attribute CSS
  * selectors (rails-ujs, Capybara's default finders).
  *
@@ -279,7 +279,7 @@ export class RfgButton extends LitElement {
   }
 
   static properties = {
-    /** What the action means — not decided per-button. See design.md's Buttons table. */
+    /** What the action means — not decided per-button. See the spec's Buttons table. */
     variant: { type: String, reflect: true },
     /** What context the button appears in: `sm` inside a table row or dense toolbar, `md` for page/section actions, `xs` for a fixed-size icon-only control (see `--rfg-button-xs-size`). */
     size: { type: String, reflect: true },
@@ -433,7 +433,7 @@ export class RfgButton extends LitElement {
     if (!hasVisibleText && !hasLabel) {
       console.warn(
         "<rfg-button> has no visible text and no aria-label/aria-labelledby — an icon-only " +
-          "button needs its own accessible name (design.md's Iconography rule).",
+          "button needs its own accessible name (the spec's Iconography rule).",
       );
       this._warnedMissingName = true;
     }

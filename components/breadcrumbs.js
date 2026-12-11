@@ -1,4 +1,4 @@
-// `<rfg-breadcrumbs>` — implements design.md's breadcrumb rule from "Conditional reveal":
+// `<rfg-breadcrumbs>` — implements the spec's Breadcrumbs rules:
 // follows the real standard where one exists (the W3C ARIA APG breadcrumb pattern) rather than
 // inventing a shape — an ordered list, because order carries hierarchy; ancestor links; the
 // current page as plain text with `aria-current="page"`, not a link to itself. Visual variation
@@ -12,7 +12,7 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * Breadcrumb trail following the W3C ARIA APG breadcrumb pattern — design.md's breadcrumb
+ * Breadcrumb trail following the W3C ARIA APG breadcrumb pattern — the spec's breadcrumb
  * rule under "Conditional reveal". An ordered list because order carries hierarchy: ancestor
  * links, and the current page as plain text carrying `aria-current="page"`.
  *

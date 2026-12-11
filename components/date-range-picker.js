@@ -1,9 +1,9 @@
-// `<rfg-date-range-picker>` — implements design.md's "Date range picker" section: one trigger
+// `<rfg-date-range-picker>` — implements the spec's Date range picker rules: one trigger
 // showing the current range, a popover with presets on one side and two native
 // `<input type="date">` fields on the other. No calendar widget, no third-party dependency —
 // composes `<rfg-popover>` (reuse, not reimplementation of positioning/Escape/outside-click).
 //
-// **Local in the original, made Portable here:** design.md's own implementation computes presets
+// **Local in the original, made Portable here:** the spec's own implementation computes presets
 // server-side and serializes the result into Human Essentials' specific wire format
 // (`filters[date_range]`, a `"<start> - <end>"` string parsed by a specific helper). None of that
 // belongs in a generic component. This element instead takes `presets` as data (an array the host
@@ -15,7 +15,7 @@
 // From then To costs one request, not two; silently swapping an inverted range rather than
 // blocking with an error.
 //
-// design.md's documented fix for the From/To fields' `change` bubbling into a wrapping filter
+// The spec's documented fix for the From/To fields' `change` bubbling into a wrapping filter
 // form's own submit doesn't apply here: while the panel is open, `<rfg-popover>` has moved it to
 // <body>, outside any form that wraps this element, so the inputs' `change` events can't reach
 // that form's listeners. (An earlier version of this comment credited the shadow boundary; that
@@ -110,7 +110,7 @@ function ensurePanelStylesInjected() {
 
 /**
  * One trigger showing the current range, a popover of presets and two native date inputs —
- * design.md's "Date range picker" section. No calendar widget; composes `<rfg-popover>`.
+ * The spec's Date range picker rules. No calendar widget; composes `<rfg-popover>`.
  *
  * @element rfg-date-range-picker
  * @fires rfg-change - `{ start, end, label }`, dispatched on commit; the host decides how to turn it into its own query params.

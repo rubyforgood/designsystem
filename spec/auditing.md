@@ -23,7 +23,7 @@ what the rule said, a number nobody had measured), which is what the lint replac
 ### AUD-002 · A check a rule names exists in the script it names
 
 **Rule.** When a rule's Verify names `script#check`, the script exists and carries a marker for that check (`// CHECK check`, or
-`# CHECK check`) directly above the code that does it.
+`# CHECK check`), which belongs directly above the code that does it.
 **Why.** A check that is removed or renamed leaves the rule pointing at nothing, and the rule still reads as automated. The marker
 proves the check exists. It does not prove the check works; the next rules do.
 **Verify.**
@@ -32,12 +32,12 @@ proves the check exists. It does not prove the check works; the next rules do.
 **Default.** A comment marker above each check.
 **Refs.** None.
 **Status.** Beta.
-**Evidence.** This system's convention, with a negative control for a missing marker and one for a marker in a `#` comment. No
-published source was read.
+**Evidence.** This system's convention, with a negative control for a missing marker and one for a marker in a `#` comment. The lint finds the marker
+anywhere in the file and does not check that it sits above the code. No published source was read.
 
 ### AUD-003 · A run that examined nothing has not passed
 
-**Rule.** Every audit prints how many things it examined, and a run that examined none, or a different number than it was pointed at,
+**Rule.** An audit prints how many things it examined, and a run that examined none, or a different number than it was pointed at,
 is a failure, not a pass. A lint that found no rules fails.
 **Why.** A check that examined nothing reports no failures, which cannot be told from a check that examined everything and found
 nothing. One app's audit read one class of control on 25 named pages and reported "301 controls, 0 defects"; widened to every
@@ -50,12 +50,12 @@ control on every screen it found 14.
 second count (controls, lists, targets) to be at least one.
 **Refs.** None.
 **Status.** Beta.
-**Evidence.** One app's record of the audits that reported zero and missed defects. The fixture runner's second count is a profile per
-audit, written by hand; an audit with no profile cannot be run by it. No published source was read.
+**Evidence.** One app's record of the audits that reported zero and missed defects. The fixture runner requires the count for the audits it runs, with a second count (controls, lists, targets) from a profile written by hand per
+audit; an audit with no profile cannot be run by it, and nothing checks that every other audit prints one. No published source was read.
 
 ### AUD-004 · Every automated check is shown to fail and to stay silent
 
-**Rule.** Each automated check a rule names has a page that is broken the way the rule is about, which the check must report, and a
+**Rule.** Each automated check a rule names is given a page that is broken the way the rule is about, which the check must report, and a
 page that is changed in a way that is not a violation, which it must stay silent on.
 **Why.** A planted defect proves a check can fire. It cannot catch a check that fires when it should not, because a check that
 fires wrongly still fires when it should. One app's five false positives (a scrollbar thumb filling 95% of its track, a region an
@@ -68,7 +68,8 @@ earlier check had already scrolled, an indicator that transitions in) each passe
 **Status.** Beta.
 **Evidence.** One app's record, and this repository's fixtures (a pass page for each exception of the target-size check, for
 example). A control has to be sited where the check looks: one app wrote a negative control that was silent with the fix removed, because
-it was placed below the fold. The lint checks the manifest's structure and that a fail and a pass run exist; `fixture-tests.js` runs them.
+it was placed below the fold. The lint checks the manifest's structure and that a fail and a pass run exist for each check that has fixtures; it does not require every check to have
+fixtures, and `spec/coverage.md` marks which are fixture-tested. `fixture-tests.js` runs them.
 
 ### AUD-005 · A fail run fails for the stated reason
 
@@ -99,12 +100,12 @@ should fail at 400 pixels as passing, which led to finding that the audits' view
 
 ### AUD-007 · Break the check, and its fixtures must notice
 
-**Rule.** For each automated check, a copy of the audit with that check disabled is run against its fixtures, and at least one fixture
+**Rule.** For each fixture-tested check, a copy of the audit with that check disabled is run against its fixtures, and at least one fixture
 must behave differently. For a component behavior check, the behavior is broken in a copy of the component and the check must fail,
 after passing unmutated.
 **Why.** Mutation testing, in the words of its Google study, "assesses test suite efficacy by inserting small faults into programs";
-here the thing mutated is the check, or the component it checks. A fixture that still passes with its check removed tests nothing. The
-runner works on a copy and fails if the files it read changed, so a run killed halfway leaves nothing mutated behind.
+here the thing mutated is the check, or the component it checks. A fixture that still passes with its check removed tests nothing. `component-mutants.js` works on a copy and fails if the files it read changed, so a run killed halfway leaves nothing mutated behind; `fixture-tests.js --mutants` writes
+its mutants to temporary copies and has no such change check.
 **Verify.**
 - audit: `fixture-tests.js#mutant-noticed`
 - audit: `bin/design/adapters/storybook/component-mutants.js#mutated-fails`
@@ -160,7 +161,7 @@ vacuous pass, makes a change a decision. "Exit 0" alone would be wrong for an au
 **Default.** `examples/reference-app/`, with the pins in `known-outcomes.js` and the measured outcome in `docs/portability/adapter-reference-app.md`, updated together.
 **Refs.** None.
 **Status.** Beta.
-**Evidence.** This repository's harness, 36 audits pinned as of 2026-12-11. It is a control for the audits, not for the reference app.
+**Evidence.** This repository's harness, 37 audits pinned as of 2026-12-11. It is a control for the audits, not for the reference app.
 
 ### AUD-011 · After a change, audits are chosen by what each declares it reads
 
@@ -191,20 +192,20 @@ failing run is the signal.
 **Default.** A JSON baseline next to the audit, `--check` to fail on growth and `--bless` to lower it.
 **Refs.** None.
 **Status.** Beta.
-**Evidence.** This repository's citation audit, which counts claims that name no artifact a reader could look up, holds at a baseline of 0.
+**Evidence.** This repository's citation audit, which counts claims that assert agreement across four or more systems while naming no artifact a reader could look up, holds at a baseline of 0.
 No published source was read.
 
 ### AUD-013 · An audit runs in each browser engine the product supports
 
-**Rule.** The browser audits are run in every engine the product supports, not only the one they were written in; a difference is
+**Rule.** The browser audits, or at least the fixtures that test them, are run in every engine the product supports, not only the one they were written in; a difference is
 either a fault in the audit's assumption or a real difference between engines, and is recorded as one.
 **Why.** An audit that measures a behavior in one engine says nothing about another, and the engines differ in places a rule depends on.
 **Verify.**
 - manual: [procedure](manual-checks.md#aud-013)
 **Decide.** Which engines are supported, and whether a difference blocks the build.
-**Default.** `BROWSER=firefox` or `BROWSER=webkit` on any audit, and the `engines` CI job, which is not yet blocking.
+**Default.** `BROWSER=firefox` or `BROWSER=webkit` on the Playwright audits (not `adapter-check.js`, `component-behavior-audit.js` or `component-mutants.js`, which do not read it), and the `engines` CI job, which runs the fixture suite and is not yet blocking.
 **Refs.** None.
 **Status.** Experimental.
-**Evidence.** Measured here: in Playwright's WebKit on macOS, 8 of 283 fixtures behaved differently from Chromium, and in one the rule's own
+**Evidence.** Measured here on 2026-12-11: in Playwright's WebKit on macOS, 8 of 283 fixture runs (the suite then) behaved differently from Chromium, and in one the rule's own
 default (`scroll-padding`) did not clear a focused control under a pinned column. Firefox has not been run, because it would not start
 in the sandbox this was written in; CI is the only place it runs. The differences are not yet sorted.

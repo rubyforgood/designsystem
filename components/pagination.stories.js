@@ -25,7 +25,7 @@ export default {
           "- First, Previous, Next and Last stay in place at the ends and are marked `aria-disabled`, so the controls don't shift.",
           "- Set `entry-name` to the singular noun for one item. It's pluralised for you.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#pagination)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#pagination)",
         ].join("\n"),
       },
     },

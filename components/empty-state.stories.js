@@ -27,7 +27,7 @@ export default {
           "- Put actions in the default slot as real buttons or links.",
           "- Leave the action out if the same button is already visible nearby, such as in a card footer.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#empty-states)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#empty-state)",
         ].join("\n"),
       },
     },

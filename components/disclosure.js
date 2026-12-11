@@ -1,4 +1,4 @@
-// `<rfg-disclosure>` — implements design.md's "Disclosures" section: a real, focusable, toggleable
+// `<rfg-disclosure>` — implements the spec's Disclosure rules: a real, focusable, toggleable
 // `<button>` with real ARIA state, never a link with a fragment identifier pretending to
 // navigate.
 //
@@ -7,12 +7,12 @@
 // carries open/closed state programmatically, so this element takes a single `label` that stays
 // constant across both states ("More filters", not "Show"/"Hide") — there's deliberately no
 // separate "open label"/"closed label" API, because that shape would invite exactly the mistake
-// design.md calls out.
+// The spec calls out.
 import { LitElement, html, css } from "lit";
 
 /**
- * A real, focusable, toggleable `<button>` with real ARIA state — design.md's "Disclosures"
- * section. The trigger's accessible name describes what it controls, never its current state.
+ * A real, focusable, toggleable `<button>` with real ARIA state — the spec's Disclosure rules.
+ * The trigger's accessible name describes what it controls, never its current state.
  *
  * @element rfg-disclosure
  * @slot - The panel content, shown when `open`.

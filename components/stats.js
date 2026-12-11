@@ -1,4 +1,4 @@
-// `<rfg-stats>` — implements design.md's "Stats" section: a figure/label pair is a description
+// `<rfg-stats>` — implements the spec's Stats rules: a figure/label pair is a description
 // list relationship semantically (`<dt>`/`<dd>`), never a generic `<div>` pair or a heading on
 // the value (a statistic is data, not a section name — a heading there puts it in the page's
 // navigable outline).
@@ -9,8 +9,8 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * A figure/label pair as a real description list (`<dt>`/`<dd>`) — design.md's "Stats"
- * section — never a generic `<div>` pair or a heading on the value. The summary band reads
+ * A figure/label pair as a real description list (`<dt>`/`<dd>`) — the spec's Stats rules —
+ * never a generic `<div>` pair or a heading on the value. The summary band reads
  * as one band, not N separate cards.
  *
  * @element rfg-stats
@@ -66,7 +66,7 @@ export class RfgStats extends LitElement {
     }
 
     /* Column mapping by figure count — never let one flat responsive class orphan a lone cell at
-       a breakpoint it actually ships. design.md's own measured table. */
+       a breakpoint it actually ships. The spec's own measured table. */
     @media (min-width: 640px) {
       :host([count="2"]) dl,
       :host([count="4"]) dl,

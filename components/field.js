@@ -1,9 +1,9 @@
-// `<rfg-field>` — implements design.md's "Forms: required fields and validation errors" section
+// `<rfg-field>` — implements the spec's Field and error summary rules
 // (one of the densest, most consistently-portable sections in the document — form validation UX
 // barely varies by framework).
 //
 // Wraps a host-provided native control (an `<input>`, `<select>`, `<textarea>` — anything), not a
-// reimplemented one: the spec's job here is the label/required-marker/error conventions *around*
+// reimplemented one: The spec's job here is the label/required-marker/error conventions *around*
 // a control, not the control itself. The control gets an id (generated if it doesn't have one)
 // and `aria-required`/`aria-invalid`/`aria-describedby` proxied onto it — the same pattern
 // `<rfg-button>` uses for `aria-label`.
@@ -59,7 +59,7 @@ const STYLES = css`
     font-family: var(--font-sans);
     font-size: 0.8125rem;
     /* Error text is neutral-700, not the danger color — only the glyph is rose-600/danger.
-       "the glyph signals and the sentence reads" (design.md). Same reasoning as the status
+       "the glyph signals and the sentence reads" (the spec). Same reasoning as the status
        pill / flash message contrast fix: the danger token is only measured safe as a glyph
        color or against pure white, not assumed safe for every use. */
     color: var(--color-neutral-700);
@@ -74,7 +74,7 @@ const STYLES = css`
 
 /**
  * Wraps a host-provided native control with the label/required-marker/error conventions
- * around it — design.md's "Forms: required fields and validation errors" section. Renders
+ * around it — the spec's Field and error summary rules. Renders
  * into light DOM so a `<label for>` can reach a light-DOM `<input id>`.
  *
  * @element rfg-field

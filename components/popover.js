@@ -1,4 +1,4 @@
-// `<rfg-popover>` — implements design.md's "Popovers" section: an anchored floating panel (the
+// `<rfg-popover>` — implements the spec's Popover rules: an anchored floating panel (the
 // account menu, a filter) sharing one implementation of the interaction contract — Escape closes
 // and returns focus, outside click closes without moving focus, expanded state is a real ARIA
 // attribute, the panel is actually removed from the accessibility tree while closed (`hidden`,
@@ -8,12 +8,12 @@
 // trigger's actual position" — needs real collision-detection math to satisfy correctly. Rather
 // than reimplement that poorly, this uses `@floating-ui/dom` (the maintained successor to
 // Popper, used by Shoelace and Radix for exactly this): the same "prefer the platform/a
-// battle-tested implementation over reimplementing a known-hard problem" reasoning design.md
+// battle-tested implementation over reimplementing a known-hard problem" reasoning the spec
 // itself gives for `<dialog>` over a hand-rolled modal, applied to positioning instead of
 // dialog mechanics. First new runtime dependency beyond `lit` for this library.
 //
 // Unlike modal.js, this is **not** a dialog: it must not trap focus or make the rest of the page
-// inert (design.md is explicit that conflating the two is a functional bug, not a style miss).
+// inert (the spec is explicit that conflating the two is a functional bug, not a style miss).
 //
 // **Renders into light DOM, not a shadow root — found necessary while building this panel's
 // portal-to-body fix (below), not for any of the reasons `<rfg-button>`/`<rfg-field>`/`<rfg-tabs>`
@@ -103,7 +103,7 @@ function placeInOrder(nodes, marker) {
 
 /**
  * An anchored floating panel (account menu, filter) sharing one interaction contract —
- * design.md's "Popovers" section: Escape closes and returns focus, outside click closes
+ * The spec's Popover rules: Escape closes and returns focus, outside click closes
  * without moving focus, it repositions to stay in the viewport (`@floating-ui/dom`), and it
  * portals to `<body>` while open so a `position: sticky`/`fixed` ancestor's own stacking context
  * can't trap it. Unlike `<rfg-modal>`, this does **not** trap focus or make the rest of the page

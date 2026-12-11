@@ -104,7 +104,7 @@ everybody else. It reports 0, and the remedy for a finding is always the same: u
 **A second sweep asks the same question of the icon tile.** A tone-colored, fixed-size rounded
 box that is not `rounded-full` should have come from `essentials_icon_tile`. `rounded-full` is the
 whole discriminator, and it is doing real work: a circle is an avatar or a numbered step badge,
-which design.md keeps deliberately disjoint from tiles, and both appear in the app. The reports
+which the spec keeps deliberately disjoint from tiles, and both appear in the app. The reports
 hub was the one copy, and it had drifted on size, radius *and* text color — 28px/`rounded-lg`/
 `text-brand-700` against the helper's 36px/`rounded-xl`/`text-brand-600` — which is what a single
 hand-rolled component looks like after a while. The helper takes `size: :sm` now and the hub uses
@@ -158,7 +158,7 @@ Found the reported "ghost button that appears for a second" on `/distributions/n
 cost field) and the same defect on `/manage/edit` (the reminder day fields). `<select>` is excluded
 because select2 *replaces* one with its own container, which is a swap rather than a hide.
 
-`disclosure-audit.js` checks every **conditionally revealed field** against the rule in design.md.
+`disclosure-audit.js` checks every **conditionally revealed field** against the Conditional reveal rules in [`spec/components.md`](../../spec/components.md#conditional-reveal).
 
 ```bash
 pw bin/design/disclosure-audit.js
@@ -202,7 +202,7 @@ A compiled template is a *method body*, so the source is wrapped before compilin
 is legal there, and treating "Invalid yield" at the top level as a defect reported four healthy
 partials on the first run.
 
-`citation-audit.py` classifies the **industry citations** in `design.md` and the decision log.
+`citation-audit.py` classifies the **industry citations** in the spec's chapters, `design.md` and the decision log.
 
 ```bash
 python3 bin/design/citation-audit.py          # the summary and the risky ones
@@ -292,7 +292,7 @@ outruns the checking behind them**: naming an artifact (`OverflowMenu`, `slds-tr
 `<Table sticky />`) is evidence a reader can look up and disagree with; asserting that four systems
 all do something, with nothing named, is not.
 
-Written after a real error. design.md justified the selection bar covering the filter row with
+Written after a real error. The origin app's spec justified the selection bar covering the filter row with
 "three of the four keep it in the toolbar", citing Carbon, Material, GitHub and Gmail -- and only
 Carbon takes the filters away. The other three were counted as agreeing by describing them all as
 "keeping it in the toolbar", which is true of the category and false of the specific behavior.
@@ -312,7 +312,7 @@ old form takes it from 2 to 3 and exits 1.
 The two claims still counted are the proximity test's known limit, and it says so in its own output:
 an absolute about *this app* ("every tab's controller goes in `active_on`") sitting within 90
 characters of a system's name. Both are measured claims about our own code, which is where an
-absolute belongs. The standard they are measured against is **"Citing another system"** in design.md.
+absolute belongs. The standard they are measured against is [GOV-007](../../spec/governance.md#gov-007--a-citation-names-the-artifact-and-checks-the-specific-behavior).
 
 `layout-shift-audit.js` scores **what moves after it is drawn**, on every screen.
 
@@ -537,7 +537,7 @@ reported — a column whose shape changes as you read *down* it, because the act
 It reports three failures — `3+ inline, no menu`, `varies row to row`, `mixed control heights` —
 and one **advisory**, `menu for 2 or fewer`.
 
-**The advisory is advisory on purpose.** design.md collapses a table when three or more actions are
+**The advisory is advisory on purpose.** The spec collapses a table's actions into a menu when three or more actions are
 possible *or* when which actions exist depends on state. This reads one render of one seed, so it
 sees the count and not the variance: `/items` builds Delete, Deactivate or a disabled Deactivate from
 the item's state, and on seed data every row lands in the same branch. Reported as a failure it said

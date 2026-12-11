@@ -34,7 +34,7 @@ export default {
           "- The active preset is marked with `aria-current`.",
           "- The component fires `rfg-change` with `{ start, end, label }`. You decide how to apply it, for example as URL parameters.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#date-range-picker)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#date-range-picker)",
         ].join("\n"),
       },
     },

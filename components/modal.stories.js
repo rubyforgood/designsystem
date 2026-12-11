@@ -32,7 +32,7 @@ export default {
           "- A long body scrolls on its own and can be reached by keyboard.",
           "- Open and close it with `.show()` and `.close()`. It fires `rfg-close` when it closes.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#modals)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#modal)",
         ].join("\n"),
       },
     },

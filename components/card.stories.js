@@ -25,7 +25,7 @@ export default {
           "- The header and footer only render when they have content, so an empty card adds nothing extra for screen readers.",
           "- The card heading is styled text, not a heading element. If the card is a page section that should appear in the heading outline, put a real heading in the body.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#cards)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#card)",
         ].join("\n"),
       },
     },

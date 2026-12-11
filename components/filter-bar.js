@@ -1,7 +1,7 @@
-// `<rfg-filter-bar>` — implements design.md's "Filter bar" section: filters submit as a real GET
+// `<rfg-filter-bar>` — implements the spec's Filter bar rules: filters submit as a real GET
 // request (a filtered view is a shareable, bookmarkable URL — never client-only state or a POST),
 // and a bar whose controls fit on one line shows them; only a bar that doesn't fold. Two is the
-// threshold design.md measures and settles on — a disclosure in front of one or two controls is a
+// threshold the spec measures and settles on — a disclosure in front of one or two controls is a
 // click that buys nothing.
 //
 // Composes `<rfg-disclosure>` for the folded case (reuse, not a second accordion
@@ -33,7 +33,7 @@ function isSet(field) {
 const CONTROLS = "input, select, textarea, button";
 
 /**
- * Filters submit as a real GET request — design.md's "Filter bar" section. A bar whose
+ * Filters submit as a real GET request — the spec's Filter bar rules. A bar whose
  * controls fit on one line shows them; only a bar that doesn't fold composes
  * `<rfg-disclosure>` for the folded case.
  *

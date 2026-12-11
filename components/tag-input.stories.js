@@ -25,7 +25,7 @@ export default {
           "- It has no dropdown arrow, on purpose. It shouldn't look like a select.",
           "- It works inside a normal `<form>`. Set `name` and it submits like any other field.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#tag-input)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#tag-input)",
         ].join("\n"),
       },
     },

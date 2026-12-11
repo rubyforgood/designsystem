@@ -1,4 +1,4 @@
-// `<rfg-pagination>` — implements design.md's "Pagination" section.
+// `<rfg-pagination>` — implements the spec's Pagination rules.
 //
 // **The label states the range, not the page**: "Showing 31–45 of 272", never "Page 3 of 19" — a
 // page number is a proxy whose meaning changes with page size and answers a different question
@@ -8,7 +8,7 @@
 // fixed, predictable shape.
 //
 // **The control set does not change width**: first/last/prev/next stay present and disabled
-// rather than disappearing, except first/last specifically, which design.md keeps absent on a
+// rather than disappearing, except first/last specifically, which the spec keeps absent on a
 // single-page collection (they'd name nothing to jump to) and present-but-disabled on a longer
 // one at the ends.
 //
@@ -23,8 +23,8 @@
 import { LitElement, html, css, nothing } from "lit";
 
 /**
- * States the range, not the page number ("Showing 31–45 of 272") — design.md's "Pagination"
- * section. Real `<a>` links so a paginated view stays a shareable URL; the control set
+ * States the range, not the page number ("Showing 31–45 of 272") — the spec's Pagination rules.
+ * Real `<a>` links so a paginated view stays a shareable URL; the control set
  * doesn't change width as pages run out.
  *
  * @element rfg-pagination

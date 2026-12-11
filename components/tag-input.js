@@ -1,4 +1,4 @@
-// `<rfg-tag-input>` — implements design.md's "Tag input" section: a free-form list of short
+// `<rfg-tag-input>` — implements the spec's Tag input rules: a free-form list of short
 // values. Type a word and press Enter; comma and Tab also commit; Backspace on an empty box
 // removes the last chip. Duplicates are refused case-insensitively.
 //
@@ -9,14 +9,14 @@
 // underlying native control is exactly the control it always was," done through the platform's
 // own form-participation API instead of a hidden input.
 //
-// **Not a disguised `<select>`** — design.md's own incident: free-tagging mode that resembled
+// **Not a disguised `<select>`** — the spec's own incident: free-tagging mode that resembled
 // select2 got clicked expecting a dropdown to open, and nothing did. This element has no
 // select-like chrome (no chevron, no dropdown affordance) at all; it's a text input with chips,
 // and looks like one.
 import { LitElement, html, css } from "lit";
 
 /**
- * A free-form list of short values — design.md's "Tag input" section. Type a word and press
+ * A free-form list of short values — the spec's Tag input rules. Type a word and press
  * Enter; comma and Tab also commit; Backspace on an empty box removes the last chip.
  * Duplicates are refused case-insensitively. Form-associated (`ElementInternals`), so the
  * native form control stays the actual source of truth and the thing that submits.

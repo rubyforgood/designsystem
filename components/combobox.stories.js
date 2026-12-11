@@ -27,7 +27,7 @@ export default {
           "- Give the combobox a `label`. It is shown above the box and names the list.",
           "- If the script never loads, the native `<select>` still works and submits.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#comboboxes)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#combobox)",
         ].join("\n"),
       },
     },

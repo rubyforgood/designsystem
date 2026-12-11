@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# AUDIT-READS: design.md, docs/design-decisions.md, bin/design/citation-baseline.json
+# AUDIT-READS: design.md, spec/*.md, docs/design-decisions.md, bin/design/citation-baseline.json
 """Audits the industry citations in design.md and docs/design-decisions.md.
 
 Written after a real error: design.md justified the selection bar covering the filter row with
@@ -28,7 +28,11 @@ import re, sys, os
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DOCS = ["design.md", "docs/design-decisions.md"]
+import glob as _glob
+# design.md is now an index; the claims are in the chapters. Reading only the index would examine almost nothing and
+# report a clean count (AUD-003). coverage.md is generated from the chapters, so counting it would count them twice.
+DOCS = ["design.md", "docs/design-decisions.md"] + sorted(
+    os.path.relpath(p, ROOT) for p in _glob.glob(os.path.join(ROOT, "spec", "*.md")) if not p.endswith("coverage.md"))
 
 SYSTEMS = ["Carbon", "Material", "GitHub", "GitLab", "Gmail", "Linear", "Notion", "Airtable",
            "Google Drive", "Drive", "Ant Design", "Polaris", "Shopify", "Stripe", "Jira",
@@ -164,6 +168,9 @@ BASELINE = os.path.join(ROOT, "bin/design/citation-baseline.json")
 if "--check" in sys.argv:
     import json
     current = len(outstanding)
+    if not rows:
+        print("FAIL no claims citing two or more systems were found in any document read: a count of zero here is a check that looked at nothing.")
+        sys.exit(1)
     try:
         allowed = json.load(open(BASELINE))["outstanding"]
     except (OSError, KeyError, ValueError):

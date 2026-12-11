@@ -22,7 +22,7 @@ export default {
           "- Inside a control that already names the person, add `aria-hidden=\"true\"` to the avatar so the name isn't read twice.",
           "- When you do that, start the control's label with the visible initials, so a voice-control user can say what they see (WCAG 2.5.3 Label in Name).",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#icon-tiles-and-avatars)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#icon-tile-and-avatar)",
         ].join("\n"),
       },
     },

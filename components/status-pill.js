@@ -1,11 +1,11 @@
-// `<rfg-status-pill>` — implements design.md's "Status pills" section: communicates state, never
+// `<rfg-status-pill>` — implements the spec's Status pill rules: communicates state, never
 // an action. Never focusable, never looks pressable — see "a pill communicates state, not action"
 // and the badge-exception discipline it cross-references.
 //
 // Tones reuse the same semantic vocabulary as the rest of the system (neutral/info/success/
 // warning/danger/brand) rather than inventing a pill-specific palette.
 //
-// Known gap: design.md's own tint backgrounds come from Tailwind's `-50`/`-100` shade steps
+// Known gap: The spec's own tint backgrounds come from Tailwind's `-50`/`-100` shade steps
 // (e.g. `bg-emerald-50`), but tokens/ only exposes one value per semantic tone (--color-success,
 // not a scale). `color-mix()` approximates a -50-equivalent tint (15% of the tone mixed into
 // white) rather than a hand-picked shade — reasonable, but a real tint scale in tokens/ would be
@@ -16,11 +16,11 @@ import { LitElement, html, css } from "lit";
 const TONES = new Set(["neutral", "info", "success", "warning", "danger", "brand"]);
 
 /**
- * Communicates state, never an action — design.md's "Status pills" section. Never focusable,
+ * Communicates state, never an action — the spec's Status pill rules. Never focusable,
  * never looks pressable. Tones reuse the system's shared semantic vocabulary.
  *
  * @element rfg-status-pill
- * @slot icon - Optional icon (rare — see design.md).
+ * @slot icon - Optional icon (rare — see the spec).
  * @slot - The pill's label.
  */
 export class RfgStatusPill extends LitElement {

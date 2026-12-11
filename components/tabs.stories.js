@@ -24,7 +24,7 @@ export default {
           "- Give the tab set a `label`, and each `<rfg-tab-panel>` a `label` for its tab.",
           "- Keep the tab strip in the same place on every tab. Put per-tab controls inside the panel.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#tabs)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#tabs)",
         ].join("\n"),
       },
     },

@@ -25,7 +25,7 @@ export default {
           "- Give the group a `label` that names what it switches (\"Calendar range\").",
           "- The control fires `rfg-change`. Store the choice in the URL (a query parameter) so the view can be linked to and bookmarked.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#segmented-controls)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#segmented-control)",
         ].join("\n"),
       },
     },

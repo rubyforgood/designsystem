@@ -1,8 +1,8 @@
-// `<rfg-modal>` — implements design.md's "Modals" section: wraps native `<dialog>` +
+// `<rfg-modal>` — implements the spec's Modal rules: wraps native `<dialog>` +
 // `showModal()` rather than reimplementing focus trapping, Escape handling, background inertness
 // and top-layer stacking by hand — all of which `<dialog>` gives correctly for free.
 //
-// Shadow DOM means the one documented gotcha in design.md (a global CSS reset's `margin: 0`
+// Shadow DOM means the one documented gotcha in the spec (a global CSS reset's `margin: 0`
 // defeats `<dialog>`'s own centering `margin: auto`) can't actually happen here — the shadow
 // boundary already isolates this element's `<dialog>` from whatever reset the host page runs.
 // `margin: auto`/`max-height`/`max-width` are still set explicitly below, as sane defaults, not
@@ -15,8 +15,8 @@ import { LitElement, html, css } from "lit";
 
 /**
  * Wraps native `<dialog>` + `showModal()` rather than reimplementing focus trapping, Escape
- * handling, background inertness and top-layer stacking by hand — design.md's "Modals"
- * section. Public API mirrors the native element: `.show()`/`.close()`.
+ * handling, background inertness and top-layer stacking by hand — the spec's Modal rules.
+ * Public API mirrors the native element: `.show()`/`.close()`.
  *
  * @element rfg-modal
  * @slot - The dialog body.

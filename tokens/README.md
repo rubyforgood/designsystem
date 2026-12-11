@@ -1,14 +1,14 @@
 # Tokens
 
 The first piece of Phase 4 (see `docs/portability/design-md-tagging.md`) — pulling the Local
-*values* design.md's Foundations section states (indigo, Figtree, Bootstrap Icons, a specific
+*values* the Foundations chapter ([`spec/foundations.md`](../spec/foundations.md)) states (indigo, Figtree, Bootstrap Icons, a specific
 4px spacing scale) apart from the Portable *rules* those values happen to satisfy, so a team
 adopting this system can keep the rules and replace the values without hunting through prose to
 find every place a hex code or a font name is buried.
 
 `theme.css` is the shipped default — Human Essentials' actual palette, unmodified — implemented
 as a Tailwind v4 `@theme` block. Swap its **values**, not its **structure** (the role names on
-the left): design.md's component rules refer to roles (`brand-600`, `--color-success`), not to
+the left): the spec's component rules refer to roles (`brand-600`, `--color-success`), not to
 "indigo" or "emerald" by name, so as long as every role still resolves to *something*, retheming
 is a find-and-replace in one file, not an edit to the spec.
 
@@ -77,7 +77,7 @@ Both are Beta. The `tokens.css` values were checked against what the Tailwind v4
   system-wide, not a per-page judgment call.
 
 **Local (this default's answer):**
-- Figtree. The specific class combinations in design.md's Typography table (`text-2xl font-bold
+- Figtree. The specific class combinations in the Typography rules of [`spec/foundations.md`](../spec/foundations.md) (`text-2xl font-bold
   tracking-tight text-slate-900` for an h1, etc.) are this default's expression of "one
   consistent treatment," in this default's utility vocabulary.
 
@@ -103,7 +103,7 @@ Both are Beta. The `tokens.css` values were checked against what the Tailwind v4
   open-ended shadow scale — the discipline is "elevation means something," not the specific count.
 
 **Local (this default's answer):**
-- Tailwind's default 4px scale, unmodified. The specific values in design.md's Spacing table
+- Tailwind's default 4px scale, unmodified. The specific values in the Spacing rules of [`spec/foundations.md`](../spec/foundations.md)
   (page gutter, card padding, table cell padding, field spacing) are this app's answers within
   that scale, not universal constants — `design-system-migration`'s own writing-rules guidance
   tags exactly this shape of value as Local ("pick a size and enforce it — the value is yours").

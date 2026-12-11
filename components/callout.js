@@ -1,4 +1,4 @@
-// `<rfg-callout>` — implements design.md's "Callouts" section: a notice about the page/record's
+// `<rfg-callout>` — implements the spec's Callout and flash message rules: a notice about the page/record's
 // *persistent* state ("this is how things are here"), distinct from `<rfg-flash-message>`'s
 // one-time, per-event notice ("that worked") — conflating the two produces either a warning that
 // disappears when it shouldn't, or a one-time confirmation that inexplicably persists. No
@@ -11,7 +11,7 @@
 // `role="alert"` (assertive). `role="none"` is still accepted and means the same as no role.
 // Before 0.2.0 the default was alert for warning/danger and status otherwise, on every callout.
 //
-// Placement is explicitly **not** this element's job — design.md: "a reusable component
+// Placement is explicitly **not** this element's job — the spec: "a reusable component
 // shouldn't know or assume where it sits on the page; spacing relative to siblings stays the
 // caller's responsibility." No margin is set here; the host positions it.
 import { LitElement, html, css, nothing } from "lit";
@@ -20,7 +20,7 @@ const TONES = new Set(["info", "success", "warning", "danger"]);
 
 /**
  * A notice about the page/record's *persistent* state ("this is how things are here") —
- * design.md's "Callouts" section — distinct from `<rfg-flash-message>`'s one-time, per-event
+ * The spec's Callout and flash message rules — distinct from `<rfg-flash-message>`'s one-time, per-event
  * notice. No auto-dismiss, on purpose. Placement is deliberately not this element's job.
  *
  * @element rfg-callout

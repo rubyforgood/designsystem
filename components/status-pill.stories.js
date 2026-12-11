@@ -24,7 +24,7 @@ export default {
           "- The word carries the meaning, so the status doesn't rely on color alone. Always write a clear label.",
           "- An icon in the `icon` slot is decorative and hidden from assistive tech.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#status-pills)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#status-pill)",
         ].join("\n"),
       },
     },

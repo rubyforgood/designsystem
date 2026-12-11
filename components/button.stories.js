@@ -34,7 +34,7 @@ export default {
           "- Give an icon-only button an `aria-label`. The component warns in the console if a button has no accessible name.",
           "- Icons in the `icon` slot are hidden from assistive tech automatically.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#buttons)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#button)",
         ].join("\n"),
       },
     },

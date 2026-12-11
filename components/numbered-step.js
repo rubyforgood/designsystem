@@ -1,10 +1,10 @@
-// `<rfg-numbered-step>` — implements design.md's "Numbered steps" section: a visual step number
+// `<rfg-numbered-step>` — implements the spec's Numbered step rules: a visual step number
 // disc beside an ordered-list item is decorative and hidden from assistive tech, because the
 // number is already carried by the list's own semantics (`<ol>`) — showing it to AT too would
 // announce the position twice.
 //
 // Deliberately a separate element from `<rfg-avatar>`, even though both are a circular disc with
-// short text: design.md keeps the step disc and the initials avatar apart on purpose — visual
+// short text: The spec keeps the step disc and the initials avatar apart on purpose — visual
 // similarity alone isn't reason enough to share one implementation when merging them would need
 // a size-and-semantics argument at every call site.
 //
@@ -14,8 +14,8 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * A visual step number disc beside an ordered-list item — design.md's "Numbered steps"
- * section. Decorative and hidden from assistive tech, since the position is already carried
+ * A visual step number disc beside an ordered-list item — the spec's Numbered step rules.
+ * Decorative and hidden from assistive tech, since the position is already carried
  * by the list's own `<ol>` semantics. Renders as a flex row meant to sit inside an `<li>`.
  *
  * @element rfg-numbered-step

@@ -1,6 +1,6 @@
-// `<rfg-page-tabs>` — implements design.md's "Tabs" section, the **page-tabs** half: each tab is
+// `<rfg-page-tabs>` — implements the spec's Tabs rules, the **page-tabs** half: each tab is
 // its own URL. Deliberately *not* the ARIA tablist pattern (see tabs.js for that, panel-tabs) —
-// design.md is explicit that using `role="tab"` for something that navigates is an accessibility
+// The spec is explicit that using `role="tab"` for something that navigates is an accessibility
 // bug, not a style choice, because the tablist pattern promises an in-page panel swap and
 // intercepts arrow keys a plain link list wouldn't. This is just a styled `<nav>` of real links;
 // the host sets `aria-current="page"` on whichever `<a>` is current, since this element has no
@@ -9,7 +9,7 @@ import { LitElement, html, css } from "lit";
 
 /**
  * Each tab is its own URL, styled as a `<nav>` of real links, not the ARIA tablist pattern —
- * design.md's "Tabs" section, the page-tabs half. The host sets `aria-current="page"` on
+ * The spec's Tabs rules, the page-tabs half. The host sets `aria-current="page"` on
  * whichever link is current. See `<rfg-tabs>` for the panel-tabs half.
  *
  * @element rfg-page-tabs

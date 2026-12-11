@@ -1,4 +1,4 @@
-// `<rfg-table>` — implements the clearly Portable core of design.md's "Tables" section: a
+// `<rfg-table>` — implements the clearly Portable core of the spec's Table rules: a
 // scroll-not-squeeze container (WCAG 1.4.10's data-table exemption), top-aligned cells
 // (`vertical-align: middle` is invisible until a cell wraps, then every single-line cell in that
 // row floats off the baseline), and the three column-type utility classes applied consistently
@@ -6,8 +6,7 @@
 //
 // **Deliberately out of scope**, named rather than silently omitted: frozen/pinned columns, row
 // selection + batch action bars, and the scroll rail's own affordances (edge shadows, overflow
-// indicators). design.md's own tagging pass already calls the Row actions / Table sections "a
-// single, fully-worked case study" rather than something to generalize wholesale — these pieces
+// indicators). The spec treats pinned columns and row selection as Patterns (PAT-042 to PAT-048), not part of this element — these pieces
 // are measured against one app's specific layout (pixel-exact scroll offsets, a dark floating
 // bar's `bottom-12`) and aren't a good first candidate to port as-is. This element covers the
 // part that *is* a stable, portable rule: the table primitive itself.
@@ -115,7 +114,7 @@ function ensureCellStylesInjected() {
 }
 
 /**
- * The Portable core of design.md's "Tables" section: a scroll-not-squeeze container and
+ * The Portable core of the spec's Table rules: a scroll-not-squeeze container and
  * top-aligned cells. The host provides the actual `<table>` markup; this element only wraps,
  * scrolls, and supplies shared classes the host's own cells opt into.
  *

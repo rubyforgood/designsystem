@@ -29,7 +29,7 @@ export default {
           "- You wire your own trigger (a radio, checkbox or select) to the `shown` property.",
           "- If the page loads with the answer already chosen, set `shown` in the markup so the field renders visible straight away.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#conditional-reveal)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#conditional-reveal)",
         ].join("\n"),
       },
     },

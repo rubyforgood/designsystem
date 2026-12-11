@@ -24,7 +24,7 @@ export default {
           "- The back link is a real link, so it works with the keyboard, middle-click and the browser's history.",
           "- Give the back link a label that names where it goes, such as \"Back to projects\".",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#page-header)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#page-header)",
         ].join("\n"),
       },
     },

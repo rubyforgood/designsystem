@@ -24,7 +24,7 @@ export default {
           "- The required marker is shown visually and set programmatically, never only one of the two.",
           "- You provide the native control as the child, and an error message that says what to fix.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#forms-required-fields-and-validation-errors)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#field)",
         ].join("\n"),
       },
     },

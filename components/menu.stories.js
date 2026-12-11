@@ -28,7 +28,7 @@ export default {
           "- You provide the items as real `<a role=\"menuitem\">` or `<button role=\"menuitem\">` elements. For a disabled item, use `aria-disabled=\"true\"`, never the `disabled` attribute: a natively disabled button can't take focus, so the menu skips it and nobody can read why it's unavailable. For a disabled link, use `<span role=\"menuitem\" aria-disabled=\"true\" tabindex=\"0\">`.",
           "- Give the menu a `label` and an icon-only trigger an `aria-label`, such as \"Actions for Website redesign\".",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#row-actions)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#menu)",
         ].join("\n"),
       },
     },

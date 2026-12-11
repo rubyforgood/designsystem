@@ -1,0 +1,37 @@
+# Unreleased: changes since v0.1.10, held for 0.2.0
+
+A draft of the release notes, written 2026-12-11 from the commits that touched `components/` and `tokens/` since the `v0.1.10` tag. Nothing here is
+released: the version bump and the notice to adopting apps are held until the chapters have been read (see [`todo.md`](todo.md)), and the policy for
+what a minor release may break is in [`CONTRIBUTING.md`](../CONTRIBUTING.md) and GOV-010. Each row is one change as its commit message states it; read the commit
+before publishing a row. The upgrade notes for the breaking ones are in [`components/README.md`](../components/README.md).
+
+## Breaking
+
+| Component | Change | Commit |
+| --- | --- | --- |
+| `<rfg-callout>` | No live-region role by default. It gave `alert` and `status` roles to every callout, including those already on the page at load, which MDN advises against. Set `role="status"` or `role="alert"` for one inserted after load; `role="none"` still works. | `f6f2d75` |
+| `<rfg-error-summary>` | Its messages are links to their fields, and it takes focus: the host passes `autofocus`. The list's line height is 1.75 so stacked links meet the 24px target size. | `61b6266` |
+| `<rfg-segmented-control>` | A radio group (`role=radiogroup` and `radio`, `aria-checked`, roving tabindex, arrow keys with wrap), where it was a group of `aria-pressed` buttons. | `37ae161` |
+| `<rfg-conditional-reveal>` | Sets no margin on itself (CMP-098). A host that relied on the old top margin adds its own. | `5ec9337` |
+| `<rfg-table>` | Free text in a `.clamp` element is limited to three lines, with a "Full text" button where it is cut; a one-line ellipsis cut is now the opt-in `.clip` class, and `.notes` only lets text wrap. A column that used `.notes` to clip now wraps. | `e18fbfc` |
+
+## Fixes and additions that change what an adopter sees
+
+| Component | Change | Commit |
+| --- | --- | --- |
+| `<rfg-field>` | Keeps the control's own `aria-describedby` when there is no error, where it deleted it and removed any hint the page had added; adds a `hint` property, listed before the error. | `61b6266` |
+| `<rfg-error-summary>` | Its list keeps its indent and bullets under a CSS reset (CMP-099). | `5ec9337` |
+| `<rfg-menu>` | Tab closes the menu and moves focus out; it walked down the items and left the menu open. | `a8e63fd` |
+| `<rfg-combobox>` | `aria-expanded` is on the text box and not on a div, the list closes on Tab with half-typed text, and an empty listbox has no non-option child. | `32e5597` |
+| `<rfg-tag-input>` | A live region announces adds, removals and refusals; a duplicate is refused with "is already added" and not silently; pasted text with commas becomes separate values, because the form submits them joined by commas. | `32e5597` |
+| `<rfg-popover>` | An unlabeled popover has no name and warns in the console, instead of a placeholder name. | `0e031e1` |
+| `<rfg-modal>` | Warns in the console when it has no heading. | `fd81e05` |
+| `<rfg-table>` | A table wider than its box can be scrolled from the keyboard: the scroll box is a named stop while it overflows. | `8bc5b56` |
+| `<rfg-stats>` | Each `<dt>` comes before its `<dd>`, as the HTML content model requires; the column is reversed in CSS so the figure is still drawn above its label. | `89a9a46` |
+| Tokens | New `--color-{success,warning,info,danger}-text` (the 700 step); `icon-tile`, `callout` and `flash-message` color their icons with them, so warning icons meet 3:1 on their tint. | `93e3b1c` |
+| `<rfg-flash-message>` | No behavior change: the claim that WCAG 2.2.1 requires pausing on hover and focus was wrong and is corrected in the component, its README and its stories. | `6b588cb` |
+
+## Not in the package
+
+Audits, fixtures, the spec chapters and the Storybook site changed a great deal in the same period; the audits are not part of the component API. The `viewportSize`
+option that ten audits passed to Playwright was ignored (the option is `viewport`), so their width settings had no effect; that is fixed in `0a4e7da`.

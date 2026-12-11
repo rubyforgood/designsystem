@@ -23,7 +23,7 @@ export default {
           "- Give it a `label` that says what it controls, such as \"More filters\". The label stays the same when open or closed. Don't use \"Show\" and \"Hide\".",
           "- Don't put other buttons or links inside the trigger. Place them beside it.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#disclosures)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#disclosure)",
         ].join("\n"),
       },
     },

@@ -1,15 +1,15 @@
-// `<rfg-tabs>` + `<rfg-tab-panel>` — implements design.md's "Tabs" section, the **panel-tabs**
+// `<rfg-tabs>` + `<rfg-tab-panel>` — implements the spec's Tabs rules, the **panel-tabs**
 // half: panels swap in place at the same URL. Full ARIA Tabs pattern (WAI-ARIA APG), not a
 // styled set of buttons — `role="tab"` makes a real promise to assistive tech ("activating this
 // swaps a panel"), which only a true tablist keeps.
 //
 // For the other half — **page tabs**, where each tab is its own URL — see page-tabs.js. Using
-// this element for URL-backed navigation would be the exact accessibility bug design.md calls
+// this element for URL-backed navigation would be the exact accessibility bug the spec calls
 // out: a tablist intercepts arrow keys a normal link list wouldn't, promising an in-page panel
 // swap that doesn't happen.
 //
 // Roving tabindex, automatic activation (arrow keys both move focus and select — the shape Ant
-// Design, Material and Carbon's own Tabs components use, per design.md's citation), Home/End to
+// Design, Material and Carbon's own Tabs components use, per the spec's Tabs rules), Home/End to
 // jump to the first/last tab.
 //
 // Renders into **light DOM**, not a shadow root (`createRenderRoot()` returns `this`) — found,
@@ -81,7 +81,7 @@ const STYLES = css`
 `;
 
 /**
- * Panels swap in place at the same URL, using the full ARIA Tabs pattern — design.md's
+ * Panels swap in place at the same URL, using the full ARIA Tabs pattern — the spec's
  * "Tabs" section, the panel-tabs half. Roving tabindex, automatic activation, Home/End. See
  * `<rfg-page-tabs>` for the URL-backed half.
  *

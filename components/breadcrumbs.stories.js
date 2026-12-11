@@ -29,7 +29,7 @@ export default {
           "- The current page is plain text with `aria-current=\"page\"`, never a link to itself.",
           "- Set `label` to change the navigation landmark's name.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#breadcrumbs)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#breadcrumbs)",
         ].join("\n"),
       },
     },

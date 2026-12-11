@@ -1,7 +1,7 @@
 // `<rfg-combobox>` — a searchable, single- or multi-select dropdown, replacing the native
 // `<select>`/`<select multiple>` it wraps. Human Essentials still depends on jQuery select2 for
 // exactly this need in 14 views (storage locations, items, users — see this app's own CLAUDE.md),
-// and design.md already names the friction: manual pixel-matching against `.select2-selection`,
+// and the spec already names the friction: manual pixel-matching against `.select2-selection`,
 // a stylesheet needing `!important` nothing else in the system does.
 //
 // **Wraps a host-provided `<select>`/`<select multiple>`, the same "wrap, don't reimplement"

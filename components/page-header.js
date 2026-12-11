@@ -1,7 +1,7 @@
-// `<rfg-page-header>` — implements design.md's "Page header" section. Owns the page's only
+// `<rfg-page-header>` — implements the spec's Page header rules. Owns the page's only
 // `<h1>`; a host should not also render its own h1 elsewhere on the page.
 //
-// Shape rule, measured rather than eyeballed in design.md: the back link and title sit as one
+// Shape rule, measured rather than eyeballed in the spec: the back link and title sit as one
 // block with an 8px gap; the row uses `items-end` when there's no subtitle (so a 40px action
 // button sits on the h1's baseline) and `items-start` when there is one (so the action can't be
 // dragged down to the subtitle's baseline instead). That's why the alignment below is derived
@@ -10,7 +10,7 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * Owns the page's only `<h1>` — design.md's "Page header" section; the host should not also
+ * Owns the page's only `<h1>` — the spec's Page header rules; the host should not also
  * render its own `<h1>` elsewhere on the page. Alignment is derived from whether `subtitle`
  * is set, rather than kept in sync by hand.
  *

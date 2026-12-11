@@ -22,7 +22,7 @@ export default {
           "- The number in the circle is hidden from screen readers. The list already announces each step's position, so showing it twice would repeat it.",
           "- You provide the list. Wrap steps in a real `<ol>`, with each `<rfg-numbered-step>` inside an `<li>`.",
           "",
-          "[Full guidelines in design.md](https://github.com/rubyforgood/designsystem/blob/main/design.md#numbered-steps)",
+          "[Full guidelines in the spec](https://github.com/rubyforgood/designsystem/blob/main/spec/components.md#numbered-step)",
         ].join("\n"),
       },
     },

@@ -54,7 +54,7 @@ export class RfgErrorSummary extends LitElement {
     }
 
     /* The glyph sits in its own column; heading and list share the next, so the bullets line up
-       under the heading's text rather than the icon (design.md: structural, not left-padding
+       under the heading's text rather than the icon (the spec: structural, not left-padding
        measured against the icon, which goes stale the moment the type scale moves). */
     .content {
       flex: 1;

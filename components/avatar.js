@@ -1,9 +1,9 @@
-// `<rfg-avatar>` — implements design.md's "Icon tiles and avatars" section, the avatar half: a
+// `<rfg-avatar>` — implements the spec's Icon tile and avatar rules, the avatar half: a
 // circular initials avatar, kept as its own element from `<rfg-icon-tile>` ("reserve two distinct
 // visual vocabularies ... and never let them overlap").
 //
 // Unlike the icon tile (always decorative, next to a heading that already names it), an avatar is
-// sometimes the *only* visible indicator of who it represents (design.md's own example: an
+// sometimes the *only* visible indicator of who it represents (the spec's own example: an
 // account-menu trigger that shows initials with the name surfacing only once the panel opens). So
 // this carries an accessible name by default — computed from `name` — rather than being
 // unconditionally `aria-hidden`; a host embedding it inside a control that already announces the
@@ -19,7 +19,7 @@ function initialsFor(name) {
 }
 
 /**
- * Circular initials avatar — design.md's "Icon tiles and avatars" section, the avatar half.
+ * Circular initials avatar — the spec's Icon tile and avatar rules, the avatar half.
  * Carries an accessible name by default, computed from `name`, since an avatar is sometimes
  * the only visible indicator of who it represents.
  *

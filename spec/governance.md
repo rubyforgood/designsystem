@@ -18,7 +18,7 @@ makes an old citation say something its author never read.
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** This repository's convention, held by the lint with a control for a duplicate and one for a gap. It cannot see a rule that was deleted
-from the end of a prefix, because nothing follows it to make a gap. No published source was read.
+from the end of a prefix, because nothing follows it to make a gap, and so cannot see its ID being reused. No published source was read.
 
 ### GOV-002 · A rule that rests on weak ground is not Stable, and is listed
 
@@ -33,7 +33,7 @@ is what lets a later reader strengthen, change or drop the rule instead of inher
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** The first run of this check found two Beta rules (CMP-098, CMP-099) written without their rows, which were added. The check reads status and a
-row's presence, not whether the row says anything true, and it does not flag a row left behind for a rule that became Stable, because the list also holds
+row's presence, not whether the row says anything true. It enforces only that a Beta or Experimental rule is listed, so a weak rule marked Stable is not caught, and it does not flag a row left behind for a rule that became Stable, because the list also holds
 rows for Stable rules whose gap is of another kind.
 
 ### GOV-003 · Normative text is about no single app
@@ -96,7 +96,7 @@ claim in a normative spec that was never measured and was false. A count taken f
 
 **Rule.** When a rule is argued from what other systems do, each system is named with something a reader can look up (a component, a documented page), or the
 claim says it is an observation. Each system is checked against the exact behavior and not the category. An absolute ("all", "none", "nobody") is used only
-where every case was checked; "I found no system that does this" says the same and is true.
+where every case was checked; "I found no system that does this" gives a reader the same information and is true.
 **Why.** One decision was justified with "three of the four keep it in the toolbar", naming four systems, when only one took the filters away. The other three were
 counted by describing all four as "keeping it in the toolbar", true of the category and false of the behavior. One question from a reader brought it down.
 **Verify.**
@@ -108,8 +108,8 @@ claims of the riskiest form rises.
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** One app's record: after the toolbar error, the audit found 32 more claims in the same form. The audit finds claims whose form outruns their checking,
-and cannot tell whether one is true; it reads `design.md` and the decision log, and the chapters of this spec were run through it once and found no outstanding
-claim but are not scanned in CI. No published source was read.
+and cannot tell whether one is true. It reads the chapters of this spec, `design.md` and the decision log (98 claims citing two or more systems, none outstanding, on 2026-12-11; 17 four-system claims in the decision log are excused because they are corrected in place by annotation);
+until the chapters were added it read only the index and would have reported a clean count on almost nothing. No published source was read.
 
 ### GOV-008 · A quotation is the source's own words
 
@@ -188,10 +188,10 @@ that says one thing in its title and another in its body.
 **Verify.**
 - manual: [procedure](manual-checks.md#gov-013)
 **Decide.** Who reads.
-**Default.** The `todo.md` list of chapters "awaiting review", and a reader other than the author, with the chapter, its manual procedures and the audits.
+**Default.** The chapter table in `design.md`, where each chapter's status says whether it is awaiting review, in progress or read, and a reader other than the author, with the chapter, its manual procedures and the audits.
 **Refs.** None.
 **Status.** Experimental.
-**Evidence.** No chapter of this spec has had one yet; each is marked awaiting review or in progress, which is the state this rule describes. Several carried-over claims in the first chapters
+**Evidence.** No chapter of this spec has been read cold by a person. On 2026-12-11 one reader that was not its author (a subagent given only the repository, not this conversation) read the Auditing, Adopting and Governance chapters and found 21 problems (rules stated more strongly than the lint enforces, a stale count, a changelog that did not exist for this package, unsourced text in quotation marks, a rule that contradicted the rules it listed), which were addressed. That is the case for the rule, and it is not a human cold read; each chapter is marked awaiting review or in progress. Several carried-over claims in the first chapters
 were found wrong by re-verifying them (the Foundations and Accessibility sweep of 2026-12-08), which is the case for it. The rule is untested.
 
 ### GOV-014 · A decision only the owner can make is recorded with its options, and the rule says so
@@ -202,7 +202,7 @@ not settled by whichever default shipped.
 **Verify.**
 - manual: [procedure](manual-checks.md#gov-014)
 **Decide.** Who the owner is.
-**Default.** The "Owner decisions" entry in `docs/todo.md`, which lists each by rule ID.
+**Default.** The "Decisions only the owner can make" entry in `docs/todo.md`, which lists each by rule ID with its options.
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** This repository holds eight such decisions (CMP-086, 023, 082, 043, 075, 080, FND-017 and COPY-016). No published source was read.
