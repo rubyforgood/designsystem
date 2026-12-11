@@ -661,6 +661,266 @@
       ]
     },
     {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-001",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Every rule says how it is checked, in a form a tool can read",
+      "verify": [
+        {
+          "check": "verify-typed",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "spec-lint.py",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-002",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A check a rule names exists in the script it names",
+      "verify": [
+        {
+          "check": "check-exists",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "spec-lint.py",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-003",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A run that examined nothing has not passed",
+      "verify": [
+        {
+          "check": "vacuous-run",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "fixture-tests.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "none-examined",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "spec-lint.py",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-004",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Every automated check is shown to fail and to stay silent",
+      "verify": [
+        {
+          "check": "fixture-pair",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "spec-lint.py",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-005",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A fail run fails for the stated reason",
+      "verify": [
+        {
+          "check": "fail-for-stated-reason",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "fixture-tests.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-006",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "The runner that checks the fixtures is itself checked",
+      "verify": [
+        {
+          "check": "inverted-expectation",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "fixture-tests.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-007",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Break the check, and its fixtures must notice",
+      "verify": [
+        {
+          "check": "mutant-noticed",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "fixture-tests.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "mutated-fails",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/component-mutants.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-008",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "An audit's scope is read from the system, not listed by hand",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#aud-008",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-009",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "What an audit could not reach is reported, not silent",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#aud-009",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-010",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "An audit's outcome against a reference system is pinned, and drift fails",
+      "verify": [
+        {
+          "check": "outcome-pinned",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/reference-app/known-outcomes.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-011",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "After a change, audits are chosen by what each declares it reads",
+      "verify": [
+        {
+          "check": "undeclared-fails",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "which-audits.rb",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-012",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A count that must not grow is held by a baseline",
+      "verify": [
+        {
+          "check": "baseline-ratchet",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "citation-audit.py",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/auditing.md",
+      "fixture_tested": false,
+      "id": "AUD-013",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "An audit runs in each browser engine the product supports",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#aud-013",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-001",

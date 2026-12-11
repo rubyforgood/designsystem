@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
+# AUDIT-READS: DOCS, AUDITS, spec/, components/, tokens/, examples/, plugin/, archive/
 # Fails on British spellings in any tracked text file. This repo is US English only
 # (CONTRIBUTING.md). Added 2026-11-23 after British spellings ("colour", "behaviour", "-ise") were
 # found across 146 files and converted in commit a95e806.

@@ -911,3 +911,24 @@ Note whether the row header is read when focus lands on a control; record it on 
 **How.** Set the window under the width and look for the opener; open and close the navigation with the keyboard, then Tab with it closed.
 **Pass.** The opener is visible and named; closed, Tab skips the navigation.
 
+<a id="aud-008"></a>
+## AUD-008 · Scope from the system
+
+**Look at.** Each audit's source.
+**How.** Find where it gets the list of things it checks.
+**Pass.** The list comes from the system's inventory (a router, a schema, an index, an adapter's list), not from names written in the audit.
+
+<a id="aud-009"></a>
+## AUD-009 · Skipped is not clean
+
+**Look at.** The output of each audit run.
+**How.** Find the lines for pages it could not examine, and compare with the summary.
+**Pass.** A skipped or unreachable page is listed by name, and the run does not read as clean about it.
+
+<a id="aud-013"></a>
+## AUD-013 · Engines
+
+**Look at.** The `engines` job's output for each engine.
+**How.** For each fixture that behaves differently from Chromium, decide whether the audit's assumption is wrong or the engine differs.
+**Pass.** Each difference is fixed in the audit or recorded in the rule it affects.
+

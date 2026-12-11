@@ -172,6 +172,19 @@ needs a decision: find the source, measure it, or drop it.
 | RSP-010 | Experimental | One app's thresholds; the nearest standard is 1.4.10's 256 height. | Port the chrome audit. |
 | RSP-011 | Beta | One sentence of WCAG; the audit is not ported. | Port the clipped-text check. |
 | RSP-012 | Experimental | One app's finding; no source. | Accept. |
+| AUD-001 | Beta | This system's convention and one app's record; no published source. | Accept. |
+| AUD-002 | Beta | This system's convention and one app's record; no published source. | Accept. |
+| AUD-003 | Beta | This system's convention and one app's record; no published source. | Accept. |
+| AUD-004 | Beta | This system's convention and one app's record; no published source. | Accept. |
+| AUD-005 | Beta | This system's convention and one app's record; no published source. | Accept. |
+| AUD-006 | Beta | This system's convention and one app's record; no published source. | Accept. |
+| AUD-007 | Beta | One clause of the abstract read; the study mutates code, this system mutates the audit. | Accept. |
+| AUD-008 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
+| AUD-009 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
+| AUD-010 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
+| AUD-011 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
+| AUD-012 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
+| AUD-013 | Experimental | A local WebKit measurement; Firefox never run. | Sort the engine differences. |
 
 ## Not rules, but also unfinished
 

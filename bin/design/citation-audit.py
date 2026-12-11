@@ -169,6 +169,7 @@ if "--check" in sys.argv:
     except (OSError, KeyError, ValueError):
         print(f"No baseline at {BASELINE}. Write one with --bless.")
         sys.exit(1)
+    # CHECK baseline-ratchet
     if current > allowed:
         print(f"\nFAIL {current} unevidenced claims, baseline {allowed}.")
         print("Name the component, or say what you observed -- see \"Citing another system\" in design.md.")

@@ -59,6 +59,11 @@ jobs:
       - name: Spelling audit (US English)
         run: ruby bin/design/spelling-audit.rb
 
+      # Every file in bin/design must declare what it reads or be excused as not an audit; a file that is neither fails the
+      # job (AUD-011).
+      - name: Every audit declares what it reads
+        run: ruby bin/design/which-audits.rb --check-declarations
+
       # Catches new industry-precedent claims whose form outruns the checking behind them (see
       # bin/design/citation-audit.py's own header) before they sit undetected for a month, the way
       # the previous three did.

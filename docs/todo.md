@@ -17,7 +17,7 @@ fixed comes out in the same commit as the fix, with a row in [changelog.md](chan
 
 Each is detailed in its own section below where it has one.
 
-- **CI for `2c48e59` and `ddb2735`:** read both `checks` runs when they finish (about 35 minutes each), and relay any red job.
+- **CI for `0a4e7da` and the Auditing commit:** read both `checks` runs when they finish (about 35 minutes each), and relay any red job.
 - **Engines:** read the `engines` job's output (Firefox: the selection pass page fails on PAT-043 and PAT-044; WebKit on Linux: the
   pinned-column pass pages and A11Y-012's focus-visible pass page). Sort each difference into a fixture or harness assumption (fix) or a
   real engine difference (record in the rule's Evidence), then make the job blocking. See [Engines](#engines-what-is-known-and-what-is-open).
@@ -29,7 +29,7 @@ Each is detailed in its own section below where it has one.
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
-- **Chapters still to write:** Responsive, Auditing, Adopting, Governance (changelog, a new ADR, README, a final cold read, a possible
+- **Chapters still to write:** Adopting, Governance (changelog, a new ADR, README, a final cold read, a possible
   plugin version bump).
 
 ## Weak rules: what is still open after the sweep of 2026-12-09
@@ -195,6 +195,21 @@ pages cannot show: a status region inserted with its text, a repainting status, 
 header checkbox set to indeterminate beside one with `aria-checked="mixed"`. Needs a person with VoiceOver and with NVDA; until
 rows are recorded, no rule may say "heard". The sheet also states that the Autosave story's server is simulated (latency by
 `data-latency`, failure by the name `Broken`), which the older manual procedures for PAT-017 and PAT-018 do not.
+
+## Auditing: what was not ported, and what is open
+
+Written 2026-12-11 (AUD-001 to AUD-013). It adds `// CHECK` markers (and `# CHECK` for Python, which `spec-lint.py` now accepts) to the
+checks that check the checks: `fixture-tests.js`, `component-mutants.js`, `known-outcomes.js`, `which-audits.rb`, `citation-audit.py` and `spec-lint.py`.
+`which-audits.rb` gained `--check-declarations` (CI runs it: a file in `bin/design` that neither declares what it reads nor is excused
+fails), and its first run found two audits with no declaration (`spelling-audit.rb`, `theme-tokens-audit.js`), now declared. Open:
+
+- AUD-008, AUD-009 and AUD-013 are manual. A lint that reads each audit for an inventory call is not obvious; a "not examined" line could be required of every audit.
+- AUD-001 to AUD-006 have markers but no fixtures: the lint's own selftest is their control, the fixture runner's `--selftest` is AUD-006's.
+- AUD-011's tool is Ruby and its bundles (`RENDER`, `VIEWS`) name a Rails layout; an adopter must change them.
+- `audit-selftest.js` (plant a defect in a live page) cannot run here and is not a rule; the `audit-suite` skill's rules on the reporting arm
+  of a check (break the output as well as the detection) and on caches no older than their inputs are not yet rules.
+- `citation-audit.py` reads only `design.md` and the decision log; the spec chapters are not scanned. Run against them it found 0 outstanding, 98 claims.
+- The `audit-suite` skill's "six ways a check lies" and "measure before optimizing" are in the skill, not the spec.
 
 ## Engines: what is known, and what is open
 

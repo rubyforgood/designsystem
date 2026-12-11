@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// AUDIT-READS: tokens/
 // Every var() in tokens/theme.css must resolve to something Tailwind v4 actually defines.
 //
 // theme.css maps the design system's roles onto Tailwind's own theme variables

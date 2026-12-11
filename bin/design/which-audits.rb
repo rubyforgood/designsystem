@@ -97,6 +97,44 @@ def expand(tokens, file)
   end
 end
 
+# --- every audit must account for itself -------------------------------------------------------
+
+files = Dir[File.join(ROOT, "bin/design/*.{js,rb,py}")].sort
+undeclared = []
+audits = {}
+
+files.each do |file|
+  name = File.basename(file)
+  next if NOT_AN_AUDIT.key?(name)
+
+  tokens = declaration_for(file)
+  if tokens.nil?
+    undeclared << name
+    next
+  end
+  audits[name] = expand(tokens, name)
+end
+
+# CHECK undeclared-fails
+unless undeclared.empty?
+  warn "#{undeclared.size} file(s) in bin/design declare no AUDIT-READS and are not listed as " \
+       "NOT_AN_AUDIT:"
+  undeclared.each { |n| warn "    #{n}" }
+  warn ""
+  warn "Add `AUDIT-READS: <bundles or globs>` near the top, or name it in NOT_AN_AUDIT with a"
+  warn "reason. This check is the only thing between a new audit and being quietly left out of"
+  warn "every future selection."
+  exit 2
+end
+
+
+# CI asks only this much: every file accounts for itself, whatever the diff is. A shallow checkout has no previous commit to
+# diff against, and a diff that cannot be read looks like "nothing changed", which would quietly skip the check above.
+if ARGV.include?("--check-declarations")
+  puts "#{audits.size} audit(s) declare what they read; #{NOT_AN_AUDIT.size} file(s) are excused as not audits"
+  exit 0
+end
+
 # --- what changed ------------------------------------------------------------------------------
 
 # **The default is the last commit, not the branch.** Against `main` on a long-lived branch this
@@ -120,35 +158,6 @@ changed |= `git -C #{ROOT} status --porcelain`.split("\n").map { |l| l[3..].to_s
 if changed.empty?
   puts "nothing changed against that reference, and nothing uncommitted -- no audits to run"
   exit 0
-end
-
-# --- every audit must account for itself -------------------------------------------------------
-
-files = Dir[File.join(ROOT, "bin/design/*.{js,rb,py}")].sort
-undeclared = []
-audits = {}
-
-files.each do |file|
-  name = File.basename(file)
-  next if NOT_AN_AUDIT.key?(name)
-
-  tokens = declaration_for(file)
-  if tokens.nil?
-    undeclared << name
-    next
-  end
-  audits[name] = expand(tokens, name)
-end
-
-unless undeclared.empty?
-  warn "#{undeclared.size} file(s) in bin/design declare no AUDIT-READS and are not listed as " \
-       "NOT_AN_AUDIT:"
-  undeclared.each { |n| warn "    #{n}" }
-  warn ""
-  warn "Add `AUDIT-READS: <bundles or globs>` near the top, or name it in NOT_AN_AUDIT with a"
-  warn "reason. This check is the only thing between a new audit and being quietly left out of"
-  warn "every future selection."
-  exit 2
 end
 
 # --- select ------------------------------------------------------------------------------------

@@ -72,6 +72,7 @@ for (const [file, { exit: expected, why }] of Object.entries(EXPECTED)) {
   } catch (e) {
     actual = e.status ?? 1;
   }
+  // CHECK outcome-pinned
   const ok = actual === expected;
   console.log(`${ok ? "  ok " : "DRIFT"}  ${file.padEnd(24)} expected ${expected}, got ${actual}  (${why})`);
   if (!ok) drift++;

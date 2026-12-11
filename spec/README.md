@@ -68,6 +68,7 @@ principle is required, the value is yours.
 | `CMP` | [Components](components.md) |
 | `PAT` | [Patterns](patterns.md) |
 | `RSP` | [Responsive behavior](responsive.md) |
+| `AUD` | [Auditing](auditing.md) |
 
 More prefixes are added as chapters land, per [ADR 17](../docs/architecture/decisions/0017-archive-the-human-essentials-docs.md).
 

@@ -18,7 +18,7 @@ What it checks:
   E-STATUS  a Status that is not Stable, Beta, Experimental or Retired
   E-VERIFY  a Verify line that is not a typed entry (`- audit:`, `- axe:`, `- manual:`), or none
   E-AUDIT   a script, or a `components/x.js`, named in Verify or Default that does not exist
-  E-CHECK   `audit: file#check` where the file has no `// CHECK <check>` marker. The marker sits
+  E-CHECK   `audit: file#check` where the file has no `// CHECK <check>` (or `# CHECK <check>`) marker. The marker sits
             directly above the code that does the check, so a check that was removed or renamed
             leaves the rule pointing at nothing. Existence only: it does not prove the check works
   E-AXE     an `axe:` rule id that is not in bin/design/axe-rules.json
@@ -236,6 +236,7 @@ def lint(files, root=ROOT, check_leak=True):
                 stack = sm.group(1).strip() if sm else None
                 if kind == "audit":
                     am = AUDIT_REF.search(rest)
+                    # CHECK verify-typed
                     if not am:
                         errs.append(("E-VERIFY", path, line, f"{rid}: audit entry needs `script#check`: {rest[:60]!r}"))
                         continue
@@ -245,7 +246,8 @@ def lint(files, root=ROOT, check_leak=True):
                         continue
                     rel = ref if "/" in ref else scripts[ref][0]
                     src = read_target(files, root, rel) or ""
-                    if not re.search(r"^\s*//\s*CHECK\s+" + re.escape(cid) + r"\b", src, re.M):
+                    # CHECK check-exists
+                    if not re.search(r"^\s*(?://|#)\s*CHECK\s+" + re.escape(cid) + r"\b", src, re.M):
                         errs.append(("E-CHECK", path, line, f"{rid}: {ref} has no `// CHECK {cid}` marker"))
                     entries.append({"kind": "audit", "ref": ref, "check": cid, "stack": stack, "run": True})
                 elif kind == "axe":
@@ -324,6 +326,7 @@ def lint(files, root=ROOT, check_leak=True):
                         e["fixture_tested"] = True
             kinds = {run.get("expect") for run in runs}
             if not {"pass", "fail"} <= kinds:
+                # CHECK fixture-pair
                 errs.append(("E-FIXTURE", "spec/fixtures/manifest.json", 0, f"{where}: needs at least one fail run and one pass run"))
             for run in runs:
                 if run.get("expect") == "fail" and not (run.get("contains") or run.get("axeRule")):
@@ -365,6 +368,7 @@ def lint(files, root=ROOT, check_leak=True):
                     if m:
                         errs.append(("E-LEAK", path, n, f"Human Essentials content in normative text: {m.group(0)!r}"))
     if not rules:
+        # CHECK none-examined
         errs.append(("E-NONE", "spec", 0, "examined no rules at all"))
     return errs, rules
 
@@ -541,6 +545,7 @@ def selftest():
     expect("audit without a check id", with_verify(["- audit: `keyboard-audit.js`"]), "E-VERIFY")
     expect("nonexistent audit", with_verify(["- audit: `no-such-audit.js#x`"]), "E-AUDIT")
     expect("nonexistent check marker", with_verify(["- audit: `keyboard-audit.js#no-such-check`"]), "E-CHECK")
+    expect("a # comment marker in a Python script is accepted", with_verify(["- audit: `spec-lint.py#verify-typed`"]), None)
     expect("unknown axe rule", with_verify(["- axe: `not-an-axe-rule`"]), "E-AXE")
     expect("manual with no link", with_verify(["- manual: just check it by hand"]), "E-PROC")
     expect("manual link to a missing anchor", with_verify(["- manual: [procedure](manual-checks.md#nope)"]), "E-PROC")

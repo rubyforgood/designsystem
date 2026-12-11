@@ -614,6 +614,7 @@ async function main() {
       fs.writeFileSync(file, original.replace(m.from, m.to));
       const after = status(await run(m, path.join(tmp, "mut-" + m.check)), m.name);
       const ok = before === "pass" && after === "fail";
+      // CHECK mutated-fails
       console.log(`${ok ? "ok  " : "FAIL"} ${m.check}: unmutated ${before}, mutated ${after}`);
       if (!ok) bad++;
     } finally { fs.writeFileSync(file, original); }

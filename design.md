@@ -39,5 +39,5 @@ ID. The map from the archived spec to these chapters, section by section, is
 | [Patterns](spec/patterns.md): forms (validation, structure, inputs, saving), page actions, row actions, and table paging, export and sorting, table selection and pinned columns, filtering in place, navigation and app shell, and page composition so far, 70 rules | In progress |
 | [Copy and content](spec/copy.md): links, labels, voice, supporting text, review, 17 rules | Written (awaiting review) |
 | [Responsive behavior](spec/responsive.md): reflow at 320, target size, containers, layout tiers, scans per layout, overlays, short viewports, clipped text and collapsed navigation, 12 rules | In progress |
-| Auditing: how every rule is checked, and how the checks are checked | Planned |
+| [Auditing](spec/auditing.md): how every rule is checked, and how the checks are checked, 13 rules | In progress |
 | Adopting: assess, decide, install, adapt, audit, migrate | Planned |

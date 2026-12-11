@@ -472,6 +472,7 @@ async function runAudit(audit, tmp, base, run, srcDir = __dirname) {
   if (r.error) return { verdict: "ERROR", detail: r.error, out };
   const ex = profile.examined(out, run);
   if (ex === undefined || ex === null) return { verdict: "ERROR", detail: "the audit did not say how many pages it checked", out };
+  // CHECK vacuous-run
   if (Number(ex) !== pagesOf(run).length) return { verdict: "VACUOUS", detail: `examined ${ex} page(s), expected ${pagesOf(run).length}`, out };
   if (profile.looked && !(Number(profile.looked(out)) >= 1)) return { verdict: "VACUOUS", detail: "looked at 0 controls", out };
   const failed = profile.fail.test(out);
@@ -515,6 +516,7 @@ async function mutants(manifest, base, tmp) {
       const stillOk = res.verdict === run.expect && !(run.expect === "fail" && !reported(run, res.out));
       if (!stillOk) broke.push(`${pagesOf(run).join("+")}${run.env ? " " + Object.entries(run.env).map(([k, v]) => k + "=" + v).join(" ") : ""}`);
     }
+    // CHECK mutant-noticed
     if (broke.length) lines.push(`  ok  ${m.audit}#${m.check} disabled: noticed by ${broke.join("; ")}`);
     else { lines.push(`FAIL  ${m.audit}#${m.check} disabled: every fixture still behaved as the manifest says, so none of them tests this check`); bad++; }
   }
@@ -545,12 +547,14 @@ async function main() {
       total++;
       // The selftest inverts every expectation. If the runner can tell pass from fail, every run
       // must now come out as a mismatch; a runner that agrees with whatever it is told fails here.
+      // CHECK inverted-expectation
       const expect = selftest ? (run.expect === "pass" ? "fail" : "pass") : run.expect;
       const res = await runAudit(f.audit, tmp, base, run);
       const env = run.env ? " " + Object.entries(run.env).map(([k, v]) => `${k}=${v}`).join(" ") : "";
       const label = `${f.rules.join("+")} ${f.audit}#${checksOf(f).join(",")} ${pagesOf(run).join("+")}${env}`;
       let ok = res.verdict === expect;
       let why = ok ? "" : ` got ${res.verdict}${res.detail ? " (" + res.detail + ")" : ""}`;
+      // CHECK fail-for-stated-reason
       if (ok && expect === "fail" && !selftest && !reported(run, res.out)) {
         ok = false;
         why = ` failed, but not for the stated reason: the report does not contain ${JSON.stringify(run.axeRule || run.contains)}`;
