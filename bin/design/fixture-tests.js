@@ -485,6 +485,8 @@ async function main() {
         if (!mismatched) bad++;
       } else {
         lines.push(`${ok ? "  ok " : "FAIL "} ${label} (expected ${expect}${why})`);
+        // What the audit itself said, so a run in another engine can be read without reproducing it.
+        if (!ok && res.out && process.env.BROWSER) lines.push(res.out.trim().split("\n").slice(0, 14).map((l) => "        | " + l).join("\n"));
         if (!ok) bad++;
       }
     }
