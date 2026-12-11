@@ -102,3 +102,18 @@ BASE_URL=http://127.0.0.1:4300 node wcag-audit.js
 BASE_URL=http://127.0.0.1:4300 node keyboard-audit.js
 BASE_URL=http://127.0.0.1:4300 node component-behavior-audit.js
 ```
+
+## Added 2026-12-11: two sweeps over every story (CMP-098, CMP-099)
+
+`behavior-checks/margin-sweep.js` and `reset-sweep.js` are not about one component: each makes one entry per story from the built
+Storybook's `index.json` (`STORYBOOK_DIR` when the build is elsewhere, as the mutant runner's is), with `tag: null`, which the
+runner now takes to mean there is no single element to wait for. The margin sweep reads the computed margin of every `rfg-*`
+element. The reset sweep adds a reset shaped like Tailwind's preflight, in `@layer base`, and compares the computed style of every
+element a `::slotted` rule or a page-level rule naming an `rfg-` element matches, for the properties those rules declare. First
+runs: the margin sweep reported `<rfg-conditional-reveal>` (12px above itself) on two stories; the reset sweep reported
+`<rfg-error-summary>`'s list losing its 18px indent and bullets on three. Both were fixed in the component, and the sweeps then
+passed on all 121 stories. Mutants: a margin on the callout's host, and `!important` taken off the padding of page-tabs and of the
+error summary's list, each noticed. Before the property list was narrowed to what a rule declares, the reset sweep reported seventeen
+stories, fourteen of them a native control's default padding, border or background, or a paragraph's default margin, that the reset changed and the
+component never set; those are the page's defaults, and are not read.
+

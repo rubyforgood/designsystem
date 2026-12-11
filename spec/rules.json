@@ -3155,6 +3155,44 @@
       "wcag": []
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-098",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A component sets no margin on its own element",
+      "verify": [
+        {
+          "check": "no-outer-margin",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/margin-sweep.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-099",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A component's look survives the page's CSS reset",
+      "verify": [
+        {
+          "check": "survives-reset",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/reset-sweep.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

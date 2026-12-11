@@ -55,7 +55,8 @@ const STORIES = fs
       await page.waitForSelector("#storybook-root > *", { timeout: 10000 });
       // Wait only for this story's own element: a story loads just the components it imports, so
       // waiting on any other tag would never resolve.
-      await page.waitForFunction((tag) => !!customElements.get(tag), story.tag, { timeout: 10000 });
+      // A sweep over every story has no one tag to wait for (`tag: null`) and waits for the elements itself.
+      if (story.tag) await page.waitForFunction((tag) => !!customElements.get(tag), story.tag, { timeout: 10000 });
       // `run(page)` drives the page from Node with real Playwright input (keyboard, mouse, focus),
       // for behavior a function evaluated in the page can't trigger faithfully; `check` runs in
       // the page. A story entry has one or the other.

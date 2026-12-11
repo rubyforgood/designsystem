@@ -977,6 +977,8 @@ applies to one answer in a set is revealed directly below the control that revea
 so keyboard focus reaches it next), with a visual marker (a left rule + indent) tying it to the
 specific option — unmarked, it reads as belonging to every option in the group.
 
+It sets no margin on itself: the page places it (the stories put 0.75rem above it).
+
 **Deliberately has no opinion on the trigger's ARIA at all** — design.md's own caution:
 `aria-expanded` isn't valid on every role, so there's no single state attribute this element
 could apply uniformly to a trigger it doesn't control. The host wires whatever triggered it (a

@@ -34,7 +34,7 @@ export class RfgConditionalReveal extends LitElement {
   static styles = css`
     :host([shown]) {
       display: block;
-      margin-top: 0.75rem;
+      /* No margin: the page places a component (PAT-071). The gap above the revealed content is the page's. */
       padding-left: 0.875rem;
       border-left: 2px solid var(--color-neutral-200);
     }

@@ -35,8 +35,8 @@ ID. The map from the archived spec to these chapters, section by section, is
 | --- | --- |
 | [Accessibility](spec/accessibility.md): WCAG 2.2 AA, 24 rules, the coverage table | Written (pilot, awaiting review) |
 | [Foundations](spec/foundations.md): typography, color, spacing, radius, elevation, iconography, 22 rules | Written (awaiting review) |
-| [Components](spec/components.md): Button, Status pill, Callout, Flash message, Empty state, Stats, Numbered step, Icon tile, Avatar, Card, Page header, Tabs, Segmented control, Breadcrumbs, Pagination, Modal, Popover and Tooltip, Menu, Disclosure and Conditional reveal, Field, Error summary, Combobox, Tag input, Date range picker, Table and Filter bar so far, 97 rules; the rest are being written in groups | In progress |
-| [Patterns](spec/patterns.md): forms (validation, structure, inputs, saving), page actions, row actions, and table paging, export and sorting, table selection and pinned columns, filtering in place, navigation and app shell, and page composition so far, 70 rules; the two sweeps to come | In progress |
+| [Components](spec/components.md): Button, Status pill, Callout, Flash message, Empty state, Stats, Numbered step, Icon tile, Avatar, Card, Page header, Tabs, Segmented control, Breadcrumbs, Pagination, Modal, Popover and Tooltip, Menu, Disclosure and Conditional reveal, Field, Error summary, Combobox, Tag input, Date range picker, Table, Filter bar and Components in a page so far, 99 rules; the rest are being written in groups | In progress |
+| [Patterns](spec/patterns.md): forms (validation, structure, inputs, saving), page actions, row actions, and table paging, export and sorting, table selection and pinned columns, filtering in place, navigation and app shell, and page composition so far, 70 rules | In progress |
 | [Copy and content](spec/copy.md): links, labels, voice, supporting text, review, 17 rules | Written (awaiting review) |
 | Responsive behavior | Planned |
 | Auditing: how every rule is checked, and how the checks are checked | Planned |

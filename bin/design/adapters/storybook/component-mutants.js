@@ -302,7 +302,7 @@ const MUTANTS = [
     from: 'render() {\n    return html`<slot></slot>`;', to: 'render() {\n    this.querySelectorAll("input").forEach((i) => i.setAttribute("tabindex", "-1"));\n    return html`<slot></slot>`;',
     name: "Tab from the revealing option goes straight to the revealed field" },
   { check: "reveal-no-aria", file: "components/conditional-reveal.js", only: "conditional-reveal",
-    from: 'render() {\n    return html`<slot></slot>`;', to: 'render() {\n    this.parentElement?.querySelectorAll("input[type=radio]").forEach((r) => r.setAttribute("aria-expanded", "false"));\n    return html`<slot></slot>`;',
+    from: 'render() {\n    return html`<slot></slot>`;', to: 'render() {\n    this.closest("fieldset")?.querySelectorAll("input[type=radio]").forEach((r) => r.setAttribute("aria-expanded", "false"));\n    return html`<slot></slot>`;',
     name: "no ARIA is added to the trigger radios" },
   { check: "initial-state", file: "components/conditional-reveal.js", only: "conditional-reveal",
     from: ":host([shown]) {\n      display: block;", to: ":host([shownX]) {\n      display: block;",
@@ -553,6 +553,16 @@ const MUTANTS = [
   { check: "autosave-derived-in-place", file: "components/patterns/autosave.stories.js", only: "autosave",
     from: "const draw = () => render(template(), host);", to: "const draw = () => { render(nothing, host); render(template(), host); };",
     name: "a recalculated total updates in place: the field keeps focus, its cursor and its element" },
+  // The two sweeps over every story (PAT-071, PAT-072).
+  { check: "no-outer-margin", file: "components/callout.js", only: "margin-sweep",
+    from: "    :host {\n      display: block;\n    }", to: "    :host {\n      display: block;\n      margin-top: 1rem;\n    }",
+    name: "no component sets a margin on its own element" },
+  { check: "survives-reset", file: "components/page-tabs.js", only: "reset-sweep",
+    from: "padding: 0.625rem 0.25rem !important;", to: "padding: 0.625rem 0.25rem;",
+    name: "what the component styles looks the same under a page reset" },
+  { check: "survives-reset", file: "components/error-summary.js", only: "reset-sweep",
+    from: "padding-left: 1.125rem !important;", to: "padding-left: 1.125rem;",
+    name: "what the component styles looks the same under a page reset" },
 ];
 
 // Where the build and the audit run: the copy, set by main().
@@ -567,7 +577,7 @@ const run = async (mutant, out) => {
     await new Promise((r) => setTimeout(r, 1500));
     let text = "";
     try {
-      text = execSync(`node component-behavior-audit.js`, { cwd: audit, env: { ...process.env, BASE_URL: `http://127.0.0.1:${PORT}`, ONLY: mutant.only }, encoding: "utf8" });
+      text = execSync(`node component-behavior-audit.js`, { cwd: audit, env: { ...process.env, BASE_URL: `http://127.0.0.1:${PORT}`, ONLY: mutant.only, STORYBOOK_DIR: out }, encoding: "utf8" });
     } catch (e) { text = String(e.stdout || ""); }
     return text;
   } finally { server.kill(); }

@@ -1824,3 +1824,53 @@ line below the row, from the bar's left edge.
 **Refs.** None.
 **Status.** Experimental.
 **Evidence.** Measured on the shipped story; reasoning, not a published rule.
+
+## Components in a page
+
+Two rules about how a component behaves inside a page it does not control: it leaves the spacing to the page, and what it
+styles on the page's own elements outlasts the page's CSS reset. Both are measured across every story, not one component
+at a time.
+
+### CMP-098 · A component sets no margin on its own element
+
+**Rule.** A component's outermost element has no margin. The page places it, with the gap the page chooses. A margin on an
+element inside the component is the component's own business.
+**Why.** Kyle Shevlin: "External spacing should **never** be the responsibility of a component", because outer margins and
+padding "break encapsulation". Max Stoiber: "One specific margin around a component cannot be ideal for all instances of the
+component." A margin on the component adds to whatever gap the page already set, so the gap is never the same twice.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/margin-sweep.js#no-outer-margin`
+**Decide.** How the page spaces its children (a flex or grid `gap`, a stack, a utility class).
+**Default.** Every component's host has `margin: 0`; the stories that need a gap wrap the component in an element that has one.
+**Refs.** [Shevlin, No outer margin](https://kyleshevlin.com/no-outer-margin/); [Stoiber, Margin considered harmful](https://mxstbr.com/thoughts/margin).
+**Status.** Beta.
+**Evidence.** Two practitioners' posts agree; no standard says it, and Material Design is reported to put a default margin on
+some components. The sweep reads the computed margin of every `rfg-*` element on every story (121 stories, each with at least one
+element) and found one component that broke the rule: `<rfg-conditional-reveal>` put 0.75rem above itself. It now sets none, and its
+stories put the gap on a wrapper (a margin the story puts on the element itself is read as the component's). Padding on a
+borderless element acts like margin from outside; the sweep does not read padding. A component that sets its margin only
+in some state (open, shown) is read in the states the stories render.
+
+### CMP-099 · A component's look survives the page's CSS reset
+
+**Rule.** What a component styles on elements the page wrote (children placed in its slots, controls in its light DOM) is
+declared so that a page's reset does not undo it, and the component has a story that renders under a reset.
+**Why.** CSS Cascade: "for normal rules the declaration from the outer context wins", and "for important rules the declaration
+from the inner context wins". A rule from the page therefore beats a component's `::slotted` rule, and a reset that zeroes
+padding or takes the bullets off a list erases the look the component gave those children. Marking the declarations that make
+the component look like itself `!important` is how a component inside a shadow root keeps them; the app restyles through the tokens.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/reset-sweep.js#survives-reset`
+**Decide.** Which declarations are the component's look (kept against a reset) and which are left to the page.
+**Default.** `!important` on the `::slotted` declarations that give the component its look, as `<rfg-page-tabs>` and
+`<rfg-error-summary>` do.
+**Refs.** [CSS Cascading and Inheritance Level 5, the context step](https://www.w3.org/TR/css-cascade-5/#cascade-context).
+**Status.** Beta.
+**Evidence.** The cascade sentences are read. The need was found twice: an adopting app's reset erased the tab look of
+`<rfg-page-tabs>`, and this sweep found `<rfg-error-summary>`'s list losing its indent and bullets under the same kind of reset
+(fixed). The sweep adds a reset shaped like Tailwind's preflight, in `@layer base` (an app that resets without layers beats a
+component in more places), and compares the computed style of every element a `::slotted` rule or a page-level rule that names
+an `rfg-` element matches, for the properties those rules declare and the reset touches (margin, padding, color, text
+decoration, background, border width and radius, list style, display). A change to a property the component never declared (a
+paragraph's default margin) is the page's own default and is not a finding. 47 of the 121 stories have no such element, because
+their component styles only inside its shadow root, which a page reset cannot reach; they are counted as read nothing, not as passes.

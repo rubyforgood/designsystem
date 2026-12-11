@@ -67,9 +67,13 @@ export class RfgErrorSummary extends LitElement {
       margin: 0 0 0.375rem;
     }
 
+    /* !important on the declarations a reset would undo: a page's own rules beat ::slotted, and a CSS reset
+       (Tailwind's preflight: ul { list-style: none }, * { padding: 0 }) took the list's indent and bullets
+       away. Found by the reset sweep (PAT-072). */
     ::slotted(ul) {
       margin: 0;
-      padding-left: 1.125rem;
+      padding-left: 1.125rem !important;
+      list-style: disc !important;
       font-size: 0.875rem;
       /* Links stacked one per line need 24px between their centers, or axe's target-size rule
          (WCAG 2.5.8) fails them: 0.875rem at 1.75 is 24.5px. */

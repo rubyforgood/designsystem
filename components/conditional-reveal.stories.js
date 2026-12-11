@@ -44,12 +44,12 @@ export default {
         <label style="display: block;">
           <input type="radio" name="delivery" value="shipped" @change=${onToggle} /> Shipped
         </label>
-        <rfg-conditional-reveal>
+        <div style="margin-top: 0.75rem;"><rfg-conditional-reveal>
           <label style="display: block; margin-top: 0.5rem;">
             Shipping cost
             <input type="text" style="display: block; margin-top: 0.25rem; width: 100%;" />
           </label>
-        </rfg-conditional-reveal>
+        </rfg-conditional-reveal></div>
       </fieldset>
     </div>
   `,
@@ -67,8 +67,8 @@ export const ShownInitially = {
     },
   },
   render: () => html`
-    <rfg-conditional-reveal shown>
+    <div style="margin-top: 0.75rem;"><rfg-conditional-reveal shown>
       <div style="font-family: var(--font-sans); font-size: 0.875rem;">This field is visible as soon as the page loads.</div>
-    </rfg-conditional-reveal>
+    </rfg-conditional-reveal></div>
   `,
 };

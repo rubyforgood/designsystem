@@ -60,9 +60,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041) and Tables: selection and pinned columns (PAT-042 to PAT-048) and Filtering in place (PAT-049 to PAT-055) and Navigation and app shell (PAT-056 to PAT-063) and Page composition (PAT-064 to PAT-070). **To come:** page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
-band, a record's details as a `<dl>`, a message raised after the page loaded, print); and the two sweeps
-(a component sets no outer margin; its styles survive the page's CSS reset).
+structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041) and Tables: selection and pinned columns (PAT-042 to PAT-048) and Filtering in place (PAT-049 to PAT-055) and Navigation and app shell (PAT-056 to PAT-063) and Page composition (PAT-064 to PAT-070). **To come:** nothing assigned in this chapter except the rich text editor and a "building a form page" skeleton, neither written. The two sweeps became Components rules (CMP-098 and CMP-099, 2026-12-11).
 
 **Verification, forms: done 2026-12-09 except one thing.** `form-flow-audit.js` checks PAT-001, 002, 003, 004
 and 006, and COPY-018 (error wording), on a real page, with fixture pages and a mutant for each, and a form on
@@ -119,6 +117,20 @@ with no navigation is a different page, and the skip link is A11Y-002); the Devi
 - `nav-current-audit.js` finds a tab strip only as a `nav` inside `main` that holds a marked link; a strip built from
   `role="tablist"` is not followed (CMP-028 says a link-based strip is not a tablist, so that is the intended case).
 - The reference app is changed: its navigation marks the current page, its header names the tenant, and it hides both in print.
+
+## Components in a page: the two sweeps
+
+Written 2026-12-11 (CMP-098, CMP-099), as `behavior-checks/margin-sweep.js` and `reset-sweep.js`: one entry per story, made from the built
+Storybook's index, run by `component-behavior-audit.js` (which now accepts `tag: null` for an entry with no single element to wait
+for) and with mutants in `component-mutants.js`. They found two real defects: `<rfg-conditional-reveal>` put a 0.75rem margin on
+its own element, and `<rfg-error-summary>`'s list lost its indent and bullets under a reset. Both fixed. Open:
+
+- The reset sweep reads only what a `::slotted` rule or a page-level rule naming an `rfg-` element declares: 47 of 121 stories read
+  nothing, because their component styles only inside its shadow root. Whether a component that styles nothing a reset can reach
+  needs a reset story at all is not decided.
+- It reads Tailwind's preflight shape in `@layer base` and no other reset (a `normalize.css`, an unlayered reset).
+- The margin sweep reads margin, not padding on a borderless host (Shevlin's point), and the states the stories render.
+- "A repeated element does not special-case its last instance" (archive, Page composition) is still unwritten.
 
 ## Page composition: what was not ported, and what is open
 
