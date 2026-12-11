@@ -2537,6 +2537,151 @@
       "rules": [
         "PAT-048"
       ]
+    },
+    {
+      "audit": "live-results-audit.js",
+      "checks": [
+        "live-count-announced"
+      ],
+      "runs": [
+        {
+          "page": "PAT-049/fail-nocount.html",
+          "expect": "fail",
+          "contains": "no status region"
+        },
+        {
+          "page": "PAT-049/fail-count-stale.html",
+          "expect": "fail",
+          "contains": "not how many results there are now"
+        },
+        {
+          "page": "PAT-049/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-049"
+      ]
+    },
+    {
+      "audit": "live-results-audit.js",
+      "checks": [
+        "live-focus-stays"
+      ],
+      "runs": [
+        {
+          "page": "PAT-049/fail-focus.html",
+          "expect": "fail",
+          "contains": "focus was no longer on the control"
+        },
+        {
+          "page": "PAT-049/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-049"
+      ]
+    },
+    {
+      "audit": "live-results-audit.js",
+      "checks": [
+        "live-region-persists"
+      ],
+      "runs": [
+        {
+          "page": "PAT-050/fail-replaced.html",
+          "expect": "fail",
+          "contains": "is gone or is inside the part that was replaced"
+        },
+        {
+          "page": "PAT-050/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-050"
+      ]
+    },
+    {
+      "audit": "live-results-audit.js",
+      "checks": [
+        "live-results-not-live"
+      ],
+      "runs": [
+        {
+          "page": "PAT-050/fail-live.html",
+          "expect": "fail",
+          "contains": "a live region"
+        },
+        {
+          "page": "PAT-050/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-050"
+      ]
+    },
+    {
+      "audit": "live-results-audit.js",
+      "checks": [
+        "live-text-debounced"
+      ],
+      "runs": [
+        {
+          "page": "PAT-051/fail-debounce.html",
+          "expect": "fail",
+          "contains": "a pause should cost one of each"
+        },
+        {
+          "page": "PAT-051/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-051"
+      ]
+    },
+    {
+      "audit": "live-results-audit.js",
+      "checks": [
+        "live-url-in-step"
+      ],
+      "runs": [
+        {
+          "page": "PAT-053/fail-url.html",
+          "expect": "fail",
+          "contains": "cannot be shared or bookmarked"
+        },
+        {
+          "page": "PAT-053/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-053"
+      ]
+    },
+    {
+      "audit": "live-results-audit.js",
+      "checks": [
+        "live-export-follows"
+      ],
+      "runs": [
+        {
+          "page": "PAT-054/fail-export.html",
+          "expect": "fail",
+          "contains": "export link still points at"
+        },
+        {
+          "page": "PAT-054/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-054"
+      ]
     }
   ]
 }

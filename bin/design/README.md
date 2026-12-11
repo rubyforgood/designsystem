@@ -827,6 +827,13 @@ scrolled to its far end (a column held by script), at 1440, 1024 and 390px: it f
 that takes more than half of the scrolling area, and a focused control left wholly under the pinned column (it moves focus to the
 controls from each end of the scroll). It reads its pages from `PINNED_PAGES`. Both exit 1 on a finding.
 
+`live-results-audit.js` (PAT-049 to PAT-051, PAT-053, PAT-054) changes a select on a list that updates in place and reads what the
+page does: the status region says how many results there are now, focus stays on the select, the status element is the same one
+as before and is outside the replaced results, the results are not a live region, the address carries the new value, and the export
+link follows. Then it types five characters fast into a text filter and counts requests and status changes. A page that reloads on
+the change is not an in-place filter and is named as not examined. It reads its pages from `LIVE_PAGES` and its selectors from
+`LIVE_RESULTS`, `LIVE_STATUS`, `LIVE_SELECT`, `LIVE_TEXT` and `EXPORT_LINKS`, and exits 1 on a finding.
+
 `button-audit.js` also checks the Patterns chapter's "Page actions" rules (PAT-023 to 026 and 028) in each page header: at
 most one primary, at most three actions (a menu counts as one), the primary nearest the edge the row aligns to, no
 destructive action in the last slot, and nothing but controls in the actions container. It reads the container from

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PAT-049 fail-nocount</title>
+<style>body{font-family:sans-serif;margin:24px}table{border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}</style></head>
+<body><main><!-- Fail: the list changes and the page has no status region. --><h1>Items</h1>
+<form id="f" action="" method="get">
+<label for="status">Status</label> <select id="status" name="status"><option value="">All</option><option value="Active">Active</option><option value="Archived">Archived</option></select>
+<label for="q">Search</label> <input id="q" name="q" type="search">
+</form>
+
+<p><a id="exp" href="all.csv" download>Export CSV</a></p>
+<div id="results"><table class="data-table"><caption>Items</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Item A</td><td>Active</td></tr><tr><td>Item B</td><td>Active</td></tr><tr><td>Item C</td><td>Archived</td></tr><tr><td>Item D</td><td>Archived</td></tr><tr><td>Item E</td><td>Archived</td></tr></tbody></table></div>
+</main><script>
+const DATA=[["Item A", "Active"], ["Item B", "Active"], ["Item C", "Archived"], ["Item D", "Archived"], ["Item E", "Archived"]];
+const f=document.getElementById("f"),sel=f.status,q=f.q,res=document.getElementById("results"),exp=document.getElementById("exp");
+const count=document.getElementById("count");
+f.addEventListener("submit",e=>e.preventDefault());
+const rows=()=>DATA.filter(r=>(!sel.value||r[1]===sel.value)&&(!q.value||r[0].toLowerCase().includes(q.value.toLowerCase())));
+function render(){
+  const rs=rows();let res_status="";
+  if(count)count.textContent=rs.length+" results";
+  res.innerHTML=res_status+'<table class="data-table"><caption>Items</caption><thead><tr><th scope="col">Name</th><th scope="col">Status</th></tr></thead><tbody>'+rs.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>").join("")+"</tbody></table>";
+  history.replaceState(null,"","?"+new URLSearchParams({status:sel.value,q:q.value}));
+  exp.href="all.csv?"+new URLSearchParams({status:sel.value,q:q.value});
+  
+}
+async function update(){await fetch("data.json");render();}
+sel.addEventListener("change",update);
+let t;q.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(update,300);});
+</script></body></html>

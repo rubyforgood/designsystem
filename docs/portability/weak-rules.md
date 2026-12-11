@@ -140,6 +140,13 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-046 | Experimental | No source; the half and the widths are this system's. | Find guidance on frozen columns. |
 | PAT-047 | Experimental | No source for the signal; measured on one app. Manual only. | Read other systems' scrolling-table pages. |
 | PAT-048 | Beta | WCAG 2.4.11 is about sticky headers and footers; a frozen column is this system's reading, and "entirely hidden" lets a half-hidden control pass. A check for the half-hidden case was tried and not kept: scroll-padding did not clear it in Chromium (PAT-048 Evidence). | Find a remedy for a control partly under a right-frozen column, then add the check. |
+| PAT-049 | Beta | WCAG 4.1.3's own example ("18 results returned"), GOV.UK's 2014 post and VA.gov agree on a live-region count; VA.gov also describes moving focus instead, and its filtering guidance points that way. Whether the count is heard once is untested. | [Screen-reader sheet](../../spec/screen-reader-sheet.md) (T7). |
+| PAT-050 | Beta | MDN says establish the region first and that behavior varies; no source says a replaced region announces nothing. | [Screen-reader sheet](../../spec/screen-reader-sheet.md) (T2). |
+| PAT-051 | Experimental | No source gives a delay; 400 ms is one app's, 350 ms is CMP-085's guess. | Find guidance on input delay. |
+| PAT-052 | Experimental | Nielsen's limits applied to a filter's loading state. | Accept, or find filter-specific guidance. |
+| PAT-053 | Experimental | CMP-092's reasoning applied to the in-place case; no source read on updating the address. | Read the History API guidance. |
+| PAT-054 | Experimental | Reasoning from a defect one app had. | Accept. |
+| PAT-055 | Experimental | One app's report; no source. | Read other systems' filter rows. |
 
 ## Not rules, but also unfinished
 

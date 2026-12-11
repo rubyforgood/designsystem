@@ -109,7 +109,7 @@ const ITEMS = [
 // "-" to reverse). Paging is separate (see dashboardPage) so the export can use the whole of what this returns.
 function dashboardItems(q) {
   const key = (q.sort || "").replace(/^-/, "");
-  const items = ITEMS.filter((r) => !q.status || r.status === q.status);
+  const items = ITEMS.filter((r) => (!q.status || r.status === q.status) && (!q.q || r.name.toLowerCase().includes(q.q.toLowerCase())));
   if (key === "name" || key === "status") {
     items.sort((a, b) => a[key].localeCompare(b[key]) * (q.sort[0] === "-" ? -1 : 1));
   }
@@ -124,7 +124,7 @@ function dashboardPage(role, q = {}) {
   const all = dashboardItems(q);
   const per = Number(q.per) || 25, pageNo = Number(q.page) || 1;
   const rows = all.slice((pageNo - 1) * per, pageNo * per);
-  const keep = (extra) => new URLSearchParams(Object.entries({ status: q.status, sort: q.sort, ...extra }).filter(([, v]) => v)).toString();
+  const keep = (extra) => new URLSearchParams(Object.entries({ status: q.status, q: q.q, sort: q.sort, live: q.live, ...extra }).filter(([, v]) => v)).toString();
   const head = (key, label) => {
     const on = (q.sort || "").replace(/^-/, "") === key;
     const dir = on ? (q.sort[0] === "-" ? "descending" : "ascending") : null;
@@ -132,7 +132,7 @@ function dashboardPage(role, q = {}) {
   };
   const first = all.length ? (pageNo - 1) * per + 1 : 0, last = Math.min(all.length, pageNo * per);
   // ?select=1 adds a checkbox column (a batch of rows); ?columns=many adds eight columns and pins Name, in a scroll region.
-  const selectOn = q.select === "1", many = q.columns === "many";
+  const selectOn = q.select === "1", many = q.columns === "many", live = q.live === "1";
   const EXTRA = ["Owner", "Region", "Created", "Updated", "Priority", "Category", "Size", "Notes"];
   const extraHead = many ? EXTRA.map((c) => `<th scope="col">${c}</th>`).join("") : "";
   const extraCells = (r) => many ? EXTRA.map((c, i) => `<td>${i === 1 || i === 4 ? `<a href="#${c.toLowerCase()}-${r.name.split(" ")[0].toLowerCase()}">${c} for ${r.name}</a>` : "&ndash;"}</td>`).join("") : "";
@@ -156,9 +156,18 @@ function dashboardPage(role, q = {}) {
         <a class="btn btn-primary" href="/projects/new">New project</a>
       </div>
     </div>
-    <p>Showing ${first}\u2013${last} of ${all.length} items</p>
-    <p><a href="/dashboard.csv${keep({}) ? "?" + keep({}) : ""}" download>Export CSV</a></p>
+    ${live ? `<form id="filters" method="get" action="/dashboard">
+      <input type="hidden" name="live" value="1">
+      <label for="f-status">Status</label>
+      <select id="f-status" name="status"><option value="">All</option><option${q.status === "Active" ? " selected" : ""}>Active</option><option${q.status === "Archived" ? " selected" : ""}>Archived</option></select>
+      <label for="f-q">Search</label>
+      <input id="f-q" name="q" type="search" value="${esc(q.q || "")}">
+    </form>
+    <p id="live-count" role="status">${all.length} items</p>` : ""}
+    ${live ? "" : `<p>Showing ${first}\u2013${last} of ${all.length} items</p>`}
+    <p><a id="export" href="/dashboard.csv${keep({}) ? "?" + keep({}) : ""}" download>Export CSV</a></p>
     ${selectOn ? '<p id="count" role="status"></p>' : ""}
+    ${live ? `<div id="results"><p>Showing ${first}\u2013${last} of ${all.length} items</p>` : ""}
     ${many ? '<div class="scroll" role="region" aria-label="Items, scrollable" tabindex="0">' : ""}
     <table>
       <caption class="sr-only">Items</caption>
@@ -166,6 +175,23 @@ function dashboardPage(role, q = {}) {
       <tbody>${tableRows}</tbody>
     </table>
     ${many ? "</div>" : ""}
+    ${live ? `</div>
+    <script>
+      // The list updates in place: the status, the export link and the address follow, and the controls stay where they are.
+      const f = document.getElementById("filters"), box = document.getElementById("results"), count = document.getElementById("live-count"), exp = document.getElementById("export");
+      let timer;
+      async function update() {
+        const params = new URLSearchParams(new FormData(f));
+        const html = await (await fetch("/dashboard?" + params)).text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        box.innerHTML = doc.getElementById("results").innerHTML;
+        count.textContent = doc.getElementById("live-count").textContent;
+        history.replaceState(null, "", "/dashboard?" + params);
+        exp.href = "/dashboard.csv?" + params;
+      }
+      f.status.addEventListener("change", update);
+      f.q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 300); });
+    </script>` : ""}
     ${selectOn ? `<script>
       const boxes = [...document.querySelectorAll("tbody input")], all = document.querySelector("thead input"), count = document.getElementById("count");
       let last = null;

@@ -5387,6 +5387,167 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-049",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A list that filters in place says how many results it now holds, and focus stays where it was",
+      "verify": [
+        {
+          "check": "live-count-announced",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "live-results-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "live-focus-stays",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "live-results-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-049",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-050",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "The count is written into a region the update does not replace, and the results are not a live region",
+      "verify": [
+        {
+          "check": "live-region-persists",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "live-results-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "live-results-not-live",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "live-results-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-051",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A text filter waits for a pause; a choice applies at once",
+      "verify": [
+        {
+          "check": "live-text-debounced",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "live-results-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-051",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-052",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A loading state appears only when the response is slow",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-052",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-053",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "An in-place filter keeps the address in step",
+      "verify": [
+        {
+          "check": "live-url-in-step",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "live-results-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-054",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "The export and every link built from the filters follow an in-place change",
+      "verify": [
+        {
+          "check": "live-export-follows",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "live-results-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-055",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A control that applies to the whole table goes on the filter row",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-055",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }

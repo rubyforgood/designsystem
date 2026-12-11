@@ -1,6 +1,6 @@
 # Screen-reader test sheet
 
-Six rules turn on what a screen reader says, and no audit here can hear one. This sheet is the script for finding out, and
+Seven rules turn on what a screen reader says, and no audit here can hear one. This sheet is the script for finding out, and
 the place the answers are written down. It is empty on purpose: a result goes in only after a person with a screen reader
 has run the test, and a rule's Evidence line may say "heard" only for what is recorded here.
 
@@ -163,5 +163,27 @@ the header box that the Authoring Practices pattern uses. If both are announced 
 is enough in the pairings tried.
 
 | Date | Who | Pairing | C1: none / some / all | C2: none / some / all | B: count heard? | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| none recorded | | | | | | |
+
+## T7 · PAT-049 · A list that filters in place says how many results it holds
+
+**Questions.** (a) When a select is changed and the list updates in place, is the new count heard, once, with focus unmoved?
+(b) When a word is typed in the text filter, is the count heard once, after a pause, and not once per letter?
+
+**Page.** The reference app, `/dashboard?live=1` (sign in as above).
+
+**Steps.** (a) Tab to the Status select and choose Active, then Archived. (b) Tab to Search and type "second" at a normal
+speed, then stop.
+
+**Write down.** For each: the words spoken, how many times, how long after the last keystroke, and where focus was.
+
+**Pass.** (a) The count ("2 items") is heard once and focus stays on the select. (b) One announcement after the pause.
+
+**What the answer changes.** If a change is silent in a pairing, the status region is not enough there and PAT-049's Default
+is reconsidered (a polite region is what MDN, GOV.UK and VA.gov each say; nothing here has contradicted them). If the count
+is heard more than once, or on every letter, the debounce in PAT-051 is too short or the status is written more than once.
+
+| Date | Who | Pairing | (a) select: words, times | (b) typing: words, times | Focus stayed? | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | none recorded | | | | | | |

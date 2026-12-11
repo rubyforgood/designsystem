@@ -1080,3 +1080,147 @@ and sticky content that is not a table cell is not seen. A check for a control o
 kept. On a column frozen to the right, in one twelve-column fixture in Chromium, a control that was already partly under
 the column stayed 14% covered after it took focus, with `scroll-padding-right` set anywhere from 105 to 180px and with
 `scroll-margin` on the control as well, so the audit would have failed pages with no remedy this system can show.
+
+## Filtering in place
+
+A list that changes without a page load, when a filter changes. The bar itself is [Filter bar](components.md#filter-bar); this
+section is what the rest of the page does about it. [CMP-094](components.md#cmp-094--changing-a-filter-does-not-submit-by-itself)
+lets a bar that updates its list in place apply a change without a button, and says so; these are the things that
+case then owes the people who cannot see the list change. Reference: `/dashboard?live=1` on the reference app.
+
+### PAT-049 · A list that filters in place says how many results it now holds, and focus stays where it was
+
+**Rule.** When changing a filter replaces the rows without a page load, a status region (`role="status"`) says how many
+results there are now, in words ("12 results", "No results"), and focus stays on the control that was changed.
+**Why.** WCAG 4.1.3 asks that status messages "can be programmatically determined through role or properties such that
+they can be presented to the user by assistive technologies without receiving focus", and its Understanding page gives
+"18 results returned" and "No results returned" as examples of such messages. Without it a screen-reader user changes a
+filter and hears nothing: the list changed, and nothing says so. GOV.UK's search had this exact shape, a filter whose
+checkboxes updated the results on the right, and its fix was "to update only the result count" in a live region.
+**Verify.**
+- audit: `live-results-audit.js#live-count-announced`
+- audit: `live-results-audit.js#live-focus-stays`
+- manual: [procedure](manual-checks.md#pat-049)
+**Decide.** The words of the count, and whether a filter that is applied by a button, or whose results are far from
+the control, moves focus to the results heading instead. The VA.gov design system describes both approaches and says
+"Don’t combine live region and focus management approaches on the same results update"; its guidance for filtering
+is "move focus to the results description or the results heading". This system takes the live region for a filter
+that applies on change, because the person is still in the control and WCAG 4.1.3 asks for the message without focus.
+**Default.** One `<p role="status">` above the results, holding "N results" and written after the results settle.
+**Refs.** [WCAG 2.2, Understanding 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html); [GOV.UK Technology blog, Improving accessibility on GOV.UK search (2014)](https://technology.blog.gov.uk/2014/08/14/improving-accessibility-on-gov-uk-search/); [VA.gov Design System, Search results](https://design.va.gov/templates/search-results).
+**Status.** Beta.
+**Evidence.** The criterion, its examples and the GOV.UK account are read; the GOV.UK post is from 2014. The audit
+chooses another option in the first select outside the results, and requires the status text to change and to hold a
+digit or the word "no"; it reads text and cannot hear it, and two filters that happen to leave the same count read as
+silent. It tries a select only, not a checkbox or a text filter's result. Whether the count is heard, once, is the
+[screen-reader sheet](screen-reader-sheet.md) (T7).
+
+### PAT-050 · The count is written into a region the update does not replace, and the results are not a live region
+
+**Rule.** The status region is on the page before anything is filtered and is the same element afterwards: it is
+outside the part the update replaces, and only its text changes. The result list, and anything that holds its rows, is
+not a live region.
+**Why.** MDN: "Establish the live region before updating its content", and "The most reliable way to ensure that live
+regions are registered is to include them in the initial markup"; "Assistive technologies will generally only announce
+dynamic changes in the content of a live region." A region that is rewritten along with the results is a new element
+each time, with nothing for assistive technology to see change. The other way round is worse: GOV.UK found that wrapping
+the results in a live region meant "their screen reader is going to read out every single search result which is way
+too much information", and fixed it by placing the count in a live region outside the results, "outside of the
+Mustache templates".
+**Verify.**
+- audit: `live-results-audit.js#live-region-persists`
+- audit: `live-results-audit.js#live-results-not-live`
+**Decide.** Nothing: holds as written.
+**Default.** The region sits beside the filter bar, outside the container the update replaces.
+**Refs.** [MDN, ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions); [GOV.UK Technology blog, Improving accessibility on GOV.UK search (2014)](https://technology.blog.gov.uk/2014/08/14/improving-accessibility-on-gov-uk-search/); [VA.gov Design System, Search results](https://design.va.gov/templates/search-results).
+**Status.** Beta.
+**Evidence.** MDN's page says "Behavior can vary across browser and assistive technology combinations", so these are the
+most reliable arrangement, not a guarantee. MDN has no sentence about a region that is itself replaced; that a replaced
+region announces nothing is this system's reasoning from "only announce dynamic changes", and the screen-reader sheet
+([T2](screen-reader-sheet.md)) tests the nearest case. The audit reads whether the element it found before the change is
+still connected and outside the results, and whether the results or any ancestor, or any live region inside them that holds
+two or more rows, is live.
+
+### PAT-051 · A text filter waits for a pause; a choice applies at once
+
+**Rule.** A text filter applies after the person pauses (about 400 ms), so typing a word costs one update and one
+announcement, not one per letter. A select, a checkbox or a date applies at once. A choice that only reveals more
+controls (a "Custom" range) applies nothing, because nothing has been chosen yet.
+**Why.** Every keystroke that reaches the server is a request, and a status that changes on every letter is announced
+on every letter; MDN's polite live region waits "whenever the user is idle", and its worked example announces only the
+planet "finally chosen", which is the behavior this asks the page to have on purpose. The date range picker's
+350 ms ([CMP-085](components.md#cmp-085--custom-dates-commit-once-after-a-pause)) is the same rule for two fields.
+**Verify.**
+- audit: `live-results-audit.js#live-text-debounced`
+- manual: [procedure](manual-checks.md#pat-051)
+**Decide.** The delay, and which controls apply at once.
+**Default.** 300 to 400 ms for a text field; no delay for a select, checkbox or date.
+**Refs.** [MDN, ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).
+**Status.** Experimental.
+**Evidence.** No source gives a number. 400 ms is what one app settled on and 350 ms is CMP-085's, itself a guess; the audit
+types five characters 40 ms apart, waits 1.5 s, and fails more than one request or more than one change to the status. It
+does not know which controls ought to apply at once, so the second half of the rule is manual.
+
+### PAT-052 · A loading state appears only when the response is slow
+
+**Rule.** An in-place update shows a loading state only when the response takes longer than about a second. A faster
+one shows the new rows and nothing else.
+**Why.** Nielsen: "Normally, no special feedback is necessary during delays of more than 0.1 but less than 1.0 second",
+and "for delays of more than 1 second, indicate to the user that the computer is working on the problem". A loading
+message that flashes for a fast response is a flicker that means nothing, and a live region that says "Loading…" for it is
+heard for nothing ([PAT-017](#pat-017--the-status-stays-quiet-while-nothing-is-settling) is the same rule for a save).
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-052)
+**Decide.** The delay.
+**Default.** One second, as in PAT-017.
+**Refs.** [Nielsen Norman Group, Response Times: The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/).
+**Status.** Experimental.
+**Evidence.** The limits are about perceived response time, from 1993; applying them to a filter's loading state is this
+system's reasoning, and the one-second figure is Nielsen's, not measured here.
+
+### PAT-053 · An in-place filter keeps the address in step
+
+**Rule.** When an in-place update changes the filters, the address changes to say so, so the filtered view can be shared,
+bookmarked and reloaded.
+**Why.** [CMP-092](components.md#cmp-092--applying-filters-is-a-get-request) makes a filtered view a URL that can be shared. A
+list that updates without a page load keeps that property only if the page writes the address itself; otherwise a
+reload shows the unfiltered list, and the link someone copies does not carry what they were looking at.
+**Verify.**
+- audit: `live-results-audit.js#live-url-in-step`
+**Decide.** Whether each change is a new history entry (Back steps through filters) or replaces the last.
+**Default.** Replace the entry, so Back leaves the list and does not step through every filter.
+**Refs.** [MDN, GET](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/GET).
+**Status.** Experimental.
+**Evidence.** No source was read on updating the address from a script; the rule is CMP-092's reasoning applied to the
+in-place case. The audit reads the address after one select change and requires it to carry that select's name and value.
+
+### PAT-054 · The export and every link built from the filters follow an in-place change
+
+**Rule.** After an in-place update, the export control, and any other link or control the page builds from the current
+filters, carries the filters now in force.
+**Why.** An export link that is rendered once keeps the filters the page loaded with. A person who filters, then exports,
+gets the previous list in a file that looks right, which is a worse failure than a stale table because nothing on the
+screen says otherwise. It is [PAT-038](#pat-038--an-export-keeps-the-filters-in-force-and-says-what-it-covers) for the
+case PAT-038's audit does not reach, because that audit loads each page and does not change a filter.
+**Verify.**
+- audit: `live-results-audit.js#live-export-follows`
+**Decide.** Nothing: holds as written.
+**Default.** The script that updates the list updates the export link in the same step.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** This system's reasoning, from a defect one app had. The audit reads the export control's address after a
+select change and requires it to carry that select's name and value; a page with no export control is not compared.
+
+### PAT-055 · A control that applies to the whole table goes on the filter row
+
+**Rule.** A control that acts on the table as a whole ("Show totals", a column picker, a density toggle) sits on the filter
+row, beside the filters, and not in a band of its own above the table.
+**Why.** A control whose effect is "across every row matching the current filters" belongs next to the filters that decide
+the rows, and a band with one control in it costs the table its height for nothing.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-055)
+**Decide.** Which end of the row it goes at; the filter bar's end slot is the default.
+**Default.** The bar's actions slot.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** One app's report, with measurements that are that app's own and are not carried here. No source was read.

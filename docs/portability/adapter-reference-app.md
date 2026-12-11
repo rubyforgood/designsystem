@@ -324,6 +324,25 @@ The first run of the pinned-column audit on the page as first written reported a
 more than the 150px of `scroll-padding`, so focused links in the next columns sat wholly under it. The page was fixed (a narrower
 column and a wider padding), not the audit.
 
+## Added 2026-12-11: filtering in place on the reference app (PAT-049 to PAT-051, 053, 054)
+
+One more variant of the dashboard, `?live=1`: a filter form (a Status select and a Search box), a status region outside the results
+that says "N items", and a script that fetches the filtered page, replaces only the results, rewrites the status text, replaces the
+address and updates the export link; the Search box waits 300 ms. The server also gained a `q` filter on the name.
+
+`live-results-audit.js` finds nothing: one filter change read, one text burst typed. Seven broken copies of the server, each
+reported once and for its own reason:
+
+| Break | The audit reports |
+| --- | --- |
+| the status is never rewritten | the status said "3 items" (what it said before), not how many results there are now |
+| the results are `aria-live="polite"` | the results are inside or are a live region |
+| the Search box updates on every keystroke | five characters caused 5 requests and 5 changes to the status |
+| the address is not written | the address did not take status=Active |
+| the export link is not updated | the export link still points at /dashboard.csv?live=1 |
+| focus is sent to the results | focus was no longer on the control that was changed |
+| the status sits inside the replaced results | the status region that was on the page is gone or is inside the part that was replaced |
+
 ## Added 2026-12-11: the table audits read more (PAT-037, 040, 046)
 
 Three of the limits the first versions recorded were closed:

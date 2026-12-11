@@ -142,6 +142,13 @@ const PROFILES = {
     pass: /none -- every sorted table says/,
     fail: /sorting that does not say so \([1-9]/,
   },
+  // live-results-audit.js changes a select on a list that updates in place, then types into a text filter. "N page(s) read" is the page count and "N filter change(s) read" what it looked at; a page that reloads on change, or whose select changes nothing, is named as not examined, and a run that changed nothing is a vacuous pass reported as one.
+  "live-results-audit.js": {
+    examined: (out) => (out.match(/(\d+) page\(s\) read/) || [])[1],
+    looked: (out) => (out.match(/(\d+) filter change/) || [])[1],
+    pass: /none -- every in-place filter said how many results/,
+    fail: /in-place filtering that leaves people out \([1-9]/,
+  },
   // selection-audit.js ticks the row boxes of each table. "on N page(s)" is the page count and "N box(es) ticked" what it looked at; a table with fewer than three row boxes is skipped and named, and a run that ticked none is a vacuous pass reported as one.
   "selection-audit.js": {
     examined: (out) => (out.match(/on (\d+) page\(s\)/) || [])[1],
@@ -199,6 +206,14 @@ const MUTANTS = [
   { audit: "export-scope-audit.js", check: "export-whole-list", find: "if (exported < total && exported === shown)", replace: "if (false)" },
   { audit: "export-scope-audit.js", check: "export-keeps-filters", find: "else if (exported !== total)", replace: "else if (false)" },
   { audit: "export-scope-audit.js", check: "export-holds-shown-rows", find: "if (missing.length) findings.push", replace: "if (false) findings.push" },
+  { audit: "live-results-audit.js", check: "live-count-announced", find: "if (!s0.hasStatus) add(", replace: "if (false) add(" },
+  { audit: "live-results-audit.js", check: "live-count-announced", find: "else if (!/\\d|\\bno\\b/i.test(r.statusText) || r.statusText === s0.status) add(", replace: "else if (false) add(" },
+  { audit: "live-results-audit.js", check: "live-focus-stays", find: "if (!r.focusKept) add(", replace: "if (false) add(" },
+  { audit: "live-results-audit.js", check: "live-region-persists", find: "if (s0.hasStatus && !r.statusKept) add(", replace: "if (false) add(" },
+  { audit: "live-results-audit.js", check: "live-results-not-live", find: "if (r.liveHolding) add(", replace: "if (false) add(" },
+  { audit: "live-results-audit.js", check: "live-text-debounced", find: "if (requests > 1 || r.changes > 1) add(", replace: "if (false) add(" },
+  { audit: "live-results-audit.js", check: "live-url-in-step", find: "if (s0.selectName && new URL(r.url)", replace: "if (false && new URL(r.url)" },
+  { audit: "live-results-audit.js", check: "live-export-follows", find: "if (!has(r.exportHref || \"\")) add(", replace: "if (false) add(" },
   { audit: "table-sort-audit.js", check: "sort-one-column", find: "if (t.sorted.length > 1)", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (t.misplaced.length)", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (once && once.misplaced.length && !t.misplaced.length)", replace: "if (false)" },

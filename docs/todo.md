@@ -41,7 +41,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041) and Tables: selection and pinned columns (PAT-042 to PAT-048). **To come:** the rest of tables and filtering (live filtering, a table control on the filter row); navigation and the app
+structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041) and Tables: selection and pinned columns (PAT-042 to PAT-048) and Filtering in place (PAT-049 to PAT-055). **To come:** navigation and the app
 shell (a persistent navigation item stays marked on every tab, the sidebar, the auth shell, the tenant shown
 everywhere); page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
 band, a record's details as a `<dl>`, a message raised after the page loaded, print); and the two sweeps
@@ -89,9 +89,26 @@ it does not find an export that is a form post or a script; it looks each shown 
 `table-sort-audit.js` reads the rows of the page only, so a sort that is right on page 1 and wrong across pages is not seen, and
 a sort reachable only by a gesture other than a click is not pressed.
 
+## Filtering in place: what was not ported, and what is open
+
+Written 2026-12-11 (PAT-049 to PAT-055). Not ported from the archive, with the reason: the Turbo Frame markup, `target: "_top"`,
+`data-turbo` and `turbo_action: "advance"` (a stack's implementation; the portable halves are PAT-050, PAT-053 and the
+form-outside-the-region lesson, which `live-focus-stays` checks by behavior); the auto-submit controller resolving its frame late
+(an implementation detail); `FilterHelper`, the UUID-suffixed ids and the `filters[...]` scope split (a Rails shape); the empty
+string versus nil lesson (a language detail, not a UI rule); the flash not clearing when a filter applies (belongs with "a message
+raised after the page loaded" in page composition); the date range picker's commit rules (already CMP-085 and 086); the filter bar
+collapsing behind a Filters button and its chips (Components chapter, CMP-095 and 096); a narrowing applied by clicking in the results
+is still a filter and must be visible and reversible (not yet a rule; a candidate for the Components filter-bar group); the
+measurements on the filter-row control (63px and 1,011px, that app's own). Open: a published source for PAT-051's delay, 052, 053,
+054 and 055; the count being heard once (screen-reader sheet, T7); whether a status that rewrites identical text is announced
+(T3 tests it). `live-results-audit.js` tries a select and a text filter, not a checkbox, a date or a chip; it reads text and cannot
+hear it; two filters that leave the same count read as a silent update; and the reference story for this section (a filter bar over
+a table with a status region) is not built, because a story would need its own behavior checks and mutants and the reference app
+variant (`/dashboard?live=1`) already shows the pattern.
+
 ## Screen-reader sheet: written, not run
 
-Written 2026-12-11: [`spec/screen-reader-sheet.md`](../spec/screen-reader-sheet.md) holds six tests (PAT-004, 016, 017, 018, 031, 043),
+Written 2026-12-11: [`spec/screen-reader-sheet.md`](../spec/screen-reader-sheet.md) holds seven tests (PAT-004, 016, 017, 018, 031, 043, 049),
 each with a question, the page, the steps, what to write down, and what the answer changes; its results tables are empty, because
 no screen reader has been run. [`spec/screen-reader/harness.html`](../spec/screen-reader/harness.html) isolates what the product
 pages cannot show: a status region inserted with its text, a repainting status, row headers over same-named controls, and a native

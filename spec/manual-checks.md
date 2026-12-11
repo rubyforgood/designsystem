@@ -756,3 +756,31 @@ Note whether the row header is read when focus lands on a control; record it on 
 **Look at.** Every table that scrolls sideways, with the mouse and with an overlay scrollbar (macOS, a phone).
 **How.** Look at the table without touching it. Scroll to each end.
 **Pass.** Something shows there is more, at the edge that has more and not at the edge that does not. Nothing covers text or a frozen column.
+
+<a id="pat-049"></a>
+## PAT-049 · The new count is heard, and focus stays
+
+**Look at.** Every list that filters in place, with a screen reader on.
+**How.** Change a select; then type a word in the text filter and stop.
+**Pass.** After each, the number of results is spoken once, and focus is still on the control. Record what was heard on the [screen-reader sheet](screen-reader-sheet.md) (T7).
+
+<a id="pat-051"></a>
+## PAT-051 · What applies at once and what waits
+
+**Look at.** Every filter control on a list that filters in place.
+**How.** Change each control in turn, and watch for the list to change.
+**Pass.** A select, a checkbox and a date change the list at once. A text field changes it once, after a pause, and not once per letter. A control that only reveals more fields (such as "Custom") changes nothing.
+
+<a id="pat-052"></a>
+## PAT-052 · A loading state only for a slow response
+
+**Look at.** Every list that filters in place, with a fast response and a slow one (the browser's network throttling).
+**How.** Change a filter on each.
+**Pass.** The fast response shows the rows and no loading message. The slow one shows a loading state after about a second, and the rows when they arrive.
+
+<a id="pat-055"></a>
+## PAT-055 · Table-wide controls are on the filter row
+
+**Look at.** Every table with a control that acts on the whole table (totals, a column picker, a density toggle).
+**How.** Find the control.
+**Pass.** It is on the filter row, beside the filters, and not in a band of its own above the table.
