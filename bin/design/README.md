@@ -839,6 +839,11 @@ its pages from `PRINT_PAGES` and examines nothing without them. All three exit 1
 whose Location is the stated replacement, which answers; a 404, a 302 or a redirect elsewhere is a finding. `detail-list-audit.js` (PAT-069)
 reads each description list in `main`: a `dt` with no `dd` and a `dd` with nothing in it are findings, and a run that finds no list says so.
 
+`reflow-audit.js` (RSP-002, RSP-003) loads each page at 320 px wide (`WIDTHS` or `REFLOW_WIDTHS` for others), reads what ends past the right
+edge and sits in nothing that scrolls or clips, then does a sideways wheel gesture and reads `scrollX`. `target-size-audit.js` (RSP-004) measures
+each control against WCAG 2.5.8 at 1280 and 375 px with the inline, spacing and label exceptions applied. `wcag-audit.js` takes `WIDTH` (default
+1280) so the scan can be run once per layout (RSP-008).
+
 `live-results-audit.js` (PAT-049 to PAT-051, PAT-053, PAT-054) changes a select on a list that updates in place and reads what the
 page does: the status region says how many results there are now, focus stays on the select, the status element is the same one
 as before and is outside the replaced results, the results are not a live region, the address carries the new value, and the export

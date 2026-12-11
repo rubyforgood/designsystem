@@ -68,7 +68,7 @@ const VISIBLE = () => [...document.querySelectorAll("main *")]
   let checked = 0;
 
   for (const [email, wants] of RUNS) {
-    const context = await browser.newContext({ viewportSize: { width: 1400, height: 900 } });
+    const context = await browser.newContext({ viewport: { width: 1400, height: 900 } });
     const page = await context.newPage();
     await signIn(page, email);
 

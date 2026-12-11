@@ -392,7 +392,7 @@ if (require.main === module) {
     const mine = ALL ? targets.filter(wants) : (email === ROLES[0][0] ? sampled : []);
     if (!mine.length) continue;
 
-    const page = await browser.newPage({ viewportSize: { width: 1280, height: 900 } });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await signIn(page, email);
 
     for (const path of mine) await inspect(page, path, ALL || sampled.includes(path));

@@ -162,6 +162,16 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-068 | Beta | GOV.UK and MDN on the element; the grouping advice is one app's. | Accept. |
 | PAT-069 | Beta | GOV.UK names a link for a missing value, not a dash; the omission half is one app's. | Read other systems' empty-value guidance. |
 | PAT-070 | Experimental | One app's reversal; no source. | Accept. |
+| RSP-001 | Beta | 320 is the standard's; "breaks at the switch" and the widths either side are one app's. | Find guidance on test widths. |
+| RSP-003 | Beta | WCAG's note covers the table in its own container; the audit does not see content clipped by an `overflow: hidden` ancestor. | Extend the check to clipped ancestors. |
+| RSP-005 | Experimental | WCAG 2.5.5 is AAA for all targets; "made for touch" is this system's narrowing. | Accept. |
+| RSP-006 | Beta | MDN's two statements read; the failure shape is one app's report. | Audit this system's own components against it. |
+| RSP-007 | Experimental | Reasoning and one app's design. | Find guidance on breakpoint counts. |
+| RSP-008 | Beta | Measured in a fixture; how axe treats hidden content was not read in its documentation. | Read axe's documentation on hidden elements. |
+| RSP-009 | Experimental | One app's audit; 640 is its height. | Port the overlay audit. |
+| RSP-010 | Experimental | One app's thresholds; the nearest standard is 1.4.10's 256 height. | Port the chrome audit. |
+| RSP-011 | Beta | One sentence of WCAG; the audit is not ported. | Port the clipped-text check. |
+| RSP-012 | Experimental | One app's finding; no source. | Accept. |
 
 ## Not rules, but also unfinished
 

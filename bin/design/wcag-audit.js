@@ -15,6 +15,10 @@ const fs = require("fs");
 const adapter = require("./targets");
 const { signIn, targets: allTargets, BASE, RUNS, PRIMARY, SECONDARY, ADMIN } = adapter;
 
+// The width the scan runs at. A scan at one width cannot see content that only exists at another (RSP-008): what a responsive
+// utility hides is not in the DOM that axe evaluates. Run it once per layout.
+// CHECK viewport-width
+const WIDTH = Number(process.env.WIDTH || 1280);
 const AXE = process.env.AXE_PATH || "/tmp/axe/node_modules/axe-core/axe.min.js";
 const JSON_OUT = process.argv.includes("--json");
 
@@ -108,7 +112,7 @@ async function audit(page, label, path) {
     [emailFor.super, forRole("super")],
     [emailFor.partner, forRole("partner")]
   ]) {
-    const page = await browser.newPage({ viewportSize: { width: 1280, height: 900 } });
+    const page = await browser.newPage({ viewport: { width: WIDTH, height: 900 } });
     if (email) await signIn(page, email);
     for (const [label, path] of pages) {
       try {

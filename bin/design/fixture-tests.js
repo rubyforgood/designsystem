@@ -177,6 +177,20 @@ const PROFILES = {
     pass: /none -- every label has a value and no value is blank/,
     fail: /details that show a label with no value \([1-9]/,
   },
+  // reflow-audit.js swipes each page sideways at 320 px and lists what ends past the right edge. "N page view(s) read" is the count loaded and "M swiped" the ones it swiped.
+  "reflow-audit.js": {
+    examined: (out) => (out.match(/(\d+) page view\(s\) read/) || [])[1],
+    looked: (out) => (out.match(/(\d+) swiped/) || [])[1],
+    pass: /none -- no page scrolls sideways/,
+    fail: /pages that do not reflow \([1-9]/,
+  },
+  // target-size-audit.js measures each control against WCAG 2.5.8 with its exceptions. "N page view(s) read" is the count loaded and "M target(s) measured" the controls it looked at.
+  "target-size-audit.js": {
+    examined: (out) => (out.match(/(\d+) page view\(s\) read/) || [])[1],
+    looked: (out) => (out.match(/(\d+) target\(s\) measured/) || [])[1],
+    pass: /none -- every target is 24x24/,
+    fail: /targets that are too small \([1-9]/,
+  },
   // live-results-audit.js changes a select on a list that updates in place, then types into a text filter. "N page(s) read" is the page count and "N filter change(s) read" what it looked at; a page that reloads on change, or whose select changes nothing, is named as not examined, and a run that changed nothing is a vacuous pass reported as one.
   "live-results-audit.js": {
     examined: (out) => (out.match(/(\d+) page\(s\) read/) || [])[1],
@@ -263,6 +277,13 @@ const MUTANTS = [
   { audit: "retired-pages-audit.js", check: "retired-lands-on-replacement", find: "if (!landed || landed.status() >= 400) findings.push(", replace: "if (false) findings.push(" },
   { audit: "detail-list-audit.js", check: "detail-value-not-blank", find: "if (r.emptyValues.length) findings.push(", replace: "if (false) findings.push(" },
   { audit: "detail-list-audit.js", check: "detail-term-has-value", find: "if (r.termsAlone.length) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "reflow-audit.js", check: "reflow-page-scroll", find: "if (scrolled > 0) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "reflow-audit.js", check: "reflow-content-cut-off", find: "if (spill.length) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "target-size-audit.js", check: "target-size-minimum", find: "if (r.small.length) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "target-size-audit.js", check: "target-size-minimum", find: '.filter(({ el }) => !el.closest("p, li"))', replace: "" },
+  { audit: "target-size-audit.js", check: "target-size-minimum", find: "for (const l of el.labels || [])", replace: "for (const l of [])" },
+  { audit: "target-size-audit.js", check: "target-size-minimum", find: "return all.some((o) => separate(o.el, t.el) && circleHitsBox(c, o.r)) || undersized.some((o) => separate(o.el, t.el) && Math.hypot(c.x - center(o.r).x, c.y - center(o.r).y) < 24);", replace: "return true;" },
+  { audit: "wcag-audit.js", check: "viewport-width", find: "const WIDTH = Number(process.env.WIDTH || 1280);", replace: "const WIDTH = 1280;" },
   { audit: "table-sort-audit.js", check: "sort-one-column", find: "if (t.sorted.length > 1)", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (t.misplaced.length)", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (once && once.misplaced.length && !t.misplaced.length)", replace: "if (false)" },

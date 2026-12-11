@@ -92,7 +92,7 @@ async function audit(page, label, path) {
     [emailFor.super, forRole("super")],
     [emailFor.partner, forRole("partner")]
   ]) {
-    const page = await browser.newPage({ viewportSize: { width: 1280, height: 900 } });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     if (email) await signIn(page, email);
     for (const [label, path] of pages) {
       try {

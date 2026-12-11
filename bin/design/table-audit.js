@@ -65,7 +65,7 @@ async function auditPage(page, path) {
 
 (async () => {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewportSize: { width: 1600, height: 1000 } });
+  const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
   const results = [];
 
   for (const [email, wants] of RUNS) {

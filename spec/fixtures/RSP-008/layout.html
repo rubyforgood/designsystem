@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Items</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 16px; }
+  .narrow-only { display: none; }
+  @media (max-width: 600px) { .narrow-only { display: block; } .wide-only { display: none; } }
+</style></head>
+<body><main>
+<!-- At 600px and below the table is replaced by a card with an image that has no alternative text; at the width above it, the
+     card does not exist, so a scan at the wide width never sees it. -->
+<h1>Items</h1>
+<table class="wide-only"><caption>Items</caption><tr><th scope="col">Name</th></tr><tr><td>Chair</td></tr></table>
+<div class="narrow-only"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="40" height="40"><p>Chair</p></div>
+</main></body></html>

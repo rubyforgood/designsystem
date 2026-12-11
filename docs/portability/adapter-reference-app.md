@@ -390,3 +390,10 @@ broken copies: a 302 and a 404 were each reported by the retired-pages audit, an
 audits were not run against the reference app before the routes existed, so there is no "found a real fault" row here, unlike the
 navigation audits. `known-outcomes.js` holds both (34 entries).
 
+## Added 2026-12-11: reflow and target size (RSP-002 to RSP-004)
+
+`reflow-audit.js` reported nothing at 320 px on either page; a copy with a 700 px banner on the dashboard was reported by both of its
+checks. `target-size-audit.js` reported two real findings on `/settings` the first time: the checkbox and its label as one 152x18 target, and
+the email field as 279x21. The reference app was fixed (a 28 px minimum height on text fields and select, and padding on a checkbox's
+label), after which it reports nothing, and a copy without the CSS is reported again. `known-outcomes.js` holds both (36 entries).
+

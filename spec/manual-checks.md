@@ -855,3 +855,59 @@ Note whether the row header is read when focus lands on a control; record it on 
 **How.** Change the filter.
 **Pass.** The message is still there, nothing below it moved, and it goes on the next navigation.
 
+<a id="rsp-001"></a>
+## RSP-001 · Test widths
+
+**Look at.** The pages of the app, at 320 CSS pixels and at the widths either side of each breakpoint.
+**How.** Set the window (or a device emulation) to each width in turn and look at each page.
+**Pass.** Nothing overlaps, nothing is cut off, and no page scrolls sideways at any of them; the layouts either side of a breakpoint are each usable.
+
+<a id="rsp-005"></a>
+## RSP-005 · Touch controls
+
+**Look at.** Each control shown only on a touch device, and each primary action on a phone layout.
+**How.** Measure its box in the browser's inspector.
+**Pass.** Each is at least 44 by 44 CSS pixels.
+
+<a id="rsp-006"></a>
+## RSP-006 · Container sizing
+
+**Look at.** Each component that is reused in more than one place (a card, a stat band, a filter bar).
+**How.** Put it in a narrow column, a sidebar and a modal, at a wide window.
+**Pass.** It lays out for the width it has and not for the window's; and nothing that is `position: fixed` inside a container-typed element has stopped escaping its ancestors.
+
+<a id="rsp-007"></a>
+## RSP-007 · Layout tiers
+
+**Look at.** The page's breakpoints.
+**How.** For each, find the layout change it causes.
+**Pass.** Every breakpoint changes the layout; none is there because the framework ships it.
+
+<a id="rsp-009"></a>
+## RSP-009 · Overlays at 320 by 640
+
+**Look at.** Every dialog and popover.
+**How.** Set the window to 320 by 640, open each, and reach each control with the keyboard and by touch.
+**Pass.** Each fits inside the viewport or scrolls inside itself, and every control can be reached.
+
+<a id="rsp-010"></a>
+## RSP-010 · Chrome on a short viewport
+
+**Look at.** Each page at 740 by 360.
+**How.** Add up the height of the fixed and sticky bars (overlapping ones once).
+**Pass.** They are less than half the viewport, and the content can be read without scrolling past them.
+
+<a id="rsp-011"></a>
+## RSP-011 · Clipped text
+
+**Look at.** Every place text is truncated.
+**How.** Narrow the window to 320 and look for text that stops at an edge with no ellipsis.
+**Pass.** Every cut-off ends in an ellipsis and its full text can be reached.
+
+<a id="rsp-012"></a>
+## RSP-012 · Collapsed navigation
+
+**Look at.** The navigation below its collapse width.
+**How.** Set the window under the width and look for the opener; open and close the navigation with the keyboard, then Tab with it closed.
+**Pass.** The opener is visible and named; closed, Tab skips the navigation.
+

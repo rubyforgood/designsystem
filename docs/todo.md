@@ -118,6 +118,30 @@ with no navigation is a different page, and the skip link is A11Y-002); the Devi
   `role="tablist"` is not followed (CMP-028 says a link-based strip is not a tablist, so that is the intended case).
 - The reference app is changed: its navigation marks the current page, its header names the tenant, and it hides both in print.
 
+## Responsive: what was not ported, and what is open
+
+Written 2026-12-11 (RSP-001 to RSP-012), with three audits: `reflow-audit.js` (RSP-002, RSP-003), `target-size-audit.js` (RSP-004), and a `WIDTH`
+option on `wcag-audit.js` (RSP-008). Not ported from the archive, with the reason: the Turbo opt-out for row actions (a stack's
+framework); the Keyboard part (already A11Y-020 to A11Y-022, plus the scrim not being a tab stop, which is in the modal rules); the
+tab-set and drawer implementation details (Rails classes). Open:
+
+- Three ideas are written as manual rules because their audits are coupled to one app and not ported: overlays at 320 by 640
+  (`overlay-audit.js`, RSP-009), the short-viewport chrome measure (`responsive-audit.js`, RSP-010) and clipped text (RSP-011). Each could be
+  a portable audit with fixtures, as `reflow-audit.js` and `target-size-audit.js` were extracted from the same script.
+- `reflow-audit.js` does not find content clipped by an `overflow: hidden` ancestor (RSP-003), checks neither 400% zoom nor the 256 pixel height.
+- `target-size-audit.js` does not apply the equivalent-control, user-agent or essential exceptions, so a finding may be a control that qualifies.
+- RSP-006 has not been audited against this system's own components, some of which size to the viewport.
+- `responsive-audit.js` is still the Rails-era combined audit and has no `// CHECK` markers; it is not named by a rule.
+- The reference app was changed: its text fields have a 28px minimum height and its checkbox label has padding (RSP-004 found 152x18 and 279x21 targets).
+
+## Audits ran at Playwright's default size: found and fixed
+
+Found 2026-12-11 while writing the RSP-008 fixture. `wcag-audit.js`, `wcag-manual.js`, `table-audit.js`, `wayfinding-audit.js` and
+`flash-of-hidden-audit.js` (and their reference-app and Storybook copies) passed `viewportSize: { width, height }` to `newPage` or
+`newContext`. The option is `viewport`; `viewportSize` is ignored, so each ran at Playwright's default 1280 by 720, and the 1600, 1400 and
+900-tall values written in them were never used. The change was measured: the fixture suite and `known-outcomes.js` behaved the same
+after it, so no recorded outcome depended on the old size. Open: whether `table-audit.js` at its intended 1600 wide finds anything new on a real app.
+
 ## Components in a page: the two sweeps
 
 Written 2026-12-11 (CMP-098, CMP-099), as `behavior-checks/margin-sweep.js` and `reset-sweep.js`: one entry per story, made from the built

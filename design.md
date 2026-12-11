@@ -38,6 +38,6 @@ ID. The map from the archived spec to these chapters, section by section, is
 | [Components](spec/components.md): Button, Status pill, Callout, Flash message, Empty state, Stats, Numbered step, Icon tile, Avatar, Card, Page header, Tabs, Segmented control, Breadcrumbs, Pagination, Modal, Popover and Tooltip, Menu, Disclosure and Conditional reveal, Field, Error summary, Combobox, Tag input, Date range picker, Table, Filter bar and Components in a page so far, 99 rules; the rest are being written in groups | In progress |
 | [Patterns](spec/patterns.md): forms (validation, structure, inputs, saving), page actions, row actions, and table paging, export and sorting, table selection and pinned columns, filtering in place, navigation and app shell, and page composition so far, 70 rules | In progress |
 | [Copy and content](spec/copy.md): links, labels, voice, supporting text, review, 17 rules | Written (awaiting review) |
-| Responsive behavior | Planned |
+| [Responsive behavior](spec/responsive.md): reflow at 320, target size, containers, layout tiers, scans per layout, overlays, short viewports, clipped text and collapsed navigation, 12 rules | In progress |
 | Auditing: how every rule is checked, and how the checks are checked | Planned |
 | Adopting: assess, decide, install, adapt, audit, migrate | Planned |

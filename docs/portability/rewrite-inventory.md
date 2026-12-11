@@ -26,7 +26,7 @@ Leaf sections only (a parent heading's lines are not counted twice).
 | Components | 23 | 2634 | In progress (Button, Status pill, Callout, Flash message, Empty state, Stats, Numbered step, Icon tile, Avatar, Card, Page header, Tabs, Segmented control, Breadcrumbs, Pagination, Modal, Popover, Tooltip, Menu, Disclosure, Conditional reveal, Field, Error summary, Combobox, Tag input, Date range picker, Table, Filter bar, Components in a page: 99 rules): [spec/components.md](../../spec/components.md) |
 | Patterns | 20 | 2173 | In progress (Forms and validation, Form structure, Form inputs, Saving, Page actions, Row actions, Tables: paging, export and sorting, Tables: selection and pinned columns, Filtering in place, Navigation and app shell, Page composition: 70 rules): [spec/patterns.md](../../spec/patterns.md) |
 | Copy | 2 | 113 | Written (17 rules): [spec/copy.md](../../spec/copy.md) |
-| Responsive | 4 | 66 | Not started |
+| Responsive | 4 | 66 | In progress (Reflow, Target size, Containers, Layout tiers, Scans per layout, Overlays, Short viewports, Clipped text, Collapsed navigation: 12 rules): [spec/responsive.md](../../spec/responsive.md) |
 | Auditing | 2 | 64 | Not started |
 | Adopting | 1 | 12 | Not started |
 | Archived only (dropped) | 10 | 283 | Not carried forward |

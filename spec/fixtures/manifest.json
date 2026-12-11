@@ -2964,6 +2964,132 @@
           "expect": "pass"
         }
       ]
+    },
+    {
+      "audit": "reflow-audit.js",
+      "checks": [
+        "reflow-page-scroll"
+      ],
+      "rules": [
+        "RSP-002"
+      ],
+      "runs": [
+        {
+          "page": "RSP-002/fail-wide.html",
+          "expect": "fail",
+          "contains": "the page scrolls sideways"
+        },
+        {
+          "page": "RSP-002/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "RSP-002/pass-table.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "audit": "reflow-audit.js",
+      "checks": [
+        "reflow-content-cut-off"
+      ],
+      "rules": [
+        "RSP-003"
+      ],
+      "runs": [
+        {
+          "page": "RSP-002/fail-clipped.html",
+          "expect": "fail",
+          "contains": "sits in nothing that scrolls"
+        },
+        {
+          "page": "RSP-002/fail-wide.html",
+          "expect": "fail",
+          "contains": "sits in nothing that scrolls"
+        },
+        {
+          "page": "RSP-002/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "RSP-002/pass-table.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "audit": "target-size-audit.js",
+      "checks": [
+        "target-size-minimum"
+      ],
+      "rules": [
+        "RSP-004"
+      ],
+      "runs": [
+        {
+          "page": "RSP-004/fail.html",
+          "expect": "fail",
+          "env": {
+            "WIDTHS": "1280"
+          },
+          "contains": "under 24x24"
+        },
+        {
+          "page": "RSP-004/pass.html",
+          "expect": "pass",
+          "env": {
+            "WIDTHS": "1280"
+          }
+        },
+        {
+          "page": "RSP-004/pass-spacing.html",
+          "expect": "pass",
+          "env": {
+            "WIDTHS": "1280"
+          }
+        },
+        {
+          "page": "RSP-004/pass-inline.html",
+          "expect": "pass",
+          "env": {
+            "WIDTHS": "1280"
+          }
+        },
+        {
+          "page": "RSP-004/pass-label.html",
+          "expect": "pass",
+          "env": {
+            "WIDTHS": "1280"
+          }
+        }
+      ]
+    },
+    {
+      "audit": "wcag-audit.js",
+      "checks": [
+        "viewport-width"
+      ],
+      "rules": [
+        "RSP-008"
+      ],
+      "runs": [
+        {
+          "page": "RSP-008/layout.html",
+          "env": {
+            "WIDTH": "1280"
+          },
+          "expect": "pass"
+        },
+        {
+          "page": "RSP-008/layout.html",
+          "env": {
+            "WIDTH": "400"
+          },
+          "expect": "fail",
+          "contains": "image-alt"
+        }
+      ]
     }
   ]
 }

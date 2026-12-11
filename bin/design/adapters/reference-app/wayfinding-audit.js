@@ -49,7 +49,7 @@ const ROLES = Object.fromEntries(
   let checked = 0;
 
   for (const [role, email] of Object.entries(ROLES)) {
-    const context = await browser.newContext({ viewportSize: { width: 1400, height: 900 } });
+    const context = await browser.newContext({ viewport: { width: 1400, height: 900 } });
     const page = await context.newPage();
     await signIn(page, email);
 

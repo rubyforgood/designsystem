@@ -61,6 +61,9 @@ function layout(role, title, body) {
   main { flex: 1; min-width: 0; padding: 24px; }
   table { border-collapse: collapse; width: 100%; }
   th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+  /* WCAG 2.5.8: a control is 24px tall at least, and a checkbox and its label are one target (RSP-004). */
+  input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select { min-height: 28px; box-sizing: border-box; }
+  input[type=checkbox] + label, input[type=radio] + label { display: inline-block; padding: 4px 0; }
   .icon-btn { width: 28px; height: 28px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
   .head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .btn { display: inline-block; padding: 8px 14px; border: 1px solid #888; background: #fff; color: #111; text-decoration: none; border-radius: 6px; }

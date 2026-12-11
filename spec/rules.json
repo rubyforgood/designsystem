@@ -5901,6 +5901,234 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": false,
+      "id": "RSP-001",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Test at the widths where a layout switches, and at 320",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#rsp-001",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": true,
+      "id": "RSP-002",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "The page never scrolls sideways at 320 pixels",
+      "verify": [
+        {
+          "check": "reflow-page-scroll",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "reflow-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": true,
+      "id": "RSP-003",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "What is wider than the viewport sits in a container that scrolls",
+      "verify": [
+        {
+          "check": "reflow-content-cut-off",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "reflow-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": true,
+      "id": "RSP-004",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A target is 24 pixels square, or has the room the criterion allows",
+      "verify": [
+        {
+          "check": "target-size-minimum",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "target-size-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "fixture_tested": false,
+          "kind": "axe",
+          "ref": "target-size",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": false,
+      "id": "RSP-005",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A control made for touch is 44 pixels square",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#rsp-005",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": false,
+      "id": "RSP-006",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A component that can sit anywhere sizes against its container",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#rsp-006",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": false,
+      "id": "RSP-007",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "The number of layout tiers follows how often the content's shape changes",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#rsp-007",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": true,
+      "id": "RSP-008",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "An accessibility scan runs at every layout that renders different content",
+      "verify": [
+        {
+          "check": "viewport-width",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "wcag-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": false,
+      "id": "RSP-009",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "An overlay fits and works at 320 by 640",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#rsp-009",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": false,
+      "id": "RSP-010",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "Fixed chrome leaves most of a short viewport to the content",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#rsp-010",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": false,
+      "id": "RSP-011",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Text is not cut off with no way to read the rest",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#rsp-011",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/responsive.md",
+      "fixture_tested": false,
+      "id": "RSP-012",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A navigation that collapses can be opened, and closed it is out of the tab order",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#rsp-012",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }
