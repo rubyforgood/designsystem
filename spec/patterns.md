@@ -363,7 +363,7 @@ A region that is inserted with its text already in it may not be announced, whic
 **Refs.** [WCAG 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
 **Status.** Beta.
 **Evidence.** The criterion and the role are WCAG's. That a region present from load is announced more reliably
-than one inserted later is common practice that this repo has not measured; it needs the screen-reader sheet.
+than one inserted later is common practice that this repo has not measured; it needs the [screen-reader sheet](screen-reader-sheet.md).
 
 ### PAT-017 · The status stays quiet while nothing is settling
 
@@ -404,7 +404,7 @@ and its wording follows COPY-018.
 **Refs.** [WCAG 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html); PAT-003, PAT-005, COPY-018.
 **Status.** Experimental.
 **Evidence.** Reasoning from the rules it names. The reference's alert does not take focus; whether a failed save
-should instead move focus is not settled by any source found, and is a question for the screen-reader sheet.
+should instead move focus is not settled by any source found, and is a question for the [screen-reader sheet](screen-reader-sheet.md).
 
 ### PAT-019 · A recalculated value updates in place
 
@@ -670,7 +670,7 @@ button" hears nothing that tells one row from the next.
 **Status.** Beta.
 **Evidence.** 2.4.4 is about links; applying it to a button is this system's reading. It accepts a row header as
 context, and so does the audit; whether a screen reader says the row header when focus lands on a control by Tab is
-not something a source read says, and is on the screen-reader test sheet. The audit finds the same name, in more than
+not something a source read says, and is on the [screen-reader sheet](screen-reader-sheet.md). The audit finds the same name, in more than
 one row, with no row header to tell them apart. It does not find a name that differs and says nothing, and it is the
 table's version of [PAT-021](#pat-021--controls-in-repeated-rows-can-be-told-apart).
 
@@ -968,7 +968,7 @@ bar that appears is a visual event until something says it. Row boxes that share
 **Status.** Beta.
 **Evidence.** MDN describes a parent box over child boxes; a table's header box over its rows is that arrangement, and
 that reading is this system's. APG says a partly checked box has `aria-checked="mixed"` and that the parent can change
-the whole group; it does not say how a native `indeterminate` is announced, which is on the screen-reader test sheet. The
+the whole group; it does not say how a native `indeterminate` is announced. Chromium's accessibility tree, read over the DevTools protocol, has a native header box with `indeterminate` set as `checked: mixed`; what a screen reader says for it is on the [screen-reader sheet](screen-reader-sheet.md) (T6). The
 audit's name check is an approximation of the browser's (labels, `aria-label`, `aria-labelledby`, a title). Whether a
 status that reads "2 selected" is the best thing to hear is not something a source says. The audit reads a live region's
 text changing to include the count; it cannot hear it.

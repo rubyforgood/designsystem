@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Screen-reader test page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 48rem; line-height: 1.5; }
+  section { border-top: 1px solid #bbb; margin-top: 2rem; padding-top: 1rem; }
+  table { border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 12px; border-bottom: 1px solid #ddd; }
+  button, a { margin-right: 8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Screen-reader test page</h1>
+<p>A test page for the questions in the <code>screen-reader-sheet.md</code> next to this folder. It is not a pattern to copy: each section
+isolates one thing a screen reader may or may not say. Open it from the file system or any static server.</p>
+
+<section aria-labelledby="a">
+  <h2 id="a">A. Status messages (PAT-016, PAT-017)</h2>
+
+  <h3>A1. A status region that is on the page before it has anything to say</h3>
+  <p role="status" id="a1"></p>
+  <button type="button" id="a1-go">Write "All changes saved" into it</button>
+
+  <h3>A2. A status region inserted with its text already in it</h3>
+  <div id="a2-slot"></div>
+  <button type="button" id="a2-go">Insert a status region that says "All changes saved"</button>
+
+  <h3>A3. A status that repaints</h3>
+  <p role="status" id="a3"></p>
+  <button type="button" id="a3-same">Repaint the same text every 2 seconds</button>
+  <button type="button" id="a3-time">Repaint with the time every 2 seconds</button>
+  <button type="button" id="a3-stop">Stop</button>
+</section>
+
+<section aria-labelledby="b">
+  <h2 id="b">B. Row actions with the same name (PAT-031)</h2>
+  <p>Each row has a row header. The links and buttons have the same names in every row.</p>
+  <table>
+    <caption>Items</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Item A</th><td>Active</td><td><a href="#b">Edit</a><button type="button">Delete</button></td></tr>
+      <tr><th scope="row">Item B</th><td>Archived</td><td><a href="#b">Edit</a><button type="button">Delete</button></td></tr>
+      <tr><th scope="row">Item C</th><td>Active</td><td><a href="#b">Edit</a><button type="button">Delete</button></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="c">
+  <h2 id="c">C. A header checkbox that is partly chosen (PAT-043)</h2>
+  <h3>C1. A native checkbox set to indeterminate by script</h3>
+  <table>
+    <caption>Items (native)</caption>
+    <thead><tr><th scope="col"><input type="checkbox" id="c1-all" aria-label="Select all items"></th><th scope="col">Name</th></tr></thead>
+    <tbody>
+      <tr><td><input type="checkbox" class="c1" aria-label="Select Item A"></td><th scope="row">Item A</th></tr>
+      <tr><td><input type="checkbox" class="c1" aria-label="Select Item B"></td><th scope="row">Item B</th></tr>
+      <tr><td><input type="checkbox" class="c1" aria-label="Select Item C"></td><th scope="row">Item C</th></tr>
+    </tbody>
+  </table>
+  <p role="status" id="c1-count"></p>
+
+  <h3>C2. A custom checkbox with <code>aria-checked="mixed"</code> (what the Authoring Practices pattern uses)</h3>
+  <p>For comparison only. Press Space to cycle it; it shows "mixed" on its second press.</p>
+  <div role="checkbox" tabindex="0" id="c2" aria-checked="false" aria-label="Select all items (custom)">Select all items (custom)</div>
+</section>
+</main>
+
+<script>
+  // A1: the region is already here; only its text changes.
+  document.getElementById("a1-go").onclick = () => { document.getElementById("a1").textContent = "All changes saved"; };
+
+  // A2: the region is built with its text, then added.
+  let n = 0;
+  document.getElementById("a2-go").onclick = () => {
+    const slot = document.getElementById("a2-slot");
+    slot.textContent = "";
+    const p = document.createElement("p");
+    p.setAttribute("role", "status");
+    p.textContent = "All changes saved" + (n++ ? " (again)" : "");
+    slot.append(p);
+  };
+
+  // A3: a region that is rewritten on a timer.
+  let timer;
+  const stop = () => { clearInterval(timer); };
+  const repaint = (text) => { stop(); const el = document.getElementById("a3"); el.textContent = text(); timer = setInterval(() => { el.textContent = text(); }, 2000); };
+  document.getElementById("a3-same").onclick = () => repaint(() => "All changes saved");
+  document.getElementById("a3-time").onclick = () => repaint(() => "All changes saved at " + new Date().toLocaleTimeString());
+  document.getElementById("a3-stop").onclick = () => { stop(); document.getElementById("a3").textContent = ""; };
+
+  // C1: the header box reads none, some or all of the row boxes.
+  const all = document.getElementById("c1-all"), rows = [...document.querySelectorAll(".c1")], count = document.getElementById("c1-count");
+  const sync = () => {
+    const k = rows.filter((r) => r.checked).length;
+    all.checked = k === rows.length; all.indeterminate = k > 0 && k < rows.length;
+    count.textContent = k ? k + " selected" : "";
+  };
+  rows.forEach((r) => r.addEventListener("change", sync));
+  all.addEventListener("change", () => { rows.forEach((r) => { r.checked = all.checked; }); sync(); });
+
+  // C2: none, then mixed, then all.
+  const c2 = document.getElementById("c2");
+  const cycle = () => { c2.setAttribute("aria-checked", { false: "mixed", mixed: "true", true: "false" }[c2.getAttribute("aria-checked")]); };
+  c2.addEventListener("click", cycle);
+  c2.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); cycle(); } });
+</script>
+</body>
+</html>

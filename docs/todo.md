@@ -89,6 +89,16 @@ it does not find an export that is a form post or a script; it looks each shown 
 `table-sort-audit.js` reads the rows of the page only, so a sort that is right on page 1 and wrong across pages is not seen, and
 a sort reachable only by a gesture other than a click is not pressed.
 
+## Screen-reader sheet: written, not run
+
+Written 2026-12-11: [`spec/screen-reader-sheet.md`](../spec/screen-reader-sheet.md) holds six tests (PAT-004, 016, 017, 018, 031, 043),
+each with a question, the page, the steps, what to write down, and what the answer changes; its results tables are empty, because
+no screen reader has been run. [`spec/screen-reader/harness.html`](../spec/screen-reader/harness.html) isolates what the product
+pages cannot show: a status region inserted with its text, a repainting status, row headers over same-named controls, and a native
+header checkbox set to indeterminate beside one with `aria-checked="mixed"`. Needs a person with VoiceOver and with NVDA; until
+rows are recorded, no rule may say "heard". The sheet also states that the Autosave story's server is simulated (latency by
+`data-latency`, failure by the name `Broken`), which the older manual procedures for PAT-017 and PAT-018 do not.
+
 ## Engines: what is known, and what is open
 
 Started 2026-12-11. Every audit ran in Chromium only. The audits now take `BROWSER=firefox` or `BROWSER=webkit` (one line at the

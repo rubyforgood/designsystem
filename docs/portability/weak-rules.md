@@ -108,9 +108,9 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-013 | Beta | GOV.UK for number input and inputmode; "identifier" is reasoning; the leading-zero claim was not found in a source and is not relied on. | Accept. |
 | PAT-014 | Experimental | No source found; reasoning from what each mode promises. | Find a source, or accept as a default. |
 | PAT-015 | Experimental | No source found. | Find a source for blur-save with a timer backstop. |
-| PAT-016 | Beta | WCAG 4.1.3 for the status role; region-present-from-load is common practice, not measured. | Screen-reader test sheet. |
-| PAT-017 | Experimental | Nielsen's response-time limits applied to a save indicator; live-region repainting is reasoning. | Screen-reader test sheet. |
-| PAT-018 | Experimental | Reasoning from PAT-003, PAT-005 and WCAG 4.1.3; whether a failed save should take focus is unsettled. | Screen-reader test sheet. |
+| PAT-016 | Beta | WCAG 4.1.3 for the status role; region-present-from-load is common practice, not measured. | [Screen-reader sheet](../../spec/screen-reader-sheet.md). |
+| PAT-017 | Experimental | Nielsen's response-time limits applied to a save indicator; live-region repainting is reasoning. | [Screen-reader sheet](../../spec/screen-reader-sheet.md). |
+| PAT-018 | Experimental | Reasoning from PAT-003, PAT-005 and WCAG 4.1.3; whether a failed save should take focus is unsettled. | [Screen-reader sheet](../../spec/screen-reader-sheet.md). |
 | PAT-019 | Experimental | WCAG 3.2.2 is read, not quoted, for a replaced container. | Find a source for keeping focus through a recalculation. |
 | PAT-020 | Experimental | No source found; reasoning. Manual only. | Accept. |
 | PAT-021 | Beta | One source (MoJ Add another); no source on focus after adding or removing a row. | Research focus management after row removal. |
@@ -122,7 +122,7 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-028 | Beta | GOV.UK supports the confusion; the placement rule and the count test are this system's. | Accept. |
 | PAT-029 | Experimental | NN/g supports a path from an empty list, not the conditional export. Manual only. | Find a source on conditional actions. |
 | PAT-030 | Beta | One design system (Carbon) and WCAG 2.1.1, which does not mention hover. | Read other systems' row-menu pages. |
-| PAT-031 | Beta | WCAG 2.4.4 is about links; whether a screen reader says the row header on Tab is unknown. | Screen-reader test sheet. |
+| PAT-031 | Beta | WCAG 2.4.4 is about links; whether a screen reader says the row header on Tab is unknown. | [Screen-reader sheet](../../spec/screen-reader-sheet.md). |
 | PAT-032 | Beta | Carbon's threshold; the varying-set rule is this system's. | Read PatternFly's and Ant Design's own pages for a number. |
 | PAT-033 | Experimental | No source found. | Accept. |
 | PAT-034 | Beta | MDN states the behavior; "unstyleable" is not quoted. | Accept. |
@@ -134,7 +134,7 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-040 | Beta | APG states the placement and the button; the reversal on a second press is this system's behavior, and a link in place of a button is its extension. | Read other systems' sortable-table pages for the second press. |
 | PAT-041 | Experimental | No source found; one report. Manual only. | Read other systems' list pages for where sort sits. |
 | PAT-042 | Experimental | Carbon says what batch actions are, not to leave selection out without one. Manual only. | Find a source on when to offer selection. |
-| PAT-043 | Beta | MDN and APG for the header box and WCAG 4.1.3 for the count; how a native `indeterminate` is announced is untested. | Screen-reader test sheet. |
+| PAT-043 | Beta | MDN and APG for the header box and WCAG 4.1.3 for the count; how a native `indeterminate` is announced is untested. | [Screen-reader sheet](../../spec/screen-reader-sheet.md). |
 | PAT-044 | Experimental | Only third-party descriptions of Gmail; keyboard click-with-Shift tried in Chromium only. | Read an official page; try Firefox and Safari. |
 | PAT-045 | Experimental | One report; Carbon's bar is at the top and disables row actions, which this rule does not decide. Manual only. | Read other systems' batch bars. |
 | PAT-046 | Experimental | No source; the half and the widths are this system's. | Find guidance on frozen columns. |

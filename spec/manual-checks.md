@@ -671,7 +671,7 @@ does not, and says whether it is the whole.
 **Look at.** Every table with row actions, with a screen reader on.
 **How.** Tab down the actions column.
 **Pass.** Each action says which row it is for, by its name or, for a link, by the row header the screen reader reads.
-Note whether the row header is read when focus lands on a control; record it on the screen-reader sheet.
+Note whether the row header is read when focus lands on a control; record it on the [screen-reader sheet](screen-reader-sheet.md).
 
 <a id="pat-032"></a>
 ## PAT-032 · The actions column holds still
@@ -741,7 +741,7 @@ Note whether the row header is read when focus lands on a control; record it on 
 
 **Look at.** Every table with a selection column, with a screen reader on.
 **How.** Tab to a row's checkbox and choose it. Choose another. Then choose the header checkbox, and clear it.
-**Pass.** Each box is announced with its row's name. After each choice the count is spoken without moving focus. Record how the header box is announced when only some rows are chosen on the screen-reader sheet.
+**Pass.** Each box is announced with its row's name. After each choice the count is spoken without moving focus. Record how the header box is announced when only some rows are chosen on the [screen-reader sheet](screen-reader-sheet.md).
 
 <a id="pat-045"></a>
 ## PAT-045 · The batch bar covers nothing
