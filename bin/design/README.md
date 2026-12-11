@@ -810,16 +810,20 @@ accepts. Both exit 1 on a finding, and read their pages from the adapter (`TABLE
 count with the total the list states ("Showing 31-45 of 272 projects"). An export that holds only the rows on the page is one
 finding and one that ignores the filters in force is the other. It reads its pages from `EXPORT_PAGES` (each with the filters and
 page it is to run under), the control from `EXPORT_LINKS`, the rows from `LIST_ROWS`, and the total from `LIST_TOTAL`; a page with
-no export link or no stated total is named as not examined. It does not click, so an export that is a form post is not found.
+no export link or no stated total is named as not examined. It also looks each shown row up in the export by the text of the
+row's first non-empty cell (`LIST_ROW_KEY` overrides it), because a count passes the right number of the wrong rows. It does not
+click, so an export that is a form post is not found.
 `table-sort-audit.js` (PAT-040) reads each table's sort controls (`SORT_CONTROLS`), checks that at most one column says it is the
-sort order, that `aria-sort` is on a column header, that each sort control has a name, and then presses the first sortable
-column twice, expecting the column to be marked and the second press to reverse it. Both exit 1 on a finding.
+sort order, that `aria-sort` is on a column header, that each sort control has a name, and then presses every sortable column,
+expecting it to be marked and its rows to be in the order the header says (read as numbers, dates or text, whichever the column
+fits; a first column is pressed twice, and the second press must reverse it). Both exit 1 on a finding.
 
 `selection-audit.js` (PAT-043, PAT-044) ticks the row boxes of each table that has them and checks that each box has a name that tells
 it from the others, that the header box reads some, all and none (indeterminate, checked, unchecked), that a live region says the
 count, and that Shift-click and Shift+Space choose the rows between. It reads its pages from `SELECT_PAGES` and its controls from
 `SELECT_ROW`, `SELECT_ALL` and `SELECT_STATUS`. `pinned-columns-audit.js` (PAT-046, PAT-048) reads each table with a cell that computes to
-`position: sticky` with a `left` or `right`, at 1440, 1024 and 390px: it finds a pinned column on a table that never scrolls, one
+`position: sticky` with a `left` or `right`, or, where the table scrolls, a first-row cell that holds still when the container is
+scrolled to its far end (a column held by script), at 1440, 1024 and 390px: it finds a pinned column on a table that never scrolls, one
 that takes more than half of the scrolling area, and a focused control left wholly under the pinned column (it moves focus to the
 controls from each end of the scroll). It reads its pages from `PINNED_PAGES`. Both exit 1 on a finding.
 

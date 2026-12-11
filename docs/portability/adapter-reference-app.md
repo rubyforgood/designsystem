@@ -324,6 +324,24 @@ The first run of the pinned-column audit on the page as first written reported a
 more than the 150px of `scroll-padding`, so focused links in the next columns sat wholly under it. The page was fixed (a narrower
 column and a wider padding), not the audit.
 
+## Added 2026-12-11: the table audits read more (PAT-037, 040, 046)
+
+Three of the limits the first versions recorded were closed:
+
+- `table-sort-audit.js` presses every sortable column (the first twice) and reads that column's cells after each press, so a header
+  that says "ascending" over rows that are not ascending is a finding. On the reference app it presses 3 times and reads 3 columns,
+  and finds nothing. Against a copy whose server ignores the direction: "Name says descending after a second press but the rows are
+  not in that order". Its first version compared an unparsable date as NaN and passed it; the mutant for the day-first branch found
+  that, and an unparsable reading is now skipped and counted, not passed.
+- `export-scope-audit.js` looks each shown row up in the export by its first cell. On the reference app it looks up 8 rows in 4
+  exports and finds nothing. Against a copy whose export holds the same number of rows with the names reversed, all 4 exports are
+  findings ("3 of the 3 row(s) shown are not in the export"), where the count alone passed them.
+- `pinned-columns-audit.js` also reads a first-row cell that holds still when the container is scrolled to its far end, so a column
+  held by script is seen. Against a copy of the page with the column held by a scroll handler, 300px wide and no `position: sticky`:
+  "at 390px the pinned column is 316px of a 342px scrolling area, more than half" (the output also says "1 held by script").
+
+Tried and not kept: a check for a control only partly under a pinned column (PAT-048 Evidence).
+
 ## Added 2026-12-09: repeated rows on the reference form (PAT-021)
 
 `form-flow-audit.js` gained `row-controls-named-apart`: two controls in a form with the same accessible name that sit

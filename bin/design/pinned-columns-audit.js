@@ -11,6 +11,11 @@
 //                        browser scrolls the control only as far as the container's edge, which is under the frozen
 //                        column. `scroll-padding` on the scroll container is the fix.
 //
+//
+// A column is found two ways: a cell that computes to `position: sticky` with a `left` or `right`, and, where the table
+// scrolls, a cell of the first body row that holds still while the container is scrolled to its far end. The second
+// finds a column held by script (a transform that follows the scroll) or by anything else CSS does not show.
+//
 // Reads from an adapter, all optional:
 //   TABLES        selector for the tables          default "table.data-table"
 //   PINNED_PAGES  () => paths to read               default: TABLE_PAGES, then every target
@@ -25,20 +30,36 @@ const WIDTHS = [[1440, 900], [1024, 768], [390, 844]];
 const FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 // For table n: its pinned cells and whether its scroll container overflows at this width.
-const READ = ({ tables, n }) => {
+const READ = async ({ tables, n }) => {
   const table = document.querySelectorAll(tables)[n];
-  const pinned = [...table.querySelectorAll("th, td")].filter((c) => {
+  const sticky = [...table.querySelectorAll("th, td")].filter((c) => {
     const s = getComputedStyle(c);
     return s.position === "sticky" && (s.left !== "auto" || s.right !== "auto");
   });
   let box = table.parentElement;
   while (box && box !== document.body && !/(auto|scroll)/.test(getComputedStyle(box).overflowX)) box = box.parentElement;
-  const scrolls = box && box !== document.body ? box.scrollWidth > box.clientWidth + 1 : document.documentElement.scrollWidth > window.innerWidth + 1;
+  const contained = !!(box && box !== document.body);
+  const scroller = contained ? box : document.scrollingElement;
+  const scrolls = contained ? box.scrollWidth > box.clientWidth + 1 : document.documentElement.scrollWidth > window.innerWidth + 1;
+  // A column can also be held by script (a transform that follows the scroll, say), which CSS cannot show. So, where the
+  // table scrolls, scroll it to its far end and see which cells of the first body row did not move with it.
+  let held = [];
+  if (scrolls) {
+    const cells = [...((table.querySelector("tbody tr") || { children: [] }).children)];
+    const before = cells.map((c) => c.getBoundingClientRect().left);
+    const start = scroller.scrollLeft;
+    scroller.scrollLeft = scroller.scrollWidth;
+    await new Promise((r) => setTimeout(r, 80));
+    const moved = scroller.scrollLeft - start;
+    if (moved > 20) held = cells.filter((c, i) => Math.abs(c.getBoundingClientRect().left - before[i]) < moved * 0.1);
+    scroller.scrollLeft = start;
+  }
+  const pinned = [...new Set([...sticky, ...held])];
   // How much of the scrolling area the frozen cells of one row take.
   const row = pinned.length ? pinned[0].closest("tr") : null;
   const frozen = row ? pinned.filter((c) => c.closest("tr") === row).reduce((sum, c) => sum + c.offsetWidth, 0) : 0;
-  const room = box && box !== document.body ? box.clientWidth : window.innerWidth;
-  return { pinned: pinned.length, scrolls, contained: !!(box && box !== document.body), frozen, room };
+  const room = contained ? box.clientWidth : window.innerWidth;
+  return { pinned: pinned.length, byScript: held.filter((c) => !sticky.includes(c)).length, scrolls, contained, frozen, room };
 };
 
 // Focus each control after scrolling the container to one end, then report the ones left wholly covered.
@@ -58,14 +79,16 @@ const FOCUS = ({ tables, n, focusable, limit }) => {
       e.focus();
       const r = e.getBoundingClientRect();
       const l = Math.max(r.left, port.left), rt = Math.min(r.right, port.right), t = Math.max(r.top, port.top), b = Math.min(r.bottom, port.bottom);
-      let seen = false;
+      let seen = 0, tried = 0;
       if (rt > l && b > t) {
-        for (const fx of [0.1, 0.5, 0.9]) for (const fy of [0.2, 0.5, 0.8]) {
+        for (const fx of [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95]) for (const fy of [0.2, 0.5, 0.8]) {
+          tried++;
           const top = document.elementFromPoint(l + (rt - l) * fx, t + (b - t) * fy);
-          if (top && (top === e || e.contains(top))) seen = true;
+          if (top && (top === e || e.contains(top))) seen++;
         }
       }
-      if (!seen) { hidden.push(`${name(e)} (coming from the ${from === "start" ? "left" : "right"})`); break; }
+      const side = from === "start" ? "left" : "right";
+      if (!seen) { hidden.push(`${name(e)} (coming from the ${side})`); break; }
     }
   }
   return { checked: els.length, hidden };
@@ -75,7 +98,7 @@ const FOCUS = ({ tables, n, focusable, limit }) => {
   const browser = await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   const findings = [];
-  let pages = 0, tables = 0, pinnedTables = 0, focused = 0;
+  let pages = 0, tables = 0, pinnedTables = 0, focused = 0, scripted = 0;
   const [email] = RUNS[0];
   await signIn(page, email);
 
@@ -95,8 +118,9 @@ const FOCUS = ({ tables, n, focusable, limit }) => {
         await page.waitForTimeout(150);
         reads.push({ w, h, ...(await page.evaluate(READ, { tables: TABLES, n })) });
       }
-      if (!reads[0].pinned) continue;
+      if (!reads.some((r) => r.pinned)) continue;
       pinnedTables++;
+      if (reads.some((r) => r.byScript)) scripted++;
       // CHECK pin-only-when-scrolls
       if (!reads.some((r) => r.scrolls)) findings.push({ where, why: `a column is pinned and the table fits at every width tried (${WIDTHS.map((x) => x[0]).join(", ")}px): there is nothing for it to stay in view of` });
 
@@ -118,7 +142,7 @@ const FOCUS = ({ tables, n, focusable, limit }) => {
   }
   await browser.close();
 
-  console.log(`\n${tables} table(s) on ${pages} page(s), ${pinnedTables} with a pinned column, ${focused} control(s) focused`);
+  console.log(`\n${tables} table(s) on ${pages} page(s), ${pinnedTables} with a pinned column (${scripted} held by script), ${focused} control(s) focused`);
   console.log(`\n-- pinned columns that do harm (${findings.length}) --`);
   for (const f of findings) console.log(`  ${f.where}\n      ${f.why}`);
   if (!findings.length) console.log("  none -- every pinned column earns its place and leaves focus visible");

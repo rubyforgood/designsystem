@@ -139,7 +139,7 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-045 | Experimental | One report; Carbon's bar is at the top and disables row actions, which this rule does not decide. Manual only. | Read other systems' batch bars. |
 | PAT-046 | Experimental | No source; the half and the widths are this system's. | Find guidance on frozen columns. |
 | PAT-047 | Experimental | No source for the signal; measured on one app. Manual only. | Read other systems' scrolling-table pages. |
-| PAT-048 | Beta | WCAG 2.4.11 is about sticky headers and footers; a frozen column is this system's reading, and "entirely hidden" lets a half-hidden control pass. | Accept. |
+| PAT-048 | Beta | WCAG 2.4.11 is about sticky headers and footers; a frozen column is this system's reading, and "entirely hidden" lets a half-hidden control pass. A check for the half-hidden case was tried and not kept: scroll-padding did not clear it in Chromium (PAT-048 Evidence). | Find a remedy for a control partly under a right-frozen column, then add the check. |
 
 ## Not rules, but also unfinished
 

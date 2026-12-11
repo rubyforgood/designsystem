@@ -5070,6 +5070,14 @@
           "ref": "export-scope-audit.js",
           "run": true,
           "stack": null
+        },
+        {
+          "check": "export-holds-shown-rows",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "export-scope-audit.js",
+          "run": true,
+          "stack": null
         }
       ],
       "wcag": []
@@ -5160,6 +5168,14 @@
         },
         {
           "check": "sort-toggles-direction",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "table-sort-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "sort-orders-rows",
           "fixture_tested": true,
           "kind": "audit",
           "ref": "table-sort-audit.js",

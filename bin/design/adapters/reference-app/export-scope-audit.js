@@ -10,7 +10,9 @@
 //
 // What it does: opens each page, finds the export control, downloads what its link points at, parses the CSV
 // and compares the number of records with the total the list states ("Showing 31-45 of 272 projects"). It does
-// not click; an export that is a form post or a script is not found, and is reported as not examined.
+// not click; an export that is a form post or a script is not found, and is reported as not examined. It also looks
+// each shown row up in the export by the row's first cell of text (its name), because an export of the right number of
+// the wrong rows passes a count.
 //
 // Reads from an adapter, all optional (the defaults are a plain link to a .csv file and the pager label this
 // design system writes, CMP-032):
@@ -18,6 +20,8 @@
 //                  (for example "/projects?status=active&page=2"); default: every target
 //   EXPORT_LINKS   selector for the export control       default 'a[href*=".csv"], a[download], [data-export]'
 //   LIST_ROWS      selector for the rows the list shows   default "tbody tr"
+//   LIST_ROW_KEY  async (rowLocator) => the text that identifies a row in the export, or null    default: the first
+//                  non-empty cell's text
 //   LIST_TOTAL     async (page) => the total the list states, or null    default: the text after "of" in a
 //                  "Showing a-b of N" label, or "N results"
 // A page with no export control, or with no stated total to compare against, is counted and named, so a run in
@@ -68,7 +72,7 @@ async function stated(page) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
   const findings = [];
-  let pages = 0, compared = 0;
+  let pages = 0, compared = 0, keyed = 0;
   const notExamined = [];
   const [email] = RUNS[0];
   await signIn(page, email);
@@ -87,9 +91,22 @@ async function stated(page) {
     const shown = await page.locator(ROWS).count();
     const got = await context.request.get(href).catch(() => null);
     if (!got || !got.ok()) { notExamined.push(`${path}  (the export did not download)`); continue; }
-    const exported = Math.max(0, records(await got.text()).length - 1);
+    const recs = records(await got.text());
+    const exported = Math.max(0, recs.length - 1);
     compared++;
     const label = `${path}  export ${new URL(href).pathname}${new URL(href).search}`;
+    // CHECK export-holds-shown-rows
+    const norm = (x) => String(x).replace(/\s+/g, " ").trim().toLowerCase();
+    const fields = new Set(recs.slice(1).flat().map(norm));
+    const keys = [];
+    for (let i = 0; i < shown && i < 200; i++) {
+      const row = page.locator(ROWS).nth(i);
+      const key = adapter.LIST_ROW_KEY ? await adapter.LIST_ROW_KEY(row) : await row.evaluate((r) => { const c = [...r.children].find((x) => x.innerText.trim()); return c ? c.innerText : null; });
+      if (key) keys.push(norm(key));
+    }
+    keyed += keys.length;
+    const missing = keys.filter((k) => !fields.has(k));
+    if (missing.length) findings.push({ label, why: `${missing.length} of the ${keys.length} row(s) shown are not in the export, for example "${missing[0]}"` });
     // CHECK export-whole-list
     if (exported < total && exported === shown) findings.push({ label, why: `the export holds ${exported} row(s), the ${shown} on this page, and the list says there are ${total}` });
     // CHECK export-keeps-filters
@@ -97,7 +114,7 @@ async function stated(page) {
   }
   await browser.close();
 
-  console.log(`\n${pages} page(s) read, ${compared} export(s) compared with the list's total, ${notExamined.length} not examined`);
+  console.log(`\n${pages} page(s) read, ${compared} export(s) compared with the list's total, ${keyed} shown row(s) looked up in the export, ${notExamined.length} not examined`);
   for (const n of notExamined) console.log(`  not examined: ${n}`);
   console.log(`\n-- exports that do not match their list (${findings.length}) --`);
   for (const f of findings) console.log(`  ${f.label}\n      ${f.why}`);

@@ -85,8 +85,9 @@ implementation; the portable half is CMP-031 to CMP-034); the disabled-link cont
 allow-list and the URL-rebuild lesson as rules of their own (the second is folded into PAT-038's Why, the first belongs with
 "a message raised after the page loaded" in page composition). Open: a published source for PAT-036's row-height bands, PAT-038's
 scope wording, PAT-039's long downloads, PAT-040's second-press reversal, and PAT-041. `export-scope-audit.js` does not click, so
-it does not find an export that is a form post or a script; it counts rows and cannot find the right number of the wrong rows.
-`table-sort-audit.js` presses only the first sortable column and does not check the rows changed order.
+it does not find an export that is a form post or a script; it looks each shown row up by its first cell only (2026-12-11).
+`table-sort-audit.js` reads the rows of the page only, so a sort that is right on page 1 and wrong across pages is not seen, and
+a sort reachable only by a gesture other than a click is not pressed.
 
 ## Selection and pinned columns: what was not ported, and what is open
 
@@ -99,8 +100,11 @@ and PAT-048, the case for it is one app's report); the rail (a fixed scroll cont
 of PAT-047's signal, with no source); the finding that `box-shadow` on a `td` is not painted under `border-collapse` (a Chrome
 detail the archive measured, worth a fixture if the signal is ever checked by pixels). Open: sources for PAT-042, 044, 045, 046
 and 047; whether a native `indeterminate` is announced as partly checked (screen-reader sheet); Firefox and Safari for PAT-044;
-`pin-does-not-hide-focus` passes a control that is half under the column because 2.4.11 says "entirely"; a pinned column
-frozen by script and not `position: sticky` is not seen; `selection-audit.js` does not test a range across pages.
+`pin-does-not-hide-focus` passes a control that is half under the column because 2.4.11 says "entirely", and a check for the
+half-hidden case was tried on 2026-12-11 and not kept (on a column frozen to the right, Chromium left a control 14% covered
+whatever `scroll-padding` or `scroll-margin` was set; a remedy is needed before a rule can ask for it); a column held by script
+on a table that never scrolls is not seen; `selection-audit.js` does not test a range across pages, and no rule yet says what a
+selection should do when the person changes page (keep it, clear it, or say so), which is a decision before it is a check.
 
 ## No surface-only card primitive
 

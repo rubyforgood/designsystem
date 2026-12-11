@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PAT-040 pass-dayfirst</title>
+<style>body{font-family:sans-serif;margin:24px}table{border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}</style></head>
+<body><main><!-- Pass: Added holds day-first dates (03/02/2026 is 3 February) and the rows follow that order. --><h1>Items</h1>
+<script>
+const KEY={num:s=>parseFloat(s.replace(/[^\d.]/g,"")),date:s=>Date.parse(s),dmy:s=>{const[d,m,y]=s.split("/");return Date.UTC(y,m-1,d)},text:s=>s.toLowerCase(),none:null};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sort]");if(!b)return;const th=b.closest("th"),tb=th.closest("table").tBodies[0],i=th.cellIndex;
+const el=th;const dir=el.getAttribute("aria-sort")==="ascending"?"descending":"ascending";
+th.parentElement.querySelectorAll("[aria-sort]").forEach(x=>x.removeAttribute("aria-sort"));el.setAttribute("aria-sort",dir);
+const k=KEY[b.dataset.sort||"text"];if(!k)return;
+const rows=[...tb.rows].sort((a,c)=>{const x=k(a.cells[i].textContent),y=k(c.cells[i].textContent);return(x<y?-1:x>y?1:0)*(dir==="ascending"?1:-1)});rows.forEach(r=>tb.append(r))});
+</script>
+<table class="data-table"><caption>Items</caption>
+<thead><tr><th scope="col"><button type="button" data-sort="text">Name</button></th><th scope="col"><button type="button" data-sort="num">Amount</button></th><th scope="col"><button type="button" data-sort="dmy">Added</button></th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Item A</td><td>$300</td><td>15/03/2026</td><td>Active</td></tr>
+<tr><td>Item B</td><td>$45,000</td><td>03/02/2026</td><td>Active</td></tr>
+<tr><td>Item C</td><td>$1,200</td><td>10/02/2026</td><td>Archived</td></tr>
+</tbody></table></main></body></html>

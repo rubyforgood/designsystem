@@ -806,6 +806,7 @@ page", "To export all variants, select All variants", and likewise for the selec
 a search.
 **Verify.**
 - audit: `export-scope-audit.js#export-whole-list`
+- audit: `export-scope-audit.js#export-holds-shown-rows`
 **Decide.** Whether the export offers the page or a selection as well, and how the choice is worded.
 **Default.** One export control, holding every row under the filters in force ([PAT-038](#pat-038--an-export-keeps-the-filters-in-force-and-says-what-it-covers)).
 **Refs.** [Shopify Help Center, Export inventory to a CSV file](https://help.shopify.com/en/manual/inventory-and-locations/setup/inventory-csv).
@@ -813,8 +814,10 @@ a search.
 **Evidence.** Shopify's page offers "Current page" as an option; it does not say that "all" is the default, and it is
 one product's admin, not a design system. That a page-only export is a defect unless chosen is this system's
 reasoning. The audit follows the export's link and counts its records against the total the list states. It does not
-click, so an export that is a form post or a script is reported as not examined; and it counts rows, so an export of
-the right number of the wrong rows passes.
+click, so an export that is a form post or a script is reported as not examined. A count alone passes an export of the
+right number of the wrong rows, so the audit also looks each row the list shows up in the export by the text of the
+row's first non-empty cell. It compares that one cell only, and a list whose first cell is not what the export carries
+(a formatted name, a link label) needs the adapter's `LIST_ROW_KEY`.
 
 ### PAT-038 · An export keeps the filters in force, and says what it covers
 
@@ -864,7 +867,7 @@ slow.
 
 **Rule.** A column that can be sorted has a button in its header cell (a link, where sorting loads a new page) with a
 name. The header of the sorted column, and no other, carries `aria-sort` set to `ascending` or `descending`; when the
-sort changes, it moves to the new column. Pressing the sorted column's control again reverses the order.
+sort changes, it moves to the new column. The rows are in the order `aria-sort` says. Pressing the sorted column's control again reverses the order.
 **Why.** The Authoring Practices sortable table sets `aria-sort` "on the column header of the currently sorted
 column", wraps "the header text of sortable columns" in a button, and says that when the sorted column changes the
 attribute "is removed and set on the newly sorted column". A header that sorts but is not a control cannot be reached
@@ -876,6 +879,7 @@ guessing.
 - audit: `table-sort-audit.js#sort-control-named`
 - audit: `table-sort-audit.js#sort-marks-sorted-column`
 - audit: `table-sort-audit.js#sort-toggles-direction`
+- audit: `table-sort-audit.js#sort-orders-rows`
 - axe: `aria-allowed-attr`
 **Decide.** Whether sorting is by button (in the page) or by link (a new page), and which columns sort.
 **Default.** A button in the `th`, with a direction shown by an icon that is hidden from assistive technology
@@ -886,9 +890,13 @@ because `aria-sort` says it.
 only (it says "set on the currently sorted column", and the moving rule implies it) and does not say what a second
 press does. The reversal is this system's behavior, and Carbon says only that columns "can be sorted in ascending or
 descending order". A link in place of a button where the sort is a page load is this system's extension of the
-example. A table with no sort in force carries no `aria-sort`. The audit presses the control in the first sortable column,
-twice; the other sortable columns are read for `aria-sort` but not pressed, and it does not check that the rows
-themselves changed order.
+example. A table with no sort in force carries no `aria-sort`. The audit presses every sortable column once, and the
+first twice, and after each press reads that column's cells to see that the rows are in the order the header now says.
+A column is read as numbers, as dates or as text, whichever all of its values fit; text passes in either a locale-aware
+or a plain code-unit order, and a slash date in either month-first or day-first order, because an app may choose any
+of them and none is the defect. A column showing fewer than two different values has no order to read and is counted
+as not read. It presses by clicking, so a sort that is only reachable by a gesture the audit does not make is not
+seen, and it reads the rows on the page, not the rows on other pages.
 
 ### PAT-041 · Sort is not a filter
 
@@ -1023,7 +1031,9 @@ fills most of the area leaves little to scroll.
 **Status.** Experimental.
 **Evidence.** No published source read. The half is this system's threshold, from a table whose frozen name column held
 more than half of a phone in landscape; the widths are the audit's choice, not a standard. A cell is read as frozen when
-it computes to `position: sticky` with a `left` or a `right`, so a column frozen by script some other way is not seen.
+it computes to `position: sticky` with a `left` or a `right`, or, where the table scrolls, when a cell of the first
+body row holds still while the container is scrolled to its far end; the second reading finds a column held by script,
+for example a transform that follows the scroll. It cannot see a column held by script on a table that never scrolls.
 
 ### PAT-047 · A scrolling table shows that it scrolls, at the edge that has more
 
@@ -1064,5 +1074,9 @@ frozen column.
 **Evidence.** The Understanding page is about sticky headers and footers; a frozen column is the same mechanism at a
 side, and that reading is this system's. The criterion says "entirely hidden", and so does the audit: a control with
 any visible part passes, even though a focus ring half under a column is still a poor result. The audit moves focus
-to up to 30 controls in each table at each width, from each end of the scroll, and looks at nine points on each;
-sticky content that is not a table cell is not seen.
+to up to 30 controls in each table at each width, from each end of the scroll, and looks at twenty-one points on each;
+a column frozen by script is read as frozen ([PAT-046](#pat-046--a-column-is-pinned-only-where-the-table-scrolls-and-it-leaves-room)),
+and sticky content that is not a table cell is not seen. A check for a control only partly covered was tried and not
+kept. On a column frozen to the right, in one twelve-column fixture in Chromium, a control that was already partly under
+the column stayed 14% covered after it took focus, with `scroll-padding-right` set anywhere from 105 to 180px and with
+`scroll-margin` on the control as well, so the audit would have failed pages with no remedy this system can show.
