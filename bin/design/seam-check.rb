@@ -48,6 +48,7 @@ count = private_sign_ins.size
 puts "audits with their own signIn: #{count} (baseline #{BASELINE})"
 private_sign_ins.each { |f| puts "    #{f}" }
 
+# CHECK private-sign-in
 if count > BASELINE
   added = count - BASELINE
   puts

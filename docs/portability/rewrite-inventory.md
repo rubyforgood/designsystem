@@ -28,7 +28,7 @@ Leaf sections only (a parent heading's lines are not counted twice).
 | Copy | 2 | 113 | Written (17 rules): [spec/copy.md](../../spec/copy.md) |
 | Responsive | 4 | 66 | In progress (Reflow, Target size, Containers, Layout tiers, Scans per layout, Overlays, Short viewports, Clipped text, Collapsed navigation: 12 rules): [spec/responsive.md](../../spec/responsive.md) |
 | Auditing | 2 | 64 | In progress (13 rules): [spec/auditing.md](../../spec/auditing.md) |
-| Adopting | 1 | 12 | Not started |
+| Adopting | 1 | 12 | In progress (14 rules): [spec/adopting.md](../../spec/adopting.md) |
 | Archived only (dropped) | 10 | 283 | Not carried forward |
 | **All** | **69** | **5948** | |
 

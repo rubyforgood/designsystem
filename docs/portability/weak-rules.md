@@ -185,6 +185,20 @@ needs a decision: find the source, measure it, or drop it.
 | AUD-011 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
 | AUD-012 | Beta | One app's record and this repository's tooling; no published source. | Accept. |
 | AUD-013 | Experimental | A local WebKit measurement; Firefox never run. | Sort the engine differences. |
+| ADP-001 | Beta | This repository's practice; no published source. | Accept. |
+| ADP-002 | Beta | The method is one app's; no published source. | Accept. |
+| ADP-003 | Beta | Nygard writes about architecture decisions, applied here to design decisions. | Accept. |
+| ADP-004 | Beta | One quotation read on Keep a Changelog; the same-commit practice is one app's. | Accept. |
+| ADP-005 | Beta | One app's record; the check finds a private `signIn` by source text. | Accept. |
+| ADP-006 | Beta | Measured on one adapter; not tried on a second adopter's. | Run it on a third adapter. |
+| ADP-007 | Beta | One app's record; no published source. | Accept. |
+| ADP-008 | Experimental | One app's advice; no second adopter has tried it. | Wait for a second adopter. |
+| ADP-009 | Beta | One app's record and this repository's sweeps. | Accept. |
+| ADP-010 | Experimental | One app's way of working; no source. | Accept. |
+| ADP-011 | Experimental | One app's order; no source. | Accept. |
+| ADP-012 | Beta | One app's record; Rails paths only, no fixtures. | Port it or write fixtures. |
+| ADP-013 | Beta | One app's practice; no published source. | Accept. |
+| ADP-014 | Beta | One app's record; no published source. | Accept. |
 
 ## Not rules, but also unfinished
 

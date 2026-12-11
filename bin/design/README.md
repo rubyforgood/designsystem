@@ -934,3 +934,11 @@ because it would otherwise be a hole.
 Its probe table caught a bug review would not have: in a Ruby `/x` regex literal spaces are
 stripped, so `VAGUE_LINK` was quietly looking for `clickhere`. Every multi-word branch now uses
 `\s+`, and every branch has a probe. Break any check and the script refuses to run.
+
+## `adapter-check.js`: run this first on a new adapter
+
+Added 2026-12-11 (ADP-006). Not an audit of the app: it checks the adapter, before any audit is run against it. `adapter-exports` (the nine
+contract exports, with their shapes), `adapter-targets` (at least one screen, absolute paths, none repeated), `adapter-roles` (every screen is
+claimed by some run and every run claims a screen; an unclaimed screen is named), and `adapter-signin` (signs in as the first run and loads a
+page; skipped, and said so, under `--static`). `--selftest` runs 14 controls on adapters written inline. Run it from the adapter's directory,
+or point `ADAPTER=` at a file. It does not check the optional exports a particular audit reads.

@@ -397,3 +397,7 @@ checks. `target-size-audit.js` reported two real findings on `/settings` the fir
 the email field as 279x21. The reference app was fixed (a 28 px minimum height on text fields and select, and padding on a checkbox's
 label), after which it reports nothing, and a copy without the CSS is reported again. `known-outcomes.js` holds both (36 entries).
 
+## Added 2026-12-11: the adapter check (ADP-006)
+`adapter-check.js` reports on the reference adapter: 3 screens, `member@example.org` visits 2 and `admin@example.org` visits 1, and a sign-in that loads
+`/dashboard`; no findings. Its 14 inline controls (a missing function, no screens, a repeated or relative path, a role that visits nothing, a screen no
+role visits, and two benign look-alikes) all behave as intended. `known-outcomes.js` holds it (37 entries).

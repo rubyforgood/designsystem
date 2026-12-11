@@ -61,6 +61,7 @@ const EXPECTED = {
   "button-audit.js": { exit: 0, why: "fixed -- PRIMARY_ALT_EMAIL is now an optional adapter export" },
   "audit-selftest.js": { exit: 1, why: "fixed from a crash to a graceful run -- 8/13 controls skip (no rail fixture), 1 genuine FAIL (2.4.7, not yet investigated)" },
   "form-validation-audit.js": { exit: 0, why: "fixed -- MODALS is now an optional adapter export, this app has none" },
+  "adapter-check.js": { exit: 0, why: "the reference adapter carries the contract: 3 screens, two roles, and a sign-in that loads a page" },
   "form-flow-audit.js": { exit: 0, why: "clean on the one server-rendered form (/projects/new); eleven deliberate breaks of it were each reported" }
 };
 

@@ -661,6 +661,285 @@
       ]
     },
     {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-001",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Every decision the spec leaves to the adopter is made once and written down",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-001",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-002",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A question the spec does not answer is a gap in the spec, filled before the code changes",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-002",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-003",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "What is true now and why it became true are kept in different places, and a reversed decision is superseded",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-003",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-004",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A change is recorded in the same commit as the work",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-004",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-005",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "One file knows what framework the app is",
+      "verify": [
+        {
+          "check": "private-sign-in",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "seam-check.rb",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-006",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "An adapter carries the contract, and describes an app the audits can walk",
+      "verify": [
+        {
+          "check": "adapter-exports",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "adapter-check.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "adapter-targets",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "adapter-check.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "adapter-roles",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "adapter-check.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "adapter-signin",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "adapter-check.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-007",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A skip list names the whole address, never a fragment",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-007",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-008",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "One audit runs end to end before a second is written",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-008",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-009",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Fix the pattern, not the page",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-009",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-010",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A design decision is previewed, rendered, with options and a recommendation, before it is built",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-010",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-011",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "Shell first, then components, then screens",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-011",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-012",
+      "status": "Beta",
+      "tier": "automated-one-stack",
+      "title": "After the old stylesheet goes, a class nothing defines is an error",
+      "verify": [
+        {
+          "check": "dead-class",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "undefined-classes.py",
+          "run": true,
+          "stack": "Rails"
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-013",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "What is deliberately not migrated is written down, with a reason",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-013",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/adopting.md",
+      "fixture_tested": false,
+      "id": "ADP-014",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "Pages are tested in a browser that runs their JavaScript",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#adp-014",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/auditing.md",
       "fixture_tested": false,
       "id": "AUD-001",

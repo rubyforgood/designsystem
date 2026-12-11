@@ -932,3 +932,79 @@ Note whether the row header is read when focus lands on a control; record it on 
 **How.** For each fixture that behaves differently from Chromium, decide whether the audit's assumption is wrong or the engine differs.
 **Pass.** Each difference is fixed in the audit or recorded in the rule it affects.
 
+<a id="adp-001"></a>
+## ADP-001 · Local decisions
+
+**Look at.** The rules marked Decide that the team's UI depends on.
+**How.** For each, find where the team's answer is written.
+**Pass.** Every one has an answer in one place, with the rule ID beside it.
+
+<a id="adp-002"></a>
+## ADP-002 · Gaps in the spec
+
+**Look at.** The last three changes that needed a decision the spec did not make.
+**How.** Find the rule each began with, and the systems named in it.
+**Pass.** The rule was written before the code changed, and names its precedent.
+
+<a id="adp-003"></a>
+## ADP-003 · Spec and decision log
+
+**Look at.** The spec and the decision log, and the most recent reversed decision.
+**How.** Check that the log holds the reasons and rejected options, and that the reversed entry is annotated or superseded with a pointer.
+**Pass.** No entry was rewritten to hide a reversal.
+
+<a id="adp-004"></a>
+## ADP-004 · Same-commit record
+
+**Look at.** The last five commits that changed what the UI does.
+**How.** Check each for its change-log row, and its spec or decision-log edit where a rule or a judgment call was involved.
+**Pass.** Every one carries its record; none is waiting for a later commit.
+
+<a id="adp-007"></a>
+## ADP-007 · Skip lists
+
+**Look at.** The route enumerator's exclusions.
+**How.** Read each.
+**Pass.** Each names a controller and action (or a full path pattern), with a reason, and none is an action name alone.
+
+<a id="adp-008"></a>
+## ADP-008 · First audit
+
+**Look at.** The adopter's CI configuration.
+**How.** Find the first audit and the harness that checks the audits.
+**Pass.** One audit runs against the app on every commit, and the harness runs with it.
+
+<a id="adp-009"></a>
+## ADP-009 · The pattern, not the page
+
+**Look at.** The last reported defect.
+**How.** Find the fix.
+**Pass.** It is a rule, a sweep of every instance found from the inventory, and a check, in one change.
+
+<a id="adp-010"></a>
+## ADP-010 · Previews
+
+**Look at.** The last design decision with two defensible answers.
+**How.** Find the preview that was shown.
+**Pass.** It was rendered, served by address, had options and a recommendation, and was chosen by the person who decides.
+
+<a id="adp-011"></a>
+## ADP-011 · Order of work
+
+**Look at.** The migration's history.
+**How.** Read the order the shell, components and screens landed in.
+**Pass.** The shell and components came before the screens that use them, and the old stylesheet went last.
+
+<a id="adp-013"></a>
+## ADP-013 · The not-migrated list
+
+**Look at.** The migration map.
+**How.** Read the exclusions table.
+**Pass.** Every entry has a reason, and a spot check of three finds each still true.
+
+<a id="adp-014"></a>
+## ADP-014 · Browser tests
+
+**Look at.** The test suite and CI for a recent page change.
+**How.** Find the test that loads the page in a browser, and the audit run against it.
+**Pass.** Both exist and ran on that change.

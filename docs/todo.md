@@ -29,7 +29,7 @@ Each is detailed in its own section below where it has one.
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
-- **Chapters still to write:** Adopting, Governance (changelog, a new ADR, README, a final cold read, a possible
+- **Chapters still to write:** Governance (changelog, a new ADR, README, a final cold read, a possible
   plugin version bump).
 
 ## Weak rules: what is still open after the sweep of 2026-12-09
@@ -195,6 +195,20 @@ pages cannot show: a status region inserted with its text, a repainting status, 
 header checkbox set to indeterminate beside one with `aria-checked="mixed"`. Needs a person with VoiceOver and with NVDA; until
 rows are recorded, no rule may say "heard". The sheet also states that the Autosave story's server is simulated (latency by
 `data-latency`, failure by the name `Broken`), which the older manual procedures for PAT-017 and PAT-018 do not.
+
+## Adopting: what was not ported, and what is open
+
+Written 2026-12-11 (ADP-001 to ADP-014), with one new tool, `adapter-check.js` (ADP-006). Not ported from the archive, with the reason: the
+page-building checklist's items that are already rules (heading structure, case, table captions, empty states, names, color not alone, buttons
+not links: FND, CMP and A11Y rules); the summary-on-the-data's-page rule, retired-page redirect and cards-in-a-grid, which are Patterns (PAT-064
+and others); the Rails adapter template, which stays in the plugin. Open:
+
+- Nothing outside the skill's text records the way-of-working rules (ADP-008 to ADP-011); they have not been tried by a second adopter.
+- `adapter-check.js` does not check the optional exports an audit reads, so an adapter can pass it and still crash an audit; the reference-app harness is what finds that.
+- ADP-012's script reads Rails paths and has no fixtures. A portable version would take the stylesheet and template paths from the adapter.
+- The chapter does not say how to assess whether to adopt, or how to install the tokens and components; the README does, and the plugin's skill. The chapter's Verify entries
+  are manual for all but ADP-005, ADP-006 and ADP-012.
+- The migration skill's merge-from-upstream, error-state and copy references are not rules here.
 
 ## Auditing: what was not ported, and what is open
 

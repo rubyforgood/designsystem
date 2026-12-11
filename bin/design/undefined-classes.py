@@ -66,6 +66,7 @@ for path in SOURCES:
             if not tok or NOT_A_CLASS.search(tok):
                 continue
             markup_tokens.add(tok)
+            # CHECK dead-class
             if tok.startswith("bi-") or tok in defined:
                 continue
             hits[tok].add(rel.replace("app/views/", ""))
