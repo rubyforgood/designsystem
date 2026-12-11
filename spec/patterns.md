@@ -908,3 +908,161 @@ whose absence from the row is not a sign that the list is filtered.
 **Evidence.** No published source read. The rule comes from a report on one list where sort folded among six filters
 wrapped the panel and "Clear filters" reset the order. Which controls count as filters is a fact about the product, so
 it has no automated check.
+
+## Tables: selection and pinned columns
+
+Choosing many rows to act on at once, and keeping a column in view while the rest scrolls. The pieces are
+[Table](components.md#table) and [Menu](components.md#menu). The audits are
+[`selection-audit.js`](../bin/design/README.md), which ticks each table's row boxes and reads what the table says
+about them, and [`pinned-columns-audit.js`](../bin/design/README.md), which reads each table that freezes a column.
+
+### PAT-042 · Selection is offered only where there is a batch action
+
+**Rule.** A table gets a column of checkboxes only when there is an action that works on several rows at once. When
+the only actions are per-record ones (view, edit), there is no selection column.
+**Why.** Selection removes the repetition of doing the same thing to many rows one at a time; a checkbox column with no
+batch action behind it is a column of controls that lead nowhere. Carbon describes selection as the way to "perform
+batch actions on one or more items within a table".
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-042)
+**Decide.** Which tables have a batch action, and so a selection column.
+**Default.** No selection column.
+**Refs.** [Carbon Design System, Data table](https://carbondesignsystem.com/components/data-table/usage/).
+**Status.** Experimental.
+**Evidence.** Carbon says what batch actions are; it does not say to leave selection out where there are none. That
+half is this system's reasoning, from an app where most row actions were per-record and could not be batched. It has no
+automated check, because whether an action can be batched is a fact about the product.
+
+### PAT-043 · Selection says what is chosen
+
+**Rule.** Each row's checkbox has a name that tells it from the others (the row's own name, "Select Item A"), and the
+header checkbox is checked when every row is chosen, unchecked when none is, and indeterminate when some are. A live
+region says how many rows are chosen, and changes when the number does.
+**Why.** MDN: for a checkbox that owns others, "if all of the sub-options are checked, the owning checkbox is also
+checked, and if they're all unchecked, the owning checkbox is unchecked. If any one or more of the sub-options have a
+different state than the others, the owning checkbox is in the indeterminate state", and `indeterminate` "is set using
+the HTMLInputElement object's indeterminate property via JavaScript (it cannot be set using an HTML attribute)". A
+header box that is checked with three of fifteen chosen says something untrue. WCAG 4.1.3 asks that status messages "can
+be programmatically determined through role or properties such that they can be presented to the user by assistive
+technologies without receiving focus", and its Understanding page lists "18 results returned" among them; a selection
+bar that appears is a visual event until something says it. Row boxes that share one name are
+[PAT-021](#pat-021--controls-in-repeated-rows-can-be-told-apart) in a table.
+**Verify.**
+- audit: `selection-audit.js#select-row-named`
+- audit: `selection-audit.js#select-all-reflects-some`
+- audit: `selection-audit.js#select-all-reflects-all`
+- audit: `selection-audit.js#select-count-announced`
+- manual: [procedure](manual-checks.md#pat-043)
+**Decide.** The wording of the row names and of the count.
+**Default.** `aria-label="Select …"` with the row's name on each row box; the header box set by script; a
+`role="status"` element that holds "N selected" and is empty when nothing is chosen.
+**Refs.** [MDN, input type=checkbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox); [W3C APG, Checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/); [WCAG 2.2, Understanding 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
+**Status.** Beta.
+**Evidence.** MDN describes a parent box over child boxes; a table's header box over its rows is that arrangement, and
+that reading is this system's. APG says a partly checked box has `aria-checked="mixed"` and that the parent can change
+the whole group; it does not say how a native `indeterminate` is announced, which is on the screen-reader test sheet. The
+audit's name check is an approximation of the browser's (labels, `aria-label`, `aria-labelledby`, a title). Whether a
+status that reads "2 selected" is the best thing to hear is not something a source says. The audit reads a live region's
+text changing to include the count; it cannot hear it.
+
+### PAT-044 · A range can be chosen with Shift, by mouse and by keyboard
+
+**Rule.** Shift-click on a row's checkbox chooses every row between it and the last one chosen. Shift with Space on a
+focused checkbox does the same, so the range is not a mouse-only feature.
+**Why.** A list of fifty rows with one batch action is fifty clicks without it, and a pointer-only shortcut leaves
+keyboard users with the slow way (WCAG 2.1.1). The range is read from the `click` event, because a `change` event is a plain
+`Event` and carries no `shiftKey`. Space on a checkbox dispatches a click, and with Shift held the click carries
+`shiftKey` (tried in Chromium, see Evidence), so a handler on `click` serves both.
+**Verify.**
+- audit: `selection-audit.js#select-shift-range`
+- audit: `selection-audit.js#select-range-keyboard`
+**Decide.** Whether to offer a range at all; it earns its place on lists long enough to need it.
+**Default.** A `click` handler on each row box that fills from the last one chosen.
+**Refs.** [WCAG 2.2, Understanding 2.1.1](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
+**Status.** Experimental.
+**Evidence.** The only sources read are third-party guides describing Shift-click ranges in Gmail; no official page was
+read and no design system's. That Shift with Space produces a click with `shiftKey` was tried in Chromium (the audit's
+passing fixture needs it); Firefox and Safari were not. That `change` carries no `shiftKey` follows from its being a
+plain `Event`, and was not tried. The audit chooses the first row and then Shift-chooses the
+third; it does not check the range across a page boundary.
+
+### PAT-045 · The batch bar leaves the filters and the list usable
+
+**Rule.** Choosing rows raises a bar of the batch actions, and the bar appears only while something is chosen. It does
+not replace the filters, and it does not cover the rows being chosen: a person can change a filter with rows chosen.
+**Why.** A bar that replaces the filter row takes away the controls someone needs in the middle of choosing, and a bar
+pinned at the top of a long list is out of reach exactly when the choosing is done, because choosing happens while
+scrolling.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-045)
+**Decide.** Where the bar sits (above the list, or floating at the bottom of the viewport), and whether row actions
+are disabled while rows are chosen.
+**Default.** A bar below the filters, present only while rows are chosen.
+**Refs.** [Carbon Design System, Data table](https://carbondesignsystem.com/components/data-table/usage/).
+**Status.** Experimental.
+**Evidence.** Carbon puts the bar at the top of the table once an item is chosen, and says that "single action icons and
+overflow menus on the row should be disabled" in batch mode; this rule does not decide the second, and its page does not
+say the bar replaces the filters. The rest is one report from an app whose bar replaced its filter row. The claims that
+other products float or do not replace were not checked. It has no automated check, because it is about how the page
+holds together while choosing.
+
+### PAT-046 · A column is pinned only where the table scrolls, and it leaves room
+
+**Rule.** A column is frozen only on a table that overflows its container at some width, and the frozen column takes no
+more than half of the scrolling area at any width where the table scrolls. A table that fits, at every width, freezes
+nothing.
+**Why.** A frozen column exists to keep the row's identity in view while the rest scrolls. On a table that never
+scrolls there is nothing for it to stay in view of, and on a narrow screen it only takes room; a frozen column that
+fills most of the area leaves little to scroll.
+**Verify.**
+- audit: `pinned-columns-audit.js#pin-only-when-scrolls`
+- audit: `pinned-columns-audit.js#pin-leaves-room`
+**Decide.** Which column identifies the row, and so which is frozen; the widths to try.
+**Default.** Freeze the column that names the row, on a table that scrolls. The audit tries 1440, 1024 and 390px.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** No published source read. The half is this system's threshold, from a table whose frozen name column held
+more than half of a phone in landscape; the widths are the audit's choice, not a standard. A cell is read as frozen when
+it computes to `position: sticky` with a `left` or a `right`, so a column frozen by script some other way is not seen.
+
+### PAT-047 · A scrolling table shows that it scrolls, at the edge that has more
+
+**Rule.** A table that scrolls sideways shows that it does, with a signal at whichever edge has content behind it and
+none at an edge that has nothing. The signal does not lie over a frozen column or over text.
+**Why.** A scrollbar can be drawn only while it is being used (an overlay scrollbar), and a visible one sits at the foot of
+the table, which may be below the fold; neither tells a person with a mouse that there is more. The keyboard and the
+screen reader are served by the scroll box being a named, focusable region
+([CMP-088](components.md#cmp-088--a-wide-table-scrolls-and-the-keyboard-can-scroll-it)), and the checks on that role
+and name do not look at this. A fade drawn over text lowers its contrast, and WCAG 1.4.3 applies to the text under it.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-047)
+**Decide.** What the signal is (a shadow at the edge, a rail), and its strength.
+**Default.** An inset shadow at the edge that has content behind it, ending where a frozen column begins.
+**Refs.** [WCAG 2.2, Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
+**Status.** Experimental.
+**Evidence.** No published source read for the signal. The rule comes from one app whose wide tables had a named
+region and no visible sign that they scrolled; the strength and form of the signal are left to the adopter, and the
+reasoning about a fade is this system's. It has no automated check, because what makes a signal perceptible is a
+person looking.
+
+### PAT-048 · A frozen column never leaves a focused control wholly hidden
+
+**Rule.** When a control in a scrolling table receives keyboard focus, it is not entirely under the frozen column.
+Whichever way the person moves, the control is scrolled to clear the frozen column, not to the container's edge.
+**Why.** WCAG 2.4.11: "When a user interface component receives keyboard focus, the component is not entirely hidden
+due to author-created content." Its Understanding page lists "sticky footers, sticky headers, and non-modal dialogs"
+as the content that overlaps focused items, and names the technique "C43: Using CSS scroll-padding to un-obscure
+content". A browser scrolls a focused control only until it is inside the container, which is under a column frozen at
+the same edge.
+**Verify.**
+- audit: `pinned-columns-audit.js#pin-does-not-hide-focus`
+**Decide.** The clearance: the frozen column's width, or more.
+**Default.** `scroll-padding` on the scroll container, at the edge the column is frozen to, at least as wide as the
+frozen column.
+**Refs.** [WCAG 2.2, Understanding 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html).
+**Status.** Beta.
+**Evidence.** The Understanding page is about sticky headers and footers; a frozen column is the same mechanism at a
+side, and that reading is this system's. The criterion says "entirely hidden", and so does the audit: a control with
+any visible part passes, even though a focus ring half under a column is still a poor result. The audit moves focus
+to up to 30 controls in each table at each width, from each end of the scroll, and looks at nine points on each;
+sticky content that is not a table cell is not seen.

@@ -133,6 +133,13 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-039 | Beta | NN/g's response-time limits, applied to a download by this system. Manual only. | Find guidance on long-running downloads. |
 | PAT-040 | Beta | APG states the placement and the button; the reversal on a second press is this system's behavior, and a link in place of a button is its extension. | Read other systems' sortable-table pages for the second press. |
 | PAT-041 | Experimental | No source found; one report. Manual only. | Read other systems' list pages for where sort sits. |
+| PAT-042 | Experimental | Carbon says what batch actions are, not to leave selection out without one. Manual only. | Find a source on when to offer selection. |
+| PAT-043 | Beta | MDN and APG for the header box and WCAG 4.1.3 for the count; how a native `indeterminate` is announced is untested. | Screen-reader test sheet. |
+| PAT-044 | Experimental | Only third-party descriptions of Gmail; keyboard click-with-Shift tried in Chromium only. | Read an official page; try Firefox and Safari. |
+| PAT-045 | Experimental | One report; Carbon's bar is at the top and disables row actions, which this rule does not decide. Manual only. | Read other systems' batch bars. |
+| PAT-046 | Experimental | No source; the half and the widths are this system's. | Find guidance on frozen columns. |
+| PAT-047 | Experimental | No source for the signal; measured on one app. Manual only. | Read other systems' scrolling-table pages. |
+| PAT-048 | Beta | WCAG 2.4.11 is about sticky headers and footers; a frozen column is this system's reading, and "entirely hidden" lets a half-hidden control pass. | Accept. |
 
 ## Not rules, but also unfinished
 

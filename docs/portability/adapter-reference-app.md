@@ -296,6 +296,34 @@ nothing. Two broken copies of the server:
 | `aria-sort` on the link instead of the header | pressing the control did not mark the column |
 | the sort links hold an icon with no name | a sort control has no name |
 
+## Added 2026-12-10: selection and pinned columns on the reference app (PAT-043, 044, 046, 048)
+
+Two variants of the dashboard, chosen by query: `?select=1` adds a checkbox column (each box named "Select First item" and so on,
+a header box, a `role="status"` count, a Shift range) and `?columns=many` adds eight columns and pins Name inside a named,
+focusable scroll region with `scroll-padding-left` wider than the pinned column. The layout also collapses its sidebar below 600px,
+which the pinned-column audit's 390px width needs to leave a table any room.
+
+`selection-audit.js` finds nothing and ticks nine boxes. Four broken copies of the server:
+
+| Break | The audit reports |
+| --- | --- |
+| every row box is "Select" | row boxes share a name |
+| the header box is never indeterminate | 1 of 3 rows chosen and the header reads none, not partly chosen |
+| the count is never written | 2 rows chosen and no live region says so |
+| no range logic | Shift-click and Shift+Space did not choose the row between (two findings) |
+
+`pinned-columns-audit.js` finds nothing and focuses 42 controls. Three broken copies:
+
+| Break | The audit reports |
+| --- | --- |
+| no `scroll-padding` | focus on a control leaves it wholly under the pinned column |
+| the table fits at every width | a column is pinned and the table fits at every width tried |
+| the pinned column is 400px wide | the pinned column is more than half of the scrolling area |
+
+The first run of the pinned-column audit on the page as first written reported a real fault: Name had stretched to about 450px, far
+more than the 150px of `scroll-padding`, so focused links in the next columns sat wholly under it. The page was fixed (a narrower
+column and a wider padding), not the audit.
+
 ## Added 2026-12-09: repeated rows on the reference form (PAT-021)
 
 `form-flow-audit.js` gained `row-controls-named-apart`: two controls in a form with the same accessible name that sit

@@ -728,3 +728,31 @@ Note whether the row header is read when focus lands on a control; record it on 
 **Look at.** Every list that has a sort and filters.
 **How.** Choose a sort other than the default, set a filter, and press the control that clears the filters. Then fold the filters away, if they fold.
 **Pass.** The order is as chosen. The sort control is still in the row. The list does not read as filtered because of the sort.
+
+<a id="pat-042"></a>
+## PAT-042 · Selection only where there is a batch action
+
+**Look at.** Every table with a column of checkboxes.
+**How.** Choose two rows and read what the bar offers.
+**Pass.** There is at least one action that acts on the chosen rows together. A table with no such action has no checkbox column.
+
+<a id="pat-043"></a>
+## PAT-043 · Selection is heard
+
+**Look at.** Every table with a selection column, with a screen reader on.
+**How.** Tab to a row's checkbox and choose it. Choose another. Then choose the header checkbox, and clear it.
+**Pass.** Each box is announced with its row's name. After each choice the count is spoken without moving focus. Record how the header box is announced when only some rows are chosen on the screen-reader sheet.
+
+<a id="pat-045"></a>
+## PAT-045 · The batch bar covers nothing
+
+**Look at.** Every table with a batch bar, in a window short enough that the list scrolls.
+**How.** Scroll down the list choosing rows. Then change a filter with rows chosen.
+**Pass.** The bar is never over a row being chosen, the filters stay usable, and the bar is gone when nothing is chosen.
+
+<a id="pat-047"></a>
+## PAT-047 · A scrolling table says so
+
+**Look at.** Every table that scrolls sideways, with the mouse and with an overlay scrollbar (macOS, a phone).
+**How.** Look at the table without touching it. Scroll to each end.
+**Pass.** Something shows there is more, at the edge that has more and not at the edge that does not. Nothing covers text or a frozen column.

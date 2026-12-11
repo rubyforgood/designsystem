@@ -5194,6 +5194,183 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-042",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "Selection is offered only where there is a batch action",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-042",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-043",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Selection says what is chosen",
+      "verify": [
+        {
+          "check": "select-row-named",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "selection-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "select-all-reflects-some",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "selection-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "select-all-reflects-all",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "selection-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "select-count-announced",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "selection-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-043",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-044",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A range can be chosen with Shift, by mouse and by keyboard",
+      "verify": [
+        {
+          "check": "select-shift-range",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "selection-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "select-range-keyboard",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "selection-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-045",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "The batch bar leaves the filters and the list usable",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-045",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-046",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A column is pinned only where the table scrolls, and it leaves room",
+      "verify": [
+        {
+          "check": "pin-only-when-scrolls",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "pinned-columns-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "pin-leaves-room",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "pinned-columns-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-047",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A scrolling table shows that it scrolls, at the edge that has more",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-047",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-048",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A frozen column never leaves a focused control wholly hidden",
+      "verify": [
+        {
+          "check": "pin-does-not-hide-focus",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "pinned-columns-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }

@@ -41,7 +41,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041). **To come:** the rest of tables and filtering (selection, pinned columns and the scroll signal, live filtering, a table control on the filter row); navigation and the app
+structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041) and Tables: selection and pinned columns (PAT-042 to PAT-048). **To come:** the rest of tables and filtering (live filtering, a table control on the filter row); navigation and the app
 shell (a persistent navigation item stays marked on every tab, the sidebar, the auth shell, the tenant shown
 everywhere); page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
 band, a record's details as a `<dl>`, a message raised after the page loaded, print); and the two sweeps
@@ -87,6 +87,20 @@ allow-list and the URL-rebuild lesson as rules of their own (the second is folde
 scope wording, PAT-039's long downloads, PAT-040's second-press reversal, and PAT-041. `export-scope-audit.js` does not click, so
 it does not find an export that is a form post or a script; it counts rows and cannot find the right number of the wrong rows.
 `table-sort-audit.js` presses only the first sortable column and does not check the rows changed order.
+
+## Selection and pinned columns: what was not ported, and what is open
+
+Written 2026-12-10 (PAT-042 to PAT-048). Not ported from the archive, with the reason: the selection bar's markup, the Stimulus
+controller and the `.pin-col`, `--select-width` and `--pin-width` CSS (an app's implementation); a batch action being an ordinary
+link with ids on its query string and scoped on the server (a Rails shape; the portable half is that the server scopes what it
+is given, which is general security practice and not a table rule); freezing the selection column with the identifier (folded
+into PAT-046's Default only by implication; no check reads it); the actions column frozen to the right (the mechanism is PAT-046
+and PAT-048, the case for it is one app's report); the rail (a fixed scroll control that appears at the fold: an implementation
+of PAT-047's signal, with no source); the finding that `box-shadow` on a `td` is not painted under `border-collapse` (a Chrome
+detail the archive measured, worth a fixture if the signal is ever checked by pixels). Open: sources for PAT-042, 044, 045, 046
+and 047; whether a native `indeterminate` is announced as partly checked (screen-reader sheet); Firefox and Safari for PAT-044;
+`pin-does-not-hide-focus` passes a control that is half under the column because 2.4.11 says "entirely"; a pinned column
+frozen by script and not `position: sticky` is not seen; `selection-audit.js` does not test a range across pages.
 
 ## No surface-only card primitive
 

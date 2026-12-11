@@ -55,13 +55,17 @@ function layout(role, title, body) {
   .layout { display: flex; min-height: 100vh; }
   .sidebar { width: 200px; padding: 16px; border-right: 1px solid #ddd; }
   .sidebar a { display: block; padding: 6px 0; }
-  main { flex: 1; padding: 24px; }
+  main { flex: 1; min-width: 0; padding: 24px; }
   table { border-collapse: collapse; width: 100%; }
   th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
   .icon-btn { width: 28px; height: 28px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
   .head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .btn { display: inline-block; padding: 8px 14px; border: 1px solid #888; background: #fff; color: #111; text-decoration: none; border-radius: 6px; }
   .btn-primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  @media (max-width: 600px) { .layout { display: block; } .sidebar { width: auto; border-right: 0; } }
+  .pin { position: sticky; left: 0; background: #fff; width: 1%; min-width: 140px; white-space: nowrap; }
+  .scroll { overflow-x: auto; scroll-padding-left: 170px; }
+  .scroll table { min-width: 2000px; }
   .reveal { margin-left: 16px; padding-left: 4px; border-left: 2px solid #ddd; }
 </style>
 </head>
@@ -127,10 +131,18 @@ function dashboardPage(role, q = {}) {
     return `<th scope="col"${dir ? ` aria-sort="${dir}"` : ""}><a href="/dashboard?${keep({ sort: on && dir === "ascending" ? "-" + key : key, page: "" })}">${label}</a></th>`;
   };
   const first = all.length ? (pageNo - 1) * per + 1 : 0, last = Math.min(all.length, pageNo * per);
+  // ?select=1 adds a checkbox column (a batch of rows); ?columns=many adds eight columns and pins Name, in a scroll region.
+  const selectOn = q.select === "1", many = q.columns === "many";
+  const EXTRA = ["Owner", "Region", "Created", "Updated", "Priority", "Category", "Size", "Notes"];
+  const extraHead = many ? EXTRA.map((c) => `<th scope="col">${c}</th>`).join("") : "";
+  const extraCells = (r) => many ? EXTRA.map((c, i) => `<td>${i === 1 || i === 4 ? `<a href="#${c.toLowerCase()}-${r.name.split(" ")[0].toLowerCase()}">${c} for ${r.name}</a>` : "&ndash;"}</td>`).join("") : "";
+  const pin = many ? ' class="pin"' : "";
   const tableRows = rows.map((r) => `
     <tr>
-      <td>${r.name}</td>
+      ${selectOn ? `<td><input type="checkbox" aria-label="Select ${r.name}"></td>` : ""}
+      <td${pin}>${r.name}</td>
       <td>${r.status}</td>
+      ${extraCells(r)}
       <td>
         <button class="icon-btn" data-tooltip="Edit ${r.name}" aria-label="Edit ${r.name}">&#9998;</button>
         <button class="icon-btn" data-confirm="Delete ${r.name}? This cannot be undone." data-tooltip="Delete ${r.name}" aria-label="Delete ${r.name}">&#10005;</button>
@@ -146,11 +158,28 @@ function dashboardPage(role, q = {}) {
     </div>
     <p>Showing ${first}\u2013${last} of ${all.length} items</p>
     <p><a href="/dashboard.csv${keep({}) ? "?" + keep({}) : ""}" download>Export CSV</a></p>
+    ${selectOn ? '<p id="count" role="status"></p>' : ""}
+    ${many ? '<div class="scroll" role="region" aria-label="Items, scrollable" tabindex="0">' : ""}
     <table>
       <caption class="sr-only">Items</caption>
-      <thead><tr>${head("name", "Name")}${head("status", "Status")}<th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <thead><tr>${selectOn ? '<th scope="col"><input type="checkbox" aria-label="Select all items"></th>' : ""}${head("name", "Name").replace("<th ", many ? '<th class="pin" ' : "<th ")}${head("status", "Status")}${extraHead}<th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
       <tbody>${tableRows}</tbody>
     </table>
+    ${many ? "</div>" : ""}
+    ${selectOn ? `<script>
+      const boxes = [...document.querySelectorAll("tbody input")], all = document.querySelector("thead input"), count = document.getElementById("count");
+      let last = null;
+      function sync() {
+        const n = boxes.filter((b) => b.checked).length;
+        all.checked = n === boxes.length; all.indeterminate = n > 0 && n < boxes.length;
+        count.textContent = n ? n + " selected" : "";
+      }
+      boxes.forEach((b, i) => b.addEventListener("click", (e) => {
+        if (e.shiftKey && last !== null) for (let k = Math.min(last, i); k <= Math.max(last, i); k++) boxes[k].checked = b.checked;
+        last = i; sync();
+      }));
+      all.addEventListener("click", () => { boxes.forEach((b) => { b.checked = all.checked; }); sync(); });
+    </script>` : ""}
     <dialog id="confirm" aria-labelledby="confirm-title">
       <h2 id="confirm-title">Delete this item?</h2>
       <p id="confirm-message"></p>

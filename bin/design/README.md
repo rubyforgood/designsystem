@@ -815,6 +815,14 @@ no export link or no stated total is named as not examined. It does not click, s
 sort order, that `aria-sort` is on a column header, that each sort control has a name, and then presses the first sortable
 column twice, expecting the column to be marked and the second press to reverse it. Both exit 1 on a finding.
 
+`selection-audit.js` (PAT-043, PAT-044) ticks the row boxes of each table that has them and checks that each box has a name that tells
+it from the others, that the header box reads some, all and none (indeterminate, checked, unchecked), that a live region says the
+count, and that Shift-click and Shift+Space choose the rows between. It reads its pages from `SELECT_PAGES` and its controls from
+`SELECT_ROW`, `SELECT_ALL` and `SELECT_STATUS`. `pinned-columns-audit.js` (PAT-046, PAT-048) reads each table with a cell that computes to
+`position: sticky` with a `left` or `right`, at 1440, 1024 and 390px: it finds a pinned column on a table that never scrolls, one
+that takes more than half of the scrolling area, and a focused control left wholly under the pinned column (it moves focus to the
+controls from each end of the scroll). It reads its pages from `PINNED_PAGES`. Both exit 1 on a finding.
+
 `button-audit.js` also checks the Patterns chapter's "Page actions" rules (PAT-023 to 026 and 028) in each page header: at
 most one primary, at most three actions (a menu counts as one), the primary nearest the edge the row aligns to, no
 destructive action in the last slot, and nothing but controls in the actions container. It reads the container from

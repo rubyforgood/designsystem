@@ -142,6 +142,20 @@ const PROFILES = {
     pass: /none -- every sorted table says/,
     fail: /sorting that does not say so \([1-9]/,
   },
+  // selection-audit.js ticks the row boxes of each table. "on N page(s)" is the page count and "N box(es) ticked" what it looked at; a table with fewer than three row boxes is skipped and named, and a run that ticked none is a vacuous pass reported as one.
+  "selection-audit.js": {
+    examined: (out) => (out.match(/on (\d+) page\(s\)/) || [])[1],
+    looked: (out) => (out.match(/(\d+) box\(es\) ticked/) || [])[1],
+    pass: /none -- every table's selection says/,
+    fail: /selection that misreports itself \([1-9]/,
+  },
+  // pinned-columns-audit.js reads each table that pins a column. "on N page(s)" is the page count and "N with a pinned column" what it looked at; tables with nothing pinned are not read, which is a vacuous pass and is reported as one.
+  "pinned-columns-audit.js": {
+    examined: (out) => (out.match(/on (\d+) page\(s\)/) || [])[1],
+    looked: (out) => (out.match(/(\d+) with a pinned column/) || [])[1],
+    pass: /none -- every pinned column earns/,
+    fail: /pinned columns that do harm \([1-9]/,
+  },
   "address-audit.js": {
     examined: (out) => (out.match(/(\d+) screen\(s\) with address fields/) || [])[1],
     looked: (out) => (out.match(/(\d+) address fields/) || [])[1],
@@ -190,6 +204,17 @@ const MUTANTS = [
   { audit: "table-sort-audit.js", check: "sort-control-named", find: "if (t.names.some((x) => !x))", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-marks-sorted-column", find: "if (!once || !head(once))", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-toggles-direction", find: "if (twice && head(twice) === head(once))", replace: "if (false)" },
+  { audit: "selection-audit.js", check: "select-row-named", find: "if (names.some((x) => !x)) add(", replace: "if (false) add(" },
+  { audit: "selection-audit.js", check: "select-row-named", find: "else if (dupes.length) add(", replace: "else if (false) add(" },
+  { audit: "selection-audit.js", check: "select-all-reflects-some", find: "if (!(some.indeterminate && !some.checked)) add(", replace: "if (false) add(" },
+  { audit: "selection-audit.js", check: "select-all-reflects-all", find: "if (!(every.checked && !every.indeterminate)) add(", replace: "if (false) add(" },
+  { audit: "selection-audit.js", check: "select-all-reflects-all", find: "else if (none.checked || none.indeterminate) add(", replace: "else if (false) add(" },
+  { audit: "selection-audit.js", check: "select-count-announced", find: "if (!after.some(", replace: "if (false && !after.some(" },
+  { audit: "selection-audit.js", check: "select-shift-range", find: "if (!(await b.nth(1).isChecked())) add(", replace: "if (false) add(" },
+  { audit: "selection-audit.js", check: "select-range-keyboard", find: "if (!(await k.nth(1).isChecked())) add(", replace: "if (false) add(" },
+  { audit: "pinned-columns-audit.js", check: "pin-only-when-scrolls", find: "if (!reads.some((r) => r.scrolls)) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "pinned-columns-audit.js", check: "pin-leaves-room", find: "if (crowded) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "pinned-columns-audit.js", check: "pin-does-not-hide-focus", find: "if (f.hidden.length) {", replace: "if (false) {" },
   { audit: "address-audit.js", check: "address-autocomplete", find: "if (f.autocomplete !== want.token && !(want.alsoOneLine", replace: "if (false && !(want.alsoOneLine" },
   { audit: "address-audit.js", check: "address-named", find: "if (!named) bad.push(", replace: "if (false) bad.push(" },
   { audit: "address-audit.js", check: "postal-not-number", find: 'if (f.role === "zip" && f.type === "number") {', replace: "if (false) {" },

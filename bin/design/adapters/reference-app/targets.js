@@ -92,10 +92,13 @@ const TABLE_PAGES = () => ["/dashboard"];
 
 // Export audit: the dashboard under each state an export has to hold up in -- everything, filtered, on a later page
 // of a paged list, and filtered and sorted.
+// Selection and pinned-column audits: the dashboard with a checkbox column, and with eight more columns and Name pinned.
+const SELECT_PAGES = () => ["/dashboard?select=1"];
+const PINNED_PAGES = () => ["/dashboard?columns=many"];
 const EXPORT_PAGES = () => ["/dashboard", "/dashboard?status=Active", "/dashboard?per=2&page=2", "/dashboard?status=Active&sort=-name"];
 
 const FORM_PAGES = ["/projects/new"];
 // Address audit: pages that are not routes, for the same reason. The postal code here is a US ZIP, so numeric.
 const ADDRESS_PAGES = ["/addresses/new"];
 
-module.exports = { EXPORT_PAGES, CONFIRM_PAGES, TABLES, TABLE_PAGES, BUTTON_VARIANTS, ADDRESS_PAGES, FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+module.exports = { SELECT_PAGES, PINNED_PAGES, EXPORT_PAGES, CONFIRM_PAGES, TABLES, TABLE_PAGES, BUTTON_VARIANTS, ADDRESS_PAGES, FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

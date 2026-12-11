@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PAT-044 pass</title>
+<style>body{font-family:sans-serif;margin:24px}table{border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}</style></head>
+<body><main><!-- Pass: Shift-click and Shift+Space choose the rows between. --><h1>Items</h1>
+<p id="count" role="status"></p>
+<table><caption>Items</caption>
+<thead><tr><th scope="col"><input type="checkbox" aria-label="Select all items"></th><th scope="col">Name</th></tr></thead>
+<tbody>
+<tr><td><input type="checkbox" aria-label="Select Item A"></td><td>Item A</td></tr>
+<tr><td><input type="checkbox" aria-label="Select Item B"></td><td>Item B</td></tr>
+<tr><td><input type="checkbox" aria-label="Select Item C"></td><td>Item C</td></tr>
+<tr><td><input type="checkbox" aria-label="Select Item D"></td><td>Item D</td></tr>
+</tbody></table>
+<script>
+const rows=[...document.querySelectorAll("tbody input")],all=document.querySelector("thead input"),status=document.getElementById("count");let last=null,shift=false;
+function sync(){const n=rows.filter(r=>r.checked).length;all.checked=n===rows.length;all.indeterminate=n>0&&n<rows.length;if(status)status.textContent=n?n+" selected":"";}
+rows.forEach((r,i)=>r.addEventListener("click",e=>{if(e.shiftKey&&last!==null){const a=Math.min(last,i),b=Math.max(last,i);for(let k=a;k<=b;k++)rows[k].checked=r.checked}last=i;sync()}));
+all.addEventListener("click",()=>{rows.forEach(r=>r.checked=all.checked);sync()});
+</script></main></body></html>

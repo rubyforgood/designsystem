@@ -2266,6 +2266,205 @@
       "rules": [
         "PAT-040"
       ]
+    },
+    {
+      "audit": "selection-audit.js",
+      "checks": [
+        "select-row-named"
+      ],
+      "runs": [
+        {
+          "page": "PAT-043/fail-unnamed.html",
+          "expect": "fail",
+          "contains": "row boxes share a name"
+        },
+        {
+          "page": "PAT-043/fail-noname.html",
+          "expect": "fail",
+          "contains": "row box(es) have no name"
+        },
+        {
+          "page": "PAT-043/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-043"
+      ]
+    },
+    {
+      "audit": "selection-audit.js",
+      "checks": [
+        "select-all-reflects-some"
+      ],
+      "runs": [
+        {
+          "page": "PAT-043/fail-some.html",
+          "expect": "fail",
+          "contains": "not partly chosen"
+        },
+        {
+          "page": "PAT-043/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-043"
+      ]
+    },
+    {
+      "audit": "selection-audit.js",
+      "checks": [
+        "select-all-reflects-all"
+      ],
+      "runs": [
+        {
+          "page": "PAT-043/fail-all.html",
+          "expect": "fail",
+          "contains": "all 4 rows chosen and the header box reads"
+        },
+        {
+          "page": "PAT-043/fail-none.html",
+          "expect": "fail",
+          "contains": "no rows chosen and the header box reads"
+        },
+        {
+          "page": "PAT-043/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-043"
+      ]
+    },
+    {
+      "audit": "selection-audit.js",
+      "checks": [
+        "select-count-announced"
+      ],
+      "runs": [
+        {
+          "page": "PAT-043/fail-count.html",
+          "expect": "fail",
+          "contains": "the count is not announced"
+        },
+        {
+          "page": "PAT-043/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-043"
+      ]
+    },
+    {
+      "audit": "selection-audit.js",
+      "checks": [
+        "select-shift-range"
+      ],
+      "runs": [
+        {
+          "page": "PAT-044/fail-range.html",
+          "expect": "fail",
+          "contains": "Shift-click on the third row"
+        },
+        {
+          "page": "PAT-044/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-044"
+      ]
+    },
+    {
+      "audit": "selection-audit.js",
+      "checks": [
+        "select-range-keyboard"
+      ],
+      "runs": [
+        {
+          "page": "PAT-044/fail-range-keyboard.html",
+          "expect": "fail",
+          "contains": "a range is mouse-only"
+        },
+        {
+          "page": "PAT-044/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-044"
+      ]
+    },
+    {
+      "audit": "pinned-columns-audit.js",
+      "checks": [
+        "pin-only-when-scrolls"
+      ],
+      "runs": [
+        {
+          "page": "PAT-046/fail.html",
+          "expect": "fail",
+          "contains": "the table fits at every width tried"
+        },
+        {
+          "page": "PAT-046/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-046"
+      ]
+    },
+    {
+      "audit": "pinned-columns-audit.js",
+      "checks": [
+        "pin-leaves-room"
+      ],
+      "runs": [
+        {
+          "page": "PAT-046/fail-wide.html",
+          "expect": "fail",
+          "contains": "more than half"
+        },
+        {
+          "page": "PAT-046/pass.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-046"
+      ]
+    },
+    {
+      "audit": "pinned-columns-audit.js",
+      "checks": [
+        "pin-does-not-hide-focus"
+      ],
+      "runs": [
+        {
+          "page": "PAT-048/fail.html",
+          "expect": "fail",
+          "contains": "wholly under the pinned column"
+        },
+        {
+          "page": "PAT-048/fail-right.html",
+          "expect": "fail",
+          "contains": "wholly under the pinned column"
+        },
+        {
+          "page": "PAT-048/pass.html",
+          "expect": "pass"
+        },
+        {
+          "page": "PAT-048/pass-right.html",
+          "expect": "pass"
+        }
+      ],
+      "rules": [
+        "PAT-048"
+      ]
     }
   ]
 }
