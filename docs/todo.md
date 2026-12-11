@@ -60,7 +60,7 @@ them is forgotten.
 ## Patterns chapter: what is written and what is next
 
 Started 2026-12-09 in increments, like Components. **Written:** Forms and validation (PAT-001 to PAT-006) and Form
-structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041) and Tables: selection and pinned columns (PAT-042 to PAT-048) and Filtering in place (PAT-049 to PAT-055) and Navigation and app shell (PAT-056 to PAT-063). **To come:** page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
+structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-014 to PAT-021: autosave, repeated rows), Page actions (PAT-022 to PAT-029) and Row actions (PAT-030 to PAT-035) and Tables: paging, export and sorting (PAT-036 to PAT-041) and Tables: selection and pinned columns (PAT-042 to PAT-048) and Filtering in place (PAT-049 to PAT-055) and Navigation and app shell (PAT-056 to PAT-063) and Page composition (PAT-064 to PAT-070). **To come:** page composition (a summary belongs on the page that holds the data, cards in a grid, figures in a
 band, a record's details as a `<dl>`, a message raised after the page loaded, print); and the two sweeps
 (a component sets no outer margin; its styles survive the page's CSS reset).
 
@@ -119,6 +119,19 @@ with no navigation is a different page, and the skip link is A11Y-002); the Devi
 - `nav-current-audit.js` finds a tab strip only as a `nav` inside `main` that holds a marked link; a strip built from
   `role="tablist"` is not followed (CMP-028 says a link-based strip is not a tablist, so that is the intended case).
 - The reference app is changed: its navigation marks the current page, its header names the tenant, and it hides both in print.
+
+## Page composition: what was not ported, and what is open
+
+Written 2026-12-11 (PAT-064 to PAT-070). Not ported from the archive, with the reason: "one icon per card, not one per row" (written
+under the origin app's icon tiles; a neighbor of PAT-059 and CMP-022 and not yet its own rule); the unequal-grid measurements (kept
+as PAT-066's evidence); the stat band's separators and column map (the Stats component, CMP-018 and CMP-019); the "building or
+changing a page" checklist (Adopting chapter), "when the system does not cover it" (Governance chapter), the template compile
+audit and page audit (Ruby and Rails); the tag input (a component not yet ported); "a repeated element does not special-case its
+last instance" (a CSS lesson, a candidate for the two sweeps). Open:
+
+- PAT-065 to PAT-068 and PAT-070 are manual; PAT-064's audit knows only the pages the adapter lists as retired.
+- `fixture-tests.js` gained a `.redirect` convention so a fixture can stand in for a retired page.
+- The reference app gained a retired address (`/reports/summary`, 301 to `/dashboard`) and a record page (`/projects/1`).
 
 ## Filtering in place: what was not ported, and what is open
 

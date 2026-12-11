@@ -819,3 +819,39 @@ Note whether the row header is read when focus lands on a control; record it on 
 **Look at.** The navigation from top to bottom.
 **How.** Read the order against how often people use each item.
 **Pass.** The most used comes first, then the working groups, then reports, then account-level items last.
+
+<a id="pat-065"></a>
+## PAT-065 · A summary sits with its data
+
+**Look at.** Every page of totals or counts in the app.
+**How.** For each, find the list it summarizes and compare filters.
+**Pass.** No page exists only to summarize another page's records; each list's totals sit above it and change with its filters.
+
+<a id="pat-066"></a>
+## PAT-066 · A grid of cards has a shared unit
+
+**Look at.** Each grid of cards, at desktop width.
+**How.** Compare the cards' heights and what each holds.
+**Pass.** Cards hold the same kind of content in about the same amount (a limit per card), not one line in one and ten in another.
+
+<a id="pat-067"></a>
+## PAT-067 · A hub's entries and links
+
+**Look at.** Each page that leads to other pages, and each link between two pages.
+**How.** Read the entries; read each link's text without its surroundings.
+**Pass.** An entry is a name and a few words; no link says "see more", "click here" or "details".
+
+<a id="pat-068"></a>
+## PAT-068 · A record's details are a description list
+
+**Look at.** Each record page.
+**How.** Inspect the details: label and value pairs.
+**Pass.** They are in a `<dl>` with a `<dt>` and a `<dd>` each, grouped under headings when there are many.
+
+<a id="pat-070"></a>
+## PAT-070 · A message survives an in-place update
+
+**Look at.** A page with a message on it (after a save) and a filter that updates in place.
+**How.** Change the filter.
+**Pass.** The message is still there, nothing below it moved, and it goes on the next navigation.
+

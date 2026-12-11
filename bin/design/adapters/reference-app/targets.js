@@ -100,10 +100,13 @@ const LIVE_PAGES = () => ["/dashboard?live=1"];
 const TENANT_NAME = "Example Org";
 // The page people print: the list, on paper.
 const PRINT_PAGES = () => ["/dashboard"];
+// A page that was retired, and the one that replaced it (PAT-064); a record page with a description list (PAT-069).
+const RETIRED = () => [{ from: "/reports/summary", to: "/dashboard" }];
+const DETAIL_PAGES = () => ["/projects/1"];
 const EXPORT_PAGES = () => ["/dashboard", "/dashboard?status=Active", "/dashboard?per=2&page=2", "/dashboard?status=Active&sort=-name"];
 
 const FORM_PAGES = ["/projects/new"];
 // Address audit: pages that are not routes, for the same reason. The postal code here is a US ZIP, so numeric.
 const ADDRESS_PAGES = ["/addresses/new"];
 
-module.exports = { PRINT_PAGES, TENANT_NAME, LIVE_PAGES, SELECT_PAGES, PINNED_PAGES, EXPORT_PAGES, CONFIRM_PAGES, TABLES, TABLE_PAGES, BUTTON_VARIANTS, ADDRESS_PAGES, FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };
+module.exports = { RETIRED, DETAIL_PAGES, PRINT_PAGES, TENANT_NAME, LIVE_PAGES, SELECT_PAGES, PINNED_PAGES, EXPORT_PAGES, CONFIRM_PAGES, TABLES, TABLE_PAGES, BUTTON_VARIANTS, ADDRESS_PAGES, FORM_PAGES, BASE, PASSWORD, targets, signIn, visit, RUNS, SECONDARY, ADMIN, PRIMARY };

@@ -2856,6 +2856,114 @@
       "rules": [
         "PAT-058"
       ]
+    },
+    {
+      "audit": "retired-pages-audit.js",
+      "checks": [
+        "retired-redirects-permanently"
+      ],
+      "rules": [
+        "PAT-064"
+      ],
+      "runs": [
+        {
+          "page": "PAT-064/new.html",
+          "expect": "fail",
+          "env": {
+            "RETIRED_PAGES": "/PAT-064/old-gone.html=/PAT-064/new.html"
+          },
+          "contains": "answers 404"
+        },
+        {
+          "page": "PAT-064/new.html",
+          "expect": "fail",
+          "env": {
+            "RETIRED_PAGES": "/PAT-064/old-302.html=/PAT-064/new.html"
+          },
+          "contains": "which is temporary"
+        },
+        {
+          "page": "PAT-064/new.html",
+          "expect": "pass",
+          "env": {
+            "RETIRED_PAGES": "/PAT-064/old-301.html=/PAT-064/new.html"
+          }
+        }
+      ]
+    },
+    {
+      "audit": "retired-pages-audit.js",
+      "checks": [
+        "retired-lands-on-replacement"
+      ],
+      "rules": [
+        "PAT-064"
+      ],
+      "runs": [
+        {
+          "page": "PAT-064/new.html",
+          "expect": "fail",
+          "env": {
+            "RETIRED_PAGES": "/PAT-064/old-wrong.html=/PAT-064/new.html"
+          },
+          "contains": "and the replacement is"
+        },
+        {
+          "page": "PAT-064/new.html",
+          "expect": "fail",
+          "env": {
+            "RETIRED_PAGES": "/PAT-064/old-broken.html=/PAT-064/missing.html"
+          },
+          "contains": "which answers 404"
+        },
+        {
+          "page": "PAT-064/new.html",
+          "expect": "pass",
+          "env": {
+            "RETIRED_PAGES": "/PAT-064/old-301.html=/PAT-064/new.html"
+          }
+        }
+      ]
+    },
+    {
+      "audit": "detail-list-audit.js",
+      "checks": [
+        "detail-value-not-blank"
+      ],
+      "rules": [
+        "PAT-069"
+      ],
+      "runs": [
+        {
+          "page": "PAT-069/fail-blank.html",
+          "expect": "fail",
+          "contains": "with nothing in them"
+        },
+        {
+          "page": "PAT-069/pass.html",
+          "expect": "pass"
+        }
+      ]
+    },
+    {
+      "audit": "detail-list-audit.js",
+      "checks": [
+        "detail-term-has-value"
+      ],
+      "rules": [
+        "PAT-069"
+      ],
+      "runs": [
+        {
+          "page": "PAT-069/fail-term.html",
+          "expect": "fail",
+          "contains": "with no value after them"
+        },
+        {
+          "page": "PAT-069/pass.html",
+          "expect": "pass"
+        }
+      ]
     }
   ]
 }

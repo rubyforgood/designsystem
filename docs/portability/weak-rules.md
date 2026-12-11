@@ -155,6 +155,13 @@ needs a decision: find the source, measure it, or drop it.
 | PAT-061 | Experimental | One app's report; the disclosure-versus-depth claim was not checked. | Read other systems' navigation pages. |
 | PAT-062 | Experimental | The number seven is one app's; no source gives one. | Find guidance on menu size. |
 | PAT-063 | Experimental | Reasoning; the several-products claim was not checked. | Read other systems' navigation pages. |
+| PAT-064 | Beta | W3C and MDN read; W3C does not prescribe a redirect for a removed page, so that step is this system's. | Find a design system's guidance on retired pages. |
+| PAT-065 | Experimental | One app's removal of four pages; no source. | Read other systems' guidance on summaries. |
+| PAT-066 | Experimental | One app's measurement; no source. | Accept. |
+| PAT-067 | Experimental | Link half is COPY-001; the qualifier half is one app's. | Read hub pages in other systems. |
+| PAT-068 | Beta | GOV.UK and MDN on the element; the grouping advice is one app's. | Accept. |
+| PAT-069 | Beta | GOV.UK names a link for a missing value, not a dash; the omission half is one app's. | Read other systems' empty-value guidance. |
+| PAT-070 | Experimental | One app's reversal; no source. | Accept. |
 
 ## Not rules, but also unfinished
 

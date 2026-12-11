@@ -835,6 +835,10 @@ banner of each signed-in page and examines nothing without one. `print-audit.js`
 reads whether the navigation, banner and complementary regions are gone, the main content is still there, and the page fits; it reads
 its pages from `PRINT_PAGES` and examines nothing without them. All three exit 1 on a finding.
 
+`retired-pages-audit.js` (PAT-064) requests each retired address the adapter lists (`RETIRED`) without following the redirect: a 301 or 308
+whose Location is the stated replacement, which answers; a 404, a 302 or a redirect elsewhere is a finding. `detail-list-audit.js` (PAT-069)
+reads each description list in `main`: a `dt` with no `dd` and a `dd` with nothing in it are findings, and a run that finds no list says so.
+
 `live-results-audit.js` (PAT-049 to PAT-051, PAT-053, PAT-054) changes a select on a list that updates in place and reads what the
 page does: the status region says how many results there are now, focus stays on the select, the status element is the same one
 as before and is outside the replaced results, the results are not a live region, the address carries the new value, and the export

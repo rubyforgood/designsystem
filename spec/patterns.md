@@ -1371,3 +1371,130 @@ views of that same work, then account-level items last.
 **Status.** Experimental.
 **Evidence.** Reasoning. The origin app states that several products order a rail this way; that was not checked here, and
 no source was read.
+
+## Page composition
+
+How a page is put together from the components: where a summary goes, how a grid of cards is built, how a record's details are
+laid out, and what happens to an address that no longer has a page. The figures themselves are [Components](components.md)
+([CMP-016](components.md#cmp-016--a-figure-and-its-label-are-a-namevalue-group-label-first) to
+[CMP-019](components.md#cmp-019--a-band-of-figures-never-leaves-one-alone-in-its-last-row)), and the link text on a hub's entries is
+[COPY-001](copy.md#copy-001--a-links-purpose-can-be-determined-from-its-text-and-its-context). Reference: the reference app's
+project page and its retired report address.
+
+### PAT-064 · A retired page redirects permanently to the page that replaced it
+
+**Rule.** When a page is removed or merged into another, its address answers with a permanent redirect (301 or 308) to the page
+that replaced it, and that page answers. It does not return 404, and it does not redirect temporarily.
+**Why.** W3C's guidance on addresses: "A cool URI is one which does not change." A page's address may be held somewhere outside
+the project's control (a bookmark, an old email, another site's link) that nobody here can update. MDN: a 301 "indicates that the
+requested resource has been permanently moved to the URL in the Location header", and "Search engines receiving this response will
+attribute links to the original URL to the redirected resource". A temporary redirect says the old address is still the right one.
+**Verify.**
+- audit: `retired-pages-audit.js#retired-redirects-permanently`
+- audit: `retired-pages-audit.js#retired-lands-on-replacement`
+**Decide.** Which pages are retired, and what replaces each. A page with no replacement answers 410 Gone, or a page that says so;
+that is a different rule and not this one.
+**Default.** A server-side 301 from each retired address to its replacement, kept as a list the audit reads.
+**Refs.** [W3C, Cool URIs don't change](https://www.w3.org/Provider/Style/URI); [MDN, 301 Moved Permanently](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301).
+**Status.** Beta.
+**Evidence.** The two sources are read and say what is quoted; W3C's page advises keeping addresses stable and mapping them to where the
+files now live; it does not itself prescribe a redirect for a removed page, so that step is this system's. The audit knows only the pages the adapter lists as retired; it cannot find a retired page the list
+leaves out. One app removed four summary reports and redirected each to the list they were copied from.
+
+### PAT-065 · A summary sits on the page that holds the data it summarizes
+
+**Rule.** Totals and counts for a set of records go at the top of the page that lists those records, driven by the same filters
+as the rows beneath them. A page whose only job is to summarize another page's data is not built.
+**Why.** A person looking at a filtered list should not have to leave it to see the total, and a separate summary has fewer filters
+than the list it copies, so the two disagree. One app's four summary pages each had one filter against the list's seven, showed no
+table, and linked back to the list they summarized.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-065)
+**Decide.** Which figures, and whether the band collapses on a narrow screen.
+**Default.** A band of figures ([Stats](components.md#stats)) above the table, scoped by the same filters.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** One app's removal of four pages, and the reasoning above. No published source was read. A report that is a
+different cut of the data (over time, across records) rather than a copy of a list's totals is a different page and not this rule.
+
+### PAT-066 · A grid of cards is built from a shared unit of content
+
+**Rule.** Cards in a grid that should look alike hold a shared unit of content (one line per entry, with a limit), not different
+volumes of content stretched to a common height.
+**Why.** Stretching equalizes a card against the others in its row only. One app's subject cards holding one to four reports each
+ran from 143 to 378 px tall, and a tile per report, uniform, pushed the rest of the page below the fold.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-066)
+**Decide.** The unit and the limit per card.
+**Default.** A grid of equal-height cards (`auto-rows-fr` or the equivalent), each holding one line per entry.
+**Refs.** None.
+**Status.** Experimental.
+**Evidence.** One app's measurement; no source. An audit comparing card heights was not written: the threshold would be this
+system's invention, and the failure is which content a card holds, not its pixels.
+
+### PAT-067 · A hub's entries carry a short qualifier, and a link names its destination
+
+**Rule.** The entries of a page that exists to lead to other pages (a hub of reports, a settings index) each carry a short
+qualifier, a few words, rather than a descriptive sentence; and a link from one page to another names where it goes, never "see
+more".
+**Why.** A hub is read as a menu, and a sentence per entry turns scanning into reading. A generic link between two pages that look
+related is the case where the generic label is most tempting.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-067)
+**Decide.** The qualifier, if any.
+**Default.** A name, then a qualifier of a few words.
+**Refs.** [COPY-001](copy.md#copy-001--a-links-purpose-can-be-determined-from-its-text-and-its-context).
+**Status.** Experimental.
+**Evidence.** The link half is COPY-001 (WCAG 2.4.4) applied to hubs. The qualifier half is one app's report; no source.
+
+### PAT-068 · A record's details are a description list
+
+**Rule.** The label and value pairs of a record (a donor, a date, a status) are a `<dl>` with a `<dt>` for each label and a
+`<dd>` for its value. A long list is grouped under headings, not one unbroken run.
+**Why.** GOV.UK's summary list: "The summary list uses the description list (`<dl>`) HTML element", "so only use it to present
+information that has a key and at least one value." Label and value as plain paragraphs give assistive technology no relationship
+between them. [CMP-016](components.md#cmp-016--a-figure-and-its-label-are-a-namevalue-group-label-first) gives the same reasoning
+for figures, with the HTML Standard's and MDN's text.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-068)
+**Decide.** The layout (side by side, stacked), and how many pairs make a group.
+**Default.** One `<dl>` per group, groups under a heading.
+**Refs.** [GOV.UK, Summary list](https://design-system.service.gov.uk/components/summary-list/); [MDN, dl](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl).
+**Status.** Beta.
+**Evidence.** The element's purpose is read. The grouping advice (a handful of pairs, then a heading) is one app's, with no source.
+An audit that finds label and value pairs that are not a `<dl>` was not written: telling a label from a sentence by machine
+would produce findings that are not defects.
+
+### PAT-069 · A value that is missing is marked, and a field that cannot apply is left out
+
+**Rule.** In a record's details, a field that applies but has no value yet shows a mark that says so (a dash, a stated "Not
+provided", or a link that lets the person add it), never a blank; a field that cannot apply to this record is omitted with its
+label.
+**Why.** GOV.UK: for missing information, "Show a link to the appropriate question page in the `value` column so the user can
+enter the missing information". A label with nothing beside it reads as a bug and a screen reader announces the next label as its
+value. A label beside a dash for a field that could never apply reads as an empty field when it is a field the record cannot have.
+**Verify.**
+- audit: `detail-list-audit.js#detail-value-not-blank`
+- audit: `detail-list-audit.js#detail-term-has-value`
+**Decide.** The mark for a missing value, in one place so every page uses the same.
+**Default.** An em dash from one shared helper, or a link to add the value where the person can.
+**Refs.** [GOV.UK, Summary list](https://design-system.service.gov.uk/components/summary-list/).
+**Status.** Beta.
+**Evidence.** The missing-value half is GOV.UK's, which names a link and not a dash; the dash is one app's, and a hand-written
+"Not defined" in that app was read as content. The omission half is one app's report (a card that always printed "Unassigned:"
+beside a status that already said why) and has no source. The audit finds a blank value and a label with none; it cannot tell
+that a value which is present is the wrong one, or that a field shown cannot apply.
+
+### PAT-070 · An in-place update does not clear a message raised earlier
+
+**Rule.** A message that describes something that happened (a save, a send) stays when a filter or another in-place update
+changes the page, and clears on the next navigation or when dismissed.
+**Why.** Removing a message moves everything below it, under a pointer that is often already over a row's action; a layout shift in
+response to an unrelated action is a hazard, and the message still describes a thing that did happen.
+**Verify.**
+- manual: [procedure](manual-checks.md#pat-070)
+**Decide.** Nothing.
+**Default.** The message region is outside the replaced results, as [PAT-050](#pat-050--the-count-is-written-into-a-region-the-update-does-not-replace-and-the-results-are-not-a-live-region) asks of the status region.
+**Refs.** [CMP-009](components.md#cmp-009--a-notice-about-an-event-and-a-notice-about-a-state-are-different-components).
+**Status.** Experimental.
+**Evidence.** One app removed the message on filtering for a time and put it back for this reason. No source was read.

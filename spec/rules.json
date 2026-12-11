@@ -5719,6 +5719,150 @@
         }
       ],
       "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-064",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A retired page redirects permanently to the page that replaced it",
+      "verify": [
+        {
+          "check": "retired-redirects-permanently",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "retired-pages-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "retired-lands-on-replacement",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "retired-pages-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-065",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A summary sits on the page that holds the data it summarizes",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-065",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-066",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A grid of cards is built from a shared unit of content",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-066",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-067",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "A hub's entries carry a short qualifier, and a link names its destination",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-067",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-068",
+      "status": "Beta",
+      "tier": "manual",
+      "title": "A record's details are a description list",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-068",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": true,
+      "id": "PAT-069",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A value that is missing is marked, and a field that cannot apply is left out",
+      "verify": [
+        {
+          "check": "detail-value-not-blank",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "detail-list-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "detail-term-has-value",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "detail-list-audit.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/patterns.md",
+      "fixture_tested": false,
+      "id": "PAT-070",
+      "status": "Experimental",
+      "tier": "manual",
+      "title": "An in-place update does not clear a message raised earlier",
+      "verify": [
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#pat-070",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     }
   ]
 }

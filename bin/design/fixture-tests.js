@@ -163,6 +163,20 @@ const PROFILES = {
     pass: /none -- every page prints its content/,
     fail: /pages that do not print well \([1-9]/,
   },
+  // retired-pages-audit.js requests each retired address without following the redirect. "N retired page(s) read" is the count named and "M requested" the ones that answered; an adapter that names none examines nothing and says so.
+  "retired-pages-audit.js": {
+    examined: (out) => (out.match(/(\d+) retired page\(s\) read/) || [])[1],
+    looked: (out) => (out.match(/(\d+) requested/) || [])[1],
+    pass: /none -- every retired page redirects permanently/,
+    fail: /retired pages that do not lead to their replacement \([1-9]/,
+  },
+  // detail-list-audit.js reads the description lists in main. "N description list(s) read" is what it looked at; a run that found none says so in its pass line and is not counted as a pass about anything.
+  "detail-list-audit.js": {
+    examined: (out) => (out.match(/(\d+) page\(s\) read/) || [])[1],
+    looked: (out) => (out.match(/(\d+) description list\(s\) read/) || [])[1],
+    pass: /none -- every label has a value and no value is blank/,
+    fail: /details that show a label with no value \([1-9]/,
+  },
   // live-results-audit.js changes a select on a list that updates in place, then types into a text filter. "N page(s) read" is the page count and "N filter change(s) read" what it looked at; a page that reloads on change, or whose select changes nothing, is named as not examined, and a run that changed nothing is a vacuous pass reported as one.
   "live-results-audit.js": {
     examined: (out) => (out.match(/(\d+) page\(s\) read/) || [])[1],
@@ -243,6 +257,12 @@ const MUTANTS = [
   { audit: "print-audit.js", check: "print-hides-chrome", find: "if (r.stillPrints.length) findings.push(", replace: "if (false) findings.push(" },
   { audit: "print-audit.js", check: "print-main-shown", find: "if (!r.mainShown) findings.push(", replace: "if (false) findings.push(" },
   { audit: "print-audit.js", check: "print-fits-page", find: "if (r.wide > 1) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "retired-pages-audit.js", check: "retired-redirects-permanently", find: "if (!redirected) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "retired-pages-audit.js", check: "retired-redirects-permanently", find: "else if (status !== 301 && status !== 308)", replace: "else if (false)" },
+  { audit: "retired-pages-audit.js", check: "retired-lands-on-replacement", find: "if (target !== to) {", replace: "if (false) {" },
+  { audit: "retired-pages-audit.js", check: "retired-lands-on-replacement", find: "if (!landed || landed.status() >= 400) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "detail-list-audit.js", check: "detail-value-not-blank", find: "if (r.emptyValues.length) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "detail-list-audit.js", check: "detail-term-has-value", find: "if (r.termsAlone.length) findings.push(", replace: "if (false) findings.push(" },
   { audit: "table-sort-audit.js", check: "sort-one-column", find: "if (t.sorted.length > 1)", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (t.misplaced.length)", replace: "if (false)" },
   { audit: "table-sort-audit.js", check: "sort-on-header", find: "if (once && once.misplaced.length && !t.misplaced.length)", replace: "if (false)" },
@@ -343,6 +363,13 @@ function serve() {
   const server = http.createServer((req, res) => {
     const p = path.join(FIXTURES, decodeURIComponent(req.url.split("?")[0]));
     if (!p.startsWith(FIXTURES)) { res.writeHead(403); return res.end(); }
+    // A file named <page>.redirect holds "<status> <location>" and makes <page> answer with that redirect, so a fixture can
+    // stand in for a retired page (PAT-064).
+    if (fs.existsSync(p + ".redirect")) {
+      const [status, location] = fs.readFileSync(p + ".redirect", "utf8").trim().split(/\s+/);
+      res.writeHead(Number(status), { Location: location });
+      return res.end();
+    }
     fs.readFile(p, (err, body) => {
       if (err) { res.writeHead(404); return res.end(); }
       res.writeHead(200, { "content-type": TYPES[path.extname(p)] || "application/octet-stream" });

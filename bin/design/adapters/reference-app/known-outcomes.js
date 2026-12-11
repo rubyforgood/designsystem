@@ -36,6 +36,8 @@ const EXPECTED = {
   "nav-current-audit.js": { exit: 0, why: "clean on the two pages the navigation links to (Dashboard and Settings each mark themselves current); on its first run the audit reported that neither did, and the page was fixed. Two deliberate breaks (nothing marked, everything marked) were each reported" },
   "tenant-shown-audit.js": { exit: 0, why: "clean: every signed-in page names the tenant (Example Org) in its banner; a copy whose banner names only the person was reported" },
   "print-audit.js": { exit: 0, why: "clean on /dashboard once the print styles hide the banner and the sidebar; before them the audit reported both still printing" },
+  "retired-pages-audit.js": { exit: 0, why: "clean: /reports/summary answers 301 to /dashboard, which answers; the route was added for this audit, and a copy answering 302 or 404 is reported by the fixtures" },
+  "detail-list-audit.js": { exit: 0, why: "clean on /projects/1, the one record page the reference app has (a description list of four values, one a dash and one a link); the page was added for this audit, and blank values are reported by the fixtures" },
   "selection-audit.js": { exit: 0, why: "clean on /dashboard?select=1 (three rows, a header box, a status count, a Shift range); four deliberate breaks (unnamed rows, a header that never reads partly, no count, no range) were each reported" },
   "pinned-columns-audit.js": { exit: 0, why: "clean on /dashboard?columns=many (Name pinned on a scrolling table, scroll-padding clears it); three deliberate breaks (no scroll-padding, a table that fits, a pinned column that is too wide) were each reported" },
   "copy-audit.js": { exit: 1, why: "catches the two deliberately planted copy violations" },

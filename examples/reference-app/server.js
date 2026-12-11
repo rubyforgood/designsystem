@@ -253,6 +253,18 @@ function settingsPage(role) {
     <p>Please contact support if you need help. <a href="/help">Click here</a> to learn more.</p>`);
 }
 
+// A record's details: a label and its value, an unfilled one shown as a dash, a link where the value can be added (PAT-068, 069).
+function projectDetailPage(role) {
+  return layout(role, "Project", `
+    <h1>Project</h1>
+    <dl>
+      <dt>Name</dt><dd>Spring drive</dd>
+      <dt>Owner</dt><dd>Sam Rivera</dd>
+      <dt>Notes</dt><dd>&mdash;</dd>
+      <dt>Budget</dt><dd><a href="/projects/new">Add a budget</a></dd>
+    </dl>`);
+}
+
 function adminPage(role) {
   return layout(role, "Admin", `
     <h1>Admin</h1>
@@ -367,6 +379,17 @@ if (require.main === module) {
       if (req.method === "POST" && !errors.length) { res.writeHead(302, { Location: "/dashboard" }); return res.end(); }
       res.writeHead(200, { "Content-Type": "text/html" });
       return res.end(projectPage(role, values, errors));
+    }
+
+    // A retired page: its address still answers, with a permanent redirect to the page that replaced it (PAT-064).
+    if (pathname === "/reports/summary" && req.method === "GET") {
+      res.writeHead(301, { Location: "/dashboard" });
+      return res.end();
+    }
+    if (pathname === "/projects/1" && req.method === "GET") {
+      if (!identity) { res.writeHead(302, { Location: "/sign-in" }); return res.end(); }
+      res.writeHead(200, { "Content-Type": "text/html" });
+      return res.end(projectDetailPage(role));
     }
 
     if (pathname === "/dashboard.csv" && req.method === "GET") {

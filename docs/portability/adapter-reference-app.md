@@ -381,3 +381,12 @@ navigation marks its current item with `aria-current`, a header names the tenant
 the header, the sidebar and the skip link. As built all three report nothing. Against broken copies: nothing marked, and
 everything marked, were each reported by the navigation audit, and a banner naming only the person by the tenant audit.
 The print audit's chrome and width checks are covered by fixtures only. `known-outcomes.js` holds all three (32 entries).
+
+## Added 2026-12-11: page composition (PAT-064, PAT-069)
+
+Two routes were added so the audits have something to read: a retired address (`/reports/summary`, 301 to `/dashboard`) and a record
+page (`/projects/1`, a description list with a dash and a link as its unfilled values). As built both audits report nothing. Against
+broken copies: a 302 and a 404 were each reported by the retired-pages audit, and an empty value by the detail-list audit. The
+audits were not run against the reference app before the routes existed, so there is no "found a real fault" row here, unlike the
+navigation audits. `known-outcomes.js` holds both (34 entries).
+
