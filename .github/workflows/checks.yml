@@ -281,3 +281,25 @@ jobs:
         run: node bin/design/fixture-tests.js
         env:
           BROWSER: ${{ matrix.engine }}
+
+      # The audits themselves, against the reference app, in this engine (AUD-013). Not blocking yet: the first run is for finding out
+      # whether any audit's exit code differs from its pinned outcome in Firefox or WebKit.
+      - name: Start the reference app
+        run: node examples/reference-app/server.js &
+        env:
+          PORT: 4100
+
+      - name: Wait for it
+        run: |
+          for i in $(seq 1 20); do
+            curl -sf http://127.0.0.1:4100/sign-in > /dev/null && exit 0
+            sleep 0.5
+          done
+          echo "reference app never came up"; exit 1
+
+      - name: Run the known-outcomes harness in this engine (not blocking yet)
+        continue-on-error: true
+        working-directory: bin/design/adapters/reference-app
+        run: node known-outcomes.js
+        env:
+          BROWSER: ${{ matrix.engine }}
