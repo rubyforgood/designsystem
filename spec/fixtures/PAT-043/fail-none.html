@@ -14,6 +14,7 @@
 <script>
 const rows=[...document.querySelectorAll("tbody input")],all=document.querySelector("thead input"),status=document.getElementById("count");let last=null,shift=false;
 function sync(){const n=rows.filter(r=>r.checked).length;if(n===rows.length)all.checked=true;all.indeterminate=n>0&&n<rows.length;if(status)status.textContent=n?n+" selected":"";}
-rows.forEach((r,i)=>r.addEventListener("click",e=>{if(e.shiftKey&&last!==null){const a=Math.min(last,i),b=Math.max(last,i);for(let k=a;k<=b;k++)rows[k].checked=r.checked}last=i;sync()}));
+let shiftDown=false;addEventListener("keydown",e=>{if(e.key==="Shift")shiftDown=true},true);addEventListener("keyup",e=>{if(e.key==="Shift")shiftDown=false},true);
+rows.forEach((r,i)=>r.addEventListener("click",e=>{if((e.shiftKey||shiftDown)&&last!==null){const a=Math.min(last,i),b=Math.max(last,i);for(let k=a;k<=b;k++)rows[k].checked=r.checked}last=i;sync()}));
 all.addEventListener("click",()=>{rows.forEach(r=>r.checked=all.checked);sync()});
 </script></main></body></html>

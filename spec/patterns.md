@@ -980,17 +980,18 @@ focused checkbox does the same, so the range is not a mouse-only feature.
 **Why.** A list of fifty rows with one batch action is fifty clicks without it, and a pointer-only shortcut leaves
 keyboard users with the slow way (WCAG 2.1.1). The range is read from the `click` event, because a `change` event is a plain
 `Event` and carries no `shiftKey`. Space on a checkbox dispatches a click, and with Shift held the click carries
-`shiftKey` (tried in Chromium, see Evidence), so a handler on `click` serves both.
+`shiftKey` in Chromium and WebKit, but not in Firefox, which sends it with `shiftKey` false (see Evidence). A handler on `click` serves both only if it
+also knows Shift from the keys.
 **Verify.**
 - audit: `selection-audit.js#select-shift-range`
 - audit: `selection-audit.js#select-range-keyboard`
 **Decide.** Whether to offer a range at all; it earns its place on lists long enough to need it.
-**Default.** A `click` handler on each row box that fills from the last one chosen.
+**Default.** A `click` handler on each row box that fills from the last one chosen, reading `event.shiftKey` or a flag set while Shift is down (`keydown` and `keyup` on Shift).
 **Refs.** [WCAG 2.2, Understanding 2.1.1](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
 **Status.** Experimental.
 **Evidence.** The only sources read are third-party guides describing Shift-click ranges in Gmail; no official page was
-read and no design system's. That Shift with Space produces a click with `shiftKey` was tried in Chromium (the audit's
-passing fixture needs it); Firefox and Safari were not. That `change` carries no `shiftKey` follows from its being a
+read and no design system's. Measured 2026-12-11 by logging the events in Playwright's three engines on Linux: Shift with Space produces a click with `shiftKey` true in Chromium and WebKit, and a click with
+`shiftKey` false in Firefox, where the keydown and keyup still carry `shiftKey` true. The audit's passing fixtures track Shift from the keys. Safari itself was not tried. That `change` carries no `shiftKey` follows from its being a
 plain `Event`, and was not tried. The audit chooses the first row and then Shift-chooses the
 third; it does not check the range across a page boundary.
 

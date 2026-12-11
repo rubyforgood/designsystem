@@ -208,8 +208,12 @@ function dashboardPage(role, q = {}) {
         all.checked = n === boxes.length; all.indeterminate = n > 0 && n < boxes.length;
         count.textContent = n ? n + " selected" : "";
       }
+      // Firefox sends the click that Space makes with shiftKey false even while Shift is held (measured 2026-12-11), so Shift is also tracked from the keys.
+      let shiftDown = false;
+      addEventListener("keydown", (e) => { if (e.key === "Shift") shiftDown = true; }, true);
+      addEventListener("keyup", (e) => { if (e.key === "Shift") shiftDown = false; }, true);
       boxes.forEach((b, i) => b.addEventListener("click", (e) => {
-        if (e.shiftKey && last !== null) for (let k = Math.min(last, i); k <= Math.max(last, i); k++) boxes[k].checked = b.checked;
+        if ((e.shiftKey || shiftDown) && last !== null) for (let k = Math.min(last, i); k <= Math.max(last, i); k++) boxes[k].checked = b.checked;
         last = i; sync();
       }));
       all.addEventListener("click", () => { boxes.forEach((b) => { b.checked = all.checked; }); sync(); });

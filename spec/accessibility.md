@@ -209,6 +209,10 @@ removes the indicator without replacing it with an equally visible one.
 dedicated focus token yet.
 **Refs.** WCAG 2.4.7, 1.4.11.
 **Status.** Stable.
+**Evidence.** Measured 2026-12-11 in Playwright's WebKit, on macOS and on Linux: a native-appearance `<button>` reports `box-shadow: none` whatever rule sets it, even a plain
+static one, while a link, or a button with `appearance: none`, reports the shadow. So a ring drawn only with a box-shadow is not there on a default button in that engine
+until `appearance: none` is set. Safari itself was not tried. The audit measures the computed style and reports such a button as having no indicator, which is what
+that engine reports.
 
 ### A11Y-013 · Set the focus ring color explicitly, every time
 

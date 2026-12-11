@@ -28,7 +28,10 @@ const RUNS = [["viewer", PRIMARY]];
 async function signIn() {}
 
 async function visit(page, urlPath, { timeout = 30000 } = {}) {
-  const res = await page.goto(BASE + urlPath, { waitUntil: "domcontentloaded", timeout }).catch(() => null);
+  // One retry when the navigation itself throws (not for an HTTP error status). Firefox's first navigation of a run was refused once in CI
+  // ("no response" on the first fixture, then every later page loaded), which is a cold start and not a page that cannot be reached.
+  const go = () => page.goto(BASE + urlPath, { waitUntil: "domcontentloaded", timeout });
+  const res = await go().catch(async () => { await page.waitForTimeout(400); return go().catch(() => null); });
   if (!res || res.status() >= 400) return null;
   await page.waitForTimeout(120);
   res.landed = new URL(page.url()).pathname;

@@ -63,7 +63,10 @@ const READ = async ({ tables, n }) => {
 };
 
 // Focus each control after scrolling the container to one end, then report the ones left wholly covered.
-const FOCUS = ({ tables, n, focusable, limit }) => {
+const FOCUS = async ({ tables, n, focusable, limit }) => {
+  // WebKit scrolls a focused control into view on the next rendering update and not during focus(), so geometry read straight after
+  // focus() is where the control was before it scrolled. Two frames is enough; Chromium has already scrolled by then too.
+  const settle = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const table = document.querySelectorAll(tables)[n];
   let box = table.parentElement;
   while (box && box !== document.body && !/(auto|scroll)/.test(getComputedStyle(box).overflowX)) box = box.parentElement;
@@ -77,6 +80,7 @@ const FOCUS = ({ tables, n, focusable, limit }) => {
       scroller.scrollLeft = from === "start" ? 0 : scroller.scrollWidth;
       if (document.activeElement) document.activeElement.blur(); // focusing what already has focus scrolls nothing
       e.focus();
+      await settle();
       const r = e.getBoundingClientRect();
       const l = Math.max(r.left, port.left), rt = Math.min(r.right, port.right), t = Math.max(r.top, port.top), b = Math.min(r.bottom, port.bottom);
       let seen = 0, tried = 0;

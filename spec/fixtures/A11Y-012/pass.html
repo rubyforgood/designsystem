@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8"><title>A11Y-012 pass: a focus indicator, however it is drawn</title>
   <style>
-    /* Benign look-alike: the outline is removed, but a ring is drawn with a box-shadow instead. */
-    .ring { outline: none; }
+    /* Benign look-alike: the outline is removed, but a ring is drawn with a box-shadow instead. appearance: none is part of it:
+       Playwright's WebKit reports no box-shadow at all on a native-appearance button, so without it the ring is not there in that engine. */
+    .ring { outline: none; appearance: none; }
     .ring:focus-visible { box-shadow: 0 0 0 3px #1d4ed8; }
   </style>
 </head>
