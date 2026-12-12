@@ -202,7 +202,7 @@ not settled by whichever default shipped.
 **Verify.**
 - manual: [procedure](manual-checks.md#gov-014)
 **Decide.** Who the owner is.
-**Default.** The "Decisions only the owner can make" entry in `docs/todo.md`, which lists each by rule ID with its options.
+**Default.** The "Decisions only the owner can make" entry in `docs/todo.md`, which points to [`docs/owner-decisions.md`](../docs/owner-decisions.md), where each is listed by rule ID with its options.
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** This repository holds eight such decisions (CMP-086, 023, 082, 043, 075, 080, FND-017 and COPY-016). No published source was read.

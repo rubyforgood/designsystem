@@ -42,7 +42,7 @@ them is forgotten.
   run cannot show: CMP-008, 010, 016, 020, 026, 047, 063, 068, 078, 081, 084 and COPY-007, among others.
   Needs a test sheet (rule, story to open, phrase expected) and someone with the readers to run it once.
   Each rule then becomes confirmed or is rewritten to match. Claude cannot run a screen reader.
-- **Decisions only the owner can make.** CMP-086 (silent swap of an inverted date range: keep, announce or
+- **Decisions only the owner can make** (options and a recommendation for each are in [docs/owner-decisions.md](owner-decisions.md)). CMP-086 (silent swap of an inverted date range: keep, announce or
   show an error), CMP-023 (ship the surface-only card primitive or soften the rule; see the entry below),
   CMP-082 (make the tag input's separator a Decide slot), CMP-043, 075 and 080 (which default), FND-017
   (keep or drop the icon-only exception: NN/g says always label an icon), COPY-016 (spec or Adopting chapter).

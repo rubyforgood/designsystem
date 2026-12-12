@@ -302,11 +302,11 @@ page whose table is only a name and an email, reads well and is false. An empty 
 of absence: a mistyped file path and a missing feature print the same nothing.
 **Verify.**
 - manual: [open what the sentence describes](manual-checks.md#copy-016)
-**Decide.** Nothing: holds as written.
+**Decide.** Whether this rule stays as written. (An owner decision, open in `docs/todo.md`.)
 **Default.** n/a.
 **Refs.** n/a.
 **Evidence.** No published guide states this; it is a review practice, not a style rule.
-**Status.** Stable.
+**Status.** Beta.
 
 ### COPY-018 · An error message says what to do, in the words of the field
 

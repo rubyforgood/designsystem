@@ -305,7 +305,7 @@ gets a visible word.
 icon in a page header reads as nothing.
 **Verify.**
 - manual: [classify each icon-only control as repeated or single](manual-checks.md#fnd-017)
-**Decide.** Nothing: holds as written.
+**Decide.** Whether this rule stays as written. (An owner decision, open in `docs/todo.md`.)
 **Default.** n/a.
 **Refs.** [Nielsen Norman Group, Icon Usability](https://www.nngroup.com/articles/icon-usability/).
 **Status.** Experimental.

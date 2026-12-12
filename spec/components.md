@@ -469,7 +469,7 @@ Use the surface alone when only the look is needed, and the component when its s
 together, or leads teams to copy the surface's utility classes, which then drift when one copy is edited.
 **Verify.**
 - manual: [look for a copied card surface, and for a component used without its structure](manual-checks.md#cmp-023)
-**Decide.** Whether you ship a surface-only primitive, and what it is called.
+**Decide.** Whether you ship a surface-only primitive, and what it is called. (An owner decision, open in `docs/todo.md`.)
 **Default.** `<rfg-card>` renders its header and footer only when they have content, so the nearest thing
 to a bare surface is a card with no `heading`, `subtitle` or `actions` (see its `SurfaceOnly` story). A
 separate surface primitive is not shipped yet; it is logged in [`docs/todo.md`](../docs/todo.md).
@@ -869,7 +869,7 @@ and a combobox keeps focus in its text box (`<rfg-menu>` and `<rfg-combobox>` ov
 user does not have to Tab through the page to reach what they just opened.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-focus-in`
-**Decide.** Whether a popover moves focus in or leaves it on the trigger and lets the user Tab into it.
+**Decide.** Whether a popover moves focus in or leaves it on the trigger and lets the user Tab into it. (An owner decision, open in `docs/todo.md`.)
 **Default.** `<rfg-popover>` moves focus to the first focusable element in the panel.
 **Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); [MDN, Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using).
 **Status.** Beta.
@@ -1439,7 +1439,7 @@ the list open with the half-typed text still in the box (measured).
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-leave-closes`
 **Decide.** Whether focusing the box opens the list. `<rfg-combobox>` opens it on focus. The Authoring Practices
 pattern does not say it should, and a list that opens on every focus covers what is below it for a person tabbing
-through the form.
+through the form. (An owner decision, open in `docs/todo.md`.)
 **Default.** Opens on focus. Matching is a case-insensitive "contains".
 **Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
 **Status.** Beta.
@@ -1524,7 +1524,7 @@ Backspace (first marks the chip, second removes it); this one removes at once, s
 box loses a value.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-remove`
-**Decide.** Whether Backspace removes at once or asks twice.
+**Decide.** Whether Backspace removes at once or asks twice. (An owner decision, open in `docs/todo.md`.)
 **Default.** Removes at once. The remove button is 24 by 24 px (WCAG 2.5.8).
 **Refs.** WCAG 2.5.8.
 **Status.** Experimental.
@@ -1551,7 +1551,7 @@ the region's text. It does not run a screen reader.
 **Why.** The field it replaces was a plain text input with that value, so the server needs no change.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-form`
-**Decide.** The separator, if the server expects another.
+**Decide.** The separator, if the server expects another. (An owner decision, open in `docs/todo.md`.)
 **Default.** A comma.
 **Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
 **Status.** Beta.
@@ -1615,7 +1615,7 @@ native date fields at all (it uses three text fields), so there is no published 
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-swap`
 **Decide.** Swap or show an error. GOV.UK's guidance for an end date before a start date is an error message
-("must be the same as or after …"), and the swap is silent: nothing tells the person the dates moved.
+("must be the same as or after …"), and the swap is silent: nothing tells the person the dates moved. (An owner decision, open in `docs/todo.md`.)
 **Default.** Swap, silently.
 **Refs.** [GOV.UK Design System, Date input](https://design-system.service.gov.uk/components/date-input/).
 **Status.** Experimental.
