@@ -26,7 +26,7 @@ const { execFileSync } = require("child_process");
 const EXPECTED = {
   "keyboard-audit.js": { exit: 0, why: "genuinely portable, no findings" },
   "wcag-audit.js": { exit: 0, why: "genuinely portable, 0 axe violations" },
-  "disclosure-audit.js": { exit: 1, why: "detection portable, Local pixel thresholds flag this app's different-but-reasonable CSS" },
+  "disclosure-audit.js": { exit: 1, says: "1 with a defect", why: "detection portable, Local pixel thresholds flag this app's different-but-reasonable CSS" },
   "table-audit.js": { exit: 0, why: "vacuous pass -- .data-table class coupling, not a real clean bill of health" },
   "row-actions-audit.js": { exit: 0, why: "clean on the dashboard's table (1 table, 2 actions a row); five deliberate breaks of it were each reported" },
   "native-dialog-audit.js": { exit: 0, why: "clean: the dashboard's three Delete buttons each open the page's own dialog; two deliberate breaks (a native confirm(), no dialog) were reported" },
@@ -42,13 +42,13 @@ const EXPECTED = {
   "target-size-audit.js": { exit: 0, why: "clean at 1280 and 375px once the reference app gave its text fields a 28px minimum height and its checkbox label padding; before that the audit reported the checkbox and label as 152x18 and the email field as 279x21, which were real. A copy without the CSS is reported again" },
   "selection-audit.js": { exit: 0, why: "clean on /dashboard?select=1 (three rows, a header box, a status count, a Shift range); four deliberate breaks (unnamed rows, a header that never reads partly, no count, no range) were each reported" },
   "pinned-columns-audit.js": { exit: 0, why: "clean on /dashboard?columns=many (Name pinned on a scrolling table, scroll-padding clears it); three deliberate breaks (no scroll-padding, a table that fits, a pinned column that is too wide) were each reported" },
-  "copy-audit.js": { exit: 1, why: "catches the two deliberately planted copy violations" },
-  "icon-audit.js": { exit: 1, why: "crash -- missing icon-lexicon.json, a content dependency, not adapter coupling" },
-  "tooltip-audit.js": { exit: 1, why: "crash -- hardcoded /donations path plus an unguarded null deref" },
+  "copy-audit.js": { exit: 1, says: "2 finding(s)", why: "catches the two deliberately planted copy violations" },
+  "icon-audit.js": { exit: 1, says: "icon-lexicon.json", why: "crash -- missing icon-lexicon.json, a content dependency, not adapter coupling" },
+  "tooltip-audit.js": { exit: 1, says: "tooltip-audit.js:115", why: "crash -- hardcoded /donations path plus an unguarded null deref" },
 
   // Second batch -- docs/portability/adapter-reference-app.md's "second batch" section.
   "address-audit.js": { exit: 0, why: "clean on the one address form (/addresses/new); four deliberate breaks of it were each reported" },
-  "confirm-audit.js": { exit: 1, why: "changed 2026-12-09 -- the dashboard's Delete buttons now carry data-confirm, so it finds them and then looks for the Rails app's own dialog markup (`data-confirm-dialog-target`), which this app does not have: 3 findings that are coupling, not defects. native-dialog-audit.js is the portable version" },
+  "confirm-audit.js": { exit: 1, says: "not the app's own dialog (3)", why: "changed 2026-12-09 -- the dashboard's Delete buttons now carry data-confirm, so it finds them and then looks for the Rails app's own dialog markup (`data-confirm-dialog-target`), which this app does not have: 3 findings that are coupling, not defects. native-dialog-audit.js is the portable version" },
   "flash-of-hidden-audit.js": { exit: 0, why: "clean -- no client-side JS to cause a flash" },
   "layout-shift-audit.js": { exit: 0, why: "clean -- every screen under Chrome's 0.02 CLS noise floor" },
   "overlay-audit.js": { exit: 0, why: "vacuous pass -- no dialogs/popovers on this app" },
@@ -56,17 +56,20 @@ const EXPECTED = {
   "route-sweep.js": { exit: 0, why: "1 real finding (no brand font loaded), but this audit doesn't gate exit code on findings" },
   "tab-set-audit.js": { exit: 0, why: "vacuous pass -- no tab UI on this app" },
   "wayfinding-audit.js": { exit: 0, why: "clean -- every screen is a nav root or carries a breadcrumb" },
-  "wcag-manual.js": { exit: 1, why: "real findings -- confirmed skip-link/tabindex defect, not coupling" },
-  "wcag22-audit.js": { exit: 1, why: "real findings -- same skip-link defect wcag-manual.js finds" },
+  "wcag-manual.js": { exit: 1, says: "skip link moved focus to", why: "real findings -- confirmed skip-link/tabindex defect, not coupling" },
+  "wcag22-audit.js": { exit: 1, says: "EXAMINED NOTHING", why: "real findings -- same skip-link defect wcag-manual.js finds" },
   "button-audit.js": { exit: 0, why: "fixed -- PRIMARY_ALT_EMAIL is now an optional adapter export" },
-  "audit-selftest.js": { exit: 1, why: "fixed from a crash to a graceful run -- 8/13 controls skip (no rail fixture), 1 genuine FAIL (2.4.7, not yet investigated)" },
+  "audit-selftest.js": { exit: 1, says: "FAIL 2.4.7", why: "fixed from a crash to a graceful run -- 8/13 controls skip (no rail fixture), 1 genuine FAIL (2.4.7, not yet investigated)" },
   "form-validation-audit.js": { exit: 0, why: "fixed -- MODALS is now an optional adapter export, this app has none" },
   "adapter-check.js": { exit: 0, why: "the reference adapter carries the contract: 3 screens, two roles, and a sign-in that loads a page" },
   "form-flow-audit.js": { exit: 0, why: "clean on the one server-rendered form (/projects/new); eleven deliberate breaks of it were each reported" }
 };
 
 let drift = 0;
-for (const [file, { exit: expected, why }] of Object.entries(EXPECTED)) {
+// `says` pins a phrase the audit prints when it exits non-zero, because an exit code alone cannot tell the documented failure from a different one:
+// in another engine an audit expected to exit 1 could exit 1 for an unrelated reason and still match. It is checked only where the exit code is non-zero.
+// A pin is a phrase every engine prints: a crash is pinned to the audit's own line (the engines word a TypeError differently), not to the message.
+for (const [file, { exit: expected, says, why }] of Object.entries(EXPECTED)) {
   let actual = 0, output = "";
   try {
     execFileSync("node", [file], { stdio: "pipe" });
@@ -75,8 +78,9 @@ for (const [file, { exit: expected, why }] of Object.entries(EXPECTED)) {
     output = `${e.stdout || ""}${e.stderr || ""}`;
   }
   // CHECK outcome-pinned
-  const ok = actual === expected;
-  console.log(`${ok ? "  ok " : "DRIFT"}  ${file.padEnd(24)} expected ${expected}, got ${actual}  (${why})`);
+  const saidIt = !says || output.includes(says);
+  const ok = actual === expected && saidIt;
+  console.log(`${ok ? "  ok " : "DRIFT"}  ${file.padEnd(24)} expected ${expected}, got ${actual}${actual === expected && !saidIt ? `, but it did not say "${says}"` : ""}  (${why})`);
   if (!ok) {
     drift++;
     // What the audit said, so a drift in another engine can be read without running it again there.

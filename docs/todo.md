@@ -18,7 +18,7 @@ fixed comes out in the same commit as the fix, with a row in [changelog.md](chan
 Each is detailed in its own section below where it has one.
 
 - **CI:** read the `checks` run of each push when it finishes (about 35 minutes) and relay any red job.
-- **Engines:** sorted for the fixtures and the reference-app audits, both blocking; open for Safari and Firefox themselves and for comparing what each audit said, not only its exit code. See [Engines](#engines-sorted-for-the-fixtures-and-the-reference-app-audits).
+- **Engines:** sorted for the fixtures and the reference-app audits, both blocking; open for Safari and Firefox themselves and for comparing what a clean audit examined. See [Engines](#engines-sorted-for-the-fixtures-and-the-reference-app-audits).
 - **Screen-reader sheet:** [T1 to T7](../spec/screen-reader-sheet.md) need a person with VoiceOver and with NVDA; until they are run,
   no rule says "heard". See [Screen-reader sheet](#screen-reader-sheet-written-not-run).
 - **Release hold:** the 0.2.0 version bump and the adopter notice stay held until the chapters are done.
@@ -251,9 +251,9 @@ now and then, which `wcag-manual.js` (it has its own `goto`) and the fixtures ad
 
 Open:
 
-- The harness compares exit codes. An audit expected to exit 1 could exit 1 for a different reason in another engine; comparing what each audit said is not done.
-- Only Playwright's builds were run, on Linux in CI and WebKit on macOS locally. Safari and Firefox themselves were not. On macOS, Playwright's WebKit also fails the skip-link fixtures (probably because Tab skips links by default there, as Safari does; not confirmed), which CI's Linux build does not; Firefox could not start in the sandbox this was written in.
-- Tab-driven audits run in WebKit on macOS should not be trusted until that is confirmed.
+- The harness compares exit codes, and, for the eight audits expected to exit 1, a phrase each prints (added 2026-12-12). An audit expected to exit 0 is compared by exit code only, so a clean pass is not compared with what it examined.
+- Only Playwright's builds were run, on Linux in CI and WebKit on macOS locally. Safari and Firefox themselves were not. On macOS, Playwright's WebKit also fails the skip-link fixtures (confirmed 2026-12-12 with a probe: Tab there skips links and buttons and stops only on a text field, as Safari does by default, where Chromium stops on all of them; this also made `audit-selftest.js` report two controls wrong in WebKit on macOS, where Linux reports the documented one), which CI's Linux build does not; Firefox could not start in the sandbox this was written in.
+- Tab-driven audits run in WebKit on macOS cannot be trusted for that reason; use CI's Linux WebKit for them.
 
 ## Selection and pinned columns: what was not ported, and what is open
 

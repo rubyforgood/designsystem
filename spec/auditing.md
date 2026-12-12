@@ -151,8 +151,8 @@ a given audit does this is manual.
 
 ### AUD-010 · An audit's outcome against a reference system is pinned, and drift fails
 
-**Rule.** Where an audit can be run against a reference system, its exit code is pinned with the reason, and a run that differs
-from the pin fails and prints which audit drifted.
+**Rule.** Where an audit can be run against a reference system, its exit code is pinned with the reason, and, for an audit that exits non-zero, a phrase it prints, so that a
+different failure cannot pass as the documented one. A run that differs from the pin fails and prints which audit drifted and what it said.
 **Why.** An audit can change what it reports without anyone deciding to. Pinning the outcome, clean, a real finding, or a documented
 vacuous pass, makes a change a decision. "Exit 0" alone would be wrong for an audit documented to find something.
 **Verify.**
@@ -211,4 +211,4 @@ engine differences and two assumptions in the harness. Real: Firefox sends the c
 no box-shadow on a native-appearance button (A11Y-012); and WebKit scrolls a focused control into view on the next rendering update, not during `focus()`, so an audit that
 reads geometry straight after `focus()` reads it too early (PAT-046 and PAT-048, fixed in the audit). Harness: Firefox in CI refuses a navigation now and then (three pages in two runs, each loading in the runs either side), so the fixtures adapter tries a navigation up to three times and prints the error if all fail. After the
 fixes all 340 runs behave as in Chromium in both engines, in CI. The audits run against the reference app (`known-outcomes.js`, 37 audits) matched their pinned exit codes in both engines after one more fix, to the page and not the audit: `reflow-audit.js` found the
-dashboard scrolling sideways by 8px at 320px in both engines on Linux (not in Chromium or in WebKit on macOS), and the page's heading now wraps. The harness compares exit codes, not what each audit said. Safari and Firefox on other systems were not tried. No published source was read.
+dashboard scrolling sideways by 8px at 320px in both engines on Linux (not in Chromium or in WebKit on macOS), and the page's heading now wraps. The eight audits expected to exit 1 are also pinned to a phrase they print (2026-12-12); checking that found two pins worded by the JavaScript engine (a crash's message differs between V8 and WebKit), now pinned to the audit's own line instead. The audits expected to exit 0 are compared by exit code only. Safari and Firefox on other systems were not tried. No published source was read.
