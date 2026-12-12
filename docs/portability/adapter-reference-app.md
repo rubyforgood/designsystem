@@ -397,6 +397,10 @@ checks. `target-size-audit.js` reported two real findings on `/settings` the fir
 the email field as 279x21. The reference app was fixed (a 28 px minimum height on text fields and select, and padding on a checkbox's
 label), after which it reports nothing, and a copy without the CSS is reported again. `known-outcomes.js` holds both (36 entries).
 
+In the engines (2026-12-11, CI on Linux): `reflow-audit.js` reported the dashboard at 320 px in both Firefox and WebKit, though not in Chromium or in WebKit on macOS: the page scrolled sideways by 8 px,
+because the heading and its two buttons (`.head`) did not fit on one line. I did not identify the font, and did not run Firefox on a machine of my own; the likely cause is the wider fallback for `sans-serif` there.
+The reference app's `.head` now wraps. That is a real finding about the page, not about the audit.
+
 ## Added 2026-12-11: the adapter check (ADP-006)
 `adapter-check.js` reports on the reference adapter: 3 screens, `member@example.org` visits 2 and `admin@example.org` visits 1, and a sign-in that loads
 `/dashboard`; no findings. Its 14 inline controls (a missing function, no screens, a repeated or relative path, a role that visits nothing, a screen no

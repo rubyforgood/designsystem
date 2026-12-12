@@ -65,7 +65,8 @@ function layout(role, title, body) {
   input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select { min-height: 28px; box-sizing: border-box; }
   input[type=checkbox] + label, input[type=radio] + label { display: inline-block; padding: 4px 0; }
   .icon-btn { width: 28px; height: 28px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
-  .head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  /* wrap: at 320px in Firefox and in WebKit on Linux (wider fallback font) the title and the two buttons did not fit on one line and the page scrolled sideways by 8px (RSP-002). */
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
   .btn { display: inline-block; padding: 8px 14px; border: 1px solid #888; background: #fff; color: #111; text-decoration: none; border-radius: 6px; }
   .btn-primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
   @media (max-width: 600px) { .layout { display: block; } .sidebar { width: auto; border-right: 0; } }
