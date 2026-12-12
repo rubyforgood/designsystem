@@ -67,16 +67,21 @@ const EXPECTED = {
 
 let drift = 0;
 for (const [file, { exit: expected, why }] of Object.entries(EXPECTED)) {
-  let actual = 0;
+  let actual = 0, output = "";
   try {
     execFileSync("node", [file], { stdio: "pipe" });
   } catch (e) {
     actual = e.status ?? 1;
+    output = `${e.stdout || ""}${e.stderr || ""}`;
   }
   // CHECK outcome-pinned
   const ok = actual === expected;
   console.log(`${ok ? "  ok " : "DRIFT"}  ${file.padEnd(24)} expected ${expected}, got ${actual}  (${why})`);
-  if (!ok) drift++;
+  if (!ok) {
+    drift++;
+    // What the audit said, so a drift in another engine can be read without running it again there.
+    console.log(output.trim().split("\n").slice(-25).map((l) => "        | " + l).join("\n"));
+  }
 }
 
 console.log(`\n${Object.keys(EXPECTED).length - drift}/${Object.keys(EXPECTED).length} match their documented outcome.`);

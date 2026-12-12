@@ -310,8 +310,13 @@ if (require.main === module) {
    * a copy drifts.
    */
   const inspect = async (page, label, deep) => {
-    const res = await page.goto(BASE + label, { waitUntil: "domcontentloaded", timeout: 60000 })
-      .catch(() => null);
+    // Up to three tries when the navigation itself throws: Firefox in CI refuses one now and then on a page that loads in the next run.
+    // A page that fails all three is reported with the error, as before.
+    let res = null, navError = "";
+    for (let attempt = 0; attempt < 3 && !res; attempt++) {
+      if (attempt) await page.waitForTimeout(500 * attempt);
+      res = await page.goto(BASE + label, { waitUntil: "domcontentloaded", timeout: 60000 }).catch((e) => { navError = String(e.message).split("\n")[0]; return null; });
+    }
     /*
      * A page that will not load is reported, not skipped.
      *
@@ -323,7 +328,7 @@ if (require.main === module) {
      * 404s are excluded because `route-targets.rb` approximates some ids and a few of its guesses
      * genuinely do not exist; a 500 never has an innocent explanation.
      */
-    if (!res) { record("did not load", label, "no response"); return; }
+    if (!res) { record("did not load", label, "no response" + (navError ? ` (${navError})` : "")); return; }
     if (res.status() >= 500) { record("server error", label, `HTTP ${res.status()}`); return; }
     if (res.status() >= 400) return;
     /*
