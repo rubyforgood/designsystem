@@ -49,10 +49,13 @@ jobs:
       - name: Seam check
         run: ruby bin/design/seam-check.rb
 
-      # design.md and docs/**/*.md cross-reference each other with #anchor links; this catches a
-      # renamed heading or a typo'd fragment before a reader does.
+      # design.md and docs/**/*.md cross-reference each other with #anchor links, and code links into spec/ the same way (GOV-015); this
+      # catches a renamed heading or a typo'd fragment before a reader does.
       - name: Doc link audit
         run: ruby bin/design/doc-link-audit.rb
+
+      - name: Doc link audit notices a dead link and leaves a live one
+        run: ruby bin/design/doc-link-audit.rb --selftest
 
       # This repo is US English only. British spellings were written across 146 files before
       # anyone noticed; this keeps them from coming back.

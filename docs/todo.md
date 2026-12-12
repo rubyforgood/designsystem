@@ -27,7 +27,7 @@ Each is detailed in its own section below where it has one.
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
-- **Chapters are all written** (GOV-001 to GOV-014 last). ADR 18, the README, CONTRIBUTING and CLAUDE.md are brought in line, the plugin is 0.1.1, and `docs/unreleased.md` drafts the 0.2.0
+- **Chapters are all written** (GOV-001 to GOV-015 last; GOV-015 added 2026-12-12 with the check that links into the spec resolve). ADR 18, the README, CONTRIBUTING and CLAUDE.md are brought in line, the plugin is 0.1.1, and `docs/unreleased.md` drafts the 0.2.0
   notes. Still to do: a cold read by a person of every chapter (a subagent read Auditing, Adopting and Governance on 2026-12-11 and its 21 findings were addressed; Foundations,
   Components, Patterns, Copy, Responsive and Accessibility have not been read cold), and the 0.2.0 release and adopter notice, held.
 

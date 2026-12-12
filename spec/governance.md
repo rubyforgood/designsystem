@@ -206,3 +206,22 @@ not settled by whichever default shipped.
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** This repository holds eight such decisions (CMP-086, 023, 082, 043, 075, 080, FND-017 and COPY-016). No published source was read.
+
+### GOV-015 · A link to the spec resolves, wherever it is written
+
+**Rule.** Every link to a section of the spec, in a document or in code, names a heading that exists. A link to a file that does not exist, or to a heading that was renamed, is
+reported when the heading or file changes and not when a reader follows it.
+**Why.** A pointer that goes nowhere reads as an explanation that exists, and a reader cannot tell the two apart. The places a link hides in code (a component's comment, a
+Storybook description, a script's header) are the ones nothing reads when a heading is renamed.
+**Verify.**
+- audit: `doc-link-audit.rb#doc-links`
+- audit: `doc-link-audit.rb#source-links`
+**Decide.** Which files count as code that links into the spec.
+**Default.** `ruby bin/design/doc-link-audit.rb` checks fragments and paths in documents, and in the comments and strings of the code folders, against the headings of the file named;
+`--selftest` plants dead and live links and shows each is reported or left alone. Fragments follow GitHub's heading slugs.
+**Refs.** None.
+**Status.** Beta.
+**Evidence.** Measured 2026-12-12 in this repository. When the spec moved into chapters, about 120 citations in stories, component comments and READMEs pointed at sections of the old
+`design.md` that no longer existed; they were found by searching, because the audit then read only documents. Reading code as well found five more: references to two documents that left with the
+archive, in five files. A dead fragment planted in a component's comment and in a Storybook description was reported, and the tree was clean after reverting. It reads paths from the repository
+root and GitHub URLs into this repository, and does not follow a relative path such as `../spec/x.md` in code. No published source was read.

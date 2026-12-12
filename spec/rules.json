@@ -4943,6 +4943,33 @@
       "wcag": []
     },
     {
+      "file": "spec/governance.md",
+      "fixture_tested": false,
+      "id": "GOV-015",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A link to the spec resolves, wherever it is written",
+      "verify": [
+        {
+          "check": "doc-links",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "doc-link-audit.rb",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "source-links",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "doc-link-audit.rb",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/patterns.md",
       "fixture_tested": true,
       "id": "PAT-001",

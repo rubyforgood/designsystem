@@ -25,6 +25,9 @@ $ ruby bin/design/doc-link-audit.rb
 24 document(s) checked, no dead links.
 ```
 
+*Extended 2026-12-12 (GOV-015):* it also reads the comments and strings of the code folders for links into this repository (a GitHub URL, or a path from the root such as
+`spec/components.md#table`), and has a `--selftest`. Reading code found five files pointing at two documents that had left with the archive.
+
 ### `copy-audit.js` — reimplemented, proven against the reference app
 
 `copy-audit.rb`'s checks split cleanly: the *rules* (WCAG 2.4.4 vague links, WCAG 1.3.3 sensory

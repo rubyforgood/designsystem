@@ -215,6 +215,7 @@ needs a decision: find the source, measure it, or drop it.
 | GOV-012 | Beta | The guard is read, not run against a mismatched tag. | Run it. |
 | GOV-013 | Experimental | No chapter has been read cold yet. | The first cold read. |
 | GOV-014 | Beta | This repository's practice; no published source. | Accept. |
+| GOV-015 | Beta | One repository's record: about 120 dead citations after the chapter move, five more found by the audit. | A relative path in code is not followed. |
 
 ## Not rules, but also unfinished
 

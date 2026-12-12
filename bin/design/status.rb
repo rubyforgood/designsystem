@@ -40,7 +40,7 @@ end
 # So the primary measure is inverted. **The legacy vocabulary is closed** -- Bootstrap and AdminLTE
 # were deleted by ADR 0011 and cannot gain new words -- so "does this view still use the old
 # system?" is a question with a stable answer, and it is the question "is the migration done?"
-# actually means. `docs/migration-map.md` enumerates the vocabulary; this is that list.
+# actually means. The origin app's migration map (not carried into this repository) enumerated the vocabulary; this is that list.
 LEGACY = Regexp.union(
   %r{class="[^"]*\bbtn\b}, %r{class="[^"]*\bbtn-},
   # `card-surface` is *ours*, and `\bcard\b` matched the "card" in it -- the boundary sits before
@@ -71,7 +71,7 @@ DESIGN_SYSTEM = Regexp.union(
 )
 
 # Mailers are HTML email -- table layouts and inline styles, deliberately not the design system.
-# static/ renders with `layout false` and its own stylesheet (see docs/migration-map.md).
+# static/ renders with `layout false` and its own stylesheet (see the origin app's migration map, not carried into this repository).
 EXEMPT = %r{app/views/\w*mailer\w*/|app/views/layouts/mailer|app/views/users/mailer/|app/views/static/}
 
 # Gem and framework partials, and the components themselves, which cannot carry a marker for the

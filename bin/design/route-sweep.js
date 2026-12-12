@@ -31,7 +31,7 @@ const LEGACY = ["card-body", "card-header", "card-footer", "btn-primary", "btn-s
   "panel-body", "well", "callout", "info-box", "small-box", "box-title", "pull-right",
   "img-circle", "custom-select", "form-check-input", "custom-control-input", "label-default"];
 
-// static/ renders with layout false and its own stylesheet; see docs/migration-map.md.
+// static/ renders with layout false and its own stylesheet; see the origin app's migration map (not carried into this repository).
 const EXEMPT = /^\/(privacypolicy|)$/;
 
 

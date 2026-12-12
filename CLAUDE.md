@@ -24,7 +24,7 @@ a documented pattern wrong corrects it there rather than letting drift accumulat
 
 **Status, 2026-12-11:** the spec is rewritten. The version that described Human Essentials
 specifically was archived to [`archive/human-essentials/`](archive/human-essentials/README.md)
-(tag `he-design-md-final`). The root `design.md` is an index of nine chapters in `spec/` (286 rules
+(tag `he-design-md-final`). The root `design.md` is an index of nine chapters in `spec/` (287 rules
 with stable IDs: A11Y, FND, CMP, PAT, COPY, RSP, AUD, ADP, GOV), each held to one format by
 `bin/design/spec-lint.py` in CI. See [ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md)
 and [ADR 18](docs/architecture/decisions/0018-rewrite-the-spec-as-chapters-with-stable-rule-ids.md).

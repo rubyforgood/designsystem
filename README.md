@@ -186,8 +186,8 @@ before assuming one that hasn't been tested against a second adapter will just w
 
 Early, and honest about it. As of 2026-12-11:
 
-- **The spec** is nine chapters (accessibility, foundations, components, patterns, copy, responsive behavior, auditing, adopting, governance) and 286
-  rules with stable IDs. 199 are checked by an executable audit, one on a single stack, and 86 by a written manual procedure.
+- **The spec** is nine chapters (accessibility, foundations, components, patterns, copy, responsive behavior, auditing, adopting, governance) and 287
+  rules with stable IDs. 200 are checked by an executable audit, one on a single stack, and 86 by a written manual procedure.
   [`spec/coverage.md`](spec/coverage.md) lists what no audit verifies. Rules that rest on no published source are Beta or Experimental and listed in
   [`docs/portability/weak-rules.md`](docs/portability/weak-rules.md). No chapter has been read cold by someone who did not write it yet.
   The version that described one app specifically is archived ([ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md),

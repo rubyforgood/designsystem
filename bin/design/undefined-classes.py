@@ -119,7 +119,7 @@ print(f"{len(orphans)} class tokens style nothing and are selected by nothing.")
 print(f"{len(hooks)} more are undefined in CSS but are deliberate hooks (JS, specs, or a gem).\n")
 for tok, files in sorted(orphans):
     print(f"  {tok:36} {', '.join(files[:2])}")
-print("\nThese are expected. docs/migration-map.md lists them and says why each is left alone.")
+print("\nThese are expected. the origin app's migration map (not carried into this repository) listed them and said why each is left alone.")
 
 if js_hits:
     print(f"\n{len(js_hits)} class name(s) used by JavaScript that the stylesheet does not define:")

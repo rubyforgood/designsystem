@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Assembles one stage of docs/review-plan.md as a local branch off `main`.
+# Assembles one stage of the origin app's review plan (not carried into this repository) as a local branch off `main`.
 #
 # **Why this exists rather than a set of pushed branches.** Branches that are not pushed do not
 # survive; this working tree has been rolled back eight times. A script committed to `design`
@@ -58,7 +58,7 @@ STAGES = {
           "(essentials_status_pill, essentials_row_icon_link), so the one-line guard cannot be " \
           "extracted from them by checkout. Patching them on main is two hand-written lines and " \
           "is not this script's job. The validation alone stops any new bad row, and there are " \
-          "none today. See docs/review-plan.md, stage 0 -- and settle the disclosure question " \
+          "none today. See the origin app's review plan, stage 0 -- and settle the disclosure question " \
           "before this is opened anywhere public."
   },
   "1" => {
@@ -188,7 +188,7 @@ end
 
 # Appended at the end, which is safe here: main's Gemfile closes its last block on the final line.
 def compose_gemfile(main, gems)
-  "#{main.rstrip}\n\n# Added by docs/review-plan.md stage 1: Tailwind alongside the existing\n" \
+  "#{main.rstrip}\n\n# Added by the origin app's review plan stage 1: Tailwind alongside the existing\n" \
     "# Sprockets pipeline. Nothing is removed at this stage.\n#{gems.join("\n")}\n"
 end
 
@@ -205,7 +205,7 @@ def check_markers(stage)
 end
 
 if ARGV.include?("--list") || ARGV.empty?
-  puts "Stages in docs/review-plan.md that this can build:"
+  puts "Stages in the origin app's review plan that this can build:"
   STAGES.each { |n, s| puts format("  %-3s %-34s %s", n, s[:branch], s[:title]) }
   puts
   puts "Not yet scripted: 2 (audit suite), 3a-3o (per area), 4 (retire the old stack), 5 (docs)."
@@ -223,7 +223,7 @@ problems = check_markers(stage)
 unless problems.empty?
   warn "\nThis stage's source commit carries a later stage's changes:"
   problems.each { |p| warn "  #{p}" }
-  warn "\nPick a source commit from before those landed. See docs/review-plan.md."
+  warn "\nPick a source commit from before those landed. See the origin app's review plan."
   exit 2
 end
 puts "  markers: no later-stage removals present"
@@ -236,7 +236,7 @@ unless stale.empty?
   warn "  ... and #{stale.size - 12} more" if stale.size > 12
   warn "\nCompose these by hand from main's current version plus this stage's additions."
   warn "Gemfile.lock is the one that bites: a historical copy pins an older Rails, and the stage"
-  warn "then cannot load main's schema. See docs/review-plan.md."
+  warn "then cannot load main's schema. See the origin app's review plan."
   exit 3
 end
 
@@ -329,7 +329,7 @@ if stage[:gems]
   puts "  rails:   #{rails_version} (main is on #{git("show", "origin/main:Gemfile.lock")[/^    rails \((\S+)\)/, 1]})"
 end
 
-# Step 0 of the checklist in docs/review-plan.md, run rather than remembered: does every relative
+# Step 0 of the checklist in the origin app's review plan, run rather than remembered: does every relative
 # link in a file this stage touches resolve against the files this stage has? Only the stage's own
 # files are checked -- `main` carries 19 broken links of its own in docs/user_guide and elsewhere,
 # and a check that reports those every time is a check people stop reading.
