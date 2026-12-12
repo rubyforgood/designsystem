@@ -203,11 +203,12 @@ either a fault in the audit's assumption or a real difference between engines, a
 **Verify.**
 - manual: [procedure](manual-checks.md#aud-013)
 **Decide.** Which engines are supported, and whether a difference blocks the build.
-**Default.** `BROWSER=firefox` or `BROWSER=webkit` on the Playwright audits (not `adapter-check.js`, `component-behavior-audit.js` or `component-mutants.js`, which do not read it), and the `engines` CI job, which runs the fixture suite in Firefox and WebKit and blocks the build.
+**Default.** `BROWSER=firefox` or `BROWSER=webkit` on the Playwright audits (not `adapter-check.js`, `component-behavior-audit.js` or `component-mutants.js`, which do not read it), and the `engines` CI job, which runs the fixture suite and then the pinned-outcome harness against the reference app in Firefox and WebKit, and blocks the build.
 **Refs.** None.
 **Status.** Beta.
 **Evidence.** Measured on 2026-12-11. The first CI run of the 340 fixture runs in Playwright's engines on Linux gave 7 failures in Firefox and 5 in WebKit, none in Chromium. They were three real
 engine differences and two assumptions in the harness. Real: Firefox sends the click that Space makes with `shiftKey` false while Shift is held (PAT-044); Playwright's WebKit reports
 no box-shadow on a native-appearance button (A11Y-012); and WebKit scrolls a focused control into view on the next rendering update, not during `focus()`, so an audit that
 reads geometry straight after `focus()` reads it too early (PAT-046 and PAT-048, fixed in the audit). Harness: Firefox in CI refuses a navigation now and then (three pages in two runs, each loading in the runs either side), so the fixtures adapter tries a navigation up to three times and prints the error if all fail. After the
-fixes all 340 runs behave as in Chromium in both engines, in CI. That is the fixtures, not the audits run against an app, and Safari and Firefox on other systems were not tried. No published source was read.
+fixes all 340 runs behave as in Chromium in both engines, in CI. The audits run against the reference app (`known-outcomes.js`, 37 audits) matched their pinned exit codes in both engines after one more fix, to the page and not the audit: `reflow-audit.js` found the
+dashboard scrolling sideways by 8px at 320px in both engines on Linux (not in Chromium or in WebKit on macOS), and the page's heading now wraps. The harness compares exit codes, not what each audit said. Safari and Firefox on other systems were not tried. No published source was read.

@@ -18,7 +18,7 @@ fixed comes out in the same commit as the fix, with a row in [changelog.md](chan
 Each is detailed in its own section below where it has one.
 
 - **CI:** read the `checks` run of each push when it finishes (about 35 minutes) and relay any red job.
-- **Engines:** sorted for the fixtures and blocking; open for the audits run against an app and for Safari and Firefox themselves. See [Engines](#engines-sorted-for-the-fixtures-open-for-the-audits-against-an-app).
+- **Engines:** sorted for the fixtures and the reference-app audits, both blocking; open for Safari and Firefox themselves and for comparing what each audit said, not only its exit code. See [Engines](#engines-sorted-for-the-fixtures-and-the-reference-app-audits).
 - **Screen-reader sheet:** [T1 to T7](../spec/screen-reader-sheet.md) need a person with VoiceOver and with NVDA; until they are run,
   no rule says "heard". See [Screen-reader sheet](#screen-reader-sheet-written-not-run).
 - **Release hold:** the 0.2.0 version bump and the adopter notice stay held until the chapters are done.
@@ -236,7 +236,7 @@ fails), and its first run found two audits with no declaration (`spelling-audit.
   of a check (break the output as well as the detection) and on caches no older than their inputs are not yet rules.
 - The `audit-suite` skill's "six ways a check lies" and "measure before optimizing" are in the skill, not the spec.
 
-## Engines: sorted for the fixtures, open for the audits against an app
+## Engines: sorted for the fixtures and the reference-app audits
 
 Started and sorted 2026-12-11. The audits take `BROWSER=firefox` or `BROWSER=webkit` (one line at the top of each), and `.github/workflows/checks.yml`'s `engines` job runs the whole
 fixture suite in each engine. Its first run gave 7 failures in Firefox and 5 in WebKit of 340 runs, none in Chromium. Three were real engine differences, now in the rules' Evidence: Firefox's
@@ -245,9 +245,13 @@ button (A11Y-012, whose pass fixture now sets `appearance: none`); and WebKit sc
 `focus()` (PAT-046, PAT-048; the earlier note that `scroll-padding` did not clear a focused control in WebKit was this timing, and `scroll-padding` works there). Two were the harness: Firefox
 refuses a navigation now and then in CI, on different pages each time (the fixtures adapter tries a navigation up to three times and prints the error if all fail), and the focus-visible check's timing. All 340 runs behaved as in Chromium in both engines in CI on `ab6004d`; on `86de12b` two Firefox runs failed on a refused navigation, which the three tries are for. The job blocks.
 
+Then the reference-app harness (`known-outcomes.js`) ran in both engines in CI. Chromium matched all 37 pinned exit codes, and Firefox and WebKit all but one: `reflow-audit.js` found the dashboard
+scrolling sideways by 8px at 320px in Firefox and WebKit on Linux, which is a real defect in the page (the heading and buttons did not fit on a line), now fixed with `flex-wrap`. Firefox also refused a navigation
+now and then, which `wcag-manual.js` (it has its own `goto`) and the fixtures adapter now try up to three times. That step blocks too.
+
 Open:
 
-- The fixtures are not the audits run against an app. Running the reference-app harness (`known-outcomes.js`) under `BROWSER=firefox` and `BROWSER=webkit` is not done.
+- The harness compares exit codes. An audit expected to exit 1 could exit 1 for a different reason in another engine; comparing what each audit said is not done.
 - Only Playwright's builds were run, on Linux in CI and WebKit on macOS locally. Safari and Firefox themselves were not. On macOS, Playwright's WebKit also fails the skip-link fixtures (probably because Tab skips links by default there, as Safari does; not confirmed), which CI's Linux build does not; Firefox could not start in the sandbox this was written in.
 - Tab-driven audits run in WebKit on macOS should not be trusted until that is confirmed.
 

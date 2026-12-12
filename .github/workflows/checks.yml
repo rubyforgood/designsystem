@@ -282,8 +282,8 @@ jobs:
         env:
           BROWSER: ${{ matrix.engine }}
 
-      # The audits themselves, against the reference app, in this engine (AUD-013). Not blocking yet: the first run is for finding out
-      # whether any audit's exit code differs from its pinned outcome in Firefox or WebKit.
+      # The audits themselves, against the reference app, in this engine (AUD-013). Blocking: each audit's exit code matches its pinned
+      # outcome in Firefox and WebKit, as in Chromium.
       - name: Start the reference app
         run: node examples/reference-app/server.js &
         env:
@@ -297,8 +297,7 @@ jobs:
           done
           echo "reference app never came up"; exit 1
 
-      - name: Run the known-outcomes harness in this engine (not blocking yet)
-        continue-on-error: true
+      - name: Run the known-outcomes harness in this engine
         working-directory: bin/design/adapters/reference-app
         run: node known-outcomes.js
         env:
