@@ -863,6 +863,10 @@ setting From then To costs one commit, not two) and leaves the popover open; an 
 range (End before Start) is swapped rather than blocked with an error, and a status message says so (CMP-086; before 0.2.0 the swap was silent) — checked across
 two separate inversions in the same session, not just one.
 
+**Renders into light DOM** (CMP-083, new in 0.2.0). Its trigger is an `<rfg-button>`, and `<rfg-button>` and `<rfg-popover>` take their styles from one stylesheet in the document, which cannot reach into a shadow root. Until
+0.2.0 this element had one, so the trigger was drawn as the browser's gray default button. Now it renders in the page like they do, and the trigger is the secondary small button. To upgrade, a test or script that
+reached into `picker.shadowRoot` queries `picker` itself. Checked by `drp-trigger-styled` in the Storybook behavior audit, which compares the trigger with a standalone secondary small button.
+
 **The panel's styles are a light-DOM stylesheet, injected once per document**
 (`#rfg-date-range-picker-styles`, classes prefixed `rfg-drp-`). Fixed in v0.1.3: `<rfg-popover>`
 moves the panel to `<body>` while it's open, out of this element's shadow root, so styles in

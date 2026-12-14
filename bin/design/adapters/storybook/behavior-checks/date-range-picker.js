@@ -12,9 +12,10 @@ const TRIGGER = "rfg-date-range-picker rfg-button .control";
 const state = (page) =>
   page.evaluate(() => {
     const picker = document.querySelector("rfg-date-range-picker");
-    const host = picker.shadowRoot.querySelector('rfg-button[slot="trigger"]');
+    // In light DOM now; the shadow-root fallback keeps these checks running (and the styling check failing) if it goes back.
+    const host = picker.querySelector('rfg-button[slot="trigger"]') || picker.shadowRoot.querySelector('rfg-button[slot="trigger"]');
     const control = host.querySelector(".control");
-    const panel = control.getAttribute("aria-controls") && (document.getElementById(control.getAttribute("aria-controls")) || picker.shadowRoot.getElementById(control.getAttribute("aria-controls")));
+    const panel = control.getAttribute("aria-controls") && (document.getElementById(control.getAttribute("aria-controls")) || picker.querySelector("#" + control.getAttribute("aria-controls")) || picker.shadowRoot?.getElementById(control.getAttribute("aria-controls")));
     let a = document.activeElement;
     while (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement;
     const presets = panel ? [...panel.querySelectorAll(".rfg-drp-preset")] : [];
@@ -48,6 +49,29 @@ const preset = async (page) => {
   let s = await state(page);
   // CHECK drp-trigger
   out.push({ name: "with no range the trigger asks for one", ok: s.label === "Select a date range", detail: `"${s.label}"` });
+
+  // The trigger must be drawn as the system's secondary small button, the same as one placed on the
+  // page by itself. It was once the browser's gray default button: <rfg-button> takes its styles from
+  // the document, and the picker's shadow root kept them out.
+  const drawn = await page.evaluate(async () => {
+    const props = ["backgroundColor", "borderTopWidth", "borderTopColor", "borderTopLeftRadius", "fontFamily", "fontSize", "fontWeight", "color", "paddingTop", "paddingLeft", "height"];
+    const read = (el) => { const c = getComputedStyle(el); return Object.fromEntries(props.map((k) => [k, c[k]])); };
+    const ref = document.createElement("rfg-button");
+    ref.setAttribute("variant", "secondary");
+    ref.setAttribute("size", "sm");
+    ref.textContent = "Reference";
+    document.body.appendChild(ref);
+    await ref.updateComplete;
+    const want = read(ref.querySelector(".control"));
+    const picker = document.querySelector("rfg-date-range-picker");
+    const trigger = picker.querySelector('rfg-button[slot="trigger"]') || picker.shadowRoot.querySelector('rfg-button[slot="trigger"]');
+    const got = read(trigger.querySelector(".control"));
+    ref.remove();
+    const differs = props.filter((k) => want[k] !== got[k]).map((k) => `${k}: ${got[k]} (secondary button has ${want[k]})`);
+    return differs;
+  });
+  // CHECK drp-trigger-styled
+  out.push({ name: "the trigger is drawn as the secondary small button", ok: drawn.length === 0, detail: drawn.length ? drawn.join("; ") : "same as a standalone secondary small button" });
 
   await openPanel(page);
   await page.locator(".rfg-drp-preset", { hasText: "Last 7 days" }).click();

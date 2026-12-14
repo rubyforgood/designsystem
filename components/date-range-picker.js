@@ -30,10 +30,15 @@ import "./button.js";
 // out of reach of its styles. Fixed in v0.1.3: v0.1.0–0.1.2 kept these rules in `static styles`,
 // so the open panel had none of them (measured: `.panel` was `display: block`, the presets had no
 // divider, and the current preset showed the browser's default button gray, not --color-brand-50).
-// The same pattern as <rfg-menu>'s panel styles; class names are prefixed `rfg-drp-` so they can't
+// (The element itself has since moved to light DOM too, see `createRenderRoot` below, so its host rule is
+// here as well.) The same pattern as <rfg-menu>'s panel styles; class names are prefixed `rfg-drp-` so they can't
 // collide with the host app's.
 const STYLE_ID = "rfg-date-range-picker-styles";
 const PANEL_STYLES = css`
+  rfg-date-range-picker {
+    display: inline-block;
+  }
+
   .rfg-drp-panel {
     display: flex;
     gap: 1rem;
@@ -138,11 +143,14 @@ export class RfgDateRangePicker extends LitElement {
     _swapped: { state: true },
   };
 
-  static styles = css`
-    :host {
-      display: inline-block;
-    }
-  `;
+  // Renders into light DOM, like `<rfg-button>` and `<rfg-popover>` that it contains. Those two take
+  // their styles from one stylesheet in the document head, which cannot reach into a shadow root:
+  // while this element had one, its trigger drew as the browser's default gray button, not the
+  // design system's secondary button. The `inline-block` that used to be `:host` is in the
+  // injected stylesheet above.
+  createRenderRoot() {
+    return this;
+  }
 
   constructor() {
     super();
