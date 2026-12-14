@@ -26,8 +26,8 @@ prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.m
 
 | Component | Change | Commit |
 | --- | --- | --- |
-| `<rfg-field>` | Gives the control it wraps a default look (CMP-100): the system typeface, a `neutral-500` border, the control radius, a focus ring, and a `danger` border on error. It has no specificity, so any rule your app writes for its inputs wins, and an app that styles its inputs sees no change; an app that did not now sees styled inputs. The hint sets its own typeface. | `PENDING2` |
-| `<rfg-date-range-picker>` | The preset buttons use the system typeface, not the browser's default. | `PENDING2` |
+| `<rfg-field>` | Gives the control it wraps a default look (CMP-100): the system typeface, a `neutral-500` border, the control radius, a focus ring, and a `danger` border on error. It has no specificity, so any rule your app writes for its inputs wins, and an app that styles its inputs sees no change; an app that did not now sees styled inputs. The hint sets its own typeface. | `30522ed` |
+| `<rfg-date-range-picker>` | The preset buttons use the system typeface, not the browser's default. | `30522ed` |
 | `<rfg-field>` | Keeps the control's own `aria-describedby` when there is no error, where it deleted it and removed any hint the page had added; adds a `hint` property, listed before the error. | `61b6266` |
 | `<rfg-error-summary>` | Its list keeps its indent and bullets under a CSS reset (CMP-099). | `5ec9337` |
 | `<rfg-menu>` | Tab closes the menu and moves focus out; it walked down the items and left the menu open. | `a8e63fd` |
