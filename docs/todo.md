@@ -47,13 +47,58 @@ them is forgotten.
   CMP-082 (make the tag input's separator a Decide slot), CMP-043, 075 and 080 (which default), FND-017
   (keep or drop the icon-only exception: NN/g says always label an icon), COPY-016 (spec or Adopting chapter).
 - **Still without a published source after the sweep.** Sources were fetched and read on 2026-12-09 for the
-  rules that now cite them. These were looked at or not reached, and still rest on reasoning or practice:
-  A11Y-007, 011; COPY-008, 009, 013, 014, 015; FND-002, 004, 010, 019, 020; CMP-001, 012, 014, 015, 016,
-  018, 020, 022, 024, 026, 027, 032, 034, 039, 046, 059, 061, 062, 075 to 086. Material's segmented button page
-  returned no body text (CMP-026), and React Aria's TagGroup page names no keys (CMP-077, 080). For each, find
-  a source, correct the rule, or drop it.
+  rules that now cite them. These were looked at or not reached, and still rest on reasoning or practice. Status and
+  title are from the spec as of 2026-12-12. Material's segmented button page returned no body text (CMP-026), and
+  React Aria's TagGroup page names no keys (CMP-077, 080). For each, find a source, correct the rule, or drop it.
+  Five of them are now Stable (CMP-001, 014, 016, 024, 026) and cite a source, but each one's Evidence says the source supports
+  only part of the rule; GOV-002 would make such a rule Beta. That needs a decision, and is not changed here.
+
+  | Rule | Status | Title |
+  |---|---|---|
+  | A11Y-007 | Beta | Native label association is not enough on custom controls |
+  | A11Y-011 | Beta | Disable a control only when pressing it would cost something |
+  | COPY-008 | Beta | A button label is the verb that will happen |
+  | COPY-009 | Beta | A label does not repeat what is already on screen |
+  | COPY-013 | Beta | Instructional copy describes the whole control under it |
+  | COPY-014 | Beta | Supporting text says something the title does not |
+  | COPY-015 | Experimental | Domain vocabulary is explained where it is used |
+  | FND-002 | Beta | Each text role has one treatment, defined once |
+  | FND-004 | Beta | One case convention, enforced on what the reader sees |
+  | FND-010 | Beta | One spacing scale |
+  | FND-019 | Beta | Directional glyphs share one frame of reference |
+  | FND-020 | Experimental | A generic form verb carries no glyph |
+  | CMP-001 | Stable | Variant is what the action means; size is where it sits |
+  | CMP-012 | Beta | A message on a timer pauses while it is hovered or focused |
+  | CMP-014 | Stable | An empty collection says why it is empty and what to do next |
+  | CMP-015 | Beta | An empty state does not repeat an action that is already on screen |
+  | CMP-016 | Stable | A figure and its label are a name–value group, label first |
+  | CMP-018 | Beta | A group of figures is named, and says what it counts and over what |
+  | CMP-020 | Beta | The number drawn beside a list item is hidden from assistive technology |
+  | CMP-022 | Beta | Soft tiles mean a thing; circles mean a person |
+  | CMP-024 | Stable | A back link is a real link to a stated destination |
+  | CMP-026 | Stable | A control that chooses one of several options is a radio group |
+  | CMP-027 | Beta | A view someone may want to link to has its own address |
+  | CMP-032 | Beta | Pagination says what is shown and how much there is |
+  | CMP-034 | Beta | Break a list into pages when showing it whole would hurt |
+  | CMP-039 | Beta | Use a modal only when the interruption is worth it |
+  | CMP-046 | Beta | A tooltip holds nothing you can interact with |
+  | CMP-059 | Experimental | A disclosure's label does not change when it opens |
+  | CMP-061 | Beta | The revealed field comes right after the control that reveals it |
+  | CMP-062 | Beta | A revealed field is visibly tied to the answer that revealed it |
+  | CMP-075 | Beta | The keyboard opens, moves, picks, closes and leaves |
+  | CMP-076 | Beta | The wrapped select is still the value |
+  | CMP-077 | Experimental | In a multi-select each choice is a chip you can remove |
+  | CMP-078 | Beta | An empty result still leaves a valid list |
+  | CMP-079 | Experimental | Enter, a comma or Tab adds a value; a duplicate is refused |
+  | CMP-080 | Experimental | A chip can be removed with the keyboard |
+  | CMP-081 | Beta | Each change is announced without moving focus |
+  | CMP-082 | Beta | The values submit as one comma-separated field |
+  | CMP-083 | Experimental | A preset is a complete answer |
+  | CMP-084 | Experimental | The current preset is marked |
+  | CMP-085 | Experimental | Custom dates commit once, after a pause |
+  | CMP-086 | Experimental | An inverted range is swapped |
 - **Rows that need nothing more.** Rows marked "Nothing more", "stays a slot" or "keep the manual procedure"
-  (for example CMP-041, 051, 054, 057, 058, COPY-006, 010, 011) only lengthen the list. Remove them, or mark
+  (for example CMP-041, A popover's trigger says whether it is open and what it opens; CMP-051, A tooltip stays until it is dismissed or the hover or focus ends; CMP-054, Arrow keys move between a menu's items; CMP-057, A disabled menu item stays focusable and cannot be activated; CMP-058, A disclosure is a real button that Enter and Space toggle; COPY-006, A house style on "please" is chosen and enforced; COPY-010, One voice, chosen on purpose; COPY-011, "We" needs a real sender) only lengthen the list. Remove them, or mark
   them "accepted", so the list shows open work only.
 
 ## Patterns chapter: what is written and what is next
