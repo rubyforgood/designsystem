@@ -216,7 +216,7 @@ Written 2026-12-11 (GOV-001 to GOV-014), with one new lint check, `E-WEAK` in `s
 open items), the changelog's per-commit table (one app's history), and the "Citing another system" section's measurement examples (kept as Evidence). Open:
 
 - GOV-011 (plugin version) and GOV-013 (the cold read) have no check and no history; GOV-012's version guard has not been run against a mismatched tag.
-- `weak-rules.md` has a row, "Beta", for COPY-016 although that rule is Stable: the check does not flag a row left behind when a rule changes status, because the list also holds rows for Stable rules.
+- (Closed 2026-12-12: COPY-016 is now Beta, matching its `weak-rules.md` row. The check still does not flag a row left behind when a rule changes status, because the list also holds rows for Stable rules.)
 - `citation-audit.py` read only `design.md` (now an index) and the decision log until 2026-12-11, so its clean count examined almost nothing; it now reads the chapters too (98 claims) and fails if it finds none.
 - Nothing finds a number in a Rule line (GOV-005), or a quotation that is not the source's words (GOV-008).
 - Stories and the components' README and comments cited `design.md` sections that no longer exist; 29 story links, about 90 code comments, `components/README.md`, `tokens/README.md`, `bin/design/README.md`, the root README and CONTRIBUTING now point at the spec's chapters. Nothing checks links to `spec/` in `.js` files (the doc-link audit reads Markdown).
