@@ -5,6 +5,7 @@ import "@fontsource/figtree/500.css";
 import "@fontsource/figtree/600.css";
 import "@fontsource/figtree/700.css";
 import "../tokens/tokens.css";
+import "./preview.css";
 import { setCustomElementsManifest } from "@storybook/web-components";
 import customElements from "../custom-elements.json" with { type: "json" };
 

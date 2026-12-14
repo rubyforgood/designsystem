@@ -28,6 +28,7 @@ const STYLES = css`
      style by this class, never by the literal text content (which also breaks on l10n). */
   .rfg-field .hint {
     margin: -0.125rem 0 0.375rem;
+    font-family: var(--font-sans);
     font-size: 0.875rem;
     color: var(--color-neutral-700);
   }
@@ -49,6 +50,26 @@ const STYLES = css`
   .rfg-field > textarea {
     width: 100%;
     box-sizing: border-box;
+  }
+
+  /* The wrapped control's default look, so a bare <input> is drawn as part of the system and not as the
+     browser's own inset-bordered control. Wrapped in :where() so it has no specificity at all: any rule
+     the host app writes for its inputs, even a plain element selector, wins over it. The border is
+     neutral-500 for the 3:1 field edge (WCAG 1.4.11), the same as the tag input and combobox. */
+  :where(.rfg-field > input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), .rfg-field > select, .rfg-field > textarea) {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--color-neutral-900);
+    padding: 0.375rem 0.5rem;
+    border: 1px solid var(--color-neutral-500);
+    border-radius: var(--radius-control);
+  }
+  :where(.rfg-field > input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), .rfg-field > select, .rfg-field > textarea):focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+  :where(.rfg-field > [aria-invalid="true"]) {
+    border-color: var(--color-danger);
   }
 
   .rfg-field .error {

@@ -1,5 +1,6 @@
 import { html } from "lit";
 import "./tag-input.js";
+import "./button.js";
 
 export default {
   title: "Components/Tag input",
@@ -74,7 +75,7 @@ export const InARealForm = {
   render: () => html`
     <form @submit=${(e) => { e.preventDefault(); console.log([...new FormData(e.target).entries()]); }}>
       <rfg-tag-input name="tags" label="Tags" .values=${["design"]}></rfg-tag-input>
-      <button type="submit" style="margin-top: 0.75rem; font-family: var(--font-sans);">Submit</button>
+      <div style="margin-top: 0.75rem;"><rfg-button type="submit">Submit</rfg-button></div>
     </form>
   `,
 };

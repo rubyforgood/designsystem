@@ -1881,3 +1881,29 @@ an `rfg-` element matches, for the properties those rules declare and the reset 
 decoration, background, border width and radius, list style, display). A change to a property the component never declared (a
 paragraph's default margin) is the page's own default and is not a finding. 47 of the 121 stories have no such element, because
 their component styles only inside its shadow root, which a page reset cannot reach; they are counted as read nothing, not as passes.
+
+### CMP-100 · A component draws no browser-default control or text
+
+**Rule.** In every state its stories render, including a panel while it is open, a component draws its text in the
+system typeface, its buttons are not the browser's gray default button, and its fields are not the browser's
+inset-bordered control. A control the host supplies and the component wraps has a default look that any rule the host
+writes overrides.
+**Why.** The browser draws a button, field or paragraph in its own default whenever no style the author wrote reaches
+it. A component's stylesheet does not reach a light-DOM element inside its shadow root, a panel moved out to `<body>`,
+or a native control the host supplied, and a page's stylesheet does not reach into a shadow root. Nothing else fails when
+it happens: the date range picker's trigger was the browser's gray button, and axe, the keyboard audit and every
+behavior check passed.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/default-styling-sweep.js#no-browser-default-styling`
+**Decide.** The typeface (FND-001), and whether a wrapped control keeps the default look or the host styles its own.
+**Default.** `<rfg-field>` gives the control it wraps a look with no specificity, so the host's own rule wins and a bare
+`<input>` is still drawn as part of the system. The sweep sets the page's font to Georgia before it looks, so a component
+that leans on the page's font is found.
+**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
+**Status.** Experimental.
+**Evidence.** House practice: no published source says a component must draw its own text. The sweep reads the computed
+typeface, button fill and border of every `rfg-*` element and everything inside it, on every story and with up to three
+panels open on each. It looks inside `rfg-*` elements and the panels they open only, so a native control a story writes outside any component
+(the story's own button or paragraph) is not read. A button that holds only an icon draws no text and is not
+checked for typeface. The first version skipped open panels (a popover moves its panel out to `<body>`) and its mutant for the presets was not noticed; widened, it finds all three: the date range picker's presets (Arial), the field's hint (Times)
+and the field's wrapped input (the browser's inset border).

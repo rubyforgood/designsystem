@@ -58,6 +58,7 @@ const PANEL_STYLES = css`
     appearance: none;
     background: none;
     border: none;
+    font-family: var(--font-sans);
     text-align: left;
     padding: 0.375rem 0.5rem;
     border-radius: var(--radius-control);

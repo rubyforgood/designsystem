@@ -1,0 +1,5 @@
+/* What an app's own stylesheet does: the page's text is in the system typeface. Without it a story's bare
+   paragraphs and form controls draw in the browser's default (Times, Arial), which no real page would. */
+body {
+  font-family: var(--font-sans);
+}

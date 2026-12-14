@@ -3788,6 +3788,25 @@
       "wcag": []
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-100",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A component draws no browser-default control or text",
+      "verify": [
+        {
+          "check": "no-browser-default-styling",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/default-styling-sweep.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

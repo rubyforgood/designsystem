@@ -457,6 +457,11 @@ takes away only its own. Before 0.2.0 it deleted the attribute whenever there wa
 `spec/components.md`). The asterisk is the default required marker; GOV.UK advises "(optional)" on the optional
 fields instead, and the spec leaves the choice to you (CMP-067).
 
+**A default look for the control it wraps** (CMP-100, new in 0.2.0). The field gives the `<input>`, `<select>` or `<textarea>` the system typeface, a `neutral-500` border (3:1 for the field edge, WCAG 1.4.11),
+the control radius and a focus ring, and a `danger` border while it has an error, so a bare control is not drawn as the browser's inset-bordered one. The rules have no specificity (`:where()`), so any style
+your app writes for its inputs wins over them, even a plain `input { }` rule; an app that already styles its inputs sees no change. A checkbox, radio, file, range, color or hidden input is left alone. The
+hint under the label also sets its own typeface now; it inherited the page's.
+
 `<rfg-error-summary>` is the page-level counterpart: `role="alert"`, a heading, and the host's own message
 list. Each message is a link to its field (`<a href="#field-id">`, written by the host), uses the same words as the
 message beside the field, and the summary takes keyboard focus after a failed submit: put `autofocus` on it when the
@@ -767,6 +772,11 @@ takes away only its own. Before 0.2.0 it deleted the attribute whenever there wa
 `spec/components.md`). The asterisk is the default required marker; GOV.UK advises "(optional)" on the optional
 fields instead, and the spec leaves the choice to you (CMP-067).
 
+**A default look for the control it wraps** (CMP-100, new in 0.2.0). The field gives the `<input>`, `<select>` or `<textarea>` the system typeface, a `neutral-500` border (3:1 for the field edge, WCAG 1.4.11),
+the control radius and a focus ring, and a `danger` border while it has an error, so a bare control is not drawn as the browser's inset-bordered one. The rules have no specificity (`:where()`), so any style
+your app writes for its inputs wins over them, even a plain `input { }` rule; an app that already styles its inputs sees no change. A checkbox, radio, file, range, color or hidden input is left alone. The
+hint under the label also sets its own typeface now; it inherited the page's.
+
 `<rfg-error-summary>` is the page-level counterpart (`essentials_error_summary`): `role="alert"`,
 a heading, and the host's own message list (plain `<li>` text, deliberately **not** links —
 the spec borrows GOV.UK's linked-error-summary *reasoning*, not its implementation, since
@@ -862,6 +872,8 @@ closes the popover (a preset is a complete answer); editing a custom date deboun
 setting From then To costs one commit, not two) and leaves the popover open; an inverted custom
 range (End before Start) is swapped rather than blocked with an error, and a status message says so (CMP-086; before 0.2.0 the swap was silent) — checked across
 two separate inversions in the same session, not just one.
+
+The preset buttons set the system typeface; they were drawn in the browser's default (Arial).
 
 **Renders into light DOM** (CMP-083, new in 0.2.0). Its trigger is an `<rfg-button>`, and `<rfg-button>` and `<rfg-popover>` take their styles from one stylesheet in the document, which cannot reach into a shadow root. Until
 0.2.0 this element had one, so the trigger was drawn as the browser's gray default button. Now it renders in the page like they do, and the trigger is the secondary small button. To upgrade, a test or script that
