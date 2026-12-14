@@ -38,7 +38,7 @@ principle in Nielsen Norman Group's ten usability heuristics ("Consistency and s
 `ghost_danger` (a quiet destructive action, danger-colored on hover); sizes `md` (page and section
 actions, the default), `sm` (inside a table row or a dense toolbar) and `xs` (a compact square).
 **Refs.** [Nielsen Norman Group, 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/).
-**Status.** Stable.
+**Status.** Beta.
 **Evidence.** No published standard requires two axes. Splitting meaning from context is this
 system's structure; the consistency argument is what supports it.
 
@@ -302,7 +302,7 @@ learning cue (say what will appear and how to fill it), and provide a direct pat
 `no-results` (a filter matched nothing: offer to clear it) or `all-clear` (nothing to do: reassure, no
 action), a heading and a body, and an optional slotted action.
 **Refs.** [Nielsen Norman Group, Designing empty states](https://www.nngroup.com/articles/empty-state-interface-design/).
-**Status.** Stable.
+**Status.** Beta.
 **Evidence.** The three-way split by cause is this system's. The guidance supports explaining why and
 offering a path, not that particular split. `kind` changes nothing in rendering, so no audit can check
 that a given empty state has the right action for its kind.
@@ -345,7 +345,7 @@ column in CSS so the figure is drawn above its label. Before this rule was writt
 `dt-before-dd` check does.
 **Refs.** [HTML Standard, the dl element](https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element);
 [MDN, dl](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl); WCAG 1.3.1.
-**Status.** Stable.
+**Status.** Beta.
 **Evidence.** Neither source names statistics; a figure and its label are name-value data, which is what
 the sources do describe. That the pair reads better with the label first is reasoning, not measured.
 
@@ -497,7 +497,7 @@ be used together with breadcrumbs.
 `back-label`, only when `back-href` is set. It owns the page's one `<h1>` (see
 [A11Y-003](accessibility.md#a11y-003--one-h1-per-page-and-no-skipped-heading-levels)).
 **Refs.** [GOV.UK Design System, Back link](https://design-system.service.gov.uk/components/back-link/); WCAG 2.4.4.
-**Status.** Stable.
+**Status.** Beta.
 **Evidence.** The state-preserving destination and the no-breadcrumbs rule are GOV.UK's; the shipped component
 does not check either, and cannot know where a link leads.
 
@@ -600,7 +600,7 @@ panels, which CMP-025 covers.
 Authoring Practices while writing this rule showed that it did not match.
 **Refs.** [WAI-ARIA Authoring Practices, Radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/);
 [Button (toggle button)](https://www.w3.org/WAI/ARIA/apg/patterns/button/); WCAG 4.1.2.
-**Status.** Stable.
+**Status.** Beta.
 **Evidence.** Segmented controls are not a pattern the Authoring Practices name. Radio group is the
 documented one-of-several pattern, and published design systems and issue trackers lean the same way but
 not unanimously: some ship `aria-pressed` for a view switch, and some keep a single Tab stop per segment.

@@ -1203,7 +1203,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-001",
-      "status": "Stable",
+      "status": "Beta",
       "tier": "automated",
       "title": "Variant is what the action means; size is where it sits",
       "verify": [
@@ -1527,7 +1527,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-014",
-      "status": "Stable",
+      "status": "Beta",
       "tier": "automated",
       "title": "An empty collection says why it is empty and what to do next",
       "verify": [
@@ -1571,7 +1571,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-016",
-      "status": "Stable",
+      "status": "Beta",
       "tier": "automated",
       "title": "A figure and its label are a name\u2013value group, label first",
       "verify": [
@@ -1752,7 +1752,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-024",
-      "status": "Stable",
+      "status": "Beta",
       "tier": "automated",
       "title": "A back link is a real link to a stated destination",
       "verify": [
@@ -1880,7 +1880,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-026",
-      "status": "Stable",
+      "status": "Beta",
       "tier": "automated",
       "title": "A control that chooses one of several options is a radio group",
       "verify": [

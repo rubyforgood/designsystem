@@ -50,8 +50,8 @@ them is forgotten.
   rules that now cite them. These were looked at or not reached, and still rest on reasoning or practice. Status and
   title are from the spec as of 2026-12-12. Material's segmented button page returned no body text (CMP-026), and
   React Aria's TagGroup page names no keys (CMP-077, 080). For each, find a source, correct the rule, or drop it.
-  Five of them are now Stable (CMP-001, 014, 016, 024, 026) and cite a source, but each one's Evidence says the source supports
-  only part of the rule; GOV-002 would make such a rule Beta. That needs a decision, and is not changed here.
+  Five of them were Stable (CMP-001, 014, 016, 024, 026), citing a source whose own Evidence line says it supports only part of the
+  rule; GOV-002 makes such a rule Beta, and they were moved to Beta on 2026-12-14 (the table's status column shows it).
 
   | Rule | Status | Title |
   |---|---|---|
@@ -67,16 +67,16 @@ them is forgotten.
   | FND-010 | Beta | One spacing scale |
   | FND-019 | Beta | Directional glyphs share one frame of reference |
   | FND-020 | Experimental | A generic form verb carries no glyph |
-  | CMP-001 | Stable | Variant is what the action means; size is where it sits |
+  | CMP-001 | Beta | Variant is what the action means; size is where it sits |
   | CMP-012 | Beta | A message on a timer pauses while it is hovered or focused |
-  | CMP-014 | Stable | An empty collection says why it is empty and what to do next |
+  | CMP-014 | Beta | An empty collection says why it is empty and what to do next |
   | CMP-015 | Beta | An empty state does not repeat an action that is already on screen |
-  | CMP-016 | Stable | A figure and its label are a name–value group, label first |
+  | CMP-016 | Beta | A figure and its label are a name–value group, label first |
   | CMP-018 | Beta | A group of figures is named, and says what it counts and over what |
   | CMP-020 | Beta | The number drawn beside a list item is hidden from assistive technology |
   | CMP-022 | Beta | Soft tiles mean a thing; circles mean a person |
-  | CMP-024 | Stable | A back link is a real link to a stated destination |
-  | CMP-026 | Stable | A control that chooses one of several options is a radio group |
+  | CMP-024 | Beta | A back link is a real link to a stated destination |
+  | CMP-026 | Beta | A control that chooses one of several options is a radio group |
   | CMP-027 | Beta | A view someone may want to link to has its own address |
   | CMP-032 | Beta | Pagination says what is shown and how much there is |
   | CMP-034 | Beta | Break a list into pages when showing it whole would hurt |

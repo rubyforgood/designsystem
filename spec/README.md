@@ -31,6 +31,17 @@ its ID, marked `Status: Retired`, with a pointer to what replaced it.
 | Default | Lets a team adopt without deciding everything first. A default is a starting point, never a requirement. |
 | Status | Lets a rule be introduced without being presented as settled. |
 
+### Statuses
+
+- **Stable.** A published source, or a measurement that can be repeated, supports the whole rule. An adopter can treat it as settled.
+- **Beta.** A source or measurement supports part of the rule, or the rule is a practice taken from one product. It is kept and applied, and is expected to change as a source is found or a
+  second system is checked. Its Evidence says which part is supported.
+- **Experimental.** No source was found, or the source read points the other way. The rule is a choice this system made, and an adopter should weigh it as one.
+- **Retired.** Replaced by another rule, which the status names. The ID is never reused.
+
+Beta and Experimental rules are listed in [`weak-rules.md`](../docs/portability/weak-rules.md) with what would settle each, and the lint requires the row (GOV-002). The line between Beta and
+Experimental is a judgment and the lint does not check it; it checks that the rule says which it is and is listed.
+
 ### Verify entries
 
 Each line of **Verify** is one typed entry. A bare "Manual" is rejected: a rule nothing fails when

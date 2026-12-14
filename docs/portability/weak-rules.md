@@ -32,23 +32,23 @@ needs a decision: find the source, measure it, or drop it.
 | FND-017 | Experimental | NN/g says always include a visible label; this rule is an exception this system chooses. | A decision: keep the exception or drop it (see docs/todo.md). |
 | FND-019 | Beta | No published source; reasoning from an example (Import and Export arrows). | A source. |
 | FND-020 | Experimental | No published source; reasoning about what a glyph on a submit button distinguishes. | A source, or drop. |
-| CMP-001 | Stable | The two-axis split is this system's structure; only the consistency argument supports it. | Compare how other systems divide it. |
+| CMP-001 | Beta | The two-axis split is this system's structure; only the consistency argument supports it. | Compare how other systems divide it. |
 | CMP-007 | Beta | Carbon supports not adding an indicator where no action is needed; the scarcity half is this system's judgment. | Accept as judgment. |
 | CMP-008 | Stable | The announcement behavior of emoji varies by platform and was not measured here. | Measure in VoiceOver, NVDA and TalkBack. |
 | CMP-010 | Stable | Live-region announcement was not measured in screen readers. | Measure in NVDA, JAWS and VoiceOver. |
 | CMP-011 | Stable | Whether a given message may time out is a judgment; only the component default is checked. | Nothing more to automate; keep the manual procedure. |
 | CMP-012 | Beta | No published source requires a pause on hover or focus. Its earlier citation of WCAG 2.2.1 was wrong. | A source, or accept as a courtesy. |
-| CMP-014 | Stable | The three-way split by cause is uncited, and `kind` cannot be audited. | A usability source on the split. |
+| CMP-014 | Beta | The three-way split by cause is uncited, and `kind` cannot be audited. | A usability source on the split. |
 | CMP-015 | Beta | No published source; reasoning about clutter. | A source, or drop. |
-| CMP-016 | Stable | Neither source names statistics; that the label-first order reads better is reasoning. | Test with a screen reader. |
+| CMP-016 | Beta | Neither source names statistics; that the label-first order reads better is reasoning. | Test with a screen reader. |
 | CMP-018 | Beta | No published source. | A source on stating the scope of summary figures. |
 | CMP-019 | Stable | A layout-quality rule with no standard behind it; the check samples every 32px from 320 to 1920 and the breakpoint edges, not every width. | Accept as practice. |
 | CMP-020 | Beta | Applies W3C's decorative-image guidance to a numeral by analogy; double announcement not measured. | Measure in a screen reader. |
 | CMP-022 | Beta | No published source; not tested with readers. | A source or a test. |
 | CMP-023 | Beta | No source; and the shipped layer has no surface-only primitive (see `docs/todo.md`). | Ship the primitive, or soften the rule. |
-| CMP-024 | Stable | The destination and no-breadcrumbs parts are GOV.UK's alone, and not checkable here. | A second source. |
+| CMP-024 | Beta | The destination and no-breadcrumbs parts are GOV.UK's alone, and not checkable here. | A second source. |
 | CMP-025 | Stable | The activation-on-focus recommendation depends on panel latency, which no check measures. | Nothing to automate; keep as a Decide. |
-| CMP-026 | Stable | Segmented controls are not an Authoring Practices pattern; radio group is the nearest, and published systems are split. | A second authoritative source, or measure screen-reader output. |
+| CMP-026 | Beta | Segmented controls are not an Authoring Practices pattern; radio group is the nearest, and published systems are split. | A second authoritative source, or measure screen-reader output. |
 | CMP-027 | Beta | No published source. | A source, or accept as practice. |
 | CMP-029 | Beta | One product's measurement; NN/g supports a fixed strip in general but does not mention content above it. | A second measurement, or accept. |
 | CMP-032 | Beta | No published source. | A source on showing totals. |
