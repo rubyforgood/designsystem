@@ -46,6 +46,22 @@ export const Empty = {
   render: () => html`<rfg-tag-input label="Tags" hint="Type a tag and press Enter."></rfg-tag-input>`,
 };
 
+export const WithAnotherSeparator = {
+  name: "With another separator",
+  parameters: {
+    docs: {
+      description: {
+        story: "For a server that splits on something other than a comma: set `separator`. The values submit joined by it, pasted text splits on it, and a comma is then an ordinary character in a value.",
+      },
+    },
+  },
+  render: () => html`
+    <form @submit=${(e) => { e.preventDefault(); console.log([...new FormData(e.target).entries()]); }}>
+      <rfg-tag-input name="tags" separator=";" label="Tags" hint="Type a tag and press Enter. Separate several with a semicolon." .values=${["design", "research, notes"]}></rfg-tag-input>
+    </form>
+  `,
+};
+
 export const InARealForm = {
   name: "Inside a form",
   parameters: {

@@ -12,8 +12,8 @@
 //
 // Portable behaviors kept: commit-on-selection for presets (a preset is a complete answer, closes
 // the popover); the panel stays open while custom dates are edited; a 350ms debounce so setting
-// From then To costs one request, not two; silently swapping an inverted range rather than
-// blocking with an error.
+// From then To costs one request, not two; swapping an inverted range rather than blocking with an
+// error, and saying so in a status message (CMP-086) so the person is not left with dates they did not type.
 //
 // The spec's documented fix for the From/To fields' `change` bubbling into a wrapping filter
 // form's own submit doesn't apply here: while the panel is open, `<rfg-popover>` has moved it to
@@ -79,6 +79,13 @@ const PANEL_STYLES = css`
     gap: 0.5rem;
   }
 
+  .rfg-drp-note {
+    margin: 0;
+    max-width: 12rem;
+    font-size: 0.75rem;
+    color: var(--color-neutral-700);
+  }
+
   .rfg-drp-custom label {
     display: flex;
     flex-direction: column;
@@ -127,6 +134,8 @@ export class RfgDateRangePicker extends LitElement {
     _draftStart: { state: true },
     /** @ignore */
     _draftEnd: { state: true },
+    /** @ignore */
+    _swapped: { state: true },
   };
 
   static styles = css`
@@ -141,6 +150,7 @@ export class RfgDateRangePicker extends LitElement {
     this.start = "";
     this.end = "";
     this._debounceHandle = null;
+    this._swapped = false;
   }
 
   connectedCallback() {
@@ -175,6 +185,7 @@ export class RfgDateRangePicker extends LitElement {
   _selectPreset(preset) {
     this.start = preset.start;
     this.end = preset.end;
+    this._swapped = false;
     this._commit(preset.label);
     // A preset is a complete answer — unlike a custom edit, this closes the popover.
     this.renderRoot.querySelector("rfg-popover")?.close({ returnFocus: false });
@@ -182,12 +193,15 @@ export class RfgDateRangePicker extends LitElement {
 
   _onCustomInput() {
     clearTimeout(this._debounceHandle);
+    this._swapped = false; // a new edit clears the last message
     // 350ms debounce: setting From then To costs one commit, not two.
     this._debounceHandle = setTimeout(() => {
       let [start, end] = [this._draftStart, this._draftEnd];
-      // Silently correct an inversion rather than blocking with an error — it has exactly one
-      // sensible interpretation.
+      // Correct an inversion rather than blocking with an error — it has exactly one sensible
+      // interpretation — and say so, so the change is not silent (CMP-086).
+      const typedStart = start;
       if (start && end && start > end) [start, end] = [end, start];
+      this._swapped = start !== typedStart;
       this.start = start;
       this.end = end;
       this._commit(null);
@@ -234,6 +248,7 @@ export class RfgDateRangePicker extends LitElement {
               To
               <input type="date" .value=${this._draftEnd || ""} @input=${(e) => { this._draftEnd = e.target.value; this._onCustomInput(); }} />
             </label>
+            <p class="rfg-drp-note" role="status">${this._swapped ? "The end date was before the start date, so the two were swapped." : ""}</p>
           </div>
         </div>
       </rfg-popover>

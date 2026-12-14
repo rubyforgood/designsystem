@@ -27,7 +27,7 @@ audit of the citations that read only the index and so examined almost nothing.
    that this suite's own runs actually execute, or a written manual procedure with a Pass condition. A rule with none is rejected. The lint
    generates `spec/rules.json` and `spec/coverage.md`, which lists what no audit verifies.
 4. **A rule on weak ground is not Stable.** A rule with no published source, or a partial one, is Beta or Experimental, says why in its Evidence,
-   and has a row in `docs/portability/weak-rules.md`; the lint requires the row.
+   and has a row in `docs/portability/weak-rules.md`; the lint requires the row. (Superseded 2026-12-14: that list was removed, and the Evidence line is the record; see GOV-002.)
 5. **An audit check is itself checked.** It has a fail page and a pass page (a benign look-alike), a fail run must say what the report
    contains, a runner mode inverts every expectation, and a copy of the audit with the check disabled must be noticed by at least one fixture
    (mutants). Component behavior checks are mutated the same way. Where a reference system exists, each audit's outcome is pinned and drift

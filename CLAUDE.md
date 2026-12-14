@@ -30,8 +30,8 @@ with stable IDs: A11Y, FND, CMP, PAT, COPY, RSP, AUD, ADP, GOV), each held to on
 and [ADR 18](docs/architecture/decisions/0018-rewrite-the-spec-as-chapters-with-stable-rule-ids.md).
 No chapter has had a cold read yet, and the 0.2.0 release and adopter notice are held. Do not cite
 or link the archive from adopter-facing docs. A new rule goes in the chapter it belongs to, with all
-its fields, a typed Verify entry and, if it rests on no published source, Beta or Experimental with a
-row in `docs/portability/weak-rules.md`; run `python3 bin/design/spec-lint.py --write` and then
+its fields, a typed Verify entry and, if it rests on no published source, Beta or Experimental with an
+Evidence line saying what is weak; run `python3 bin/design/spec-lint.py --write` and then
 `python3 bin/design/spec-lint.py`.
 
 ## Layout

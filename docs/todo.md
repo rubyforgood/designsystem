@@ -23,7 +23,7 @@ Each is detailed in its own section below where it has one.
   no rule says "heard". See [Screen-reader sheet](#screen-reader-sheet-written-not-run).
 - **Release hold:** the 0.2.0 version bump and the adopter notice stay held until the chapters are done.
 - **Owner decisions** in this file: CMP-086, 023, 082, 043, 075, 080, FND-017 and COPY-016.
-- **Rules without a published source:** about 40 are Beta or Experimental with a [weak-rules](portability/weak-rules.md) row.
+- **Rules without a published source:** about 40 are Beta or Experimental with an Evidence line; the 42 still without a source are in the table below.
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
@@ -33,7 +33,7 @@ Each is detailed in its own section below where it has one.
 
 ## Weak rules: what is still open after the sweep of 2026-12-09
 
-[`docs/portability/weak-rules.md`](portability/weak-rules.md) lists the rules that are weaker than the rest
+The rules that are weaker than the rest are the Beta and Experimental ones, each with an Evidence line
 (86 as of 2026-12-09). On 2026-12-09 two groups of them were worked on: the ones a script could settle,
 and the ones missing a published source. The groups below are what that sweep did not cover, so none of
 them is forgotten.
@@ -42,10 +42,7 @@ them is forgotten.
   run cannot show: CMP-008, 010, 016, 020, 026, 047, 063, 068, 078, 081, 084 and COPY-007, among others.
   Needs a test sheet (rule, story to open, phrase expected) and someone with the readers to run it once.
   Each rule then becomes confirmed or is rewritten to match. Claude cannot run a screen reader.
-- **Decisions only the owner can make** (options and a recommendation for each are in [docs/owner-decisions.md](owner-decisions.md)). CMP-086 (silent swap of an inverted date range: keep, announce or
-  show an error), CMP-023 (ship the surface-only card primitive or soften the rule; see the entry below),
-  CMP-082 (make the tag input's separator a Decide slot), CMP-043, 075 and 080 (which default), FND-017
-  (keep or drop the icon-only exception: NN/g says always label an icon), COPY-016 (spec or Adopting chapter).
+- **Decisions only the owner can make:** all eight were decided on 2026-12-14, taking every recommendation in [docs/owner-decisions.md](owner-decisions.md). Three changed code (CMP-086 swaps and says so; CMP-082 gains a `separator`; CMP-075 no longer opens on focus), five stay as written. Open in the sense of GOV-014: none. Left from them: a usability check of CMP-075 and CMP-080, and a source for CMP-082's default.
 - **Still without a published source after the sweep.** Sources were fetched and read on 2026-12-09 for the
   rules that now cite them. These were looked at or not reached, and still rest on reasoning or practice. Status and
   title are from the spec as of 2026-12-12. Material's segmented button page returned no body text (CMP-026), and
@@ -110,7 +107,7 @@ structure (PAT-007 to PAT-011), address fields (PAT-012, PAT-013), Saving (PAT-0
 and 006, and COPY-018 (error wording), on a real page, with fixture pages and a mutant for each, and a form on
 the reference app that it passes and broken copies of it that it reports. Form structure (PAT-007 to 010, nested
 forms included) is checked the same way. What is still open: screen readers: PAT-004's "not read twice" half and the other screen-reader rules need a person
-with VoiceOver or NVDA and a test sheet, which is the first item in the weak-rules entry above.
+with VoiceOver or NVDA and a test sheet, which is the first item in the entry above on the rules that are weaker than the rest.
 
 ## Page actions: what was not ported, and what is open
 
@@ -256,12 +253,10 @@ and others); the Rails adapter template, which stays in the plugin. Open:
 
 ## Governance: what was not ported, and what is open
 
-Written 2026-12-11 (GOV-001 to GOV-014), with one new lint check, `E-WEAK` in `spec-lint.py` (GOV-002): every Beta or Experimental rule needs a row in
-`weak-rules.md`. Its first run found CMP-098 and CMP-099 without rows (added). Not ported from the archive: the Backlog (a historical list of one app's
+Written 2026-12-11 (GOV-001 to GOV-014), with one new lint check (GOV-002, `weak-evidence` in `spec-lint.py`): every Beta or Experimental rule needs an Evidence line. (It began on 2026-12-11 as `E-WEAK`, a row in a hand-kept `weak-rules.md`; that list was removed on 2026-12-14, see GOV-002.) Not ported from the archive: the Backlog (a historical list of one app's
 open items), the changelog's per-commit table (one app's history), and the "Citing another system" section's measurement examples (kept as Evidence). Open:
 
 - GOV-011 (plugin version) and GOV-013 (the cold read) have no check and no history; GOV-012's version guard has not been run against a mismatched tag.
-- (Closed 2026-12-12: COPY-016 is now Beta, matching its `weak-rules.md` row. The check still does not flag a row left behind when a rule changes status, because the list also holds rows for Stable rules.)
 - `citation-audit.py` read only `design.md` (now an index) and the decision log until 2026-12-11, so its clean count examined almost nothing; it now reads the chapters too (98 claims) and fails if it finds none.
 - Nothing finds a number in a Rule line (GOV-005), or a quotation that is not the source's words (GOV-008).
 - Stories and the components' README and comments cited `design.md` sections that no longer exist; 29 story links, about 90 code comments, `components/README.md`, `tokens/README.md`, `bin/design/README.md`, the root README and CONTRIBUTING now point at the spec's chapters. Nothing checks links to `spec/` in `.js` files (the doc-link audit reads Markdown).

@@ -20,21 +20,23 @@ makes an old citation say something its author never read.
 **Evidence.** This repository's convention, held by the lint with a control for a duplicate and one for a gap. It cannot see a rule that was deleted
 from the end of a prefix, because nothing follows it to make a gap, and so cannot see its ID being reused. No published source was read.
 
-### GOV-002 · A rule that rests on weak ground is not Stable, and is listed
+### GOV-002 · A rule that rests on weak ground is not Stable, and says why
 
-**Rule.** A rule with no published source, a source that only partly supports it, or a practice taken from one product is Beta or Experimental, says so in
-its Evidence, and has a row in a running list of weak rules. The row names what would settle it.
-**Why.** A rule presented as settled that is one person's preference gets cited as if it were a standard, and is hard to change after. Writing the weakness down
-is what lets a later reader strengthen, change or drop the rule instead of inheriting it.
+**Rule.** A rule with no published source, a source that only partly supports it, or a practice taken from one product is Beta or Experimental, and has an Evidence line that says what is
+weak about it and what would settle it.
+**Why.** A rule presented as settled that is one person's preference gets cited as if it were a standard, and is hard to change after. Saying why it is weak is what lets a later reader
+strengthen, change or drop the rule instead of inheriting it.
 **Verify.**
-- audit: `spec-lint.py#weak-listed`
+- audit: `spec-lint.py#weak-evidence`
 **Decide.** What counts as enough of a source to be Stable.
-**Default.** Stable needs a published source or a measurement that can be repeated; the list is `docs/portability/weak-rules.md`.
+**Default.** Stable needs a published source or a measurement that can be repeated. Beta or Experimental needs its Evidence line; [the statuses](README.md#statuses) say which is which. The
+count by status is in `spec/rules.json`.
 **Refs.** None.
 **Status.** Beta.
-**Evidence.** The first run of this check found two Beta rules (CMP-098, CMP-099) written without their rows, which were added. The check reads status and a
-row's presence, not whether the row says anything true. It enforces only that a Beta or Experimental rule is listed, so a weak rule marked Stable is not caught, and it does not flag a row left behind for a rule that became Stable, because the list also holds
-rows for Stable rules whose gap is of another kind.
+**Evidence.** Until 2026-12-14 this was also kept as a hand-maintained list, `docs/portability/weak-rules.md`, with one row per weak rule, and the lint required the row. It was removed: the row repeated
+what each rule's status and Evidence line already say, and keeping the two in step caused errors (two rules with no row, and a row left behind for a rule that had become Stable). The 12 rules whose only
+record of what was weak was a row now have an Evidence line. The lint checks that a Beta or Experimental rule has an Evidence line, and not that the line says anything true; it does not catch a weak rule
+marked Stable.
 
 ### GOV-003 · Normative text is about no single app
 

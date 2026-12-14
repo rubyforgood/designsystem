@@ -188,8 +188,7 @@ Early, and honest about it. As of 2026-12-11:
 
 - **The spec** is nine chapters (accessibility, foundations, components, patterns, copy, responsive behavior, auditing, adopting, governance) and 287
   rules with stable IDs. 200 are checked by an executable audit, one on a single stack, and 86 by a written manual procedure.
-  [`spec/coverage.md`](spec/coverage.md) lists what no audit verifies. Rules that rest on no published source are Beta or Experimental and listed in
-  [`docs/portability/weak-rules.md`](docs/portability/weak-rules.md). No chapter has been read cold by someone who did not write it yet.
+  [`spec/coverage.md`](spec/coverage.md) lists what no audit verifies. Rules that rest on no published source are Beta or Experimental and say why in an Evidence line. No chapter has been read cold by someone who did not write it yet.
   The version that described one app specifically is archived ([ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md),
   [ADR 18](docs/architecture/decisions/0018-rewrite-the-spec-as-chapters-with-stable-rule-ids.md)).
 - **The audits** are 54 scripts behind an adapter seam. Two adapters run in CI beside the Rails one: the reference app, where

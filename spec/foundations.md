@@ -47,6 +47,7 @@ is body size in a quieter neutral, so it has no token. The sizes suit a dense da
 content-heavy product should raise `--text-body`.
 **Refs.** n/a.
 **Status.** Beta.
+**Evidence.** Reasoning only; no cited evidence that one-treatment-per-role reduces drift. What would settle it: Evidence, or accept as design practice.
 
 ### FND-003 · Heading level is structure, not size
 
@@ -82,6 +83,7 @@ transforms (a typed capital is source text, and stays a manual check); the adapt
 `FOUNDATIONS.allowTransform` names text that may be uppercase.
 **Refs.** n/a.
 **Status.** Beta.
+**Evidence.** One case convention is this system's practice. What would settle it: the same as for FND-002, a source or accepting it as design practice.
 
 ## Color
 
@@ -194,6 +196,7 @@ vary between products: `--spacing-page-gutter` and `--spacing-card-gap` (1.5rem)
 framework's.
 **Refs.** n/a.
 **Status.** Beta.
+**Evidence.** A spacing scale is conventional; the claim about alignment is not cited. What would settle it: A source.
 
 ### FND-011 · Elevation is a small named set, and the edge is a border
 
@@ -305,7 +308,7 @@ gets a visible word.
 icon in a page header reads as nothing.
 **Verify.**
 - manual: [classify each icon-only control as repeated or single](manual-checks.md#fnd-017)
-**Decide.** Whether this rule stays as written. (An owner decision, open in `docs/todo.md`.)
+**Decide.** Whether this rule stays as written. (Decided by the owner on 2026-12-14: keep the exception for a repeated row action. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
 **Default.** n/a.
 **Refs.** [Nielsen Norman Group, Icon Usability](https://www.nngroup.com/articles/icon-usability/).
 **Status.** Experimental.
@@ -348,6 +351,7 @@ its own word whichever frame the reader assumes. Fixing a mixed row means choosi
 can share a page.
 **Refs.** n/a.
 **Status.** Beta.
+**Evidence.** No published source; reasoning from an example (Import and Export arrows). What would settle it: A source.
 
 ### FND-020 · A generic form verb carries no glyph
 
@@ -362,6 +366,7 @@ line is between a word that names what happens and a word that only says "commit
 **Default.** The list in `icon-lexicon.json`.
 **Refs.** n/a.
 **Status.** Experimental.
+**Evidence.** No published source; reasoning about what a glyph on a submit button distinguishes. What would settle it: A source, or drop.
 
 ### FND-021 · A label that means two things is a labeling fault
 

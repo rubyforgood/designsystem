@@ -3103,6 +3103,38 @@
       "title": "The keyboard opens, moves, picks, closes and leaves",
       "verify": [
         {
+          "check": "combobox-focus-closed",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-expanded",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-down-opens",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "combobox-disabled-closed",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/combobox.js",
+          "run": true,
+          "stack": null
+        },
+        {
           "check": "combobox-filter",
           "fixture_tested": false,
           "kind": "audit",
@@ -3218,7 +3250,7 @@
       "id": "CMP-079",
       "status": "Experimental",
       "tier": "automated",
-      "title": "Enter, a comma or Tab adds a value; a duplicate is refused",
+      "title": "Enter, the separator or Tab adds a value; a duplicate is refused",
       "verify": [
         {
           "check": "tag-add",
@@ -3295,10 +3327,18 @@
       "id": "CMP-082",
       "status": "Beta",
       "tier": "automated",
-      "title": "The values submit as one comma-separated field",
+      "title": "The values submit as one field, joined by a separator",
       "verify": [
         {
           "check": "tag-form",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "tag-separator",
           "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
@@ -3391,6 +3431,14 @@
       "verify": [
         {
           "check": "drp-swap",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "drp-swap-announced",
           "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
@@ -4703,10 +4751,10 @@
       "id": "GOV-002",
       "status": "Beta",
       "tier": "automated",
-      "title": "A rule that rests on weak ground is not Stable, and is listed",
+      "title": "A rule that rests on weak ground is not Stable, and says why",
       "verify": [
         {
-          "check": "weak-listed",
+          "check": "weak-evidence",
           "fixture_tested": false,
           "kind": "audit",
           "ref": "spec-lint.py",

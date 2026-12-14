@@ -118,8 +118,7 @@ inside the form.
 **Default.** The record's own page, or its list when there is no record to show.
 **Refs.** [Nielsen Norman Group, Error-Message Guidelines](https://www.nngroup.com/articles/error-message-guidelines/).
 **Status.** Experimental.
-**Evidence.** Generalized from one application's practice; no published source states the split. Listed in
-[weak-rules.md](../docs/portability/weak-rules.md).
+**Evidence.** Generalized from one application's practice; no published source states the split.
 
 ### PAT-006 · A required marker is a promise the form keeps
 

@@ -12,13 +12,14 @@ before publishing a row. The upgrade notes for the breaking ones are in [`compon
 | `<rfg-callout>` | No live-region role by default. It gave `alert` and `status` roles to every callout, including those already on the page at load, which MDN advises against. Set `role="status"` or `role="alert"` for one inserted after load; `role="none"` still works. | `f6f2d75` |
 | `<rfg-error-summary>` | Its messages are links to their fields, and it takes focus: the host passes `autofocus`. The list's line height is 1.75 so stacked links meet the 24px target size. | `61b6266` |
 | `<rfg-segmented-control>` | A radio group (`role=radiogroup` and `radio`, `aria-checked`, roving tabindex, arrow keys with wrap), where it was a group of `aria-pressed` buttons. | `37ae161` |
+| `<rfg-combobox>` | Focusing the text box no longer opens the list (CMP-075, decided by the owner 2026-12-14). A click on the box, typing, or Down Arrow opens it, so a person tabbing through a form is not covered by a list. A host that relied on focus opening it, or a test that focuses and then expects the list, clicks the box or presses Down Arrow instead. | PENDING |
 | `<rfg-conditional-reveal>` | Sets no margin on itself (CMP-098). A host that relied on the old top margin adds its own. | `5ec9337` |
 | `<rfg-table>` | Free text in a `.clamp` element is limited to three lines, with a "Full text" button where it is cut; a one-line ellipsis cut is now the opt-in `.clip` class, and `.notes` only lets text wrap. A column that used `.notes` to clip now wraps. | `e18fbfc` |
 
 **Status of the rules behind two of these.** Two of the breaking rows follow rules whose status in the spec is Beta (see [Statuses](../spec/README.md#statuses)), not Stable: CMP-026 for the segmented control and CMP-098 for
 the conditional reveal's margin. For the segmented control, the radio group is the Authoring Practices' one-of-several pattern, but the Authoring Practices do not name segmented controls, and the rule's Evidence records that
 some published systems ship `aria-pressed` buttons for a view switch and some keep a single Tab stop per segment. This release takes the radio group, and the rule may change if a second source settles it; an app that
-prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.md) before it adapts. CMP-098 rests on two practitioners' posts and no standard, and is listed in [`weak-rules.md`](portability/weak-rules.md). (Written 2026-12-14.)
+prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.md) before it adapts. CMP-098 rests on two practitioners' posts and no standard, and its Evidence line says so. (Written 2026-12-14.)
 
 ## Fixes and additions that change what an adopter sees
 
@@ -29,6 +30,8 @@ prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.m
 | `<rfg-menu>` | Tab closes the menu and moves focus out; it walked down the items and left the menu open. | `a8e63fd` |
 | `<rfg-combobox>` | `aria-expanded` is on the text box and not on a div, the list closes on Tab with half-typed text, and an empty listbox has no non-option child. | `32e5597` |
 | `<rfg-tag-input>` | A live region announces adds, removals and refusals; a duplicate is refused with "is already added" and not silently; pasted text with commas becomes separate values, because the form submits them joined by commas. | `32e5597` |
+| `<rfg-tag-input>` | A `separator` attribute, a comma by default (CMP-082): the values submit joined by it, pasted text splits on it, and a comma is then an ordinary character in a value. Nothing changes for an app that does not set it. | PENDING |
+| `<rfg-date-range-picker>` | An inverted range is still swapped, and now a status message says so (CMP-086): "The end date was before the start date, so the two were swapped." It clears when the dates are edited again. | PENDING |
 | `<rfg-popover>` | An unlabeled popover has no name and warns in the console, instead of a placeholder name. | `0e031e1` |
 | `<rfg-modal>` | Warns in the console when it has no heading. | `fd81e05` |
 | `<rfg-table>` | A table wider than its box can be scrolled from the keyboard: the scroll box is a named stop while it overflows. | `8bc5b56` |

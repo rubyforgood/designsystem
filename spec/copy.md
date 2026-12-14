@@ -117,6 +117,7 @@ inconvenient task or the product's own fault.
 style keeps it exports `COPY = { allowPlease: true }`, and the check then does nothing.
 **Refs.** GOV.UK style guide, Microsoft Writing Style Guide.
 **Status.** Beta.
+**Evidence.** Published guides disagree on "please". What would settle it: Nothing: it stays a slot. Revisit if the guides converge.
 
 ### COPY-007 · Emphasis is styled, never typed in capitals
 
@@ -136,6 +137,7 @@ checks computed `text-transform`, which this check cannot see.
 `COPY = { acronyms: ["..."] }`.
 **Refs.** WebAIM newsletter, February 2025; Ben Myers, "CSS can influence screenreaders". Related: FND-004.
 **Status.** Beta.
+**Evidence.** The screen-reader effect is real but inconsistent (WebAIM, one reported case). What would settle it: Measure with the current VoiceOver, NVDA and JAWS.
 
 ## Judgment rules
 
@@ -163,6 +165,7 @@ action that actually happens stays manual.
 **Refs.** WCAG 2.4.6. See [FND-020](foundations.md#fnd-020--a-generic-form-verb-carries-no-glyph) and
 [FND-021](foundations.md#fnd-021--a-label-that-means-two-things-is-a-labeling-fault).
 **Status.** Beta.
+**Evidence.** Apple and Material back the verb; "generic button label" list is this audit's. What would settle it: Check the list against more guides.
 
 ### COPY-009 · A label does not repeat what is already on screen
 
@@ -178,6 +181,7 @@ organization spends three of its words saying what the page already said twice.
 **Default.** n/a.
 **Refs.** WCAG 2.4.4.
 **Status.** Beta.
+**Evidence.** The redundancy argument is reasoning, not a published finding. What would settle it: A usability source, or a screen-reader reading test.
 
 ### COPY-010 · One voice, chosen on purpose
 
@@ -201,6 +205,7 @@ follows Microsoft in allowing "my" inside button, label and legend text exports
 **Refs.** Material Design writing, Microsoft Writing Style Guide (Person), Apple HIG (Writing),
 Atlassian language and grammar.
 **Status.** Beta.
+**Evidence.** Guides disagree on which voice; only "do not mix" is shared. What would settle it: Stays a slot.
 
 ### COPY-011 · "We" needs a real sender
 
@@ -225,6 +230,7 @@ visited, so its copy is reviewed by hand.
 **Refs.** Microsoft Writing Style Guide (Person), Material Design writing, Apple HIG (Writing), GOV.UK
 style guide, Atlassian language and grammar.
 **Status.** Beta.
+**Evidence.** Guides agree on the core and differ on exceptions. What would settle it: Stays a slot.
 
 ### COPY-012 · A page title is a phrase, not a question
 
@@ -302,7 +308,7 @@ page whose table is only a name and an email, reads well and is false. An empty 
 of absence: a mistyped file path and a missing feature print the same nothing.
 **Verify.**
 - manual: [open what the sentence describes](manual-checks.md#copy-016)
-**Decide.** Whether this rule stays as written. (An owner decision, open in `docs/todo.md`.)
+**Decide.** Whether this rule stays as written. (Decided by the owner on 2026-12-14: keep it in the Copy chapter. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
 **Default.** n/a.
 **Refs.** n/a.
 **Evidence.** No published guide states this; it is a review practice, not a style rule.

@@ -469,7 +469,7 @@ Use the surface alone when only the look is needed, and the component when its s
 together, or leads teams to copy the surface's utility classes, which then drift when one copy is edited.
 **Verify.**
 - manual: [look for a copied card surface, and for a component used without its structure](manual-checks.md#cmp-023)
-**Decide.** Whether you ship a surface-only primitive, and what it is called. (An owner decision, open in `docs/todo.md`.)
+**Decide.** Whether you ship a surface-only primitive, and what it is called. (Decided by the owner on 2026-12-14: keep the rule and the `SurfaceOnly` story; build a surface-only primitive when a team is seen copying the surface classes. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
 **Default.** `<rfg-card>` renders its header and footer only when they have content, so the nearest thing
 to a bare surface is a card with no `heading`, `subtitle` or `actions` (see its `SurfaceOnly` story). A
 separate surface primitive is not shipped yet; it is logged in [`docs/todo.md`](../docs/todo.md).
@@ -869,7 +869,7 @@ and a combobox keeps focus in its text box (`<rfg-menu>` and `<rfg-combobox>` ov
 user does not have to Tab through the page to reach what they just opened.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-focus-in`
-**Decide.** Whether a popover moves focus in or leaves it on the trigger and lets the user Tab into it. (An owner decision, open in `docs/todo.md`.)
+**Decide.** Whether a popover moves focus in or leaves it on the trigger and lets the user Tab into it. (Decided by the owner on 2026-12-14: keep: a popover moves focus into its panel. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
 **Default.** `<rfg-popover>` moves focus to the first focusable element in the panel.
 **Refs.** [WAI-ARIA Authoring Practices, Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/); [MDN, Using the Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using).
 **Status.** Beta.
@@ -1425,7 +1425,7 @@ box is not completed inline.
 
 ### CMP-075 · The keyboard opens, moves, picks, closes and leaves
 
-**Rule.** Typing narrows the options to those containing the text. Down Arrow and Up Arrow move the highlight
+**Rule.** Focusing the box does not open the list; a click on the box, typing, or Down Arrow does. Typing narrows the options to those containing the text. Down Arrow and Up Arrow move the highlight
 (Down Arrow opens a closed list). Enter picks the highlighted option. Escape closes the list. Tab, or leaving the
 box any other way, closes the list and drops what was typed, so a single-select shows its selection again and the
 next open lists every option.
@@ -1433,17 +1433,21 @@ next open lists every option.
 text box behaves anywhere else on a page: a list left open over the next field hides it. Before this rule, Tab left
 the list open with the half-typed text still in the box (measured).
 **Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-focus-closed`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-expanded`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-down-opens`
+- audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-disabled-closed`
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-filter`
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-enter-picks`
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-escape`
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-leave-closes`
-**Decide.** Whether focusing the box opens the list. `<rfg-combobox>` opens it on focus. The Authoring Practices
+**Decide.** Whether focusing the box opens the list. The Authoring Practices
 pattern does not say it should, and a list that opens on every focus covers what is below it for a person tabbing
-through the form. (An owner decision, open in `docs/todo.md`.)
-**Default.** Opens on focus. Matching is a case-insensitive "contains".
+through the form. (Decided by the owner on 2026-12-14: it does not; a click, typing or Down Arrow opens it. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
+**Default.** Opens on a click, typing or Down Arrow, and not on focus. Until 0.2.0 it opened on focus. Matching is a case-insensitive "contains".
 **Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
 **Status.** Beta.
-**Evidence.** Opening on focus and "contains" matching are this component's choices, not the pattern's.
+**Evidence.** When the list opens and "contains" matching are this component's choices, not the pattern's. I did not survey other systems.
 
 ### CMP-076 · The wrapped select is still the value
 
@@ -1497,12 +1501,12 @@ useful "no results" message is not tested.
 A free-text box that turns each entry into a chip, for values a list cannot predict. `<rfg-tag-input>` is form
 associated and submits the values joined by commas, the way the plain text field it replaces did.
 
-### CMP-079 · Enter, a comma or Tab adds a value; a duplicate is refused
+### CMP-079 · Enter, the separator or Tab adds a value; a duplicate is refused
 
-**Rule.** Enter, a comma, or Tab adds what is typed as a chip and clears the box. Tab moves on as well. A value
-already present, in any letter case, is refused. A value never contains a comma: pasted text with commas becomes
+**Rule.** Enter, the separator (a comma by default, CMP-082), or Tab adds what is typed as a chip and clears the box. Tab moves on as well. A value
+already present, in any letter case, is refused. A value never contains the separator: pasted text with it becomes
 one chip per piece.
-**Why.** Enter and comma are what people expect to end an entry. The form value is the chips joined by commas, so
+**Why.** Enter and comma are what people expect to end an entry. The form value is the chips joined by the separator, so
 a chip that contained one would read back as two on the server.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-add`
@@ -1524,7 +1528,7 @@ Backspace (first marks the chip, second removes it); this one removes at once, s
 box loses a value.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-remove`
-**Decide.** Whether Backspace removes at once or asks twice. (An owner decision, open in `docs/todo.md`.)
+**Decide.** Whether Backspace removes at once or asks twice. (Decided by the owner on 2026-12-14: keep: Backspace removes the last chip at once. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
 **Default.** Removes at once. The remove button is 24 by 24 px (WCAG 2.5.8).
 **Refs.** WCAG 2.5.8.
 **Status.** Experimental.
@@ -1545,14 +1549,15 @@ was silent.
 **Evidence.** That an add or remove is a "status message" in the sense of 4.1.3 is our reading. The check reads
 the region's text. It does not run a screen reader.
 
-### CMP-082 · The values submit as one comma-separated field
+### CMP-082 · The values submit as one field, joined by a separator
 
-**Rule.** The component submits under the field's `name`, as one string of the values joined by commas.
-**Why.** The field it replaces was a plain text input with that value, so the server needs no change.
+**Rule.** The component submits under the field's `name`, as one string of the values joined by a separator, a comma unless the host sets another.
+**Why.** The field it replaces was a plain text input with that value, so the server needs no change. A server that splits on something else can say so, and a comma then belongs to the value.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-form`
-**Decide.** The separator, if the server expects another. (An owner decision, open in `docs/todo.md`.)
-**Default.** A comma.
+- audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-separator`
+**Decide.** The separator, if the server expects another. (Decided by the owner on 2026-12-14: add a `separator` attribute, a comma by default. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
+**Default.** A comma. `<rfg-tag-input separator=";">` joins the values with that string, splits pasted text on it, and treats a comma as an ordinary character in a value; typing the separator commits when it is one character.
 **Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
 **Status.** Beta.
 **Evidence.** A compatibility choice for the app it was extracted from, not a rule that generalizes.
@@ -1610,17 +1615,18 @@ popover stays open because the second field is the next step.
 native date fields at all (it uses three text fields), so there is no published guidance on them here. WCAG 3.2.2 (On Input) forbids a change of context from changing a control's setting unless the person is told first, and says "A change of content is not always a change of context": an in-place update that leaves focus and the page alone is not a failure. The commit here is an event for the host; a host that answers it by reloading the page would need to say so beforehand.
 ### CMP-086 · An inverted range is swapped
 
-**Rule.** When the end is before the start, the picker swaps them and commits the corrected range.
-**Why.** The range has one sensible reading, so asking the person to fix it costs more than it saves.
+**Rule.** When the end is before the start, the picker swaps them, commits the corrected range, and says so in a status message that clears when the dates are edited again.
+**Why.** The range has one sensible reading, so asking the person to fix it costs more than it saves. A change to what someone typed is not left unannounced: they should not discover later that the dates moved.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-swap`
-**Decide.** Swap or show an error. GOV.UK's guidance for an end date before a start date is an error message
-("must be the same as or after …"), and the swap is silent: nothing tells the person the dates moved. (An owner decision, open in `docs/todo.md`.)
-**Default.** Swap, silently.
+- audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-swap-announced`
+**Decide.** Swap and say so, or show an error. GOV.UK's guidance for an end date before a start date is an error message
+("must be the same as or after …"). (Decided by the owner on 2026-12-14: swap and say so. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
+**Default.** Swap, and say so in a status message beside the fields: "The end date was before the start date, so the two were swapped." Until 0.2.0 the swap was silent.
 **Refs.** [GOV.UK Design System, Date input](https://design-system.service.gov.uk/components/date-input/).
 **Status.** Experimental.
-**Evidence.** GOV.UK's guidance points the other way. A silent change to what someone typed is the weakest
-part of this rule, and it is listed in [weak-rules.md](../docs/portability/weak-rules.md).
+**Evidence.** GOV.UK's guidance points the other way: it calls for an error, and this rule is a choice against it. The message answers the weakest part of the earlier rule, a silent
+change to what someone typed, and not GOV.UK's position. No source was read that supports swapping.
 
 ## Table
 
@@ -1730,8 +1736,7 @@ button swaps "Show more" for "Show less", which [CMP-059](#cmp-059--a-disclosure
 does not. PatternFly and Carbon otherwise tell you to show the full text in a hover tooltip; neither page mentions
 keyboard use, and Carbon's version is the browser's `title` tooltip, which MDN calls "highly problematic" for keyboard
 and touch users. A tooltip on a table cell also needs the cell to be a Tab stop. The limit of three lines is this
-system's choice; no source gives a number. NN/g and GOV.UK do not cover truncation. Listed in
-[weak-rules.md](../docs/portability/weak-rules.md).
+system's choice; no source gives a number. NN/g and GOV.UK do not cover truncation.
 
 ## Filter bar
 

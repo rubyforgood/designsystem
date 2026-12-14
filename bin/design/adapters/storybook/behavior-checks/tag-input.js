@@ -138,9 +138,31 @@ const paste = async (page) => {
   return [{ name: "pasted text with a comma becomes separate values, and no value contains a comma", ok: s.values.includes("alpha") && s.values.includes("beta") && s.values.every((v) => !v.includes(",")), detail: `values=${s.values.join(" | ")}` }];
 };
 
+// A server that splits on something other than a comma: `separator=";"` joins the values and splits pasted text on it, so a comma is an ordinary
+// character in a value (CMP-082).
+const separator = async (page) => {
+  await prepare(page);
+  let s = await state(page);
+  const out = [];
+  // CHECK tag-separator
+  out.push({ name: "with separator=\";\" the values submit joined by it, a value may hold a comma", ok: JSON.stringify(s.formValue) === '["design;research, notes"]', detail: JSON.stringify(s.formValue) });
+  await page.locator(INPUT).focus();
+  await page.locator(INPUT).fill("p; q");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(100);
+  s = await state(page);
+  // CHECK tag-separator
+  out.push({ name: "pasted text splits on the separator and not on a comma", ok: s.values.includes("p") && s.values.includes("q"), detail: `values=${s.values.join(" | ")}` });
+  s = await add(page, "a, b", "Enter");
+  // CHECK tag-separator
+  out.push({ name: "a comma typed with another separator stays inside one value", ok: s.values.includes("a, b"), detail: `values=${s.values.join(" | ")}` });
+  return out;
+};
+
 module.exports = [
   { id: "components-tag-input--default", tag: "rfg-tag-input", run },
   { id: "components-tag-input--in-a-real-form", tag: "rfg-tag-input", run: form },
+  { id: "components-tag-input--with-another-separator", tag: "rfg-tag-input", run: separator },
   { id: "components-tag-input--default", tag: "rfg-tag-input", run: announce },
   { id: "components-tag-input--default", tag: "rfg-tag-input", run: paste },
   // WCAG 1.4.11: the field's edge is 3:1 against the page (../field-edge.js).

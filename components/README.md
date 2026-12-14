@@ -860,7 +860,7 @@ specific backend's query params is the host's job, not this element's.
 Portable behaviors kept and verified in a real browser: selecting a preset commits immediately and
 closes the popover (a preset is a complete answer); editing a custom date debounces 350ms (so
 setting From then To costs one commit, not two) and leaves the popover open; an inverted custom
-range (End before Start) is silently swapped rather than blocked with an error — checked across
+range (End before Start) is swapped rather than blocked with an error, and a status message says so (CMP-086; before 0.2.0 the swap was silent) — checked across
 two separate inversions in the same session, not just one.
 
 **The panel's styles are a light-DOM stylesheet, injected once per document**
@@ -1059,6 +1059,9 @@ the way a plain native input would have. This is the modern, platform-native equ
 underlying control is exactly the control it always was," done through the browser's own
 form-participation API instead of a hidden input a host has to wire up.
 
+**`separator`** (CMP-082, new in 0.2.0): the values submit joined by a comma, and the element splits pasted text on it. A server that splits on something else sets `separator=";"` (or any string): the
+values then submit joined by it, pasted text splits on it, and a comma is an ordinary character in a value. Typing the separator commits when it is a single character. Nothing changes for a page that does not set it.
+
 **Not a disguised `<select>`**, on purpose — the spec's own incident: a free-tagging control that
 visually resembled select2 got clicked expecting a dropdown, and nothing opened. No chevron, no
 dropdown affordance anywhere in this element. Each chip's remove button is a real 24×24px target
@@ -1104,6 +1107,10 @@ classes, same 24×24 remove-button target (WCAG 2.5.8) — rather than inventing
 look. Backspace on an empty query removes the last selected chip, the same rule `<rfg-tag-input>`
 already established for the same reason: a box full of chips with nothing typed reads as "edit the
 chips," not "edit the list."
+
+**Opening.** Focusing the text box does not open the list (CMP-075, decided by the owner on 2026-12-14); a click on the box, typing, or Down Arrow does. A list that opens on every focus covers the next field for a person
+tabbing through a form. To upgrade from 0.1.x, where focus opened it: a test that focuses the box and then expects the list should click the box or press Down Arrow instead. A disabled `<select>` makes a
+disabled combobox, and a click on it opens nothing.
 
 **Field edge contrast (fixed in v0.1.4).** Combobox, tag input and the date range picker's date
 fields drew their border in `neutral-200` (1.23:1 on white). WCAG 1.4.11 asks 3:1 for the edge that

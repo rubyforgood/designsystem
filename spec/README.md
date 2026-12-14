@@ -39,8 +39,8 @@ its ID, marked `Status: Retired`, with a pointer to what replaced it.
 - **Experimental.** No source was found, or the source read points the other way. The rule is a choice this system made, and an adopter should weigh it as one.
 - **Retired.** Replaced by another rule, which the status names. The ID is never reused.
 
-Beta and Experimental rules are listed in [`weak-rules.md`](../docs/portability/weak-rules.md) with what would settle each, and the lint requires the row (GOV-002). The line between Beta and
-Experimental is a judgment and the lint does not check it; it checks that the rule says which it is and is listed.
+Beta and Experimental rules carry an Evidence line that says what is weak and what would settle it, and the lint requires the line (GOV-002). The line between Beta and
+Experimental is a judgment and the lint does not check it; it checks that a weak rule has its Evidence line.
 
 ### Verify entries
 
@@ -116,7 +116,7 @@ A green run means: on these pages, this audit reports a violation of this shape 
 benign shape. It does not mean the audit finds every violation of the rule.
 
 Rules that are weaker than the rest (no published source, or one that only partly supports them) are
-listed in [`weak-rules.md`](../docs/portability/weak-rules.md), with what would settle each.
+Beta or Experimental, and carry an Evidence line saying what is weak and what would settle it.
 
 ## Provenance
 

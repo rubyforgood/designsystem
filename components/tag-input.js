@@ -35,6 +35,8 @@ export class RfgTagInput extends LitElement {
     hint: { type: String },
     /** The committed chip values. */
     values: { type: Array },
+    /** What joins the values in the form's value, and what pasted text is split on. Default `,`. Typing it as a single character also commits (CMP-082). */
+    separator: { type: String },
     /** @ignore */
     _draft: { state: true },
     _status: { state: true },
@@ -135,20 +137,26 @@ export class RfgTagInput extends LitElement {
   constructor() {
     super();
     this.values = [];
+    this.separator = ",";
     this._draft = "";
     this._status = "";
     this._internals = this.attachInternals();
   }
 
   willUpdate(changed) {
-    if (changed.has("values")) this._syncFormValue();
+    if (changed.has("values") || changed.has("separator")) this._syncFormValue();
+  }
+
+  // An empty `separator` falls back to the comma rather than joining everything into one run.
+  _separator() {
+    return this.separator || ",";
   }
 
   _syncFormValue() {
     // The native fallback this control replaces was a plain text input submitting one
-    // comma-separated string — the form value matches exactly that, not a richer structure a
-    // plain input could never have produced.
-    this._internals.setFormValue(this.values.join(","));
+    // separated string (comma by default) — the form value matches exactly that, not a richer
+    // structure a plain input could never have produced.
+    this._internals.setFormValue(this.values.join(this._separator()));
   }
 
   // Says what just happened to assistive technology, politely, without moving focus. Cleared and
@@ -160,11 +168,11 @@ export class RfgTagInput extends LitElement {
   }
 
   _commit(raw) {
-    // The form submits the values joined by commas, so a value cannot contain one: pasted text
-    // such as "a,b" becomes two values, not one that reads back as two.
+    // The form submits the values joined by the separator, so a value cannot contain it: pasted
+    // text such as "a,b" (with the default comma) becomes two values, not one that reads back as two.
     const added = [];
     const refused = [];
-    for (const piece of raw.split(",")) {
+    for (const piece of raw.split(this._separator())) {
       const value = piece.trim();
       if (!value) continue;
       const exists = [...this.values, ...added].some((v) => v.toLowerCase() === value.toLowerCase());
@@ -187,7 +195,7 @@ export class RfgTagInput extends LitElement {
   }
 
   _onKeydown(e) {
-    if (e.key === "Enter" || e.key === "Tab" || e.key === ",") {
+    if (e.key === "Enter" || e.key === "Tab" || e.key === this._separator()) {
       if (this._draft.trim()) {
         if (e.key !== "Tab") e.preventDefault();
         this._commit(this._draft);

@@ -1,5 +1,8 @@
 # Decisions only the owner can make
 
+**Decided 2026-12-14: the owner took every recommendation below.** CMP-086 swaps and says so, CMP-082 gains a `separator` attribute, CMP-075 no longer opens on focus (all three changed in the components and their checks), and
+CMP-023, CMP-043, CMP-080, FND-017 and COPY-016 are kept as written. Each rule's Decide field records it. What follows is the brief as it was put to the owner.
+
 Eight rules carry a choice that evidence does not settle. Each is open in `docs/todo.md`, and each rule's Decide field says so (GOV-014). This page gives, for each: the question, the
 options, and what I would choose and why. The recommendations are one reviewer's judgment, marked as such; where a published source was read, it is named, and where none was, it says so.
 Written 2026-12-12.
@@ -68,6 +71,6 @@ mutant.
 
 - **Question.** Whether this belongs in the spec as a rule, or in the Adopting chapter as process guidance.
 - **Options.** (a) Keep it in the Copy chapter. (b) Move it to Adopting. (c) Drop it.
-- **Evidence.** No published guide states it; it is review practice. Its status is now Beta (it was Stable, which GOV-002 does not allow for a rule without a source), matching its row in `docs/portability/weak-rules.md`.
+- **Evidence.** No published guide states it; it is review practice. Its status is now Beta (it was Stable, which GOV-002 does not allow for a rule without a source).
 - **Recommendation: (a).** It is a rule about what a sentence may say, and its manual procedure already exists. Moving it would retire its ID (GOV-001) and issue a new one.
 - **Cost.** None to keep.

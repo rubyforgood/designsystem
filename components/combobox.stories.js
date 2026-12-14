@@ -59,6 +59,20 @@ export const SingleSelectPreSelected = {
   `,
 };
 
+export const Disabled = {
+  name: "Disabled",
+  parameters: { docs: { description: { story: "A disabled `<select>` makes a disabled combobox: it does not take focus and a click does not open the list." } } },
+  render: () => html`
+    <rfg-combobox label="Project">
+      <select name="task[project_id]" disabled>
+        <option value="1">Website redesign</option>
+        <option value="2" selected>Annual report</option>
+        <option value="3">Volunteer onboarding</option>
+      </select>
+    </rfg-combobox>
+  `,
+};
+
 export const MultiSelect = {
   name: "Multiple selection",
   parameters: {

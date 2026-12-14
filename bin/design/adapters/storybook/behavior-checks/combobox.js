@@ -54,11 +54,24 @@ const press = async (page, key) => {
 const single = async (page) => {
   const out = [];
   await prepare(page);
-  await page.locator(INPUT).focus();
+  // Focus alone leaves the list closed (CMP-075); a click on the box opens it.
+  await page.locator(INPUT).evaluate((el) => el.focus());
   await page.waitForTimeout(100);
   let s = await state(page);
+  // CHECK combobox-focus-closed
+  out.push({ name: "focusing the textbox leaves the listbox closed", ok: !s.open && s.expanded === "false", detail: `open=${s.open} aria-expanded=${s.expanded}` });
+  await page.keyboard.press("ArrowDown");
+  await page.waitForTimeout(100);
+  s = await state(page);
+  // CHECK combobox-down-opens
+  out.push({ name: "Down Arrow opens a closed list", ok: s.open && s.expanded === "true", detail: `open=${s.open} aria-expanded=${s.expanded}` });
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(100);
+  await page.locator(INPUT).click();
+  await page.waitForTimeout(100);
+  s = await state(page);
   // CHECK combobox-expanded
-  out.push({ name: "focusing the textbox opens the listbox (aria-expanded true)", ok: s.open && s.expanded === "true", detail: `open=${s.open} aria-expanded=${s.expanded}` });
+  out.push({ name: "clicking the textbox opens the listbox (aria-expanded true)", ok: s.open && s.expanded === "true", detail: `open=${s.open} aria-expanded=${s.expanded}` });
   const rs = await page.evaluate(() => {
     const cb = document.querySelector("rfg-combobox");
     const input = cb.querySelector(".rfg-combobox-input");
@@ -120,7 +133,7 @@ const single = async (page) => {
 
 const filter = async (page) => {
   await prepare(page);
-  await page.locator(INPUT).focus();
+  await page.locator(INPUT).click();
   await page.keyboard.type("annual");
   await page.waitForTimeout(100);
   const s = await state(page);
@@ -147,7 +160,7 @@ const multi = async (page) => {
   // CHECK combobox-multi-remove
   out.push({ name: "each chip has a button named Remove and the chip's text", ok: rb.length > 0 && rb.every(([t, l]) => l === `Remove ${t}`), detail: rb.map(([t, l]) => `${t}:${l}`).join("; ") });
 
-  await page.locator(INPUT).focus();
+  await page.locator(INPUT).click();
   await press(page, "ArrowDown");
   await press(page, "ArrowDown");
   s = await press(page, "Enter");
@@ -165,7 +178,7 @@ const multi = async (page) => {
 const leaving = async (page) => {
   await prepare(page);
   const out = [];
-  await page.locator(INPUT).focus();
+  await page.locator(INPUT).click();
   await page.keyboard.type("Spr");
   await page.waitForTimeout(100);
   await page.keyboard.press("Tab");
@@ -174,7 +187,7 @@ const leaving = async (page) => {
   const chosen = await page.evaluate(() => document.querySelector("rfg-combobox select").selectedOptions[0].textContent.trim());
   // CHECK combobox-leave-closes
   out.push({ name: "Tab out of a half-typed box closes the list and shows the selection again", ok: !s.open && s.expanded === "false" && s.inputValue === chosen, detail: `open=${s.open} aria-expanded=${s.expanded} text="${s.inputValue}" selection="${chosen}"` });
-  await page.locator(INPUT).focus();
+  await page.locator(INPUT).click();
   await page.waitForTimeout(100);
   s = await state(page);
   const total = await page.evaluate(() => document.querySelectorAll("rfg-combobox select option").length);
@@ -186,7 +199,7 @@ const leaving = async (page) => {
 // A search with no match still leaves a valid listbox: every child is an option.
 const emptyList = async (page) => {
   await prepare(page);
-  await page.locator(INPUT).focus();
+  await page.locator(INPUT).click();
   await page.keyboard.type("zzzq");
   await page.waitForTimeout(100);
   const r = await page.evaluate(() => {
@@ -199,7 +212,20 @@ const emptyList = async (page) => {
   return [{ name: "with no match the listbox holds only role=option children and says so", ok: r.shown && r.kids.length > 0 && r.kids.every((k) => k === "option") && /no matches/i.test(r.text), detail: `children: ${r.kids.join(",")}; "${r.text}"` }];
 };
 
+// A disabled <select> makes a disabled combobox: a click on the box leaves the list closed (the list no longer opens on focus, so the click handler opens it
+// and must check this itself, CMP-075).
+const disabled = async (page) => {
+  await prepare(page);
+  // The box's padding, not its middle: the middle is the disabled input, and a click on a disabled control is never dispatched.
+  await page.locator(".rfg-combobox-box").click({ position: { x: 2, y: 2 }, force: true });
+  await page.waitForTimeout(100);
+  const s = await state(page);
+  // CHECK combobox-disabled-closed
+  return [{ name: "a click on a disabled combobox leaves the list closed", ok: !s.open && s.expanded === "false", detail: `open=${s.open} aria-expanded=${s.expanded}` }];
+};
+
 module.exports = [
+ { id: "components-combobox--disabled", tag: "rfg-combobox", run: disabled },
   { id: "components-combobox--single-select", tag: "rfg-combobox", run: single },
   { id: "components-combobox--long-list", tag: "rfg-combobox", run: filter },
   { id: "components-combobox--single-select", tag: "rfg-combobox", run: leaving },

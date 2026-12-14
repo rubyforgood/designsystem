@@ -32,7 +32,7 @@ screen. A claim of best practice cannot be disagreed with; a claim that Carbon s
 **Default.** Three named systems, each checked against the specific behavior and not the category (a named component or documented page, or "observed" when the product publishes none).
 **Refs.** None.
 **Status.** Beta.
-**Evidence.** The skill records one app's loop. A rule here that rests on no published source is marked Beta or Experimental and has a row in `docs/portability/weak-rules.md`. No published source
+**Evidence.** The skill records one app's loop. A rule here that rests on no published source is marked Beta or Experimental and has an Evidence line. No published source
 was read for the method itself.
 
 ### ADP-003 · What is true now and why it became true are kept in different places, and a reversed decision is superseded

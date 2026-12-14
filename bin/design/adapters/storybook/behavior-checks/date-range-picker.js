@@ -5,7 +5,7 @@ const { fieldEdge } = require("../field-edge");
 // with { start, end, label }), closes the panel and renames the trigger; the matching preset carries
 // aria-current; a custom range shows its dates on the trigger; editing the custom dates commits
 // once after a pause (debounced), keeps the panel open, and swaps an inverted range rather than
-// erroring; Escape closes and returns focus to the trigger.
+// erroring, and says so in a status message (CMP-086); Escape closes and returns focus to the trigger.
 
 const TRIGGER = "rfg-date-range-picker rfg-button .control";
 
@@ -146,8 +146,29 @@ const custom = async (page) => {
   return out;
 };
 
+// The swap is announced (CMP-086). Its own run, with its own page load, so that a failure here cannot hide the results of the checks above.
+const swapNote = async (page) => {
+  const out = [];
+  await prepare(page);
+  await openPanel(page);
+  const inputs = page.locator('input[type="date"]');
+  await inputs.nth(0).fill("2026-10-05");
+  await inputs.nth(1).fill("2026-10-01");
+  await page.waitForTimeout(650);
+  const note = await page.evaluate(() => { const n = document.querySelector(".rfg-drp-note"); const f = [...document.querySelectorAll('.rfg-drp-custom input[type="date"]')].map((i) => i.value); return n ? { role: n.getAttribute("role"), text: n.textContent.trim(), fields: f } : null; });
+  // CHECK drp-swap-announced
+  out.push({ name: "a swapped range is announced in a status region and the fields show the swapped dates", ok: !!note && note.role === "status" && /swapped/.test(note.text) && note.fields.join() === "2026-10-01,2026-10-05", detail: JSON.stringify(note) });
+  await inputs.nth(1).fill("2026-10-09");
+  await page.waitForTimeout(100);
+  const cleared = await page.evaluate(() => { const n = document.querySelector(".rfg-drp-note"); return n ? n.textContent.trim() : null; });
+  // CHECK drp-swap-announced
+  out.push({ name: "the message clears when the dates are edited again", ok: cleared === "", detail: JSON.stringify(cleared) });
+  return out;
+};
+
 module.exports = [
   { id: "components-date-range-picker--default", tag: "rfg-date-range-picker", run: preset },
   { id: "components-date-range-picker--with-range-already-selected", tag: "rfg-date-range-picker", run: selected },
   { id: "components-date-range-picker--with-custom-range", tag: "rfg-date-range-picker", run: custom },
+  { id: "components-date-range-picker--with-custom-range", tag: "rfg-date-range-picker", run: swapNote },
 ];

@@ -194,6 +194,7 @@ confirmation is worse than either.
 **Default.** Disable "reset" and a pagination end; leave "Today" live.
 **Refs.** WCAG 4.1.2, 3.2.2.
 **Status.** Beta.
+**Evidence.** "Disable only when pressing would cost something" is a judgment; no standard states the threshold. What would settle it: A cited usability study, or recast as a Decide slot.
 
 ## Focus
 

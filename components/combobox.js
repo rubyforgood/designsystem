@@ -283,7 +283,8 @@ export class RfgCombobox extends RfgPopover {
     const input = this.querySelector(".rfg-combobox-input");
     if (input && !this._wired) {
       this._wired = true;
-      input.addEventListener("focus", () => this.open());
+      // Focus alone does not open the list (CMP-075): a list that opens on every focus covers the next field for a person tabbing through
+      // a form. A click on the box, typing, or Down Arrow opens it.
       // Leaving the combobox (Tab, or a click elsewhere that does not fire the popover's own
       // outside-press handler first) closes the list. A chip's remove button, which is inside
       // this element, does not count as leaving.
@@ -355,6 +356,15 @@ export class RfgCombobox extends RfgPopover {
     super.close(opts);
   }
 
+  // A click on the box focuses the textbox and opens the list. The box carries this handler only while the wrapped <select> is enabled: a
+  // disabled control stays closed, and a click handler on a box with nothing focusable in it is what keyboard-audit.js reports.
+  _openFromClick() {
+    const input = this.querySelector(".rfg-combobox-input");
+    if (!input) return;
+    input.focus();
+    this.open();
+  }
+
   _onInput(e) {
     this._query = e.target.value;
     this._activeIndex = this._options().length ? 0 : -1;
@@ -419,11 +429,11 @@ export class RfgCombobox extends RfgPopover {
   // wrapped `<select>`'s `disabled` property at all — found needed integrating a real app's
   // existing `f.input :item_id, disabled: requested.present? || …` field (an item pre-filled by
   // a partner request, meant to stay locked): a native `disabled` attribute on the synthesized
-  // `<input>` is sufficient on its own, since a disabled input cannot receive focus at all (not
-  // via a real click, not via this element's own `.focus()` call), and `open()` is only ever
-  // reached through that same focus listener — so nothing else needed to change to make a
-  // disabled wrapped select behave like a disabled control rather than a fully interactive one
-  // that merely doesn't submit.
+  // `<input>` is sufficient on its own for focus and typing, since a disabled input cannot receive
+  // focus at all (not via a real click, not via this element's own `.focus()` call). The list no
+  // longer opens on focus (CMP-075), so the box's click handler opens it and is attached only while
+  // the select is enabled (see `render`) — so a disabled wrapped select behaves like a disabled control
+  // rather than a fully interactive one that merely doesn't submit.
   render() {
     const options = this._options();
     const activeId = this._activeIndex >= 0 && this._activeIndex < options.length ? this._optionId(this._activeIndex) : undefined;
@@ -446,7 +456,7 @@ export class RfgCombobox extends RfgPopover {
     return html`
       <span class="rfg-combobox-select-position"></span>
       ${this.label ? html`<label class="rfg-combobox-label" for=${this._inputId()}>${this.label}</label>` : null}
-      <div class="rfg-combobox-box" @click=${() => this.querySelector(".rfg-combobox-input")?.focus()}>
+      <div class="rfg-combobox-box" @click=${this._selectEl?.disabled ? nothing : () => this._openFromClick()}>
         ${chips}
         <input
           id=${this._inputId()}
