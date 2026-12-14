@@ -15,6 +15,11 @@ before publishing a row. The upgrade notes for the breaking ones are in [`compon
 | `<rfg-conditional-reveal>` | Sets no margin on itself (CMP-098). A host that relied on the old top margin adds its own. | `5ec9337` |
 | `<rfg-table>` | Free text in a `.clamp` element is limited to three lines, with a "Full text" button where it is cut; a one-line ellipsis cut is now the opt-in `.clip` class, and `.notes` only lets text wrap. A column that used `.notes` to clip now wraps. | `e18fbfc` |
 
+**Status of the rules behind two of these.** Two of the breaking rows follow rules whose status in the spec is Beta (see [Statuses](../spec/README.md#statuses)), not Stable: CMP-026 for the segmented control and CMP-098 for
+the conditional reveal's margin. For the segmented control, the radio group is the Authoring Practices' one-of-several pattern, but the Authoring Practices do not name segmented controls, and the rule's Evidence records that
+some published systems ship `aria-pressed` buttons for a view switch and some keep a single Tab stop per segment. This release takes the radio group, and the rule may change if a second source settles it; an app that
+prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.md) before it adapts. CMP-098 rests on two practitioners' posts and no standard, and is listed in [`weak-rules.md`](portability/weak-rules.md). (Written 2026-12-14.)
+
 ## Fixes and additions that change what an adopter sees
 
 | Component | Change | Commit |
