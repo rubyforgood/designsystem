@@ -45,6 +45,21 @@ const STORIES = fs
   // A hung story fails the run instead of stalling it.
   const watchdog = setTimeout(() => { console.error(`timed out after ${LIMIT_S}s`); process.exit(1); }, LIMIT_S * 1000);
   const page = await browser.newPage();
+  // Firefox hands Tab to its own toolbar when it runs off the last control on a page, so the control never blurs; Chromium
+  // and WebKit wrap to the first control. A one-pixel control at the end of every page gives Tab somewhere to go in Firefox,
+  // so the checks that press Tab out of a control see it leave. Not added in the other engines, whose runs are unchanged.
+  // (A hypothesis from the CI log of 2026-12-15, not yet confirmed: Firefox could not be run in the sandbox it was found in.)
+  if (process.env.BROWSER === "firefox") {
+    await page.addInitScript(() => {
+      document.addEventListener("DOMContentLoaded", () => {
+        const end = document.createElement("button");
+        end.id = "tab-end-sentinel";
+        end.textContent = "end";
+        end.style.cssText = "position:fixed;bottom:0;right:0;width:1px;height:1px;padding:0;border:0;opacity:0;";
+        document.body.append(end);
+      });
+    });
+  }
   let total = 0;
   let failed = 0;
   for (const story of STORIES) {
