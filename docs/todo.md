@@ -301,7 +301,11 @@ Open:
   keyboard; the component cannot know the opener unless the host says so), and the table's keyboard scroll (a plain scrolling div with `tabindex="0"` does not move on ArrowRight in
   this build either, so it is not the table). The wcag audit found 0 violations and the keyboard audit no findings in that build, subject to the Tab limit above. Firefox could not start in
   the sandbox (a missing profile folder). `component-behavior-engines` in CI now runs the same checks in both engines on Linux, not blocking; make it blocking once each failure there is
-  fixed or recorded.
+  fixed or recorded. Its first run (`32bd872`): WebKit on Linux passed 1231 of 1231, so the modal and table failures above belong to the macOS build, not to WebKit. Firefox on Linux failed 8:
+  three were the secondary, ghost and ghost_danger button fills reading their hover color (Firefox applies `:hover` under the pointer a previous story left behind; the runner now moves the
+  pointer away before each story), and five are not yet explained: the autosave pattern's two "fast save" checks (the status read `All changes saved` with an empty second entry), the combobox
+  after Tab out of a half-typed box (the list stayed open) and when reopened, and the popover's Tab leaving its panel. The last three all press Tab; one guess, not tested, is that Firefox
+  moves focus out of the page when nothing follows on it, where Chromium wraps.
 
 ## Selection and pinned columns: what was not ported, and what is open
 
