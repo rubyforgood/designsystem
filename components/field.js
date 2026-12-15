@@ -63,11 +63,26 @@ const STYLES = css`
     padding: 0.375rem 0.5rem;
     line-height: 1.25rem;
     box-sizing: border-box;
-    /* A select ignores line-height and draws 2px taller than a text input beside it; one minimum height
-       (the input's own: 20px line, 12px padding, 2px border) makes the two the same. */
+    /* The browser's own select (kept in forced-colors mode, below) ignores line-height and draws 2px taller
+       than a text input beside it; one minimum height (the input's own: 20px line, 12px padding, 2px border)
+       makes the two the same. */
     min-height: 2.125rem;
     border: 1px solid var(--color-neutral-500);
     border-radius: var(--radius-control);
+  }
+  /* WebKit (Safari) draws a native select at its own 22px height and ignores the padding and minimum
+     height above, so a select beside a text input was 12px shorter there. Only appearance none makes it
+     take them, and that drops the arrow, so the arrow is drawn here with the text color (no value of its
+     own). In forced-colors mode background images are dropped, so the browser's own select stays. */
+  @media (forced-colors: none) {
+    :where(.rfg-field > select) {
+      appearance: none;
+      padding-right: 2rem;
+      background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-position: calc(100% - 1.125rem) 50%, calc(100% - 0.8125rem) 50%;
+      background-size: 0.3125rem 0.3125rem;
+      background-repeat: no-repeat;
+    }
   }
   :where(.rfg-field > input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), .rfg-field > select, .rfg-field > textarea):focus-visible {
     outline: 2px solid var(--color-brand-600);

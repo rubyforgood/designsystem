@@ -28,7 +28,7 @@ Each is detailed in its own section below where it has one.
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
 - **Chapters are all written** (GOV-001 to GOV-015 last; GOV-015 added 2026-12-12 with the check that links into the spec resolve). ADR 18, the README, CONTRIBUTING and CLAUDE.md are brought in line, the plugin is 0.1.1, and `docs/unreleased.md` drafts the 0.2.0
-  notes. Still to do: a cold read by a person of every chapter (a subagent read Auditing, Adopting and Governance on 2026-12-11 and its 21 findings were addressed; Foundations,
+  notes. Still to do (instructions for a reader: [cold-read.md](cold-read.md); for trying it in an app: [trial-in-an-app.md](trial-in-an-app.md)): a cold read by a person of every chapter (a subagent read Auditing, Adopting and Governance on 2026-12-11 and its 21 findings were addressed; Foundations,
   Components, Patterns, Copy, Responsive and Accessibility have not been read cold), and the 0.2.0 release and adopter notice, held.
 
 ## Weak rules: what is still open after the sweep of 2026-12-09
@@ -294,6 +294,14 @@ Open:
 - The harness compares exit codes, and, for the eight audits expected to exit 1, a phrase each prints (added 2026-12-12). An audit expected to exit 0 is compared by exit code only, so a clean pass is not compared with what it examined.
 - Only Playwright's builds were run, on Linux in CI and WebKit on macOS locally. Safari and Firefox themselves were not. On macOS, Playwright's WebKit also fails the skip-link fixtures (confirmed 2026-12-12 with a probe: Tab there skips links and buttons and stops only on a text field, as Safari does by default, where Chromium stops on all of them; this also made `audit-selftest.js` report two controls wrong in WebKit on macOS, where Linux reports the documented one), which CI's Linux build does not; Firefox could not start in the sandbox this was written in.
 - Tab-driven audits run in WebKit on macOS cannot be trusted for that reason; use CI's Linux WebKit for them.
+- The component behavior checks (`component-behavior-audit.js`, `BROWSER=webkit`) were run against Storybook in Playwright's WebKit on macOS on 2026-12-15: 4 failures of 1230. One was a real
+  defect, now fixed: a native `<select>` is drawn at 22px and ignores the field's padding and minimum height (`appearance: none` is what makes WebKit take them), so a select beside a text input
+  was 12px shorter and a filter bar's row did not line up (CMP-100's Evidence; the check is `field-select-height`). Two are not defects in the component and are unresolved: the modal's
+  focus return after a click (Safari does not focus a button on click, so the dialog has nothing to give focus back to and it lands on the body; it holds when the opener is reached by
+  keyboard; the component cannot know the opener unless the host says so), and the table's keyboard scroll (a plain scrolling div with `tabindex="0"` does not move on ArrowRight in
+  this build either, so it is not the table). The wcag audit found 0 violations and the keyboard audit no findings in that build, subject to the Tab limit above. Firefox could not start in
+  the sandbox (a missing profile folder). `component-behavior-engines` in CI now runs the same checks in both engines on Linux, not blocking; make it blocking once each failure there is
+  fixed or recorded.
 
 ## Selection and pinned columns: what was not ported, and what is open
 

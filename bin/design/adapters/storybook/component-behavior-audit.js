@@ -15,8 +15,8 @@
 // Negative control: run against a Storybook built from the v0.1.0 versions of table.js and
 // filter-bar.js, this fails every check (see docs/portability/adapter-storybook.md).
 //
-// Usage: BASE_URL=http://127.0.0.1:4300 node component-behavior-audit.js
-const { chromium } = require("playwright");
+// Usage: BASE_URL=http://127.0.0.1:4300 node component-behavior-audit.js   (BROWSER=firefox or webkit for another engine)
+const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BROWSER=firefox or webkit runs the same checks in that engine
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:4300";
 // Scales with the number of stories so a hung story still fails the run, just not prematurely.

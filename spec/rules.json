@@ -3810,6 +3810,14 @@
           "ref": "bin/design/adapters/storybook/behavior-checks/default-styling-sweep.js",
           "run": true,
           "stack": null
+        },
+        {
+          "check": "field-select-height",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
         }
       ],
       "wcag": []

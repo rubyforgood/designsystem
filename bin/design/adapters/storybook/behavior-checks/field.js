@@ -148,10 +148,41 @@ const runHint = async (page) => {
   return out;
 };
 
+// A select the field wraps is drawn by the system. WebKit draws a native select at 22px and ignores the
+// field's padding and minimum height unless its appearance is none, so a select beside a text input was
+// 12px shorter in Safari; Chromium draws it at 34px either way, so the height alone cannot tell the two
+// apart there and the check reads the appearance too. Forced-colors mode keeps the native select on purpose.
+const runSelect = async (page) => {
+  const out = await run(page);
+  const r = await page.evaluate(() => {
+    const select = document.querySelector("rfg-field select");
+    if (!select) return { none: true };
+    const input = document.createElement("input");
+    input.className = "";
+    select.parentElement.appendChild(input);
+    const inputHeight = input.getBoundingClientRect().height;
+    input.remove();
+    const cs = getComputedStyle(select);
+    return {
+      forced: matchMedia("(forced-colors: active)").matches,
+      appearance: cs.appearance,
+      height: select.getBoundingClientRect().height,
+      inputHeight,
+    };
+  });
+  // CHECK field-select-height
+  out.push({
+    name: "a select in a field is drawn by the system: no native appearance, as tall as a text input",
+    ok: !r.none && (r.forced || (r.appearance === "none" && Math.abs(r.height - r.inputHeight) < 0.5)),
+    detail: r.none ? "no select" : `appearance=${r.appearance} select=${r.height}px input=${r.inputHeight}px forced-colors=${r.forced}`,
+  });
+  return out;
+};
+
 module.exports = [
   { id: "components-field--default", tag: "rfg-field", run },
   { id: "components-field--with-error", tag: "rfg-field", run: runError },
   { id: "components-field--with-hint-and-error", tag: "rfg-field", run: runHint },
-  { id: "components-field--with-select-control", tag: "rfg-field", run },
+  { id: "components-field--with-select-control", tag: "rfg-field", run: runSelect },
   { id: "components-field--mixed-required-and-optional", tag: "rfg-field", run },
 ];

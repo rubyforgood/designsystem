@@ -1897,6 +1897,7 @@ it happens: the date range picker's trigger was the browser's gray button, and a
 behavior check passed.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/default-styling-sweep.js#no-browser-default-styling`
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-select-height`
 **Decide.** The typeface (FND-001), and whether a wrapped control keeps the default look or the host styles its own.
 **Default.** `<rfg-field>` gives the control it wraps a look with no specificity, so the host's own rule wins and a bare
 `<input>` is still drawn as part of the system. The sweep sets the page's font to Georgia before it looks, so a component
@@ -1909,6 +1910,7 @@ panels open on each. It looks inside `rfg-*` elements and the panels they open o
 (the story's own button or paragraph) is not read. A button that holds only an icon draws no text and is not
 checked for typeface. The first version skipped open panels (a popover moves its panel out to `<body>`) and its mutant for the presets was not noticed; widened, it finds all three: the date range picker's presets (Arial), the field's hint (Times)
 and the field's wrapped input (the browser's inset border).
+WebKit (Playwright's build, on macOS, 2026-12-15) draws a native `<select>` at 22px and ignores the field's padding and minimum height, so a select beside a text input was 12px shorter there and a filter bar's row did not line up; Chromium drew both at 34px. Only `appearance: none` made WebKit take them, so the field now draws the select's arrow itself, with the text color, and leaves the browser's select alone in forced-colors mode. `field-select-height` reads the appearance as well as the height, because the height alone cannot tell the two apart in Chromium.
 
 ### CMP-101 · A component draws no space for what it does not show
 

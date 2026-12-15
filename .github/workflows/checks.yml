@@ -175,6 +175,54 @@ jobs:
       - name: Run component-mutants.js
         run: node bin/design/adapters/storybook/component-mutants.js
 
+  # The component behavior checks in Firefox and WebKit (added 2026-12-15). Not blocking yet: run locally on macOS, Playwright's WebKit
+  # gave 4 failures of 1230 (a select drawn at its native height, now fixed; the modal's focus return after a mouse click, because Safari
+  # does not focus a clicked button; and a keyboard-scrolled table that a plain scrolling div also fails in that build), and Firefox would
+  # not start in the sandbox. This job says what Linux gives, so each failure can be fixed or recorded (docs/todo.md, "Engines") and the job made blocking.
+  component-behavior-engines:
+    name: component behavior checks in ${{ matrix.engine }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build components and Storybook
+        run: |
+          npm run build
+          npm run build-storybook
+
+      - name: Install the engine
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+
+      - name: Serve the built Storybook site
+        run: node bin/design/adapters/storybook/serve.js 4300 &
+
+      - name: Wait for it
+        run: |
+          for i in $(seq 1 20); do
+            curl -sf "http://127.0.0.1:4300/iframe.html?id=components-button--primary" > /dev/null && exit 0
+            sleep 0.5
+          done
+          echo "storybook server never came up"; exit 1
+
+      - name: Run component-behavior-audit.js in this engine
+        working-directory: bin/design/adapters/storybook
+        env:
+          BASE_URL: http://127.0.0.1:4300
+          BROWSER: ${{ matrix.engine }}
+        run: node component-behavior-audit.js
+
   reference-app-control-harness:
     name: reference-app audits match their documented outcome
     runs-on: ubuntu-latest

@@ -521,9 +521,11 @@ const MUTANTS = [
   { check: "filter-fold", file: "components/filter-bar.js", only: "filter-bar",
     from: "      min-height: 2.125rem;\n      padding: 0 0.25rem;", to: "      min-height: 2.5rem;\n      padding: 0 0.25rem;",
     name: "the Filters trigger lines up with the search field" },
-  { check: "filter-no-shift", file: "components/field.js", only: "filter-bar",
-    from: "    min-height: 2.125rem;\n", to: "",
-    name: "the always-visible fields share one row" },
+  // No mutant removes the field's min-height any more: with appearance none a select is 34px from its own padding and
+  // line height, so the minimum only matters to the browser's select in forced-colors mode, which no check here runs in.
+  { check: "field-select-height", file: "components/field.js", only: "field",
+    from: "      appearance: none;\n      padding-right: 2rem;", to: "      padding-right: 2rem;",
+    name: "a select in a field is drawn by the system: no native appearance, as tall as a text input" },
   { check: "filter-open-when-set", file: "components/filter-bar.js", only: "filter-bar",
     from: "const startOpen = this.open || this._filtered;", to: "const startOpen = this.open;",
     name: "folded filters start open when one is set" },
@@ -598,7 +600,7 @@ const MUTANTS = [
     from: "    margin: -0.125rem 0 0.375rem;\n    font-family: var(--font-sans);\n", to: "    margin: -0.125rem 0 0.375rem;\n",
     name: "no component draws the browser's default control or text" },
   { check: "no-browser-default-styling", file: "components/field.js", only: "default-styling-sweep",
-    from: "    border: 1px solid var(--color-neutral-500);\n    border-radius: var(--radius-control);\n  }\n  :where(", to: "    border-radius: var(--radius-control);\n  }\n  :where(",
+    from: "    border: 1px solid var(--color-neutral-500);\n    border-radius: var(--radius-control);\n  }\n  /* WebKit", to: "    border-radius: var(--radius-control);\n  }\n  /* WebKit",
     name: "no component draws the browser's default control or text" },
   // The sweep over empty items that still draw a gap (CMP-101): the three icon slots beside the button's.
   { check: "no-empty-gap", file: "components/callout.js", only: "empty-gap-sweep",
