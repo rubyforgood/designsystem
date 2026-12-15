@@ -60,3 +60,20 @@ export const Announced = {
   },
   render: () => html`<rfg-callout tone="warning" role="alert">This project was archived while you were viewing it.</rfg-callout>`,
 };
+
+export const WithAnIcon = {
+  name: "With an icon",
+  parameters: {
+    docs: {
+      description: {
+        story: "An icon goes in the `icon` slot. The callout draws space for the icon only when one is there: without it, the text starts at the same distance from the edge as on the right.",
+      },
+    },
+  },
+  render: () => html`
+    <rfg-callout tone="info">
+      <svg slot="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 10.5h-1.5v-4h1.5v4zM8 6.25a.9.9 0 110-1.8.9.9 0 010 1.8z"/></svg>
+      This project is shared with the Northwind workspace.
+    </rfg-callout>
+  `,
+};

@@ -1908,23 +1908,29 @@ panels open on each. It looks inside `rfg-*` elements and the panels they open o
 checked for typeface. The first version skipped open panels (a popover moves its panel out to `<body>`) and its mutant for the presets was not noticed; widened, it finds all three: the date range picker's presets (Arial), the field's hint (Times)
 and the field's wrapped input (the browser's inset border).
 
-### CMP-101 · A button with no icon draws no space for one
+### CMP-101 · A component draws no space for what it does not show
 
-**Rule.** A button that holds only a text label has the same space on its left and its right. An icon slot that holds no
-icon takes no space.
+**Rule.** A component that has a place for something optional, such as an icon, draws no space for that place when it holds
+nothing. A button that holds only a text label has the same space on its left and its right.
 **Why.** A flex container puts its `gap` between its items, and an empty element is still an item. A button built with a
 slot for an icon before its label therefore had the gap before the label even when there was no icon, and every text-only
-button drew its label off center. Measured in a small secondary button: 17px on the left, 11px on the right. The eye reads
-a label that is not centered in its button as a mistake in the button.
+button drew its label off center. Measured in a small secondary button: 17px on the left, 11px on the right. A callout and a
+flash message did the same: 27px from the edge to the text on the left, 16px on the right. The eye reads a label or a line
+of text that is not centered in its box as a mistake in the box.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/button.js#button-label-centered`
+- audit: `bin/design/adapters/storybook/behavior-checks/empty-gap-sweep.js#no-empty-gap`
 **Decide.** Nothing: holds as written.
-**Default.** `<rfg-button>` hides its icon slot when no icon is in it (`:not(:has(...))` in `components/button.js`), so the
-control's padding is the only space around the label.
+**Default.** `<rfg-button>` hides its icon slot when no icon is in it (`:not(:has(...))` in `components/button.js`).
+`<rfg-callout>`, `<rfg-flash-message>` and `<rfg-status-pill>` hide theirs the same way, from a `slotchange` listener (their
+slot is inside a shadow root, where `:has()` cannot see what is slotted). The control's or box's padding is then the only
+space around the content.
 **Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
 **Status.** Experimental.
-**Evidence.** House practice, found by measuring: no published source says a label must be centered in its button. The check
-reads the space on each side of the label in the primary and secondary stories and allows a pixel of difference. It does not
-read a button with an icon (the gap there is the space between icon and label, on purpose) or an icon-only button, and it
-reads only the stories' two text-only buttons.
+**Evidence.** House practice, found by measuring: no published source says a label must be centered in its button. The
+button check reads the space on each side of the label in the primary and secondary stories and allows a pixel of
+difference. The sweep reads every flex or grid container with a gap in every `rfg-*` element on every story (123 stories) and
+fails on an item that has no width (no height in a column) beside that gap. It does not read an icon-only button, a grid's
+rows, or a component that is closed or hidden when the story loads, and the button check reads only the stories' two
+text-only buttons.
 

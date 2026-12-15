@@ -35,6 +35,8 @@ export class RfgFlashMessage extends LitElement {
     dismissAfter: { type: Number, attribute: "dismiss-after" },
     /** @ignore */
     _remaining: { state: true },
+      /** @ignore */
+    _hasIcon: { state: true },
   };
 
   static styles = css`
@@ -59,6 +61,9 @@ export class RfgFlashMessage extends LitElement {
       color: var(--color-neutral-900);
     }
 
+    .icon-slot.empty {
+      display: none;
+    }
     .icon-slot {
       display: inline-flex;
       flex: none;
@@ -125,6 +130,7 @@ export class RfgFlashMessage extends LitElement {
 
   constructor() {
     super();
+    this._hasIcon = false;
     this.tone = "info";
     this.dismissible = true;
     this.dismissAfter = undefined;
@@ -181,6 +187,12 @@ export class RfgFlashMessage extends LitElement {
     this.dispatchEvent(new CustomEvent("rfg-dismiss", { detail: { reason }, bubbles: true, composed: true }));
   }
 
+  /* An icon slot with nothing in it is hidden: it would still draw its gap, which put the
+     text of an icon-less callout, flash message or pill off center (CMP-101). */
+  _onIconSlotChange = (e) => {
+    this._hasIcon = e.target.assignedNodes({ flatten: true }).length > 0;
+  };
+
   render() {
     const assertive = this.tone === "warning" || this.tone === "danger";
     return html`
@@ -193,7 +205,7 @@ export class RfgFlashMessage extends LitElement {
         @focusin=${this._pause}
         @focusout=${this._resume}
       >
-        <span class="icon-slot" aria-hidden="true"><slot name="icon"></slot></span>
+        <span class="icon-slot ${this._hasIcon ? "" : "empty"}" aria-hidden="true"><slot name="icon" @slotchange=${this._onIconSlotChange}></slot></span>
         <div class="message"><slot></slot></div>
         ${this.dismissible
           ? html`

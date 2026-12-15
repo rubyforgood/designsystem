@@ -35,6 +35,8 @@ export class RfgCallout extends LitElement {
     heading: { type: String },
     /** No role by default (a callout present at load is not a live region). Set `status` or `alert` for a callout inserted after load. */
     role: { type: String },
+    /** @ignore */
+    _hasIcon: { state: true },
   };
 
   static styles = css`
@@ -57,6 +59,9 @@ export class RfgCallout extends LitElement {
       color: var(--color-neutral-700);
     }
 
+    .icon-slot.empty {
+      display: none;
+    }
     .icon-slot {
       flex: none;
       margin-top: 0.125rem;
@@ -106,6 +111,7 @@ export class RfgCallout extends LitElement {
 
   constructor() {
     super();
+    this._hasIcon = false;
     this.tone = "info";
   }
 
@@ -123,10 +129,16 @@ export class RfgCallout extends LitElement {
     return this.role;
   }
 
+  /* An icon slot with nothing in it is hidden: it would still draw its gap, which put the
+     text of an icon-less callout, flash message or pill off center (CMP-101). */
+  _onIconSlotChange = (e) => {
+    this._hasIcon = e.target.assignedNodes({ flatten: true }).length > 0;
+  };
+
   render() {
     return html`
       <div class="callout" role=${this._role()}>
-        <span class="icon-slot" aria-hidden="true"><slot name="icon"></slot></span>
+        <span class="icon-slot ${this._hasIcon ? "" : "empty"}" aria-hidden="true"><slot name="icon" @slotchange=${this._onIconSlotChange}></slot></span>
         <div>
           ${this.heading ? html`<p class="heading">${this.heading}</p>` : null}
           <slot></slot>

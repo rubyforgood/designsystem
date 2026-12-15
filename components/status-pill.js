@@ -27,6 +27,8 @@ export class RfgStatusPill extends LitElement {
   static properties = {
     /** Reuses the system's shared semantic tone vocabulary rather than a pill-specific palette. */
     tone: { type: String, reflect: true },
+    /** @ignore */
+    _hasIcon: { state: true },
   };
 
   static styles = css`
@@ -47,6 +49,9 @@ export class RfgStatusPill extends LitElement {
       white-space: nowrap; /* a wrapped pill centers its icon across two lines */
     }
 
+    .icon-slot.empty {
+      display: none;
+    }
     .icon-slot {
       display: inline-flex;
     }
@@ -91,6 +96,7 @@ export class RfgStatusPill extends LitElement {
 
   constructor() {
     super();
+    this._hasIcon = false;
     this.tone = "neutral";
   }
 
@@ -100,10 +106,16 @@ export class RfgStatusPill extends LitElement {
     }
   }
 
+  /* An icon slot with nothing in it is hidden: it would still draw its gap, which put the
+     text of an icon-less callout, flash message or pill off center (CMP-101). */
+  _onIconSlotChange = (e) => {
+    this._hasIcon = e.target.assignedNodes({ flatten: true }).length > 0;
+  };
+
   render() {
     return html`
       <span class="pill">
-        <span class="icon-slot" aria-hidden="true"><slot name="icon"></slot></span>
+        <span class="icon-slot ${this._hasIcon ? "" : "empty"}" aria-hidden="true"><slot name="icon" @slotchange=${this._onIconSlotChange}></slot></span>
         <slot></slot>
       </span>
     `;

@@ -3812,13 +3812,21 @@
       "id": "CMP-101",
       "status": "Experimental",
       "tier": "automated",
-      "title": "A button with no icon draws no space for one",
+      "title": "A component draws no space for what it does not show",
       "verify": [
         {
           "check": "button-label-centered",
           "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "no-empty-gap",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/empty-gap-sweep.js",
           "run": true,
           "stack": null
         }

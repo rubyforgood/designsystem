@@ -165,6 +165,8 @@ against *pure* white (danger by a 0.01 margin, see `tokens/README.md`), and any 
 drops below that. The tone still shows in the background; `neutral` and `brand` are unaffected
 (their tokens have a larger margin) and keep tone-colored text.
 
+**A status pill with no icon draws no space for one** (CMP-101, new in 0.2.0). Its empty icon slot used to be a flex item, so the gap put space before the text that nothing filled. The empty slot is now hidden, from a `slotchange` listener. Checked by `no-empty-gap` in the Storybook behavior audit.
+
 ## `<rfg-icon-tile>` and `<rfg-avatar>`
 
 Implements "Icon tiles and avatars" — two separate elements, not one with a `shape` switch,
@@ -229,6 +231,8 @@ success messages usually can. Decide per message, not per tone, before setting `
 
 **Same `color-mix` contrast fix as the status pill**, for the same reason: message text is
 `neutral-900`, not the tone color; the tone shows in the background tint and a left border.
+
+**A flash message with no icon draws no space for one** (CMP-101, new in 0.2.0). Its empty icon slot used to be a flex item, so the gap put space before the text that nothing filled. The empty slot is now hidden, from a `slotchange` listener. Checked by `no-empty-gap` in the Storybook behavior audit.
 
 ## `<rfg-page-header>`
 
@@ -638,6 +642,8 @@ internal role-computation method, which Lit's attribute binding turned into a li
 rather than removing the attribute — a real, different claim ("this has an empty role") from the
 intended one ("this has no role attribute"). Fixed by returning Lit's `nothing` sentinel instead,
 verified by checking `getAttribute("role")` actually returns `null`, not `""`.
+
+**A callout with no icon draws no space for one** (CMP-101, new in 0.2.0). Its empty icon slot used to be a flex item, so the gap put space before the text that nothing filled. The empty slot is now hidden, from a `slotchange` listener. Checked by `no-empty-gap` in the Storybook behavior audit.
 
 ## `<rfg-disclosure>`
 
