@@ -26,7 +26,7 @@ prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.m
 
 | Component | Change | Commit |
 | --- | --- | --- |
-| `<rfg-button>` | A button with no icon has its label centered (CMP-101). The empty icon slot used to take the gap, so every text-only button had 6px more space before its label than after it. A text-only button is now 6px narrower; a test that asserts a button's width, or a layout that was tuned to the old width, will see it. A button with an icon is unchanged. | `PENDING3` |
+| `<rfg-button>` | A button with no icon has its label centered (CMP-101). The empty icon slot used to take the gap, so every text-only button had 6px more space before its label than after it. A text-only button is now 6px narrower; a test that asserts a button's width, or a layout that was tuned to the old width, will see it. A button with an icon is unchanged. | `a757c5f` |
 | `<rfg-field>` | Gives the control it wraps a default look (CMP-100): the system typeface, a `neutral-500` border, the control radius, a focus ring, and a `danger` border on error. It has no specificity, so any rule your app writes for its inputs wins, and an app that styles its inputs sees no change; an app that did not now sees styled inputs. The hint sets its own typeface. | `30522ed` |
 | `<rfg-date-range-picker>` | The preset buttons use the system typeface, not the browser's default. | `30522ed` |
 | `<rfg-field>` | Keeps the control's own `aria-describedby` when there is no error, where it deleted it and removed any hint the page had added; adds a `hint` property, listed before the error. | `61b6266` |
