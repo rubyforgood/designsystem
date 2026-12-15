@@ -466,7 +466,7 @@ takes away only its own. Before 0.2.0 it deleted the attribute whenever there wa
 fields instead, and the spec leaves the choice to you (CMP-067).
 
 **A default look for the control it wraps** (CMP-100, new in 0.2.0). The field gives the `<input>`, `<select>` or `<textarea>` the system typeface, a `neutral-500` border (3:1 for the field edge, WCAG 1.4.11),
-the control radius and a focus ring, and a `danger` border while it has an error, so a bare control is not drawn as the browser's inset-bordered one. The rules have no specificity (`:where()`), so any style
+the control radius and a focus ring, and a `danger` border while it has an error, so a bare control is not drawn as the browser's inset-bordered one. A text input and a select have the same minimum height (34px): the select would otherwise draw 2px taller beside an input. The rules have no specificity (`:where()`), so any style
 your app writes for its inputs wins over them, even a plain `input { }` rule; an app that already styles its inputs sees no change. A checkbox, radio, file, range, color or hidden input is left alone. The
 hint under the label also sets its own typeface now; it inherited the page's.
 

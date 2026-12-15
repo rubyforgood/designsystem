@@ -1,9 +1,7 @@
 import { html } from "lit";
 import "./filter-bar.js";
 import "./button.js";
-
-const labelStyle = "display:block; font-family: var(--font-sans); font-size: 0.75rem; color: var(--color-neutral-500); margin-bottom:0.25rem;";
-const fieldStyle = "width:100%; box-sizing:border-box; min-height:2.5rem; font-family: var(--font-sans); padding: 0 0.5rem; border:1px solid var(--color-neutral-500); border-radius: var(--radius-control); background:#fff;";
+import "./field.js";
 
 export default {
   title: "Components/Filter bar",
@@ -37,16 +35,10 @@ export default {
   },
   render: () => html`
     <rfg-filter-bar>
-      <div slot="fields">
-        <label for="filter-bar-source" style=${labelStyle}>Owner</label>
-        <select id="filter-bar-source" name="owner" style=${fieldStyle}>
+      <rfg-field slot="fields" label="Owner"><select id="filter-bar-source" name="owner">
           <option>All owners</option>
-        </select>
-      </div>
-      <div slot="fields">
-        <label for="filter-bar-range" style=${labelStyle}>Date range</label>
-        <input id="filter-bar-range" name="range" type="text" style=${fieldStyle} value="Last 30 days" />
-      </div>
+        </select></rfg-field>
+      <rfg-field slot="fields" label="Date range"><input id="filter-bar-range" name="range" type="text" value="Last 30 days" /></rfg-field>
       <rfg-button slot="actions" variant="secondary" size="sm">Export</rfg-button>
     </rfg-filter-bar>
   `,
@@ -63,10 +55,7 @@ export const FourControlsFold = {
     <rfg-filter-bar>
       ${["Owner", "Date range", "Status", "Team"].map(
         (label, i) => html`
-          <div slot="fields">
-            <label for="filter-bar-fold-${i}" style=${labelStyle}>${label}</label>
-            <select id="filter-bar-fold-${i}" name=${label.toLowerCase().replace(" ", "_")} style=${fieldStyle}><option>All</option></select>
-          </div>
+          <rfg-field slot="fields" label=${label}><select id="filter-bar-fold-${i}" name=${label.toLowerCase().replace(" ", "_")}><option>All</option></select></rfg-field>
         `,
       )}
     </rfg-filter-bar>
@@ -81,20 +70,14 @@ const filterFields = (selected = {}) =>
     ["Tags", ["Any tag", "Hygiene", "Nutrition"]],
   ].map(
     ([label, options], i) => html`
-      <div slot="fields">
-        <label for="filter-bar-s-${label}" style=${labelStyle}>${label}</label>
-        <select id="filter-bar-s-${label}" name=${label.toLowerCase().replace(" ", "_")} style=${fieldStyle}>
+      <rfg-field slot="fields" label=${label}><select id="filter-bar-s-${label}" name=${label.toLowerCase().replace(" ", "_")}>
           ${options.map((o) => html`<option ?selected=${selected[label] === o}>${o}</option>`)}
-        </select>
-      </div>
+        </select></rfg-field>
     `,
   );
 
 const searchField = (value = "") => html`
-  <div slot="search">
-    <label for="filter-bar-q" style=${labelStyle}>Search</label>
-    <input id="filter-bar-q" name="query" type="search" style=${fieldStyle} .value=${value} placeholder="Title or description" />
-  </div>
+  <rfg-field slot="search" label="Search"><input id="filter-bar-q" name="query" type="search" .value=${value} placeholder="Title or description" /></rfg-field>
 `;
 
 export const SearchWithFoldedFilters = {
@@ -124,10 +107,7 @@ export const AFilterIsSet = {
 };
 
 const selectField = (slot, id, label, options) => html`
-  <div slot=${slot}>
-    <label for=${id} style=${labelStyle}>${label}</label>
-    <select id=${id} name=${id} style=${fieldStyle}>${options.map((o) => html`<option>${o}</option>`)}</select>
-  </div>
+  <rfg-field slot=${slot} label=${label}><select id=${id} name=${id}>${options.map((o) => html`<option>${o}</option>`)}</select></rfg-field>
 `;
 
 export const LeadFilterAndSort = {

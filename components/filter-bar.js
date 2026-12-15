@@ -73,7 +73,7 @@ export class RfgFilterBar extends LitElement {
     .bar {
       display: flex;
       align-items: flex-end;
-      gap: 0.75rem;
+      gap: var(--spacing-field-gap);
       flex-wrap: wrap;
     }
 
@@ -86,9 +86,10 @@ export class RfgFilterBar extends LitElement {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      /* 1rem across, like the panel's columns, so every field in the bar is the same distance from
-         the next (v0.1.7 used 0.75rem here: 12px beside 16px, reported as too tight). */
-      gap: 0.75rem 1rem;
+      /* The field gap both ways, so every field in the bar is the same distance from the next (v0.1.7
+         used 0.75rem here: 12px beside 16px, reported as too tight; the rows were still 12px apart
+         until the field gap sweep, CMP-102, found them). */
+      gap: var(--spacing-field-gap);
       flex: 0 1 auto;
       min-width: 0;
     }
@@ -105,11 +106,11 @@ export class RfgFilterBar extends LitElement {
     .fields {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-      gap: 0.75rem 1rem;
+      gap: var(--spacing-field-gap);
       flex: 1 1 auto;
     }
 
-    /* Folded: the disclosure's trigger sits in the row, 40px tall like the controls beside it, and
+    /* Folded: the disclosure's trigger sits in the row, 34px tall like the rfg-field controls beside it, and
        its panel breaks onto its own full-width line below the row. Before v0.1.5 the disclosure was
        one shrink-to-fit block, so the trigger sat 10px below the controls' centers and the fields
        stacked in a single column inside it. */
@@ -117,7 +118,7 @@ export class RfgFilterBar extends LitElement {
       display: contents;
     }
     rfg-disclosure::part(trigger) {
-      min-height: 2.5rem;
+      min-height: 2.125rem;
       padding: 0 0.25rem;
     }
     rfg-disclosure::part(panel) {

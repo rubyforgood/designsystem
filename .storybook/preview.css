@@ -3,3 +3,11 @@
 body {
   font-family: var(--font-sans);
 }
+
+/* The page's own link style. The system ships no link color (a link is the page's to style), so without this a
+   story's links draw in the browser's pure blue, which no real app does. Zero specificity, so a component's own
+   rule for a link it draws (the button's `a.control`) is not touched, and the underline is left as the browser
+   draws it (A11Y-017: a link in running text has a permanent cue). */
+:where(a) {
+  color: var(--color-brand-700);
+}

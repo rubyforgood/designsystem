@@ -61,6 +61,11 @@ const STYLES = css`
     font-size: 0.875rem;
     color: var(--color-neutral-900);
     padding: 0.375rem 0.5rem;
+    line-height: 1.25rem;
+    box-sizing: border-box;
+    /* A select ignores line-height and draws 2px taller than a text input beside it; one minimum height
+       (the input's own: 20px line, 12px padding, 2px border) makes the two the same. */
+    min-height: 2.125rem;
     border: 1px solid var(--color-neutral-500);
     border-radius: var(--radius-control);
   }
