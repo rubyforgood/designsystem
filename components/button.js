@@ -212,6 +212,13 @@ const STYLES = css`
     height: 1em;
   }
 
+  /* A button with no icon draws no icon slot. The empty slot is still a flex item, so the control's gap
+     put 0.375rem before the label of every text-only button and the label sat off center (17px on its
+     left and 11px on its right in a small button). */
+  rfg-button .icon-slot:not(:has(> :not(.rfg-button-icon-position))) {
+    display: none;
+  }
+
   /* These two exist only as insertion-order anchors for placeInOrder (below) — real DOM nodes
      a moved child is positioned "before", never meant to be seen or take up space themselves.
      Measured: left unhidden, this icon-slot one still matched the ":not()"-less version of the

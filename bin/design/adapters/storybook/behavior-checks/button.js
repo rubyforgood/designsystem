@@ -219,6 +219,29 @@ const checkWithIcon = async () => {
   ];
 };
 
+// A button with no icon has its label centered: the same space on both sides. It was not, because the empty icon
+// slot was a flex item and the control's gap put 0.375rem before the label.
+const checkLabelCentered = async () => {
+  const hosts = [...document.querySelectorAll("rfg-button")];
+  await Promise.all(hosts.map((h) => h.updateComplete));
+  const measured = hosts.map((h) => h.querySelector(".control")).filter((c) => c && !c.querySelector("svg") && c.textContent.trim());
+  const rows = measured.map((c) => {
+    const range = document.createRange();
+    const text = [...c.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    range.selectNodeContents(text);
+    const box = c.getBoundingClientRect();
+    const t = range.getBoundingClientRect();
+    return { left: t.left - box.left, right: box.right - t.right };
+  });
+  const off = rows.filter((r) => Math.abs(r.left - r.right) > 1);
+  // CHECK button-label-centered
+  return [{
+    name: "a button with no icon has its label centered",
+    ok: rows.length > 0 && off.length === 0,
+    detail: rows.length ? rows.map((r) => `${r.left.toFixed(1)}px left, ${r.right.toFixed(1)}px right`).join("; ") : "no text-only button on this story",
+  }];
+};
+
 // aria-label set on the host lands on the real control, and host.focus() focuses the control.
 const runIconOnly = async (page) => {
   await page.evaluate(() => document.querySelector("rfg-button").updateComplete);
@@ -252,7 +275,9 @@ const checkXs = async () => {
 
 module.exports = [
   { id: "components-button--primary", tag: "rfg-button", run: runPrimary },
+  { id: "components-button--primary", tag: "rfg-button", check: checkLabelCentered },
   { id: "components-button--secondary", tag: "rfg-button", check: variantCheck },
+  { id: "components-button--secondary", tag: "rfg-button", check: checkLabelCentered },
   { id: "components-button--danger", tag: "rfg-button", check: variantCheck },
   { id: "components-button--ghost", tag: "rfg-button", check: variantCheck },
   { id: "components-button--ghost-danger", tag: "rfg-button", run: runGhostDanger },

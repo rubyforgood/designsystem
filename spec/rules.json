@@ -3807,6 +3807,25 @@
       "wcag": []
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-101",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A button with no icon draws no space for one",
+      "verify": [
+        {
+          "check": "button-label-centered",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

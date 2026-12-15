@@ -77,6 +77,10 @@ accessibility rule):
   is that a no-op is a smaller cost than a disabled control someone has to reason about; this mode
   is for when pressing actually would cost something.
 
+**A button with no icon has its label centered** (CMP-101, new in 0.2.0). Its empty icon slot used to be a flex item, so the control's gap put 0.375rem before the label and every text-only button drew its label 6px
+right of center. The empty slot is now hidden, so the padding is the only space around the label. A text-only button is 6px narrower than in 0.1.x; a button with an icon is unchanged. Checked by
+`button-label-centered` in the Storybook behavior audit.
+
 **Icon-only buttons need their own accessible name.** Put `aria-label` on the host element
 (`<rfg-button aria-label="Close">`); it's proxied onto the internal control. If there's no visible
 text and no `aria-label`/`aria-labelledby`, the component logs a console warning in development

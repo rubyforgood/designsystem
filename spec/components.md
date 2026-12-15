@@ -1907,3 +1907,24 @@ panels open on each. It looks inside `rfg-*` elements and the panels they open o
 (the story's own button or paragraph) is not read. A button that holds only an icon draws no text and is not
 checked for typeface. The first version skipped open panels (a popover moves its panel out to `<body>`) and its mutant for the presets was not noticed; widened, it finds all three: the date range picker's presets (Arial), the field's hint (Times)
 and the field's wrapped input (the browser's inset border).
+
+### CMP-101 · A button with no icon draws no space for one
+
+**Rule.** A button that holds only a text label has the same space on its left and its right. An icon slot that holds no
+icon takes no space.
+**Why.** A flex container puts its `gap` between its items, and an empty element is still an item. A button built with a
+slot for an icon before its label therefore had the gap before the label even when there was no icon, and every text-only
+button drew its label off center. Measured in a small secondary button: 17px on the left, 11px on the right. The eye reads
+a label that is not centered in its button as a mistake in the button.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/button.js#button-label-centered`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-button>` hides its icon slot when no icon is in it (`:not(:has(...))` in `components/button.js`), so the
+control's padding is the only space around the label.
+**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
+**Status.** Experimental.
+**Evidence.** House practice, found by measuring: no published source says a label must be centered in its button. The check
+reads the space on each side of the label in the primary and secondary stories and allows a pixel of difference. It does not
+read a button with an icon (the gap there is the space between icon and label, on purpose) or an icon-only button, and it
+reads only the stories' two text-only buttons.
+
