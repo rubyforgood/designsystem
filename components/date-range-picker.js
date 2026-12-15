@@ -23,6 +23,7 @@
 import { LitElement, html, css } from "lit";
 import "./popover.js";
 import "./button.js";
+import "./field.js";
 
 // The panel's styles live in a light-DOM stylesheet, injected once per document, not in
 // `static styles`. `<rfg-popover>` moves its panel content to <body> while open (so a sticky or
@@ -82,7 +83,7 @@ const PANEL_STYLES = css`
   .rfg-drp-custom {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--spacing-field-gap);
   }
 
   .rfg-drp-note {
@@ -90,26 +91,6 @@ const PANEL_STYLES = css`
     max-width: 12rem;
     font-size: 0.75rem;
     color: var(--color-neutral-700);
-  }
-
-  .rfg-drp-custom label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.75rem;
-    color: var(--color-neutral-500);
-  }
-
-  .rfg-drp-custom input {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    padding: 0.375rem 0.5rem;
-    border: 1px solid var(--color-neutral-500); /* 3:1+ field edge, WCAG 1.4.11 */
-    border-radius: var(--radius-control);
-  }
-  .rfg-drp-custom input:focus-visible {
-    outline: 2px solid var(--color-brand-600);
-    outline-offset: 2px;
   }
 `;
 
@@ -249,14 +230,12 @@ export class RfgDateRangePicker extends LitElement {
             )}
           </div>
           <div class="rfg-drp-custom">
-            <label>
-              From
+            <rfg-field label="From">
               <input type="date" .value=${this._draftStart || ""} @input=${(e) => { this._draftStart = e.target.value; this._onCustomInput(); }} />
-            </label>
-            <label>
-              To
+            </rfg-field>
+            <rfg-field label="To">
               <input type="date" .value=${this._draftEnd || ""} @input=${(e) => { this._draftEnd = e.target.value; this._onCustomInput(); }} />
-            </label>
+            </rfg-field>
             <p class="rfg-drp-note" role="status">${this._swapped ? "The end date was before the start date, so the two were swapped." : ""}</p>
           </div>
         </div>

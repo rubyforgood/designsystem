@@ -588,6 +588,8 @@ form that wraps this element, so the inputs' `change` events can't reach that fo
 (Corrected 2026-11-23: this used to credit the shadow boundary, which stopped being true once the
 panel moved to `<body>`.)
 
+**The custom range fields are `<rfg-field>`s** (CMP-083, new in 0.2.0). The From and To dates were hand-drawn labels and inputs, 12px gray labels and a 33px control; they are the system's fields now, with a 14px label and the same border, radius and typeface. The date parts and the calendar icon inside the control are still the browser's, and a date control is 36px tall in Chrome, 2px more than a text input, because the browser sets a minimum of its own. Checked by `drp-fields-styled` in the Storybook behavior audit.
+
 ## `<rfg-stats>`
 
 Implements "Stats": a figure/label pair is a `<dt>`/`<dd>` description-list relationship, never a

@@ -1571,13 +1571,15 @@ One trigger showing the current range, and a popover with presets beside two nat
 **Rule.** Choosing a preset commits at once, with one `rfg-change` carrying `{ start, end, label }`, closes the
 popover, and puts the preset's name on the trigger. With no range the trigger asks for one. A range that matches
 no preset shows its dates. The trigger is drawn as the system's secondary small button, the same as one placed
-on the page by itself.
+on the page by itself. The custom range's From and To fields are the system's fields, with the same label and
+control as a field placed on the page by itself.
 **Why.** A preset needs no second step. Showing the dates for a custom range, and the name for a preset, tells
 the person what is applied without opening the popover.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-preset-commits`
 - audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-trigger`
 - audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-trigger-styled`
+- audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-fields-styled`
 **Decide.** The presets and what each means; the host supplies them as data.
 **Default.** `<rfg-date-range-picker>` takes `presets` as an array.
 **Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).

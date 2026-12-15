@@ -167,6 +167,27 @@ const custom = async (page) => {
   // CHECK drp-stays-open
   out.push({ name: "the panel stays open while custom dates are edited", ok: s.open, detail: `open=${s.open}` });
   out.push(await fieldEdge(page, () => document.querySelector('.rfg-drp-custom input[type="date"]'), "custom range date fields have a 3:1 edge (WCAG 1.4.11)"));
+
+  // The two date fields are the system's fields, drawn the way a field placed on the page by itself is: its
+  // label and its control. Height is not compared: Chrome's date control has a minimum of its own.
+  const looks = await page.evaluate(async () => {
+    const inputProps = ["backgroundColor", "borderTopWidth", "borderTopColor", "borderTopLeftRadius", "fontFamily", "fontSize", "color", "paddingTop", "paddingLeft"];
+    const labelProps = ["fontFamily", "fontSize", "fontWeight", "color"];
+    const read = (el, props) => { const c = getComputedStyle(el); return Object.fromEntries(props.map((k) => [k, c[k]])); };
+    const ref = document.createElement("rfg-field");
+    ref.setAttribute("label", "Reference");
+    ref.innerHTML = '<input type="text" id="drp-ref-field" />';
+    document.body.appendChild(ref);
+    await ref.updateComplete;
+    const want = { input: read(ref.querySelector("input"), inputProps), label: read(ref.querySelector("label"), labelProps) };
+    const fields = [...document.querySelectorAll(".rfg-drp-custom rfg-field")];
+    const found = fields.map((f) => ({ input: read(f.querySelector("input"), inputProps), label: read(f.querySelector("label"), labelProps) }));
+    ref.remove();
+    if (fields.length !== 2) return [`${fields.length} of the 2 custom range fields are rfg-field`];
+    return found.flatMap((got, i) => ["input", "label"].flatMap((part) => Object.keys(want[part]).filter((k) => want[part][k] !== got[part][k]).map((k) => `field ${i + 1} ${part} ${k}: ${got[part][k]} (a field has ${want[part][k]})`)));
+  });
+  // CHECK drp-fields-styled
+  out.push({ name: "the custom range fields are drawn as the system's fields", ok: looks.length === 0, detail: looks.length ? looks.join("; ") : "same label and control as a standalone field" });
   return out;
 };
 

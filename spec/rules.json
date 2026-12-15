@@ -3379,6 +3379,14 @@
           "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
           "run": true,
           "stack": null
+        },
+        {
+          "check": "drp-fields-styled",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
+          "run": true,
+          "stack": null
         }
       ],
       "wcag": []
