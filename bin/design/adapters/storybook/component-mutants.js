@@ -601,6 +601,13 @@ const MUTANTS = [
   { check: "no-empty-gap", file: "components/status-pill.js", only: "empty-gap-sweep",
     from: "    .icon-slot.empty {\n      display: none;\n    }\n", to: "",
     name: "no component draws a gap beside an empty item" },
+  // The sweep over the space between stacked fields (CMP-102): the stories' own forms.
+  { check: "field-gap", file: "components/patterns/form-validation.stories.js", only: "field-gap-sweep",
+    from: '<form novalidate method="post" style="display: grid; gap: var(--spacing-field-gap);" @submit=${submit}>', to: '<form novalidate method="post" @submit=${submit}>',
+    name: "stacked fields are a field gap apart" },
+  { check: "field-gap", file: "components/patterns/autosave.stories.js", only: "field-gap-sweep",
+    from: '<form novalidate style="display: grid; gap: var(--spacing-field-gap);" @input=${onInput}', to: '<form novalidate @input=${onInput}',
+    name: "stacked fields are a field gap apart" },
   { check: "survives-reset", file: "components/page-tabs.js", only: "reset-sweep",
     from: "padding: 0.625rem 0.25rem !important;", to: "padding: 0.625rem 0.25rem;",
     name: "what the component styles looks the same under a page reset" },

@@ -66,14 +66,14 @@ const page = (state) => html`
         </ul>
       </rfg-error-summary>`
     : nothing}
-  <form novalidate method="post" @submit=${submit}>
+  <form novalidate method="post" style="display: grid; gap: var(--spacing-field-gap);" @submit=${submit}>
     ${FIELDS.map((f) => {
       const error = state.errors.find((e) => e.id === f.id);
       return html`<rfg-field label=${f.label} ?required=${f.required} ?optional=${f.optional} error=${error ? error.message : ""}>
         <input id=${f.id} name=${f.name} type="text" ?required=${f.required} .value=${state.values[f.name] || ""} />
       </rfg-field>`;
     })}
-    <rfg-button type="submit">Save</rfg-button>
+    <rfg-button type="submit" style="justify-self: start;">Save</rfg-button>
   </form>
 `;
 

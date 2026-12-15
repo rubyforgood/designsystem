@@ -40,7 +40,7 @@ export default {
         <li><a href="#due-date">Enter a due date</a></li>
       </ul>
     </rfg-error-summary>
-    <form novalidate style="margin-top: 1rem; max-width: 24rem;">
+    <form novalidate style="margin-top: 1rem; max-width: 24rem; display: grid; gap: var(--spacing-field-gap);">
       <rfg-field label="Project name" required error="Enter a project name"><input id="project-name" type="text" /></rfg-field>
       <rfg-field label="Due date" required error="Enter a due date"><input id="due-date" type="text" /></rfg-field>
     </form>
@@ -57,7 +57,7 @@ export const SingleError = {
         <li><a href="#budget">Enter a budget greater than 0</a></li>
       </ul>
     </rfg-error-summary>
-    <form novalidate style="margin-top: 1rem; max-width: 24rem;">
+    <form novalidate style="margin-top: 1rem; max-width: 24rem; display: grid; gap: var(--spacing-field-gap);">
       <rfg-field label="Budget" required error="Enter a budget greater than 0"><input id="budget" type="text" /></rfg-field>
     </form>
   `,
@@ -78,7 +78,7 @@ export const FocusedOnArrival = {
         <li><a href="#email">Enter an email address in the correct format</a></li>
       </ul>
     </rfg-error-summary>
-    <form novalidate style="margin-top: 1rem; max-width: 24rem;">
+    <form novalidate style="margin-top: 1rem; max-width: 24rem; display: grid; gap: var(--spacing-field-gap);">
       <rfg-field label="Email" required error="Enter an email address in the correct format"><input id="email" type="email" /></rfg-field>
     </form>
   `,
@@ -125,10 +125,10 @@ export const AfterASubmit = {
   },
   render: () => html`
     <div style="max-width: 24rem;">
-      <form novalidate @submit=${showErrors}>
+      <form novalidate style="display: grid; gap: var(--spacing-field-gap);" @submit=${showErrors}>
         <rfg-field label="Project name" required data-message="Enter a project name"><input id="after-name" type="text" /></rfg-field>
         <rfg-field label="Due date" required data-message="Enter a due date"><input id="after-due" type="text" /></rfg-field>
-        <rfg-button type="submit">Submit</rfg-button>
+        <rfg-button type="submit" style="justify-self: start;">Submit</rfg-button>
       </form>
     </div>
   `,

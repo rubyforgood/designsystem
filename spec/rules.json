@@ -3834,6 +3834,25 @@
       "wcag": []
     },
     {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-102",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "Stacked fields are one field gap apart",
+      "verify": [
+        {
+          "check": "field-gap",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field-gap-sweep.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-001",

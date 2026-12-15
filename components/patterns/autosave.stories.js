@@ -95,7 +95,7 @@ function create() {
           <rfg-button variant="secondary" @click=${() => save()}>Try again</rfg-button>
         </div>`
       : nothing}
-    <form novalidate @input=${onInput} @focusout=${() => save()}>
+    <form novalidate style="display: grid; gap: var(--spacing-field-gap);" @input=${onInput} @focusout=${() => save()}>
       <rfg-field label="Project name"><input id="as-name" name="name" type="text" autocomplete="off" /></rfg-field>
       <rfg-field label="Donated"><input id="as-a" name="a" type="text" inputmode="numeric" autocomplete="off" /></rfg-field>
       <rfg-field label="Purchased"><input id="as-b" name="b" type="text" inputmode="numeric" autocomplete="off" /></rfg-field>

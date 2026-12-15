@@ -1929,8 +1929,27 @@ space around the content.
 **Status.** Experimental.
 **Evidence.** House practice, found by measuring: no published source says a label must be centered in its button. The
 button check reads the space on each side of the label in the primary and secondary stories and allows a pixel of
-difference. The sweep reads every flex or grid container with a gap in every `rfg-*` element on every story (123 stories) and
+difference. The sweep reads every flex or grid container with a gap in every `rfg-*` element on every story and
 fails on an item that has no width (no height in a column) beside that gap. It does not read an icon-only button, a grid's
 rows, or a component that is closed or hidden when the story loads, and the button check reads only the stories' two
 text-only buttons.
 
+### CMP-102 · Stacked fields are one field gap apart
+
+**Rule.** Fields stacked in a form have a stated, equal space between them, and the control that follows the last field
+(a submit button, a note) has the same space above it.
+**Why.** A component sets no margin of its own (CMP-098), so the space between fields is the page's to supply, and a page
+that forgets it draws the label of one field against the input of the one above. The form stories in this system did: two
+and three fields with 0px between them, and a Save button against the last input. A form with no space between its fields
+reads as one block, and the eye cannot tell which label belongs to which input.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/field-gap-sweep.js#field-gap`
+**Decide.** The value of the field gap.
+**Default.** `--spacing-field-gap`, 1rem ([FND-010](foundations.md#fnd-010--one-spacing-scale)). The stories set it with
+`display: grid; gap: var(--spacing-field-gap)` on the form.
+**Refs.** [FND-010](foundations.md#fnd-010--one-spacing-scale).
+**Status.** Experimental.
+**Evidence.** House practice, found by looking at the stories: no published source sets this distance. The sweep reads each
+`rfg-field` that has a box after it in the same parent, on every story, and fails when that box is closer than the
+token's value. It does not read fields side by side in a row, a last field, or spacing between a field and anything that is
+not a sibling of it.
