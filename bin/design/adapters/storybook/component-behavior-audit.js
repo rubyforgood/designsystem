@@ -57,6 +57,8 @@ const STORIES = fs
         end.textContent = "end";
         end.style.cssText = "position:fixed;bottom:0;right:0;width:1px;height:1px;padding:0;border:0;opacity:0;";
         document.body.append(end);
+        // A popover or menu moves its panel to the end of the body when it opens; stay after it.
+        new MutationObserver(() => { if (document.body.lastElementChild !== end) document.body.append(end); }).observe(document.body, { childList: true });
       });
     });
   }
