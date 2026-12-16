@@ -31,15 +31,18 @@ button means on one screen should not have to relearn it on the next. This is th
 principle in Nielsen Norman Group's ten usability heuristics ("Consistency and standards").
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/button.js#variant-fill`
+- audit: `bin/design/adapters/storybook/behavior-checks/button.js#danger-rest`
+- audit: `bin/design/adapters/storybook/behavior-checks/button.js#danger-hover`
 - manual: [every button's variant matches its meaning](manual-checks.md#cmp-001)
 **Decide.** The variants your product has and what each is for; the sizes and where each is used.
 **Default.** `components/button.js`: variants `primary` (the one action a view is for), `secondary`
-(every other action), `danger` (destroys or rejects something), `ghost` (row and toolbar actions) and
+(every other action), `danger` (destroys or rejects something: a white button with a danger-colored label that fills with danger on hover and press, used sparingly and usually behind a confirmation), `ghost` (row and toolbar actions) and
 `ghost_danger` (a quiet destructive action, danger-colored on hover); sizes `md` (page and section
 actions, the default), `sm` (inside a table row or a dense toolbar) and `xs` (a compact square).
 **Refs.** [Nielsen Norman Group, 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/); [Carbon, Button usage](https://carbondesignsystem.com/components/button/usage/); [Atlassian Design System, Button usage](https://atlassian.design/components/button/usage).
 **Status.** Beta.
-**Evidence.** Sources read 2026-12-16. Carbon separates the two: its kinds (primary, secondary, tertiary, ghost, danger) are a hierarchy, "The most important thing is to establish a visual hierarchy between the buttons in your UI", and its sizes are chosen by place, for example "Use when buttons are paired with 32px small sized input fields". Atlassian: "Consider button sizes in context", with "a compact button for tight spaces". So two published systems keep what an action means apart from where it sits, which supports the Rule's two axes. Neither says that changing one never changes the other, and the consistency argument in the Why is the NN/g heuristic, not a statement about buttons; that part is this system's structure, so the rule stays Beta.
+**Evidence.** Sources read 2026-12-16. Carbon separates the two: its kinds (primary, secondary, tertiary, ghost, danger) are a hierarchy, "The most important thing is to establish a visual hierarchy between the buttons in your UI", and its sizes are chosen by place, for example "Use when buttons are paired with 32px small sized input fields". Atlassian: "Consider button sizes in context", with "a compact button for tight spaces". So two published systems keep what an action means apart from where it sits, which supports the Rule's two axes. Neither says that changing one never changes the other, and the consistency argument in the Why is the NN/g heuristic, not a statement about buttons; that part is this system's structure, so the rule stays Beta. The danger look follows GitHub Primer. Its page says the danger variant is "Used sparingly for destructive actions, typically prompt a confirmation dialog." and its component tokens (primer/primitives, button.json5) give danger the default control's background and border at rest, a danger-colored label, and a danger fill on hover. GOV.UK, of its warning button: "They only work if used very sparingly." (read 2026-12-16). The Rule is unchanged; how the danger variant looks, and that it is used sparingly, are Defaults, and no source read here says a destructive button must be unfilled at rest.
+
 ### CMP-002 · A link navigates and a button acts
 
 **Rule.** Use an anchor with an `href` when the control takes the user somewhere, and a `<button>`

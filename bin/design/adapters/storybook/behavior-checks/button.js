@@ -39,7 +39,7 @@ const variantCheck = async () => {
   const variant = host.getAttribute("variant") || "primary";
   const want = {
     primary: { bg: token("backgroundColor", "var(--color-brand-600)"), border: null },
-    danger: { bg: token("backgroundColor", "var(--color-danger)"), border: null },
+    danger: { bg: token("backgroundColor", "white"), border: token("borderTopColor", "var(--color-neutral-200)") },
     secondary: { bg: token("backgroundColor", "white"), border: token("borderTopColor", "var(--color-neutral-200)") },
     ghost: { bg: "rgba(0, 0, 0, 0)", border: null },
     ghost_danger: { bg: "rgba(0, 0, 0, 0)", border: null },
@@ -73,6 +73,38 @@ const runGhostDanger = async (page) => {
     name: "hovering a ghost_danger button turns it danger-tinted with danger text",
     ok: s.color === s.want.color && s.bg === s.want.bg,
     detail: `color ${s.color}, background ${s.bg}`,
+  });
+  return out;
+};
+
+// danger: a white button with a danger-colored label at rest, filled with danger and a white label on
+// hover. Both pairs keep 4.5:1, since the label is text.
+const runDanger = async (page) => {
+  const out = await page.evaluate(variantCheck);
+  const read = () => page.evaluate(() => {
+    const resolve = (prop, value) => { const d = document.createElement("span"); d.style[prop] = value; document.body.append(d); const v = getComputedStyle(d)[prop]; d.remove(); return v; };
+    const cv = document.createElement("canvas").getContext("2d");
+    const rgb = (s) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#fff"; cv.fillStyle = s; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+    const lum = (c) => { const f = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const ratio = (a, b) => { const x = lum(rgb(a)), y = lum(rgb(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const cs = getComputedStyle(document.querySelector("rfg-button .control"));
+    return { color: cs.color, bg: cs.backgroundColor, ratio: ratio(cs.color, cs.backgroundColor),
+      ink: resolve("color", "var(--color-danger-text)"), danger: resolve("backgroundColor", "var(--color-danger)"), white: resolve("color", "white") };
+  });
+  const rest = await read();
+  // CHECK danger-rest
+  out.push({
+    name: "a danger button rests with a danger-colored label on white, not a danger fill",
+    ok: rest.color === rest.ink && rest.bg !== rest.danger && rest.ratio >= 4.5,
+    detail: `label ${rest.color} on ${rest.bg}, ${rest.ratio.toFixed(2)}:1`,
+  });
+  await page.locator("rfg-button .control").hover();
+  const hover = await read();
+  // CHECK danger-hover
+  out.push({
+    name: "hovering a danger button fills it with danger and a white label, 4.5:1 or better",
+    ok: hover.bg === hover.danger && hover.color === hover.white && hover.ratio >= 4.5,
+    detail: `label ${hover.color} on ${hover.bg}, ${hover.ratio.toFixed(2)}:1`,
   });
   return out;
 };
@@ -310,7 +342,7 @@ module.exports = [
   { id: "components-button--primary", tag: "rfg-button", check: checkLabelCentered },
   { id: "components-button--secondary", tag: "rfg-button", check: variantCheck },
   { id: "components-button--secondary", tag: "rfg-button", check: checkLabelCentered },
-  { id: "components-button--danger", tag: "rfg-button", check: variantCheck },
+  { id: "components-button--danger", tag: "rfg-button", run: runDanger },
   { id: "components-button--ghost", tag: "rfg-button", check: variantCheck },
   { id: "components-button--ghost-danger", tag: "rfg-button", run: runGhostDanger },
   { id: "components-button--disabled-button", tag: "rfg-button", check: checkDisabledButton },

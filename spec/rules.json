@@ -1240,6 +1240,22 @@
           "stack": null
         },
         {
+          "check": "danger-rest",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "danger-hover",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        },
+        {
           "check": null,
           "kind": "manual",
           "ref": "manual-checks.md#cmp-001",
