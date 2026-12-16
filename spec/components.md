@@ -37,11 +37,9 @@ principle in Nielsen Norman Group's ten usability heuristics ("Consistency and s
 (every other action), `danger` (destroys or rejects something), `ghost` (row and toolbar actions) and
 `ghost_danger` (a quiet destructive action, danger-colored on hover); sizes `md` (page and section
 actions, the default), `sm` (inside a table row or a dense toolbar) and `xs` (a compact square).
-**Refs.** [Nielsen Norman Group, 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/).
+**Refs.** [Nielsen Norman Group, 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/); [Carbon, Button usage](https://carbondesignsystem.com/components/button/usage/); [Atlassian Design System, Button usage](https://atlassian.design/components/button/usage).
 **Status.** Beta.
-**Evidence.** No published standard requires two axes. Splitting meaning from context is this
-system's structure; the consistency argument is what supports it.
-
+**Evidence.** Sources read 2026-12-16. Carbon separates the two: its kinds (primary, secondary, tertiary, ghost, danger) are a hierarchy, "The most important thing is to establish a visual hierarchy between the buttons in your UI", and its sizes are chosen by place, for example "Use when buttons are paired with 32px small sized input fields". Atlassian: "Consider button sizes in context", with "a compact button for tight spaces". So two published systems keep what an action means apart from where it sits, which supports the Rule's two axes. Neither says that changing one never changes the other, and the consistency argument in the Why is the NN/g heuristic, not a statement about buttons; that part is this system's structure, so the rule stays Beta.
 ### CMP-002 · A link navigates and a button acts
 
 **Rule.** Use an anchor with an `href` when the control takes the user somewhere, and a `<button>`
@@ -1511,9 +1509,8 @@ refused duplicate was silent.
 **Decide.** The separator, if the server expects another. (Decided by the owner on 2026-12-14: add a `separator` attribute, a comma by default. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
 **Default.** A comma. `<rfg-tag-input separator=";">` joins the values with that string, splits pasted text on it, and treats a comma as an ordinary character in a value; typing the separator commits when it is one character.
 **Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
-**Status.** Beta.
-**Evidence.** A compatibility choice for the app it was extracted from, not a rule that generalizes.
-
+**Status.** Experimental.
+**Evidence.** A compatibility choice for the app it was extracted from, not a rule that generalizes: I know of no source that says a multi-value control should submit one joined string, and did not search for one on 2026-12-16. Moved from Beta to Experimental on 2026-12-16 to match the definition of the status (a choice this system made).
 ## Date range picker
 
 One trigger showing the current range, and a popover with presets beside two native date fields.

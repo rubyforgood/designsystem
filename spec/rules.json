@@ -3325,7 +3325,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-082",
-      "status": "Beta",
+      "status": "Experimental",
       "tier": "automated",
       "title": "The values submit as one field, joined by a separator",
       "verify": [
