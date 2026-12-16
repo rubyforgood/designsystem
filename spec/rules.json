@@ -7035,12 +7035,52 @@
     },
     {
       "file": "spec/responsive.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "RSP-009",
       "status": "Experimental",
-      "tier": "manual",
+      "tier": "automated",
       "title": "An overlay fits and works at 320 by 640",
       "verify": [
+        {
+          "check": "overlay-fits-side",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "bin/design/overlay-fit-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "overlay-fits-top",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "bin/design/overlay-fit-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "overlay-fits-bottom",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "bin/design/overlay-fit-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "overlay-controls-reachable",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "bin/design/overlay-fit-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "overlay-fits-screen",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/overlay-fit-sweep.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",

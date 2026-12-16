@@ -3094,7 +3094,15 @@
 
     {"audit":"clipped-text-audit.js","checks":["clipped-text-says-so"],"rules":["RSP-011"],"runs":[{"page":"RSP-011/fail-nowrap.html","expect":"fail","contains":"cuts \"Quarterly volunteer"},{"page":"RSP-011/fail-height.html","expect":"fail","contains":"(downward)"},{"page":"RSP-011/fail-ancestor.html","expect":"fail","contains":"cuts \"Distribution center"},{"page":"RSP-011/pass.html","expect":"pass"}]},
 
-    {"audit":"short-viewport-audit.js","checks":["short-viewport-chrome"],"rules":["RSP-010"],"runs":[{"page":"RSP-010/fail-fixed.html","expect":"fail","contains":"covers 210px of a 360px viewport"},{"page":"RSP-010/fail-sticky.html","expect":"fail","contains":"covers 200px of a 360px viewport"},{"page":"RSP-010/pass.html","expect":"pass"}]}
+    {"audit":"short-viewport-audit.js","checks":["short-viewport-chrome"],"rules":["RSP-010"],"runs":[{"page":"RSP-010/fail-fixed.html","expect":"fail","contains":"covers 210px of a 360px viewport"},{"page":"RSP-010/fail-sticky.html","expect":"fail","contains":"covers 200px of a 360px viewport"},{"page":"RSP-010/pass.html","expect":"pass"}]},
+
+    {"audit":"overlay-fit-audit.js","checks":["overlay-fits-side"],"rules":["RSP-009"],"runs":[{"page":"RSP-009/fail-wide.html","expect":"fail","contains":"extends past the right edge"},{"page":"RSP-009/fail-popover.html","expect":"fail","contains":"extends past the right edge"},{"page":"RSP-009/pass.html","expect":"pass"}]},
+
+    {"audit":"overlay-fit-audit.js","checks":["overlay-fits-top"],"rules":["RSP-009"],"runs":[{"page":"RSP-009/fail-above.html","expect":"fail","contains":"above the top of the screen"},{"page":"RSP-009/pass.html","expect":"pass"}]},
+
+    {"audit":"overlay-fit-audit.js","checks":["overlay-fits-bottom"],"rules":["RSP-009"],"runs":[{"page":"RSP-009/fail-above.html","expect":"fail","contains":"below the bottom of the screen"},{"page":"RSP-009/pass.html","expect":"pass"}]},
+
+    {"audit":"overlay-fit-audit.js","checks":["overlay-controls-reachable"],"rules":["RSP-009"],"runs":[{"page":"RSP-009/fail-clipped-control.html","expect":"fail","contains":"sit past its edge with nothing inside it that scrolls"},{"page":"RSP-009/pass.html","expect":"pass"}]}
 
   ]
 }

@@ -855,6 +855,12 @@ fixed and sticky elements, as unioned vertical bands so overlapping bars count o
 column) and an element slid out of view (a drawer) are not counted. More than half the height (`SHORT_CHROME_SHARE`, or `SHARE`) is a finding, and the
 run says how many elements it counted. `CHROME_IGNORE` names a selector for third-party widgets the app does not own.
 
+`overlay-fit-audit.js` (RSP-009) loads each page at 320 by 640 (`OVERLAY_VIEWPORT` or the `VIEWPORT` variable `320x640`), finds what opens something (`aria-haspopup`, `aria-controls` with a
+closed `aria-expanded`, `popovertarget`, `commandfor`, and any selector `OVERLAY_TRIGGERS` adds), and for each reloads the page, clicks it and reads what became visible: a dialog,
+a popover, or a panel with a dialog, menu or listbox role. A panel past the left, right, top or bottom of the screen is a finding, and so is a control past its panel's own
+edge with nothing inside the panel that scrolls to it. It says how many overlays it opened and how many controls it read. A panel that opens some other way (a key, a timer, a hover) is not
+opened. The Storybook adapter's `overlay-fit-sweep.js` does the same to every story of the modal, popover, menu, date range picker and combobox.
+
 `live-results-audit.js` (PAT-049 to PAT-051, PAT-053, PAT-054) changes a select on a list that updates in place and reads what the
 page does: the status region says how many results there are now, focus stays on the select, the status element is the same one
 as before and is outside the replaced results, the results are not a live region, the address carries the new value, and the export

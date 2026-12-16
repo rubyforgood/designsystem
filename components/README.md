@@ -347,7 +347,7 @@ interaction contract — Escape closes and returns focus to the trigger; an outs
 *without* moving focus (the click already put focus wherever the user meant); expanded state is a
 real `aria-expanded` attribute; the panel is actually removed from the accessibility tree while
 closed (`hidden`, not just visually hidden); it repositions (flips/shifts) to stay inside the
-viewport; and it portals to `<body>` while open.
+viewport; it is held to the room on the screen (never larger than the screen, scrolling inside its own box when its content is taller or wider, RSP-009); and it portals to `<body>` while open.
 
 | Attribute | Values | Default |
 | --- | --- | --- |
@@ -546,7 +546,7 @@ that used `notes` to clip now wraps; wrap its text in `clamp`, or switch it to `
 
 Implements "Date range picker": one trigger showing the current range, a popover (composing
 `<rfg-popover>` — reuse, not reimplementation) with presets on one side and two native
-`<input type="date">` fields on the other.
+`<input type="date">` fields on the other. Below 30rem wide the two stack, so the panel fits a 320px screen (RSP-009).
 
 | Attribute | Notes |
 | --- | --- |

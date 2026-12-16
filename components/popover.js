@@ -34,7 +34,7 @@
 // `<rfg-combobox>` sets it to `listbox` (`role="option"`). `aria-haspopup`'s value is required to
 // name the popup's own role, so the two can't be decided independently.
 import { LitElement, html, css, nothing } from "lit";
-import { computePosition, offset, flip, shift } from "@floating-ui/dom";
+import { computePosition, offset, flip, shift, size } from "@floating-ui/dom";
 
 const STYLE_ID = "rfg-popover-styles";
 
@@ -63,6 +63,12 @@ const STYLES = css`
     border-radius: var(--radius-surface);
     box-shadow: var(--shadow-overlay);
     padding: 0.75rem;
+    /* Never larger than the screen (RSP-009): a panel set in rem or at a fixed width would run past a 320px
+       screen's edge, and one taller than the screen scrolls inside its box rather than past the bottom. */
+    box-sizing: border-box;
+    max-width: calc(100vw - 1rem);
+    max-height: calc(100vh - 1rem);
+    overflow: auto;
   }
 
   .rfg-popover-panel[hidden] {
@@ -333,7 +339,22 @@ export class RfgPopover extends LitElement {
     const { x, y } = await computePosition(this._trigger, this._panelEl, {
       placement: this.placement,
       strategy: "fixed",
-      middleware: [offset(6), flip(), shift({ padding: 8 })],
+      middleware: [
+        offset(6),
+        flip(),
+        // A panel taller or wider than the room on the side it landed on is held to that room and scrolls inside its box,
+        // so it ends at the screen's edge and not past it (RSP-009).
+        size({
+          padding: 8,
+          apply({ availableWidth, availableHeight, elements }) {
+            Object.assign(elements.floating.style, {
+              maxWidth: `${Math.max(0, availableWidth)}px`,
+              maxHeight: `${Math.max(0, availableHeight)}px`,
+            });
+          },
+        }),
+        shift({ padding: 8 }),
+      ],
     });
     Object.assign(this._panelEl.style, { left: `${x}px`, top: `${y}px` });
   }

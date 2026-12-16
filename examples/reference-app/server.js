@@ -158,7 +158,7 @@ function dashboardPage(role, q = {}) {
       ${extraCells(r)}
       <td>
         <button class="icon-btn" data-tooltip="Edit ${r.name}" aria-label="Edit ${r.name}">&#9998;</button>
-        <button class="icon-btn" data-confirm="Delete ${r.name}? This cannot be undone." data-tooltip="Delete ${r.name}" aria-label="Delete ${r.name}">&#10005;</button>
+        <button class="icon-btn" aria-haspopup="dialog" aria-controls="confirm" data-confirm="Delete ${r.name}? This cannot be undone." data-tooltip="Delete ${r.name}" aria-label="Delete ${r.name}">&#10005;</button>
       </td>
     </tr>`).join("");
   return layout(role, "Dashboard", `

@@ -20,7 +20,7 @@ const chromium = require("playwright")[process.env.BROWSER || "chromium"]; // BR
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:4300";
 // Scales with the number of stories so a hung story still fails the run, just not prematurely.
-const LIMIT_S = 60 + 15 * 40;
+const LIMIT_S_FLOOR = 60 + 15 * 40;
 
 // One file per component in ./behavior-checks/, each exporting [{ id, tag, check | run }]: the
 // story ID, the custom element to wait for, and either
@@ -39,6 +39,8 @@ const STORIES = fs
   .filter((f) => !process.env.ONLY || f === `${process.env.ONLY}.js`)
   .sort()
   .flatMap((f) => require(path.join(DIR, f)).map((s) => ({ ...s, file: f })));
+// Two seconds an entry. The old fixed 660s was too short once the overlay sweep, which reloads a page per trigger, joined about 800 other entries.
+const LIMIT_S = Math.max(LIMIT_S_FLOOR, 60 + 2 * STORIES.length);
 
 (async () => {
   const browser = await chromium.launch();

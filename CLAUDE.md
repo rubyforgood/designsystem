@@ -46,7 +46,7 @@ Evidence line saying what is weak; run `python3 bin/design/spec-lint.py --write`
 - `tokens/` — design tokens as a Tailwind v4 `@theme` block (color, type, spacing, radius,
   elevation), with the Portable rule and the Local default value stated separately for each. See
   `tokens/README.md`.
-- `bin/design/` — the audit suite (56 scripts: Ruby, JS/Playwright, Python), built on an
+- `bin/design/` — the audit suite (57 scripts: Ruby, JS/Playwright, Python), built on an
   **adapter seam**: a small `targets.js`-shaped file per app implements a nine-export contract
   (`BASE`, `PASSWORD`, `targets()`, `signIn()`, `visit()`, `RUNS`, `SECONDARY`, `ADMIN`, `PRIMARY`,
   plus optional per-audit exports like `PRIMARY_ALT_EMAIL`, `MODALS` or `TOOLTIP_BEHAVIOR`), and most of the JS audits

@@ -214,7 +214,7 @@ const MUTANTS = [
     from: "this.close({ returnFocus: false });", to: "this.close();",
     name: "an outside pointerdown closes the panel without moving focus" },
   { check: "popover-in-viewport", file: "components/popover.js", only: "popover",
-    from: "middleware: [offset(6), flip(), shift({ padding: 8 })],", to: "middleware: [offset(6)],",
+    from: "      middleware: [\n        offset(6),\n", to: "      middleware: [offset(6)] ?? [\n        offset(6),\n", // the right side never runs: no flip, size or shift
     name: "the open panel stays inside the viewport" },
   { check: "popover-named", file: "components/popover.js", only: "popover",
     from: 'aria-label=${this.label || nothing}', to: 'aria-label=${"Popover"}',
@@ -526,6 +526,16 @@ const MUTANTS = [
   { check: "field-select-height", file: "components/field.js", only: "field",
     from: "      appearance: none;\n      padding-right: 2rem;", to: "      padding-right: 2rem;",
     name: "a select in a field is drawn by the system: no native appearance, as tall as a text input" },
+  // The sweep that opens every overlay at 320 by 640 (RSP-009). The panel's CSS caps (max-width, max-height) and the size() cap in
+  // _reposition say the same thing twice, so removing one alone changes nothing a user sees and no mutant is written for it; these two
+  // remove what has no second copy. The date range picker's stacked columns at 30rem are not here either: without them the panel
+  // is squeezed into the room size() leaves and still fits, so the rule does not need them and no check would fail.
+  { check: "overlay-fits-screen", file: "components/popover.js", only: "overlay-fit-sweep",
+    from: "Object.assign(elements.floating.style, {\n              maxWidth: `${Math.max(0, availableWidth)}px`,\n              maxHeight: `${Math.max(0, availableHeight)}px`,\n            });", to: "",
+    name: "every overlay opens inside a 320 by 640 screen with its controls reachable" },
+  { check: "overlay-fits-screen", file: "components/popover.js", only: "overlay-fit-sweep",
+    from: "    overflow: auto;\n  }\n\n  .rfg-popover-panel[hidden]", to: "  }\n\n  .rfg-popover-panel[hidden]",
+    name: "every overlay opens inside a 320 by 640 screen with its controls reachable" },
   { check: "filter-open-when-set", file: "components/filter-bar.js", only: "filter-bar",
     from: "const startOpen = this.open || this._filtered;", to: "const startOpen = this.open;",
     name: "folded filters start open when one is set" },
@@ -677,8 +687,10 @@ async function main() {
       const baseText = (baseline[m.only] ||= await run(m, path.join(tmp, "base-" + m.only)));
       const before = status(baseText, m.name);
       fs.writeFileSync(file, original.replace(m.from, m.to));
-      const after = status(await run(m, path.join(tmp, "mut-" + m.check)), m.name);
+      const mutText = await run(m, path.join(tmp, "mut-" + m.check));
+      const after = status(mutText, m.name);
       const ok = before === "pass" && after === "fail";
+      if (!ok && process.env.DEBUG_MUTANTS) console.log(mutText.split("\n").filter((l) => l.includes(m.name)).slice(0, 6).join("\n"));
       // CHECK mutated-fails
       console.log(`${ok ? "ok  " : "FAIL"} ${m.check}: unmutated ${before}, mutated ${after}`);
       if (!ok) bad++;

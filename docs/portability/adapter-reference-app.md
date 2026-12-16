@@ -413,6 +413,11 @@ made adapter exports), first counted 0 fixed or sticky elements on both pages: t
 sticky (about 37px of 360, with `scroll-padding-top` so a focused control is not under it), and the audit counts one element on each page and reports nothing. A copy with
 a header 160px taller was reported on both pages (187px of 360). `known-outcomes.js` holds it (39 entries).
 
+## Added 2026-12-16: overlays at 320 by 640 (RSP-009)
+`overlay-fit-audit.js` is new (the Rails `overlay-audit.js` finds its triggers by Stimulus attributes). On the reference app it first found no trigger, because the Delete buttons that open
+the page's dialog carry `data-confirm` and no ARIA; they now carry `aria-haspopup="dialog"` and `aria-controls="confirm"`, and the audit opens 3 overlays, reads 6 controls and
+reports nothing at 320 by 640. A copy with the dialog 26rem wide and no maximum was reported on all three. `known-outcomes.js` holds it (40 entries).
+
 ## Added 2026-12-11: the adapter check (ADP-006)
 `adapter-check.js` reports on the reference adapter: 3 screens, `member@example.org` visits 2 and `admin@example.org` visits 1, and a sign-in that loads
 `/dashboard`; no findings. Its 14 inline controls (a missing function, no screens, a repeated or relative path, a role that visits nothing, a screen no

@@ -885,11 +885,11 @@ menu at the right of a header).
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/popover.js#popover-in-viewport`
 **Decide.** The preferred placement.
-**Default.** `<rfg-popover>` places the panel with `@floating-ui/dom` using offset, flip and shift.
+**Default.** `<rfg-popover>` places the panel with `@floating-ui/dom` using offset, flip, size and shift. A panel larger than the room on the side it landed on is held to that room (and never larger than the screen) and scrolls inside its box, so it ends at the screen's edge; the panel and the date range picker also stack at a narrow width (RSP-009, `overlay-fit-sweep.js`).
 **Refs.** [Floating UI, flip](https://floating-ui.com/docs/flip).
 **Status.** Beta.
 **Evidence.** No standard covers this. Floating UI, the library the component uses, describes flip as changing the placement
-of the floating element "to keep it in view". The check tests one story, with the trigger near the right edge.
+of the floating element "to keep it in view". The check tests one story, with the trigger near the right edge. Opening every story of these components at 320 by 640 found the date range picker's panel 344px wide (32px past the right edge), and a popover taller than the screen running 36px below it, which `shift` does not move; the panel now stacks its columns below 30rem and the popover is sized to the room (Floating UI's `size`), with a story for the large panel.
 ### CMP-045 · A popover's panel has a name that says what it is
 
 **Rule.** A popover panel with the role `dialog` has an accessible name that says what it holds ("Filter

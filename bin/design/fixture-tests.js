@@ -198,6 +198,13 @@ looked: (out) => (out.match(/(\d+) fixed or sticky element/) || [])[1],
 pass: /none -- fixed and sticky chrome covers at most/,
 fail: /too little of a short viewport \([1-9]/,
 },
+// overlay-fit-audit.js opens each dialog and popover at 320 by 640. "N page view(s) read" is the count loaded and "M overlay(s) opened" what it opened; a page that opens nothing says so and is not counted as a pass about anything.
+"overlay-fit-audit.js": {
+examined: (out) => (out.match(/(\d+) page view\(s\) read/) || [])[1],
+looked: (out) => (out.match(/(\d+) overlay\(s\) opened/) || [])[1],
+pass: /none -- every overlay opened fits/,
+fail: /do not fit or cannot be used \([1-9]/,
+},
 // target-size-audit.js measures each control against WCAG 2.5.8 with its exceptions. "N page view(s) read" is the count loaded and "M target(s) measured" the controls it looked at.
   "target-size-audit.js": {
     examined: (out) => (out.match(/(\d+) page view\(s\) read/) || [])[1],
@@ -305,6 +312,12 @@ const MUTANTS = [
 { audit: "short-viewport-audit.js", check: "short-viewport-chrome", find: "r.right > 0 && r.left < vw && ", replace: "" },
 { audit: "short-viewport-audit.js", check: "short-viewport-chrome", find: 'if (cs.position !== "fixed" && cs.position !== "sticky") return false;', replace: 'if (cs.position !== "fixed") return false;' },
 { audit: "short-viewport-audit.js", check: "short-viewport-chrome", find: 'if (cs.position !== "fixed" && cs.position !== "sticky") return false;', replace: 'if (cs.position !== "sticky") return false;' },
+{ audit: "overlay-fit-audit.js", check: "overlay-fits-side", find: "if (rb.left < -1 || rb.right > vw + 1) problems.push(", replace: "if (false) problems.push(" },
+{ audit: "overlay-fit-audit.js", check: "overlay-fits-top", find: "if (rb.top < -1) problems.push(", replace: "if (false) problems.push(" },
+{ audit: "overlay-fit-audit.js", check: "overlay-fits-bottom", find: "if (rb.bottom > vh + 1) problems.push(", replace: "if (false) problems.push(" },
+{ audit: "overlay-fit-audit.js", check: "overlay-controls-reachable", find: "if (cut.length) problems.push(", replace: "if (false) problems.push(" },
+{ audit: "overlay-fit-audit.js", check: "overlay-controls-reachable", find: "if ((below && scrollsY(a)) || (right && scrollsX(a))) { reached = true; break; }", replace: "" },
+{ audit: "overlay-fit-audit.js", check: "overlay-fits-side", find: ".filter((el) => !window.__overlayBefore.has(el))", replace: "" },
 { audit: "target-size-audit.js", check: "target-size-minimum", find: "if (r.small.length) findings.push(", replace: "if (false) findings.push(" },
   { audit: "target-size-audit.js", check: "target-size-minimum", find: '.filter(({ el }) => !el.closest("p, li"))', replace: "" },
   { audit: "target-size-audit.js", check: "target-size-minimum", find: "for (const l of el.labels || [])", replace: "for (const l of [])" },

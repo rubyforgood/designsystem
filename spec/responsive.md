@@ -160,13 +160,24 @@ inside the viewport and its controls can be reached.
 **Why.** An overlay that fits on a desktop says nothing about a phone, where a panel set in rem or a fixed width runs out of room. A
 control past the edge of a modal that cannot scroll cannot be used (WCAG 1.4.10: "without loss of information or functionality").
 **Verify.**
+- audit: `bin/design/overlay-fit-audit.js#overlay-fits-side`
+- audit: `bin/design/overlay-fit-audit.js#overlay-fits-top`
+- audit: `bin/design/overlay-fit-audit.js#overlay-fits-bottom`
+- audit: `bin/design/overlay-fit-audit.js#overlay-controls-reachable`
+- audit: `bin/design/adapters/storybook/behavior-checks/overlay-fit-sweep.js#overlay-fits-screen`
 - manual: [procedure](manual-checks.md#rsp-009)
 **Decide.** Nothing: holds as written.
-**Default.** None shipped.
+**Default.** `<rfg-popover>` holds its panel to the room on the screen and scrolls it inside its box, and `<rfg-date-range-picker>` stacks its two columns below 30rem; `<rfg-modal>` keeps the browser's own limit on a dialog's size and passes the sweep.
 **Refs.** [CMP-044](components.md#cmp-044--a-popover-stays-inside-the-viewport) for the popover on its own.
 **Status.** Experimental.
-**Evidence.** One app's audit opened every overlay at both sizes and found a 26rem panel that did not fit; that audit is Rails-coupled
-and is not ported (see the todo). 640 is that audit's height, not a standard's.
+**Evidence.** One app's audit opened overlays at two sizes and found a 26rem panel did not fit; the audit was Rails-coupled and is now
+`overlay-fit-audit.js`, which finds the controls that open things (`aria-haspopup`, `aria-controls` with `aria-expanded`, `popovertarget`,
+`commandfor`, or a selector the adapter adds) and reports a panel past an edge or a control past its panel's edge with nothing that scrolls
+to it; fixtures cover a dialog too wide, a dialog centered and too tall, a dialog whose fixed height cuts a button off, a popover too wide,
+and the look-alikes (a panel that scrolls inside a box that fits, a hidden menu, an always-visible listbox). It reaches only overlays a
+click on such a control opens. The 640 height is this system's, not the standard's. The sweep opens every story of the modal, popover,
+menu, date range picker and combobox at 320 by 640, and its first run found the date range picker's panel 344px wide and a tall popover
+running below the screen, both fixed.
 
 ### RSP-010 · Fixed chrome leaves most of a short viewport to the content
 

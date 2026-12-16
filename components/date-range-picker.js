@@ -86,6 +86,21 @@ const PANEL_STYLES = css`
     gap: var(--spacing-field-gap);
   }
 
+  /* On a narrow screen the presets and the custom range stack: side by side they are 344px wide and a 320px screen
+     cuts off the date fields (RSP-009). */
+  @media (max-width: 30rem) {
+    .rfg-drp-panel {
+      flex-direction: column;
+    }
+    .rfg-drp-presets {
+      min-width: 0;
+      border-right: none;
+      border-bottom: 1px solid var(--color-neutral-200);
+      padding-right: 0;
+      padding-bottom: 0.75rem;
+    }
+  }
+
   .rfg-drp-note {
     margin: 0;
     max-width: 12rem;

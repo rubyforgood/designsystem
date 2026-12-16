@@ -66,3 +66,23 @@ export const NearViewportEdge = {
     </div>
   `,
 };
+
+export const LargerThanASmallScreen = {
+  name: "Larger than a small screen",
+  parameters: {
+    docs: {
+      description: {
+        story: "A panel 30rem wide and about 43rem tall. On a 320 by 640 screen the panel is held to the screen's size and scrolls inside its own box, so the Apply button at the bottom can still be reached (RSP-009).",
+      },
+    },
+  },
+  render: () => html`
+    <rfg-popover label="Many filters" placement="bottom-start">
+      <rfg-button slot="trigger" variant="secondary" size="sm">Many filters</rfg-button>
+      <div style="font-family: var(--font-sans); font-size: 0.875rem; width: 30rem; max-width: 100%;">
+        ${Array.from({ length: 13 }, (_, i) => html`<div style="height: 3rem;">Filter ${i + 1}</div>`)}
+        <rfg-button variant="primary" size="sm">Apply</rfg-button>
+      </div>
+    </rfg-popover>
+  `,
+};
