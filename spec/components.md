@@ -1423,13 +1423,8 @@ box is not completed inline.
 
 ### CMP-075 · The keyboard opens, moves, picks, closes and leaves
 
-**Rule.** Focusing the box does not open the list; a click on the box, typing, or Down Arrow does. Typing narrows the options to those containing the text. Down Arrow and Up Arrow move the highlight
-(Down Arrow opens a closed list). Enter picks the highlighted option. Escape closes the list. Tab, or leaving the
-box any other way, closes the list and drops what was typed, so a single-select shows its selection again and the
-next open lists every option.
-**Why.** The Authoring Practices combobox pattern specifies the arrow keys and Escape. Closing on Tab is how a
-text box behaves anywhere else on a page: a list left open over the next field hides it. Before this rule, Tab left
-the list open with the half-typed text still in the box (measured).
+**Rule.** Down Arrow opens the list, and Up Arrow and Down Arrow move the highlight. Typing narrows the options. Enter picks the highlighted option. Escape closes the list.
+**Why.** These are the keys the Authoring Practices combobox pattern gives: Down Arrow displays the popup, Escape dismisses it, Enter accepts the highlighted suggestion, and in an editable combobox typing filters the suggestions.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-focus-closed`
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-expanded`
@@ -1439,14 +1434,11 @@ the list open with the half-typed text still in the box (measured).
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-enter-picks`
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-escape`
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-leave-closes`
-**Decide.** Whether focusing the box opens the list. The Authoring Practices
-pattern does not say it should, and a list that opens on every focus covers what is below it for a person tabbing
-through the form. (Decided by the owner on 2026-12-14: it does not; a click, typing or Down Arrow opens it. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
-**Default.** Opens on a click, typing or Down Arrow, and not on focus. Until 0.2.0 it opened on focus. Matching is a case-insensitive "contains".
+**Decide.** Whether focusing the box opens the list. The Authoring Practices pattern allows it ("It is displayed when the combobox receives focus even if the combobox is editable and empty") and does not say it should, and a list that opens on every focus covers what is below for a person tabbing through a form. (Decided by the owner on 2026-12-14: it does not; a click, typing or Down Arrow opens it. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
+**Default.** The list opens on a click on the box, on typing or on Down Arrow, and not on focus; until 0.2.0 it opened on focus. Matching is a case-insensitive "contains". Tab, or leaving the box any other way, closes the list and drops what was typed, so a single-select shows its selection again and the next open lists every option; closing on Tab is how a text box behaves anywhere else on the page, and a list left open over the next field hides it. Before this default, Tab left the list open with half-typed text still in the box (measured).
 **Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
-**Status.** Beta.
-**Evidence.** When the list opens and "contains" matching are this component's choices, not the pattern's. I did not survey other systems.
-
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. Authoring Practices: "It is displayed when the Down Arrow key is pressed or the Open button is activated."; "Escape : Dismisses the popup if it is visible."; "Enter : If the combobox is editable and an autocomplete suggestion is selected in the popup, accepts the suggestion"; "typing input serves to filter suggestions presented in the popup". The Rule is those four. The pattern names Up Arrow only as optional, and it moves focus into the popup where this component moves a highlight; neither is in the Rule. What the pattern does not say, and so what is this system's own: that the list opens on a click, that matching is "contains", and what Tab and leaving the box do. I did not survey other systems for those.
 ### CMP-076 · The wrapped select is still the value
 
 **Rule.** The value submits through a real `<select>`, which the combobox wraps and hides from assistive
@@ -1477,23 +1469,19 @@ inputs share, and it is not in the Authoring Practices.
 **Default.** The remove button is 24 by 24 px (WCAG 2.5.8).
 **Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/); WCAG 2.5.8.
 **Status.** Experimental.
-**Evidence.** The chip and Backspace behavior has no published source; it is common practice. React Aria's TagGroup documentation names no keys for removal, so it is no source for Backspace-on-empty.
+**Evidence.** Sources read 2026-12-16. Zag.js keyboard table: "Backspace Deletes the tag item that has visual focus or the last tag item", which supports Backspace in an empty box removing the last chip (CMP-080); that is tags input, not a multi-select combobox, so it is an analogy. Not in any source read: a chip in a multi-select combobox with its own remove button named "Remove" plus the option's text, and picking an option leaving the list open. The Authoring Practices combobox pattern does not describe chips. React Aria's TagGroup page names no keys. Those parts are common practice and this system's choice.
 ### CMP-078 · An empty result still leaves a valid list
 
-**Rule.** When nothing matches, the list stays open and says "No matches". Every child of a listbox is an option,
-including that message.
-**Why.** A listbox may contain only options (or groups of them). axe reports `aria-required-children` when the
-message is a plain element, which the first version of this component was.
+**Rule.** A combobox's list contains only options, or groups of options, and that holds when nothing matches: the message that says so is itself an option, not a plain element.
+**Why.** WAI-ARIA gives a listbox children whose role is `option`, or a `group` of options. A message that is a plain element inside the list breaks that, and axe reports `aria-required-children` for it (the first version of this component did).
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/combobox.js#combobox-empty-list`
 - axe: `aria-required-children`
 **Decide.** The words. "No matches" is the default.
-**Default.** The message is an option with `aria-disabled="true"`, so it cannot be picked.
-**Refs.** [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
-**Status.** Beta.
-**Evidence.** The fix is the one axe's rule asks for. Whether screen readers announce a disabled option as a
-useful "no results" message is not tested.
-
+**Default.** When nothing matches the list stays open and says "No matches", as an option with `aria-disabled="true"` so it cannot be picked.
+**Refs.** [WAI-ARIA 1.2, listbox role](https://www.w3.org/TR/wai-aria-1.2/#listbox); [WAI-ARIA Authoring Practices, Combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. WAI-ARIA 1.2: "List boxes contain children whose role is option or elements whose role is group which in turn contains children whose role is option", and lists the required owned elements as `group → option` and `option`. That is the whole Rule. The Default (an open list that says "No matches", the option being disabled) is this system's choice; neither source asks for it, and whether screen readers announce a disabled option as a useful "no results" message has not been tested.
 ## Tag input
 
 A free-text box that turns each entry into a chip, for values a list cannot predict. `<rfg-tag-input>` is form
@@ -1501,36 +1489,28 @@ associated and submits the values joined by commas, the way the plain text field
 
 ### CMP-079 · Enter, the separator or Tab adds a value; a duplicate is refused
 
-**Rule.** Enter, the separator (a comma by default, CMP-082), or Tab adds what is typed as a chip and clears the box. Tab moves on as well. A value
-already present, in any letter case, is refused. A value never contains the separator: pasted text with it becomes
-one chip per piece.
-**Why.** Enter and comma are what people expect to end an entry. The form value is the chips joined by the separator, so
-a chip that contained one would read back as two on the server.
+**Rule.** Enter, or the separator (a comma by default, CMP-082), adds the typed text as a chip and clears the box. A value already present is refused. Pasted text is split on the separator, one chip per piece.
+**Why.** Enter and comma are what people expect to end an entry. The form value is the chips joined by the separator, so a chip that contained one would read back as two on the server.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-add`
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-duplicate`
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-no-comma-values`
 **Decide.** Nothing: holds as written.
-**Default.** `<rfg-tag-input>` fires `rfg-change` with the new `values` on each add.
-**Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
-**Status.** Experimental.
-**Evidence.** No published standard defines a tag input. The keys are what common implementations do, from a
-web search of them, not from a source this system has read in full.
-
+**Default.** `<rfg-tag-input>` fires `rfg-change` with the new `values` on each add. Tab also adds the typed chip, and moves on as well. A duplicate is refused in any letter case. A value never contains the separator.
+**Refs.** [Zag.js, Tags input](https://zagjs.com/components/react/tags-input); [Ark UI, Tags input](https://ark-ui.com/docs/components/tags-input); [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
+**Status.** Beta.
+**Evidence.** Sources read 2026-12-16. Zag.js documents these defaults: "By default, tags are added when text is typed in the input field and the Enter or Comma key is pressed."; "By default, duplicate tags are prevented."; and that a pasted value is split "by the delimiter option passed". That is one published implementation, not a standard (Ark UI's page lists the same Enter and Backspace keys), and no standard defines a tag input. Not in either source: Tab adding the chip (Zag has an opt-in to add the typed text on blur, which is not the same), refusing a duplicate in any letter case, and refusing a value that contains the separator; those are this system\'s choices. What would settle it: a second independent system, or a test with people.
 ### CMP-080 · A chip can be removed with the keyboard
 
-**Rule.** Each chip has a remove button named "Remove" plus its text. Backspace in the empty text box removes the
-last chip.
-**Why.** The button is a way to remove any chip, not only the last. Other tag inputs describe a two-step
-Backspace (first marks the chip, second removes it); this one removes at once, so a stray Backspace on an empty
-box loses a value.
+**Rule.** Each chip has a remove button, so any chip can be removed from the keyboard. Backspace in an empty text box removes the last chip.
+**Why.** The button is the way to remove any chip, not only the last. Zag.js and Ark UI both document Backspace as deleting the last tag.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-remove`
 **Decide.** Whether Backspace removes at once or asks twice. (Decided by the owner on 2026-12-14: keep: Backspace removes the last chip at once. Options are in [`docs/owner-decisions.md`](../docs/owner-decisions.md).)
-**Default.** Removes at once. The remove button is 24 by 24 px (WCAG 2.5.8).
-**Refs.** WCAG 2.5.8.
-**Status.** Experimental.
-**Evidence.** Convention only. React Aria's TagGroup documentation names no keys for removal and says nothing about announcing a removal, so it is no source here.
+**Default.** Backspace removes at once. Each remove button is named "Remove" plus the chip's text, and is 24 by 24 px (WCAG 2.5.8).
+**Refs.** [Zag.js, Tags input](https://zagjs.com/components/react/tags-input); [Ark UI, Tags input](https://ark-ui.com/docs/components/tags-input); WCAG 2.5.8.
+**Status.** Beta.
+**Evidence.** Sources read 2026-12-16. Zag.js keyboard table: "Backspace Deletes the tag item that has visual focus or the last tag item". That supports Backspace removing the last chip, and removing it at once, which is the owner's decision here. It is one implementation (Ark UI's page lists the same key), not a standard. React Aria's TagGroup documentation names no key for removal. Not in any source read: the remove button's name ("Remove" plus the text), and announcing a removal (CMP-081 covers that). What would settle it: a second system, or a screen-reader test of the button names.
 ### CMP-081 · Each change is announced without moving focus
 
 **Rule.** Adding a value, removing one, and refusing a duplicate are each announced to assistive

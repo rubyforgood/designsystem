@@ -23,7 +23,7 @@ Each is detailed in its own section below where it has one.
   no rule says "heard". See [Screen-reader sheet](#screen-reader-sheet-written-not-run).
 - **Release hold:** the 0.2.0 version bump and the adopter notice stay held until the chapters are done.
 - **Owner decisions** in this file: CMP-086, 023, 082, 043, 075, 080, FND-017 and COPY-016.
-- **Rules without a published source:** about 40 are Beta or Experimental with an Evidence line; 37 still without a source are in the table below (5 of the original 42 were sourced on 2026-12-16 and moved to Stable: A11Y-007, A11Y-011, CMP-012, CMP-046, CMP-081; CMP-020 gained sources and stays Beta).
+- **Rules without a published source:** about 40 are Beta or Experimental with an Evidence line; 33 still without a source are in the table below. Sourced on 2026-12-16: Stable are A11Y-007, A11Y-011, CMP-012, CMP-046, CMP-075, CMP-078, CMP-081; Beta on one implementation's documentation are CMP-079 and CMP-080; CMP-020 and CMP-077 gained sources for part of the rule and stay Beta and Experimental.
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
@@ -78,12 +78,8 @@ them is forgotten.
   | CMP-059 | Experimental | A disclosure's label does not change when it opens |
   | CMP-061 | Beta | The revealed field comes right after the control that reveals it |
   | CMP-062 | Beta | A revealed field is visibly tied to the answer that revealed it |
-  | CMP-075 | Beta | The keyboard opens, moves, picks, closes and leaves |
   | CMP-076 | Beta | The wrapped select is still the value |
   | CMP-077 | Experimental | In a multi-select each choice is a chip you can remove |
-  | CMP-078 | Beta | An empty result still leaves a valid list |
-  | CMP-079 | Experimental | Enter, a comma or Tab adds a value; a duplicate is refused |
-  | CMP-080 | Experimental | A chip can be removed with the keyboard |
   | CMP-082 | Beta | The values submit as one comma-separated field |
   | CMP-083 | Experimental | A preset is a complete answer |
   | CMP-084 | Experimental | The current preset is marked |

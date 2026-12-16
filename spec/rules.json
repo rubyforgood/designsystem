@@ -3100,7 +3100,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-075",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "The keyboard opens, moves, picks, closes and leaves",
       "verify": [
@@ -3223,7 +3223,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-078",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "An empty result still leaves a valid list",
       "verify": [
@@ -3250,7 +3250,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-079",
-      "status": "Experimental",
+      "status": "Beta",
       "tier": "automated",
       "title": "Enter, the separator or Tab adds a value; a duplicate is refused",
       "verify": [
@@ -3285,7 +3285,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-080",
-      "status": "Experimental",
+      "status": "Beta",
       "tier": "automated",
       "title": "A chip can be removed with the keyboard",
       "verify": [
