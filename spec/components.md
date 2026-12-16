@@ -646,12 +646,9 @@ data it happens to hold has no fixed shape, so the count stays even when the con
 **Decide.** The noun, and the wording.
 **Default.** `<rfg-pagination>` renders "Showing 31–45 of 272 projects", "No projects" for an empty
 collection, and the controls only when there is more than one page.
-**Refs.** None.
+**Refs.** [Carbon, Pagination](https://carbondesignsystem.com/components/pagination/usage/).
 **Status.** Beta.
-**Evidence.** No published source. GOV.UK's pagination page does not mention showing a total, and
-recommends putting the page number in the page title for screen-reader users (see
-[A11Y-004](accessibility.md#a11y-004--every-page-has-a-unique-descriptive-title)); this rule is reasoning.
-
+**Evidence.** Sources read 2026-12-16. Carbon's pagination anatomy lists "Range of items: Shows the current range of items and lists the total amount of items." That is one system showing a range and a total beside the controls. It does not say to show them for a collection that fits on one page, or to keep the count when the controls go; those parts are this system's reasoning, and GOV.UK's pagination page does not mention a total (it recommends the page number in the page title, see [A11Y-004](accessibility.md#a11y-004--every-page-has-a-unique-descriptive-title)). What would settle it: a second system or a guide that states the count is always shown.
 ### CMP-033 · A pagination control that leads nowhere is never left live
 
 **Rule.** A control for a page that does not exist (Previous on the first page, Next on the last) is either
@@ -688,11 +685,8 @@ whose row count grows with use and has no pager gets longer without limit.
 **Default.** `<rfg-pagination>` is the pager. It does not choose a page size, which depends on how tall a row
 is; that belongs with the table.
 **Refs.** [GOV.UK Design System, Pagination](https://design-system.service.gov.uk/components/pagination/).
-**Status.** Beta.
-**Evidence.** GOV.UK states the conditions; "a list that grows without limit will eventually need one" is
-the inference. How to choose a page size and keep an export separate from the current page are
-table rules and belong with the Patterns chapter.
-
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. GOV.UK: "Consider using pagination when: showing all the content on a single page makes the page take too long to load", or "most users will only need the content on the first page or first few pages"; "Only break up content onto separate pages if it improves the performance or usability of your service."; "Avoid using the 'infinite scroll' technique to automatically load content when the user approaches the bottom of the page. This causes problems for keyboard users." The Rule's "slow or hard to use" is that read as performance or usability. "A collection that grows with use" and "a list that grows without limit will eventually need one" are the inference, not GOV.UK's. How to choose a page size and keep an export separate from the current page are table rules and belong with the Patterns chapter.
 ## Modal
 
 ### CMP-035 · A modal dialog is modal
@@ -772,17 +766,14 @@ checkout, or for a decision that needs information the modal covers. A message a
 callout (CMP-009); a menu or filter panel that should stay in context with the page is a popover
 (CMP-040).
 **Why.** Nielsen Norman Group: a modal interrupts the user's work, adds effort and can hide useful
-information behind it, so it should be kept for cases where the interruption is worth it. Errors people fix more easily while
-looking at the page belong inline.
+information behind it, so it should be kept for cases where the interruption is worth it.
 **Verify.**
 - manual: [for each modal, name the reason it is a modal](manual-checks.md#cmp-039)
 **Decide.** Nothing: holds as written.
 **Default.** Not enforced.
 **Refs.** [Nielsen Norman Group, Modal & Nonmodal Dialogs](https://www.nngroup.com/articles/modal-nonmodal-dialog/).
-**Status.** Beta.
-**Evidence.** One usability article, not a standard. The categories are its examples and judgment, applied
-here.
-
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. Each category in the Rule is one of Nielsen Norman Group's seven recommendations: 1 "Use modal dialogs for important warnings, as a way to prevent or correct critical errors"; 2 "Use modal dialogs to request the user to enter information critical to continuing the current process"; 3 "Modal dialogs can be used to fragment a complex workflow into simpler steps"; 4 "Use modal dialogs to ask for information that, when provided, could significantly lessen users' work or effort"; 5 "Do not use modal dialogs for nonessential information that is not related to the current user flow"; 6 "Avoid modal dialogs that interrupt high-stake processes such as checkout flows"; 7 "Avoid modal dialogs for complex decision making that requires additional sources of information unavailable in the modal". The article is one usability source, not a standard. Its cost argument is that a dialog raises interaction cost, and "Each interruption translates in lost time and effort". The Rule's last sentence (a status message is a callout, a menu or filter panel is a popover) is this system's mapping, not the article's; an earlier version of the Why also said errors people fix while looking at the page belong inline, which the article does not say, and it is removed.
 ## Popover
 
 ### CMP-040 · A popover is not modal
@@ -1161,9 +1152,7 @@ revealing radio reaches its first field. The check proves that for that story; p
 host's.
 **Refs.** [GOV.UK Design System, Radios](https://design-system.service.gov.uk/components/radios/); WCAG 2.4.3, 1.3.2.
 **Status.** Beta.
-**Evidence.** GOV.UK has no prose on placement; the rule is read from its example markup and from WCAG focus
-order.
-
+**Evidence.** Sources read 2026-12-16. GOV.UK has no prose on placement. Its radios example markup puts the revealed `div` (`govuk-radios__conditional`) immediately after the radio item that reveals it, and its prose says a related question can be asked "so they only see the question when it's relevant to them". The rule is read from that markup and from WCAG focus order (2.4.3) and meaningful sequence (1.3.2), not from a sentence that states it.
 ### CMP-062 · A revealed field is visibly tied to the answer that revealed it
 
 **Rule.** A revealed field carries a visible marker (an indent with a rule at its left) that ties it to
@@ -1173,11 +1162,9 @@ the option that revealed it. Without one it reads as belonging to every option i
 - audit: `bin/design/adapters/storybook/behavior-checks/conditional-reveal.js#reveal-marker`
 **Decide.** The marker's form.
 **Default.** A 2px left rule in `--color-neutral-200` with a 0.875rem indent.
-**Refs.** None.
+**Refs.** [GOV.UK Frontend, radios styles](https://github.com/alphagov/govuk-frontend/blob/main/packages/govuk-frontend/src/govuk/components/radios/_mixin.scss).
 **Status.** Beta.
-**Evidence.** No published source; reasoning. The check tests the default marker's rule and token, not that
-a marker of some other form would also work.
-
+**Evidence.** Sources read 2026-12-16. GOV.UK Frontend's `.govuk-radios__conditional` sets `margin-left`, `padding-left` and `border-left` (a solid rule, in the border color): the same marker, an indent with a rule at its left, in a published design system. That is code and not a statement of why; the reason in the Why is this system's reasoning. The check tests the default marker's rule and token, not that a marker of some other form would also work.
 ### CMP-063 · Do not put `aria-expanded` on the radios that reveal a field
 
 **Rule.** The radio inputs that reveal a field carry no `aria-expanded`. The component adds no ARIA to the
