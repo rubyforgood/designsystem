@@ -13,10 +13,13 @@ scripts.
 
 These are for whoever cuts the release; they are not part of either text.
 
-1. **The npm package leaves out `spec/`.** `package.json` `files` lists `design.md` but not `spec/`, and `design.md` is now an index whose
-   links go into `spec/` (14 of them). `npm pack --dry-run` shows no `spec/` file. An app that installs from npm gets an index that points at
-   nothing, and `bin/design/fixture-tests.js` and `spec-lint.py` read `spec/` too. Decide whether `spec/` ships (it is the point of the
-   release) and add it to `files`; check the doc-link audit still passes against the packed tree.
+1. **`spec/` now ships (done 2026-12-16).** `package.json` `files` gained `spec/`, `docs/architecture/decisions/` and `docs/owner-decisions.md`
+   (rules cite the ADRs and the owner decisions). I packed the tree with `npm pack`, extracted it, and checked: 324 `spec/` files are in it,
+   `fixture-tests.js` runs from it (the clipped-text fixtures pass 4 of 4), and the package is 3.5 MB packed. Links that still point outside the
+   package, from `design.md` and `spec/`: the archive (`archive/human-essentials/design.md`, excluded on purpose), `plugin/skills/` (a separate
+   install), `docs/todo.md`, and one story file under `components/patterns/`. They work on GitHub and not from an installed copy. Also,
+   `bin/design/spec-lint.py` ships but cannot run from an installed copy, because it checks the rules' `components/*.js` sources, which the
+   package leaves out; it is a maintainer tool.
 2. **Version pins.** `package.json` (`0.1.10`), `README.md` line 111 (the CDN URL) and line 202 (the "current version"). The release
    workflow fails a tag that does not match `package.json`.
 3. **CI.** The `checks` run on the commit you tag must be green, including the Firefox and WebKit jobs. At the time of drafting, runs from
