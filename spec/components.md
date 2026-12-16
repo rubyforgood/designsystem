@@ -301,12 +301,9 @@ learning cue (say what will appear and how to fill it), and provide a direct pat
 **Default.** `<rfg-empty-state>` takes a `kind` of `cold-start` (nothing exists yet: offer to create),
 `no-results` (a filter matched nothing: offer to clear it) or `all-clear` (nothing to do: reassure, no
 action), a heading and a body, and an optional slotted action.
-**Refs.** [Nielsen Norman Group, Designing empty states](https://www.nngroup.com/articles/empty-state-interface-design/).
+**Refs.** [Nielsen Norman Group, Designing empty states](https://www.nngroup.com/articles/empty-state-interface-design/); [Atlassian Design System, Empty state](https://atlassian.design/components/empty-state/usage); [Carbon, Empty states pattern](https://carbondesignsystem.com/patterns/empty-states-pattern/).
 **Status.** Beta.
-**Evidence.** The three-way split by cause is this system's. The guidance supports explaining why and
-offering a path, not that particular split. `kind` changes nothing in rendering, so no audit can check
-that a given empty state has the right action for its kind.
-
+**Evidence.** Sources read 2026-12-16. Atlassian, on its empty state: "Include an action or link to help people understand what to do next." Carbon: its empty state communicates "what the user would see if they had data, while providing constructive guidance about next steps". Nielsen Norman Group's summary: "Empty states provide opportunities for designers to communicate system status, increase learnability of the system, and deliver direct pathways for key tasks." Its example of a status message is "There are no records to display for the selected date range", which names the cause as the Rule asks; the article does not state "say why" or "fit the next step to the cause" as requirements, so those two parts are read from the example and the pathway point, and the rule stays Beta. The three-way split of causes in the Default is this system's; `kind` changes nothing in rendering, so no audit can check that a given empty state has the right action for its kind.
 ### CMP-015 · An empty state does not repeat an action that is already on screen
 
 **Rule.** If an equivalent action is already visible nearby (a card's own footer button, say), the empty
@@ -316,10 +313,9 @@ state leaves its own out.
 - manual: [look for a second control doing the same job](manual-checks.md#cmp-015)
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-empty-state>`'s action slot is optional; leave it empty.
-**Refs.** None.
+**Refs.** [Atlassian Design System, Empty state](https://atlassian.design/components/empty-state/usage).
 **Status.** Beta.
-**Evidence.** No published source; this is practice from one product and is reasoning about clutter.
-
+**Evidence.** Sources read 2026-12-16. The nearest published line is Atlassian's: "Don't Include too many call to action buttons on one page." which an empty state repeating a visible action adds to; it does not mention duplicating an action that is already there, so the rule rests on that and on the reasoning about clutter in the Why, and stays Beta. What would settle it: a guide that says an empty state leaves out an action the page already offers.
 ## Stats
 
 A row of figures that summarize a page ("1,284 items distributed", "310 scheduled").
@@ -345,10 +341,8 @@ column in CSS so the figure is drawn above its label. Before this rule was writt
 `dt-before-dd` check does.
 **Refs.** [HTML Standard, the dl element](https://html.spec.whatwg.org/multipage/grouping-content.html#the-dl-element);
 [MDN, dl](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dl); WCAG 1.3.1.
-**Status.** Beta.
-**Evidence.** Neither source names statistics; a figure and its label are name-value data, which is what
-the sources do describe. That the pair reads better with the label first is reasoning, not measured.
-
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. HTML Standard: "A name-value group consists of one or more names (dt elements, possibly as children of a div element child) followed by one or more values (dd elements, possibly as children of a div element child)", and the content model is "Zero or more groups each consisting of one or more dt elements followed by one or more dd elements". A figure's label is its name and the figure its value, and the standard puts the name first, which is the label-first order of the Rule. Neither the standard nor MDN names statistics; that a figure and its label are name-value data is a reading of what they describe. That the pair also reads better with the label first is reasoning, not measured, and the Rule does not depend on it.
 ### CMP-017 · A figure is data, never a heading
 
 **Rule.** A statistic's value and its label are not marked up as headings, however large the value is
@@ -481,9 +475,7 @@ its own default.
 
 ### CMP-024 · A back link is a real link to a stated destination
 
-**Rule.** A back link is an anchor with an `href` that goes to the screen the user came from or to the
-parent, in the state they left it, and its text says where it goes when "Back" alone would be unclear.
-It is not drawn when there is no destination. Do not use it on a page that also shows breadcrumbs.
+**Rule.** A back link is an anchor with an `href` that goes to the screen the user came from, in the state they left it, and its text says where it goes when "Back" alone would be unclear. Do not use it on a page that also shows breadcrumbs.
 **Why.** GOV.UK's back-link guidance: it should return users to "the previous page they were on, in the
 state they last saw it", it should work without JavaScript (its examples are a plain anchor with an
 `href`), more specific wording ("Go back to [page]") helps in services with many areas, and it is never to
@@ -492,14 +484,11 @@ be used together with breadcrumbs.
 - audit: `bin/design/adapters/storybook/behavior-checks/page-header.js#back-link`
 - manual: [follow each back link and check where it lands](manual-checks.md#cmp-024)
 **Decide.** The wording of the link, and which pages show one.
-**Default.** `<rfg-page-header>` renders `<a class="back" href>` above the `<h1>`, with the text you pass as
-`back-label`, only when `back-href` is set. It owns the page's one `<h1>` (see
+**Default.** `<rfg-page-header>` renders `<a class="back" href>` above the `<h1>`, with the text you pass as `back-label`, only when `back-href` is set, so it is not drawn when there is no destination; a page with no previous screen points it at its parent. It owns the page's one `<h1>` (see
 [A11Y-003](accessibility.md#a11y-003--one-h1-per-page-and-no-skipped-heading-levels)).
 **Refs.** [GOV.UK Design System, Back link](https://design-system.service.gov.uk/components/back-link/); WCAG 2.4.4.
-**Status.** Beta.
-**Evidence.** The state-preserving destination and the no-breadcrumbs rule are GOV.UK's; the shipped component
-does not check either, and cannot know where a link leads.
-
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. GOV.UK: "Make sure the link takes users to the previous page they were on, in the state they last saw it."; "Never use the back link component together with the Breadcrumbs component."; "For more complex user journeys, consider using different link text, like 'Go back to [page]'." and, of the default "Back", "In this case, if you used 'Back', it might not be clear to users what they are going back to." GOV.UK also says to "do research with your users to learn which they find more helpful" when a service could use either, and to hide the link when it cannot work without JavaScript. Pointing a link at the parent when there is no previous screen, and not drawing it without a destination, are this system's choices and sit in the Default. The shipped component does not check any of this and cannot know where a link leads.
 ## Tabs
 
 Two components share the name "tabs" and are not interchangeable. *Panel tabs* swap content in place at one
@@ -563,20 +552,16 @@ selected tab destroys spatial memory (about stacked rows of tabs). That supports
 content placed above the strip.
 ### CMP-027 · A view someone may want to link to has its own address
 
-**Rule.** If a view is something a person may want to link to, bookmark, or come back to with the browser's
-Back button, it has its own URL: a page tab rather than a panel tab, and a segmented choice stored in the
-URL rather than in client-side state alone.
-**Why.** A panel swap has no address for a page header, a link or the Back button to point at, and it is the
-one option that cannot answer "why does yours look different from mine" when two people compare screens.
+**Rule.** A view that a person may reasonably want to link to or bookmark has its own URL: a page tab rather than a panel tab, and a segmented choice stored in the URL rather than in client-side state alone.
+**Why.** A panel swap has no address for a page header, a link or the browser's Back button to point at, and one option cannot answer "why does yours look different from mine" when two people compare screens.
 **Verify.**
 - manual: [for each tab and segment, copy the URL and open it elsewhere](manual-checks.md#cmp-027)
 **Decide.** Which views are addressable, and what the parameter is called.
 **Default.** `<rfg-page-tabs>` for addressable tabs. `<rfg-segmented-control>` dispatches `rfg-change` and
 leaves it to the host to put the value in the URL.
-**Refs.** None.
-**Status.** Beta.
-**Evidence.** No published source; reasoning, and one product's experience.
-
+**Refs.** [W3C, Architecture of the World Wide Web, Volume One](https://www.w3.org/TR/webarch/#identification).
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. Architecture of the World Wide Web: "A resource should have an associated URI if another party might reasonably want to create a hypertext link to it, make or refute assertions about it, retrieve or cache a representation of it". The Rule is that applied to a view of an app; the standard is about resources in general and does not mention tabs or segmented controls, so whether a given tab is a view worth a URL is the Decide. That Back returns a person to a view is reasoning, and one product's experience; it is not in the standard and the Rule does not depend on it.
 ## Segmented control
 
 ### CMP-026 · A control that chooses one of several options is a radio group

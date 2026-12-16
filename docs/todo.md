@@ -23,7 +23,7 @@ Each is detailed in its own section below where it has one.
   no rule says "heard". See [Screen-reader sheet](#screen-reader-sheet-written-not-run).
 - **Release hold:** the 0.2.0 version bump and the adopter notice stay held until the chapters are done.
 - **Owner decisions** in this file: CMP-086, 023, 082, 043, 075, 080, FND-017 and COPY-016.
-- **Rules without a published source:** about 40 are Beta or Experimental with an Evidence line; 30 still without a direct source are in the table below. Sourced on 2026-12-16: Stable are A11Y-007, A11Y-011, COPY-008, COPY-009, COPY-014, CMP-012, CMP-046, CMP-075, CMP-078, CMP-081; Beta on one implementation's documentation are CMP-079 and CMP-080; CMP-020, CMP-077, COPY-013 and COPY-015 gained sources for part of the rule and keep their status (COPY-015 moved from Experimental to Beta).
+- **Rules without a published source:** about 40 are Beta or Experimental with an Evidence line; 26 still without a direct source are in the table below. Sourced on 2026-12-16: Stable are A11Y-007, A11Y-011, COPY-008, COPY-009, COPY-014, CMP-012, CMP-016, CMP-024, CMP-027, CMP-046, CMP-075, CMP-078, CMP-081; Beta on sources that support the core but not every clause is CMP-014; Beta on one implementation's documentation are CMP-079 and CMP-080; CMP-020, CMP-015, CMP-077, COPY-013 and COPY-015 gained sources for part of the rule and keep their status (COPY-015 moved from Experimental to Beta).
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
@@ -60,15 +60,11 @@ them is forgotten.
   | FND-019 | Beta | Directional glyphs share one frame of reference |
   | FND-020 | Experimental | A generic form verb carries no glyph |
   | CMP-001 | Beta | Variant is what the action means; size is where it sits |
-  | CMP-014 | Beta | An empty collection says why it is empty and what to do next |
   | CMP-015 | Beta | An empty state does not repeat an action that is already on screen |
-  | CMP-016 | Beta | A figure and its label are a name–value group, label first |
   | CMP-018 | Beta | A group of figures is named, and says what it counts and over what |
   | CMP-020 | Beta | The number drawn beside a list item is hidden from assistive technology |
   | CMP-022 | Beta | Soft tiles mean a thing; circles mean a person |
-  | CMP-024 | Beta | A back link is a real link to a stated destination |
   | CMP-026 | Beta | A control that chooses one of several options is a radio group |
-  | CMP-027 | Beta | A view someone may want to link to has its own address |
   | CMP-032 | Beta | Pagination says what is shown and how much there is |
   | CMP-034 | Beta | Break a list into pages when showing it whole would hurt |
   | CMP-039 | Beta | Use a modal only when the interruption is worth it |
