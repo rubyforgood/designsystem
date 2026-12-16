@@ -198,6 +198,9 @@ discoverability. A control left live costs a person one press and an explanation
 one makes them work out the reason alone.
 **Verify.**
 - manual: [list the no-op controls and what pressing each costs](manual-checks.md#a11y-011)
+- audit: `bin/design/adapters/storybook/behavior-checks/button.js#disabled-flat`
+- audit: `bin/design/adapters/storybook/behavior-checks/button.js#disabled-same`
+- audit: `bin/design/adapters/storybook/behavior-checks/button.js#disabled-contrast`
 **Decide.** Which controls are no-ops, and which of them cost something when pressed (the
 evidence this system uses to disable).
 **Default.** This system's own line, not research: disable a control that leads nowhere when
@@ -205,10 +208,13 @@ pressing it would cost something (a page reload, navigation to where you already
 reason in text; leave a control live when pressing it costs nothing and is harmless. Disable
 "reset" and the ends of pagination; leave "Today" live. A no-op is tolerable only when its
 state would otherwise lead to something visible. A disabled link-shaped control is
-`aria-disabled` on a real link and stays focusable (`components/pagination.js`).
+`aria-disabled` on a real link and stays focusable (`components/pagination.js`). A disabled `<rfg-button>`
+looks the same in every variant: a flat neutral fill, muted text and a hairline border, no hover change,
+not the variant's color faded with opacity. Its label measures 4.35:1 and the audit holds it at 3:1 or
+better, a floor this system chose, since WCAG exempts inactive controls from contrast.
 **Refs.** [GOV.UK Design System, Button](https://design-system.service.gov.uk/components/button/); [GitHub Primer, Button accessibility](https://primer.style/product/components/button/accessibility/); WCAG 4.1.2, 3.2.2.
 **Status.** Stable.
-**Evidence.** Sources read 2026-12-16. GOV.UK: "Disabled buttons have poor contrast and can confuse some users, so avoid them if possible." and "Only use disabled buttons if research shows it makes the user interface easier to understand." Primer: "There are rare cases where it's ok to disable a Button, but it should generally be avoided." and, of a native disabled button, "they won't be discovered as they won't take keyboard focus." The Rule is what those two say. The cost-of-pressing line in the Default (reload, navigation, "Today") is this system's judgment: neither source states it, and GOV.UK asks for research before disabling at all, which this system has not done. What would settle it: a usability test of the reset and pagination controls disabled against live.
+**Evidence.** Sources read 2026-12-16. GOV.UK: "Disabled buttons have poor contrast and can confuse some users, so avoid them if possible." and "Only use disabled buttons if research shows it makes the user interface easier to understand." Primer: "There are rare cases where it's ok to disable a Button, but it should generally be avoided." and, of a native disabled button, "they won't be discovered as they won't take keyboard focus." The Rule is what those two say. The cost-of-pressing line in the Default (reload, navigation, "Today") is this system's judgment: neither source states it, and GOV.UK asks for research before disabling at all, which this system has not done. What would settle it: a usability test of the reset and pagination controls disabled against live. How disabled buttons look is not settled across systems. Atlassian's DESIGN.md has one disabled recipe, "button-disabled", with "backgroundColor: transparent", "'text-disabled': '#080F214A'" and "'border-disabled': '#0515240F'", and gives primary and danger no disabled entry of their own. Carbon's disabled-states pattern says disabled is "most commonly styled by a decrease in opacity with no hover state change", which is what this system did before. USWDS says "Form elements with the `disabled` or `aria-disabled` attribute now get consistent styling and have proper color contrast." and "Disabled styles do not replace disabled behavior." (read 2026-12-16 from the pages as served). The one neutral treatment follows Atlassian's single recipe; the 3:1 floor on the label is this system's own, and no source read here requires it on a disabled control.
 
 ### A11Y-012 · Focus is always visible
 

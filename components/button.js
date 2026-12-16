@@ -191,16 +191,29 @@ const STYLES = css`
     outline-color: var(--color-danger);
   }
 
-  /* Native "disabled" (button mode only — anchors don't support this attribute). */
-  rfg-button .control:disabled {
+  /* A disabled button looks the same whatever its variant: a flat neutral fill, muted text and a
+     hairline border, with no hover change. It is not the variant's own color faded with opacity,
+     which left white text on a faint fill at about 1.8:1 (and a faded danger button that still read
+     as red). One treatment is also what scales: a new variant needs no disabled rule of its own.
+     The label is neutral-500 on neutral-100, 4.35:1. WCAG exempts inactive controls from contrast,
+     so that is this system's own floor, not a requirement; behavior-checks/button.js holds it.
+     "rfg-button[disabled]" (reflected from the property) lifts the selector to the specificity of the
+     variants' own :hover rules, and this block comes after them. Native "disabled" is button mode;
+     aria-disabled is link mode ("inert on arrival"), which stays focusable, so its focus ring is
+     left alone. */
+  rfg-button[disabled] .control:is(:disabled, [aria-disabled="true"]) {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-500);
+    border-color: var(--color-neutral-200);
+    filter: none;
     cursor: not-allowed;
-    opacity: 0.55;
   }
 
-  /* "Inert on arrival" (link mode): aria-disabled, not "disabled" — stays focusable. */
-  rfg-button .control[aria-disabled="true"] {
-    cursor: not-allowed;
-    opacity: 0.55;
+  @media (forced-colors: active) {
+    rfg-button[disabled] .control:is(:disabled, [aria-disabled="true"]) {
+      color: GrayText;
+      border-color: GrayText;
+    }
   }
 
   rfg-button .icon-slot {

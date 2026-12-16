@@ -333,13 +333,37 @@
       "fixture_tested": false,
       "id": "A11Y-011",
       "status": "Stable",
-      "tier": "manual",
+      "tier": "automated",
       "title": "Disable a control only when pressing it would cost something",
       "verify": [
         {
           "check": null,
           "kind": "manual",
           "ref": "manual-checks.md#a11y-011",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "disabled-flat",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "disabled-same",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "disabled-contrast",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
           "run": true,
           "stack": null
         }

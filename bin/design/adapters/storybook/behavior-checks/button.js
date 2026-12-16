@@ -142,6 +142,38 @@ const checkDisabledButton = async () => {
   }];
 };
 
+// A disabled button looks the same in every variant: opaque, a neutral fill, a label that keeps 3:1
+// against that fill (WCAG exempts inactive controls, so this is the system's own floor), and no hover
+// change. The old treatment faded the variant's own color with opacity, about 1.8:1.
+const checkDisabledEveryVariant = async () => {
+  const hosts = [...document.querySelectorAll("rfg-button")];
+  if (hosts.length < 5) return [{ name: "story renders a disabled button for every variant", ok: false, detail: `${hosts.length} buttons` }];
+  await Promise.all(hosts.map((h) => h.updateComplete));
+  const cv = document.createElement("canvas").getContext("2d");
+  const rgb = (s) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#fff"; cv.fillStyle = s; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+  const lum = (c) => { const f = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+  const contrast = (a, b) => { const x = lum(rgb(a)), y = lum(rgb(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const read = (h) => { const c = h.querySelector(".control"); const s = getComputedStyle(c); return { variant: h.getAttribute("variant"), native: c.disabled, opacity: s.opacity, fill: s.backgroundColor, ink: s.color, border: s.borderTopColor }; };
+  const before = hosts.map(read);
+  const out = [];
+  // CHECK disabled-flat
+  out.push({
+    name: "a disabled button is opaque, not its variant's color faded",
+    ok: before.every((r) => r.native && r.opacity === "1"),
+    detail: before.map((r) => `${r.variant} ${r.opacity}`).join(", "),
+  });
+  // CHECK disabled-same
+  out.push({
+    name: "every variant draws the same disabled fill, label and border",
+    ok: before.every((r) => r.fill === before[0].fill && r.ink === before[0].ink && r.border === before[0].border),
+    detail: before.map((r) => `${r.variant} ${r.fill}`).join(", "),
+  });
+  // CHECK disabled-contrast
+  const ratio = contrast(before[0].ink, before[0].fill);
+  out.push({ name: "the disabled label is 3:1 or better against its fill", ok: ratio >= 3, detail: ratio.toFixed(2) + ":1" });
+  return out;
+};
+
 // A plain link button is a real <a href> that navigates.
 const runLink = async (page) => {
   await page.evaluate(() => document.querySelector("rfg-button").updateComplete);
@@ -282,6 +314,7 @@ module.exports = [
   { id: "components-button--ghost", tag: "rfg-button", check: variantCheck },
   { id: "components-button--ghost-danger", tag: "rfg-button", run: runGhostDanger },
   { id: "components-button--disabled-button", tag: "rfg-button", check: checkDisabledButton },
+  { id: "components-button--disabled-every-variant", tag: "rfg-button", check: checkDisabledEveryVariant },
   { id: "components-button--link", tag: "rfg-button", run: runLink },
   { id: "components-button--disabled-link", tag: "rfg-button", run: runDisabledLink },
   { id: "components-button--with-icon", tag: "rfg-button", check: checkWithIcon },

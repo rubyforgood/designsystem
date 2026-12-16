@@ -110,6 +110,28 @@ export const DisabledButton = {
   name: "Disabled button",
 };
 
+// A disabled button is one neutral treatment whatever its variant: no faded fill, no hover change.
+export const DisabledEveryVariant = {
+  name: "Disabled, every variant",
+  render: () => html`
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <rfg-button variant="primary" disabled>Primary</rfg-button>
+      <rfg-button variant="secondary" disabled>Secondary</rfg-button>
+      <rfg-button variant="danger" disabled>Danger</rfg-button>
+      <rfg-button variant="ghost" disabled>Ghost</rfg-button>
+      <rfg-button variant="ghost_danger" disabled>Ghost danger</rfg-button>
+    </div>
+  `,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Every disabled variant draws the same flat neutral fill with muted text and a hairline border, so a disabled Danger button no longer reads as red. The label keeps at least 3:1 against the fill (it measures 4.35:1). WCAG exempts inactive controls from contrast, so that floor is this system's own.",
+      },
+    },
+  },
+};
+
 // --- Link mode: plain, and "inert on arrival" ---
 
 export const Link = {
