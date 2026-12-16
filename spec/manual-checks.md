@@ -245,7 +245,7 @@ name is not its `title`.
 
 **Look at.** Labels longer than three words.
 **How.** Read each beside the page heading and card title above it.
-**Pass.** No label repeats words those two already supply.
+**Pass.** No label repeats words those two already supply. A link that has dropped those words has the heading or title in its own paragraph, list item or table cell (WCAG 2.4.4's link context); if the heading is elsewhere, the link keeps its own words.
 
 <a id="copy-010"></a>
 ## COPY-010 · One voice

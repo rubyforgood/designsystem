@@ -4011,7 +4011,7 @@
       "file": "spec/copy.md",
       "fixture_tested": true,
       "id": "COPY-008",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "A button label is the verb that will happen",
       "verify": [
@@ -4039,7 +4039,7 @@
       "file": "spec/copy.md",
       "fixture_tested": false,
       "id": "COPY-009",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "manual",
       "title": "A label does not repeat what is already on screen",
       "verify": [
@@ -4160,7 +4160,7 @@
       "file": "spec/copy.md",
       "fixture_tested": false,
       "id": "COPY-014",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "manual",
       "title": "Supporting text says something the title does not",
       "verify": [
@@ -4178,7 +4178,7 @@
       "file": "spec/copy.md",
       "fixture_tested": false,
       "id": "COPY-015",
-      "status": "Experimental",
+      "status": "Beta",
       "tier": "manual",
       "title": "Domain vocabulary is explained where it is used",
       "verify": [

@@ -23,7 +23,7 @@ Each is detailed in its own section below where it has one.
   no rule says "heard". See [Screen-reader sheet](#screen-reader-sheet-written-not-run).
 - **Release hold:** the 0.2.0 version bump and the adopter notice stay held until the chapters are done.
 - **Owner decisions** in this file: CMP-086, 023, 082, 043, 075, 080, FND-017 and COPY-016.
-- **Rules without a published source:** about 40 are Beta or Experimental with an Evidence line; 33 still without a source are in the table below. Sourced on 2026-12-16: Stable are A11Y-007, A11Y-011, CMP-012, CMP-046, CMP-075, CMP-078, CMP-081; Beta on one implementation's documentation are CMP-079 and CMP-080; CMP-020 and CMP-077 gained sources for part of the rule and stay Beta and Experimental.
+- **Rules without a published source:** about 40 are Beta or Experimental with an Evidence line; 30 still without a direct source are in the table below. Sourced on 2026-12-16: Stable are A11Y-007, A11Y-011, COPY-008, COPY-009, COPY-014, CMP-012, CMP-046, CMP-075, CMP-078, CMP-081; Beta on one implementation's documentation are CMP-079 and CMP-080; CMP-020, CMP-077, COPY-013 and COPY-015 gained sources for part of the rule and keep their status (COPY-015 moved from Experimental to Beta).
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
@@ -52,10 +52,7 @@ them is forgotten.
 
   | Rule | Status | Title |
   |---|---|---|
-  | COPY-008 | Beta | A button label is the verb that will happen |
-  | COPY-009 | Beta | A label does not repeat what is already on screen |
   | COPY-013 | Beta | Instructional copy describes the whole control under it |
-  | COPY-014 | Beta | Supporting text says something the title does not |
   | COPY-015 | Experimental | Domain vocabulary is explained where it is used |
   | FND-002 | Beta | Each text role has one treatment, defined once |
   | FND-004 | Beta | One case convention, enforced on what the reader sees |

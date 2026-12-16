@@ -162,16 +162,13 @@ acknowledgement labels you accept.
 and "Cancel" for a form. The audit flags a button whose whole label is "Submit" (so "Submit report"
 passes), and an adapter adds more with `COPY = { genericButtons: ["ok"] }`. Whether a label names the
 action that actually happens stays manual.
-**Refs.** WCAG 2.4.6. See [FND-020](foundations.md#fnd-020--a-generic-form-verb-carries-no-glyph) and
+**Refs.** [Atlassian Design System, Button usage](https://atlassian.design/components/button/usage); WCAG 2.4.6. See [FND-020](foundations.md#fnd-020--a-generic-form-verb-carries-no-glyph) and
 [FND-021](foundations.md#fnd-021--a-label-that-means-two-things-is-a-labeling-fault).
-**Status.** Beta.
-**Evidence.** Apple and Material back the verb; "generic button label" list is this audit's. What would settle it: Check the list against more guides.
-
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. Atlassian: "Use action verbs or phrases to tell the user what will happen next"; "Start with the verb and specify what is being acted on."; "vague and generic labels that make the user read the dialog before taking action" are what it says not to use; "Use consistent language for the button and other text" describing the same action Apple's and Material's guidance, quoted in the Why, was read in an earlier session; those pages are drawn by script, so I could not fetch them to re-check the wording today. The two-or-three-word guide is a rule of thumb, supported only by Atlassian's "Use concise, easy to scan button labels"; the list of generic labels the audit flags is this audit's, not a published one. What would settle it: check that list against more guides.
 ### COPY-009 · A label does not repeat what is already on screen
 
-**Rule.** A label does not restate context a heading or a card title already supplies. Where a longer
-form genuinely helps, it belongs in what the button opens, where naming the thing tells the reader
-something.
+**Rule.** A label does not restate context that a heading or a card title already supplies. Where a longer form genuinely helps, it belongs in what the button opens, where naming the thing tells the reader something. A link keeps enough of its own words to be understood from the context WCAG 2.4.4 counts: text in the same paragraph, list item or table cell, not a heading elsewhere on the page.
 **Why.** The heading and the card are the context a link or button is read in, and repeating them is
 redundancy, not extra safety. A five-word label in a card titled "Users" under a page about one
 organization spends three of its words saying what the page already said twice.
@@ -179,10 +176,9 @@ organization spends three of its words saying what the page already said twice.
 - manual: [compare each label with the heading above it](manual-checks.md#copy-009)
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
-**Refs.** WCAG 2.4.4.
-**Status.** Beta.
-**Evidence.** The redundancy argument is reasoning, not a published finding. What would settle it: A usability source, or a screen-reader reading test.
-
+**Refs.** [REI Cedar, Button](https://cedar.rei.com/components/button); [Microsoft, User interface text](https://learn.microsoft.com/en-us/windows/win32/uxguide/text-ui); [WCAG 2.2, programmatically determined link context](https://www.w3.org/TR/WCAG22/#dfn-programmatically-determined-link-context); WCAG 2.4.4.
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. REI Cedar, on button labels: "Never repeat the context of a label when the context is already clear". Microsoft: "eliminate duplicate words and statements, both within and across controls" and "don't be redundant and don't explain the obvious". WCAG 2.2: programmatically determined link context "includes text that is in the same paragraph, list item, or table cell as the link or in a table header cell that is associated with the table cell that contains the link"; a heading above a card counts only if the card is built so that it is in that cell, list item or paragraph, which is why the last sentence of the Rule is there. The sources are style guides, not a study; whether a shorter label reads better is their judgment, which this rule follows.
 ### COPY-010 · One voice, chosen on purpose
 
 **Rule.** The product chooses a voice (who "speaks" and to whom) and uses it everywhere. Mixing "my"
@@ -264,10 +260,9 @@ reads as though the items were already chosen.
 - manual: [read each instruction against its form](manual-checks.md#copy-013)
 **Decide.** Nothing: holds as written.
 **Default.** n/a.
-**Refs.** WCAG 3.3.2.
-**Evidence.** No published guide I checked states this one; it comes from one product's review.
+**Refs.** [Understanding SC 3.3.2](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html); [GOV.UK Design System, Date input](https://design-system.service.gov.uk/components/date-input/); WCAG 3.3.2.
 **Status.** Beta.
-
+**Evidence.** Sources read 2026-12-16, and they support the rule only indirectly. Understanding 3.3.2, of a group of controls whose own labels do not say what the group is for: "authors do need to provide an overarching label, legend or instructions", which puts the instruction at the level of the group. The GOV.UK date input example attaches its hint to the `fieldset`, not to one of the three fields, with `aria-describedby`; that is a code example on the page, not a sentence that states this rule. No published guide I found says that an instruction above a compound control describes all of it, so the rule stays Beta. What would settle it: a source that states it, or a reading test on the example in the Why.
 ### COPY-014 · Supporting text says something the title does not
 
 **Rule.** A subtitle or description earns its place by adding what the label does not convey. Read the
@@ -280,10 +275,9 @@ places saying overlapping things is worse than either alone.
 **Decide.** What each kind of page's supporting text is for.
 **Default.** An index says what to do here, in a verb-led sentence. A detail page says which record it
 is. A new or edit page says what submitting will do.
-**Refs.** n/a.
-**Evidence.** No published guide states this directly. Microsoft's "make every word count" and "remove words that don't add substance" are the nearest.
-**Status.** Beta.
-
+**Refs.** [Microsoft, User interface text](https://learn.microsoft.com/en-us/windows/win32/uxguide/text-ui).
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. Microsoft: "Supplemental instructions elaborate on the main instruction without simply re-wording it." and "Don't repeat the main instruction with slightly different wording. Instead, omit the supplemental instruction if there is nothing more to add." The same page lists "Eliminate redundant text" among its five things to do, which covers the last sentence of the Rule (a subtitle that repeats a count or summary the page already states). The Rule's one-line test (read the title, then the subtitle) and the Default (what each kind of page's supporting text is for) are this system's, not the source's.
 ### COPY-015 · Domain vocabulary is explained where it is used
 
 **Rule.** Where the interface uses a term a new user does not arrive knowing, its in-place explanation
@@ -295,10 +289,9 @@ where they meet it.
 - manual: [list the terms a new user would not know](manual-checks.md#copy-015)
 **Decide.** Which terms are domain vocabulary for your readers.
 **Default.** n/a.
-**Refs.** n/a. The related WCAG criterion for unusual words is Level AAA, a goal rather than a requirement here.
-**Evidence.** No published guide I checked states this one; it comes from one product's review.
-**Status.** Experimental.
-
+**Refs.** [Microsoft, User interface text](https://learn.microsoft.com/en-us/windows/win32/uxguide/text-ui) (supplemental instructions "define terminology"); the WCAG criterion on unusual words is Level AAA, a goal rather than a requirement here.
+**Status.** Beta.
+**Evidence.** Sources read 2026-12-16. Microsoft, of the supplemental instruction: "You can provide more detailed information, provide context, and define terminology." That supports defining a term in the interface, where the reader is. It does not say a definition must carry the action too, or that cutting it is a false economy; those parts of the Rule are this system's own, from one product's review, and WCAG 3.1.3 (Unusual Words) asks only for a mechanism to find a definition and is Level AAA. What would settle it: a reading test with a new user on the example in the Rule.
 ### COPY-016 · Every claim about behavior is true of the implementation
 
 **Rule.** A sentence that says what a control does or what a page contains is checked against the code
