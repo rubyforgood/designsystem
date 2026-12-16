@@ -444,11 +444,9 @@ person and sometimes a category, a reader cannot use the shape to tell which.
 **Decide.** The shapes your product uses for each.
 **Default.** `<rfg-icon-tile>` is a rounded square; `<rfg-avatar>` is a circle. Tile and avatar share the
 28px and 36px sizes, but are separate components.
-**Refs.** None.
+**Refs.** [Atlassian Design System, Avatar usage](https://atlassian.design/components/avatar/usage).
 **Status.** Beta.
-**Evidence.** No published source; this is a consistency argument and has not been tested with readers.
-A numbered step's disc is also a circle, so the convention is "a circle with initials", not "any circle".
-
+**Evidence.** Sources read 2026-12-16. Atlassian: "Use circle avatars to represent a person." and "Use square avatars to represent other entities, such as a project, repository or space." That is the same split, a circle for a person and a different shape for everything else, in one published system. It says nothing about soft-colored tiles for a figure, a status or a category, and nothing about initials, so those parts are this system's extension; it has not been tested with readers. A numbered step's disc is also a circle, so the convention is "a circle with initials", not "any circle".
 ## Card
 
 ### CMP-023 · The card's surface is available without its structure
