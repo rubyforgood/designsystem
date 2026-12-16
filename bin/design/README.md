@@ -850,6 +850,11 @@ overflow, asks each text node inside it where the text is drawn. A box with text
 It says how many boxes it read, so a page with none does not read as clean about them. It does not check the second half of the rule, that the full text
 can be reached; that stays manual.
 
+`short-viewport-audit.js` (RSP-010) loads each page at 740 by 360 (`SHORT_VIEWPORT` or the `SHORT` variable `740x360`) and adds up the height covered by
+fixed and sticky elements, as unioned vertical bands so overlapping bars count once. A sticky element with `top` and `bottom` both `auto` (a frozen
+column) and an element slid out of view (a drawer) are not counted. More than half the height (`SHORT_CHROME_SHARE`, or `SHARE`) is a finding, and the
+run says how many elements it counted. `CHROME_IGNORE` names a selector for third-party widgets the app does not own.
+
 `live-results-audit.js` (PAT-049 to PAT-051, PAT-053, PAT-054) changes a select on a list that updates in place and reads what the
 page does: the status region says how many results there are now, focus stays on the select, the status element is the same one
 as before and is outside the replaced results, the results are not a live region, the address carries the new value, and the export

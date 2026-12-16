@@ -38,7 +38,7 @@ portable beyond the app it was first found on, including where it turned out *no
 | [`tokens/`](tokens/) | Design tokens as a Tailwind v4 `@theme` block: color, type, spacing, radius, elevation, with the Portable rule and the Local default value stated separately for each. |
 | [`components/`](components/README.md) | An installable Web Components layer (Lit) implementing the spec's Components chapter in code — `npm install`-able or copy a single standalone file. Twenty-nine components, every portable one in the spec's Components chapter except Charts. See [ADR 14](docs/architecture/decisions/0014-add-an-installable-component-layer.md). |
 | [Storybook](https://rubyforgood.github.io/designsystem/) | Every component, live and previewable in a browser — no clone required. Redeployed on every push to `main`. |
-| [`bin/design/`](bin/design/README.md) | 55 executable audits (WCAG conformance, copy quality, dead code, and more) built on an adapter seam: point one small file (`targets.js`) at your app and most of the suite runs unmodified. |
+| [`bin/design/`](bin/design/README.md) | 56 executable audits (WCAG conformance, copy quality, dead code, and more) built on an adapter seam: point one small file (`targets.js`) at your app and most of the suite runs unmodified. |
 | [`examples/reference-app/`](examples/reference-app/) | A second, deliberately non-Rails adapter target: proof (and, honestly, some disproof) that the adapter claim holds. See [`docs/portability/adapter-reference-app.md`](docs/portability/adapter-reference-app.md). |
 | [`docs/field-notes.md`](docs/field-notes.md) | The evidence index: what's measured, what's historical, and the rule for not citing another app's own numbers as claims about your app. |
 | [`docs/portability/`](docs/portability/) | The genericization work itself: what's proven portable, what's still Local, what's an honest known gap. |
@@ -187,11 +187,11 @@ before assuming one that hasn't been tested against a second adapter will just w
 Early, and honest about it. As of 2026-12-11:
 
 - **The spec** is nine chapters (accessibility, foundations, components, patterns, copy, responsive behavior, auditing, adopting, governance) and 290
-  rules with stable IDs. 204 are checked by an executable audit, one on a single stack, and 85 by a written manual procedure.
+  rules with stable IDs. 205 are checked by an executable audit, one on a single stack, and 84 by a written manual procedure.
   [`spec/coverage.md`](spec/coverage.md) lists what no audit verifies. Rules that rest on no published source are Beta or Experimental and say why in an Evidence line. No chapter has been read cold by someone who did not write it yet.
   The version that described one app specifically is archived ([ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md),
   [ADR 18](docs/architecture/decisions/0018-rewrite-the-spec-as-chapters-with-stable-rule-ids.md)).
-- **The audits** are 55 scripts behind an adapter seam. Two adapters run in CI beside the Rails one: the reference app, where
+- **The audits** are 56 scripts behind an adapter seam. Two adapters run in CI beside the Rails one: the reference app, where
   [`known-outcomes.js`](bin/design/adapters/reference-app/known-outcomes.js) pins 37 outcomes, and the built Storybook site. The scripts that check the
   checks (fixtures with a mutant for each check, the pinned outcomes, the behavior checks) are described in [Auditing](spec/auditing.md). Engine
   coverage is Chromium; Firefox and WebKit runs exist and are not yet blocking (see [`docs/todo.md`](docs/todo.md)).

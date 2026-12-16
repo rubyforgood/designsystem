@@ -54,7 +54,9 @@ function layout(role, title, body) {
 <style>
   body { font-family: sans-serif; margin: 0; }
   a:focus, button:focus { outline: 2px solid #2563eb; outline-offset: 2px; }
-  .app-header { display: flex; justify-content: space-between; padding: 8px 16px; border-bottom: 1px solid #ddd; }
+  /* The header stays at the top as the page scrolls, about 45px of a 360px landscape phone (RSP-010), and scroll-padding keeps a focused control from sitting under it (WCAG 2.4.11). */
+  html { scroll-padding-top: 56px; }
+  .app-header { display: flex; justify-content: space-between; padding: 8px 16px; border-bottom: 1px solid #ddd; position: sticky; top: 0; background: #fff; z-index: 10; }
   .layout { display: flex; min-height: 100vh; }
   .sidebar { width: 200px; padding: 16px; border-right: 1px solid #ddd; }
   .sidebar a { display: block; padding: 6px 0; }

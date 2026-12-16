@@ -191,6 +191,13 @@ looked: (out) => (out.match(/(\d+) clipping box/) || [])[1],
 pass: /none -- every box that clips text/,
 fail: /text cut off with nothing to say so \([1-9]/,
 },
+// short-viewport-audit.js adds up the fixed and sticky chrome on a 740 by 360 screen. "N page view(s) read" is the count loaded and "M fixed or sticky element(s) counted" what it added up; a page with none says so and is not counted as a pass about anything.
+"short-viewport-audit.js": {
+examined: (out) => (out.match(/(\d+) page view\(s\) read/) || [])[1],
+looked: (out) => (out.match(/(\d+) fixed or sticky element/) || [])[1],
+pass: /none -- fixed and sticky chrome covers at most/,
+fail: /too little of a short viewport \([1-9]/,
+},
 // target-size-audit.js measures each control against WCAG 2.5.8 with its exceptions. "N page view(s) read" is the count loaded and "M target(s) measured" the controls it looked at.
   "target-size-audit.js": {
     examined: (out) => (out.match(/(\d+) page view\(s\) read/) || [])[1],
@@ -292,6 +299,12 @@ const MUTANTS = [
 { audit: "clipped-text-audit.js", check: "clipped-text-says-so", find: "if (r.width <= 1 || r.height <= 1) continue;", replace: "if (false) continue;" },
 { audit: "clipped-text-audit.js", check: "clipped-text-says-so", find: "if (clipX && (r.right > right + SLACK || r.left < left - SLACK))", replace: "if (false)" },
 { audit: "clipped-text-audit.js", check: "clipped-text-says-so", find: "if (clipY && (r.bottom > bottom + SLACK || r.top < top - SLACK))", replace: "if (false)" },
+{ audit: "short-viewport-audit.js", check: "short-viewport-chrome", find: "if (r.covered > r.vh * SHARE) findings.push(", replace: "if (false) findings.push(" },
+{ audit: "short-viewport-audit.js", check: "short-viewport-chrome", find: "covered += bottom - Math.max(top, cursor);", replace: "covered += bottom - top;" },
+{ audit: "short-viewport-audit.js", check: "short-viewport-chrome", find: 'if (cs.position === "sticky" && cs.top === "auto" && cs.bottom === "auto") return false;', replace: "" },
+{ audit: "short-viewport-audit.js", check: "short-viewport-chrome", find: "r.right > 0 && r.left < vw && ", replace: "" },
+{ audit: "short-viewport-audit.js", check: "short-viewport-chrome", find: 'if (cs.position !== "fixed" && cs.position !== "sticky") return false;', replace: 'if (cs.position !== "fixed") return false;' },
+{ audit: "short-viewport-audit.js", check: "short-viewport-chrome", find: 'if (cs.position !== "fixed" && cs.position !== "sticky") return false;', replace: 'if (cs.position !== "sticky") return false;' },
 { audit: "target-size-audit.js", check: "target-size-minimum", find: "if (r.small.length) findings.push(", replace: "if (false) findings.push(" },
   { audit: "target-size-audit.js", check: "target-size-minimum", find: '.filter(({ el }) => !el.closest("p, li"))', replace: "" },
   { audit: "target-size-audit.js", check: "target-size-minimum", find: "for (const l of el.labels || [])", replace: "for (const l of [])" },

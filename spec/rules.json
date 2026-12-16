@@ -7053,12 +7053,20 @@
     },
     {
       "file": "spec/responsive.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "RSP-010",
       "status": "Experimental",
-      "tier": "manual",
+      "tier": "automated",
       "title": "Fixed chrome leaves most of a short viewport to the content",
       "verify": [
+        {
+          "check": "short-viewport-chrome",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "bin/design/short-viewport-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",

@@ -175,14 +175,17 @@ of the viewport's height.
 **Why.** A fixed header and a sticky bar that are fine at 900 pixels tall leave a few lines of content at 360, which a person must
 scroll to read; WCAG 1.4.10 asks for horizontally scrolling content to work at a height equivalent to 256 CSS pixels.
 **Verify.**
+- audit: `bin/design/short-viewport-audit.js#short-viewport-chrome`
 - manual: [procedure](manual-checks.md#rsp-010)
 **Decide.** Whether chrome collapses or scrolls away on a short viewport.
 **Default.** Chrome that is not fixed below a height.
 **Refs.** [WCAG 2.2, Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
 **Status.** Experimental.
-**Evidence.** "Half" and 740 by 360 are one app's thresholds, from an audit that measures the union of the fixed and sticky bands (so
-overlapping bars are not counted twice); that audit is in `responsive-audit.js`, coupled to one app, and is not ported. The 256 height is the
-standard's, for content that scrolls horizontally, and is the nearest source.
+**Evidence.** "Half" and 740 by 360 are one app's thresholds, from an audit that measures the union of fixed and sticky bands (so
+overlapping bars are not counted twice); the audit is now `short-viewport-audit.js`, with the viewport and the share as adapter
+settings, and fixtures for fixed bars, sticky bars, and the look-alikes that cover no height (overlapping bars, a frozen column, a
+drawer slid out of view). It does not check that the page's own content can be read past the chrome, and it reads the page at rest.
+The 256 height is the standard's, for content that scrolls horizontally, and is the nearest source.
 
 ### RSP-011 · Text is not cut off with no way to read the rest
 

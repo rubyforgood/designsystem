@@ -3092,7 +3092,9 @@
       ]
     },
 
-    {"audit":"clipped-text-audit.js","checks":["clipped-text-says-so"],"rules":["RSP-011"],"runs":[{"page":"RSP-011/fail-nowrap.html","expect":"fail","contains":"cuts \"Quarterly volunteer"},{"page":"RSP-011/fail-height.html","expect":"fail","contains":"(downward)"},{"page":"RSP-011/fail-ancestor.html","expect":"fail","contains":"cuts \"Distribution center"},{"page":"RSP-011/pass.html","expect":"pass"}]}
+    {"audit":"clipped-text-audit.js","checks":["clipped-text-says-so"],"rules":["RSP-011"],"runs":[{"page":"RSP-011/fail-nowrap.html","expect":"fail","contains":"cuts \"Quarterly volunteer"},{"page":"RSP-011/fail-height.html","expect":"fail","contains":"(downward)"},{"page":"RSP-011/fail-ancestor.html","expect":"fail","contains":"cuts \"Distribution center"},{"page":"RSP-011/pass.html","expect":"pass"}]},
+
+    {"audit":"short-viewport-audit.js","checks":["short-viewport-chrome"],"rules":["RSP-010"],"runs":[{"page":"RSP-010/fail-fixed.html","expect":"fail","contains":"covers 210px of a 360px viewport"},{"page":"RSP-010/fail-sticky.html","expect":"fail","contains":"covers 200px of a 360px viewport"},{"page":"RSP-010/pass.html","expect":"pass"}]}
 
   ]
 }

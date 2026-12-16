@@ -407,6 +407,12 @@ reported nothing, which says nothing about the app: it had no box that clips tex
 (`.title`), so the audit reads 3 boxes at 320 px and reports none; a copy without the ellipsis and with a 5rem box was reported (`span.title cuts "Second item"`).
 `known-outcomes.js` holds it (38 entries).
 
+## Added 2026-12-16: chrome on a short viewport (RSP-010)
+`short-viewport-audit.js`, written from the Rails-coupled `shortViewportChrome` in `responsive-audit.js` (the app-specific selectors removed, the threshold and viewport
+made adapter exports), first counted 0 fixed or sticky elements on both pages: the reference app had no chrome, so its clean result said nothing. Its header is now
+sticky (about 37px of 360, with `scroll-padding-top` so a focused control is not under it), and the audit counts one element on each page and reports nothing. A copy with
+a header 160px taller was reported on both pages (187px of 360). `known-outcomes.js` holds it (39 entries).
+
 ## Added 2026-12-11: the adapter check (ADP-006)
 `adapter-check.js` reports on the reference adapter: 3 screens, `member@example.org` visits 2 and `admin@example.org` visits 1, and a sign-in that loads
 `/dashboard`; no findings. Its 14 inline controls (a missing function, no screens, a repeated or relative path, a role that visits nothing, a screen no
