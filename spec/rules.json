@@ -4341,7 +4341,7 @@
       "file": "spec/foundations.md",
       "fixture_tested": true,
       "id": "FND-004",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "One case convention, enforced on what the reader sees",
       "verify": [
@@ -4487,7 +4487,7 @@
       "file": "spec/foundations.md",
       "fixture_tested": false,
       "id": "FND-010",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "manual",
       "title": "One spacing scale",
       "verify": [

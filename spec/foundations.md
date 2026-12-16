@@ -45,10 +45,9 @@ line height in `rem` so browser zoom works: `--text-title` (1.5rem), `--text-hea
 `--text-subheading`, `--text-body` and `--text-label` (0.875rem), `--text-meta` (0.75rem). Secondary text
 is body size in a quieter neutral, so it has no token. The sizes suit a dense data application; a
 content-heavy product should raise `--text-body`.
-**Refs.** n/a.
+**Refs.** [Carbon, Typography](https://carbondesignsystem.com/elements/typography/overview/).
 **Status.** Beta.
-**Evidence.** Reasoning only; no cited evidence that one-treatment-per-role reduces drift. What would settle it: Evidence, or accept as design practice.
-
+**Evidence.** Sources read 2026-12-16. Carbon: "Type tokens are pre-set configurations of typographic elements such as font size, weight, or leading (line height)", and "Selecting the appropriate type style is determined by layout or template structure". That supports a role being a named, fixed configuration that a component or template selects. It does not say a page may not choose its own, or that one treatment per role reduces drift; that claim is reasoning. What would settle it: a source that says it, or accepting it as design practice.
 ### FND-003 · Heading level is structure, not size
 
 **Rule.** A heading's level (`h1` to `h6`) says where it sits in the document outline. Its size is set
@@ -66,25 +65,17 @@ breaks it, and a screen reader user hears a structure that does not match what t
 
 ### FND-004 · One case convention, enforced on what the reader sees
 
-**Rule.** Interface text follows one case convention (for example sentence case) across headings,
-buttons, labels, table headers, navigation, and messages, with a short list of exceptions for proper
-nouns and acronyms. The convention is checked against the *rendered* text, so a `text-transform`
-cannot quietly reintroduce what the source avoided. Machine-readable output, such as the header row of
-an export, is not interface text and may follow its consumers' needs instead.
+**Rule.** Interface text follows one case convention (for example sentence case) across headings, buttons, labels, table headers, navigation, and messages, with a short list of exceptions for proper nouns and acronyms. Machine-readable output, such as a header row in an export, is not interface text and may follow its consumers' needs instead.
 **Why.** A convention that is checked only on headings survives everywhere else. Capitals applied by
 CSS read exactly as capitals typed, whatever the source says.
 **Verify.**
 - audit: `foundations-audit.js#text-transform`
 - manual: [scan rendered labels and computed `text-transform`](manual-checks.md#fnd-004)
 **Decide.** The convention, and the proper-noun and acronym exceptions.
-**Default.** Sentence case, with `text-transform: none` set explicitly wherever a library would
-otherwise apply one. No token: this is a content convention. The audit sees only what CSS
-transforms (a typed capital is source text, and stays a manual check); the adapter's
-`FOUNDATIONS.allowTransform` names text that may be uppercase.
-**Refs.** n/a.
-**Status.** Beta.
-**Evidence.** One case convention is this system's practice. What would settle it: the same as for FND-002, a source or accepting it as design practice.
-
+**Default.** Sentence case, with `text-transform: none` set explicitly wherever a library would otherwise apply one. The convention is checked on *rendered* text, so `text-transform` cannot quietly reintroduce a case the source avoided: capitals applied by CSS read exactly as capitals typed, whatever the source says. No token: it is a content convention. The audit sees only CSS transforms (a typed capital in source text stays a manual check); the adapter's `FOUNDATIONS.allowTransform` names text that may be uppercase.
+**Refs.** [GOV.UK style guide, A to Z](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style); [Atlassian Design System, Button usage](https://atlassian.design/components/button/usage).
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. GOV.UK: "Always use sentence case, even in page titles and service names." Atlassian, of button labels: "Use sentence-case capitalization." Both choose sentence case; neither names the other surfaces (table headers, navigation) one by one, so "across" them is the Rule's own generalization of "always", and the convention itself (sentence case) is a Default, not part of the Rule. Checking rendered text, not source, is this system's audit design.
 ## Color
 
 ### FND-005 · Semantic tones carry exactly one meaning each
@@ -194,10 +185,9 @@ vary between products: `--spacing-page-gutter` and `--spacing-card-gap` (1.5rem)
 `--spacing-card-padding` (1.25rem), `--spacing-cell-padding-x` and `-y` (1rem and 0.75rem), and
 `--spacing-field-gap` (1rem). A full numeric scale is not shipped, because it would duplicate the
 framework's.
-**Refs.** n/a.
-**Status.** Beta.
-**Evidence.** A spacing scale is conventional; the claim about alignment is not cited. What would settle it: A source.
-
+**Refs.** [Atlassian Design System, Spacing](https://atlassian.design/foundations/spacing/); [Carbon, Spacing](https://carbondesignsystem.com/elements/spacing/overview/); [GOV.UK Design System, Spacing](https://design-system.service.gov.uk/styles/spacing/).
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. Atlassian: "Our spacing system is built around a base unit of 8 pixels. This base unit determines the spacing scale and ensures visual consistency across apps." and "Each spacing value is a multiple of the base unit". Carbon: "Carbon's spacing system provides a consistent approach to layout design" and its scale uses "multiples of two, four, and eight". GOV.UK: "The Design System uses two different spacing scales" (a responsive and a static one, each a fixed list of values). Three systems ship one scale and say it makes the layout consistent. They differ on the base unit (8px, a 2x grid, and a 5px multiple), which is why the base is this system's Default and not part of the Rule. The Why's further claim, that ad hoc values leave nothing lining up, is reasoning; the sources say "consistency", not that.
 ### FND-011 · Elevation is a small named set, and the edge is a border
 
 **Rule.** Elevation is a small, named set (for example surface and overlay), and each name means one
@@ -349,10 +339,9 @@ its own word whichever frame the reader assumes. Fixing a mixed row means choosi
 **Decide.** The frame, and which words follow it.
 **Default.** Import points in and export points out. A download keeps its own glyph, because the two
 can share a page.
-**Refs.** n/a.
+**Refs.** [Eclipse, UI graphics style](https://wiki.eclipse.org/UI_Graphics_:_Design_:_Style).
 **Status.** Beta.
-**Evidence.** No published source; reasoning from an example (Import and Export arrows). What would settle it: A source.
-
+**Evidence.** Sources read 2026-12-16. The nearest published guide is Eclipse's UI graphics style, one project's: of its Import glyph, "Location and direction are important here to convey that an object will be imported from another location into the workbench", with Export following "the action-on-the-left convention" in the opposite corner. That is the same frame this rule picks (the application) and an import arrow that points in with an export arrow that points out. It does not say a product must hold one frame across a set, and the Default's upload and download keeping their own glyph is this system's. A search for guidance in Material, Carbon and Polaris found none; the rest were issue trackers and forums that agree on in for import and out for export but not on one rule. What would settle it: a second style guide, or reading tests of the two framings.
 ### FND-020 · A generic form verb carries no glyph
 
 **Rule.** A word that only means "commit this form" or "abandon it" (Save, Cancel, Submit, Continue,
@@ -364,10 +353,9 @@ line is between a word that names what happens and a word that only says "commit
 - audit: `icon-audit.js#generic-verb-no-glyph`
 **Decide.** The list of generic verbs for your product's language.
 **Default.** The list in `icon-lexicon.json`.
-**Refs.** n/a.
+**Refs.** [Atlassian Design System, Button usage](https://atlassian.design/components/button/usage).
 **Status.** Experimental.
-**Evidence.** No published source; reasoning about what a glyph on a submit button distinguishes. What would settle it: A source, or drop.
-
+**Evidence.** Sources read 2026-12-16. The nearest published line is Atlassian's: "Most buttons don't need an icon. Use an icon to add additional affordance where the icon has a clear and well-established meaning." That supports leaving a glyph off a button where it adds nothing; it does not name generic form verbs, and a floppy-disk glyph on Save has a well-established meaning, so the source could be read the other way. The split in the Rule (a word that only says "commit" or "abandon" carries none, a word that names an action keeps its glyph) is this system's. What would settle it: a source that states it, or dropping it.
 ### FND-021 · A label that means two things is a labeling fault
 
 **Rule.** One label means one thing across the product. A glyph cannot fix a label that means "abandon
