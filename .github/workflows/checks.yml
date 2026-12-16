@@ -175,14 +175,14 @@ jobs:
       - name: Run component-mutants.js
         run: node bin/design/adapters/storybook/component-mutants.js
 
-  # The component behavior checks in Firefox and WebKit (added 2026-12-15). Not blocking yet: run locally on macOS, Playwright's WebKit
-  # gave 4 failures of 1230 (a select drawn at its native height, now fixed; the modal's focus return after a mouse click, because Safari
-  # does not focus a clicked button; and a keyboard-scrolled table that a plain scrolling div also fails in that build), and Firefox would
-  # not start in the sandbox. This job says what Linux gives, so each failure can be fixed or recorded (docs/todo.md, "Engines") and the job made blocking.
+  # The component behavior checks in Firefox and WebKit (added 2026-12-15). Blocking since the third run: the first gave 8 failures in
+  # Firefox and none in WebKit on Linux. Three were the pointer a previous story left on the page (Firefox applies :hover at once), and
+  # five were Tab running off the last control on a page, which Firefox hands to its own toolbar; the runner now moves the pointer away
+  # and gives Firefox a control at the end of the page to land on. macOS WebKit has two failures that Linux WebKit does not
+  # (docs/todo.md, "Engines"). Each engine runs every check the Chromium run does.
   component-behavior-engines:
     name: component behavior checks in ${{ matrix.engine }}
     runs-on: ubuntu-latest
-    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:

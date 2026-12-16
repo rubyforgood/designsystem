@@ -77,7 +77,15 @@ const STORIES = fs
       // Firefox applies :hover under the pointer a previous story's check left behind as soon as the next page loads, which
       // made the secondary and ghost buttons report their hover fill; Chromium waits for the pointer to move.
       await page.mouse.move(0, 0);
-      await page.goto(url);
+      // Firefox refuses a navigation now and then in CI, on different pages each time; three tries, as the fixtures adapter does.
+      for (let attempt = 1; ; attempt++) {
+        try {
+          await page.goto(url);
+          break;
+        } catch (e) {
+          if (attempt === 3) throw e;
+        }
+      }
       await page.waitForSelector("#storybook-root > *", { timeout: 10000 });
       // Wait only for this story's own element: a story loads just the components it imports, so
       // waiting on any other tag would never resolve.
