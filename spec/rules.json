@@ -239,7 +239,7 @@
       "file": "spec/accessibility.md",
       "fixture_tested": true,
       "id": "A11Y-007",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "Native label association is not enough on custom controls",
       "verify": [
@@ -332,7 +332,7 @@
       "file": "spec/accessibility.md",
       "fixture_tested": false,
       "id": "A11Y-011",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "manual",
       "title": "Disable a control only when pressing it would cost something",
       "verify": [
@@ -1480,7 +1480,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-012",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "A message on a timer pauses while it is hovered or focused",
       "verify": [
@@ -2328,7 +2328,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-046",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "A tooltip holds nothing you can interact with",
       "verify": [
@@ -2341,7 +2341,9 @@
           "stack": null
         }
       ],
-      "wcag": []
+      "wcag": [
+        "1.4.13"
+      ]
     },
     {
       "file": "spec/components.md",
@@ -3304,7 +3306,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-081",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "Each change is announced without moving focus",
       "verify": [
@@ -3317,9 +3319,7 @@
           "stack": null
         }
       ],
-      "wcag": [
-        "4.1.3"
-      ]
+      "wcag": []
     },
     {
       "file": "spec/components.md",

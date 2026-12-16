@@ -419,6 +419,7 @@ Only criteria some rule cites. The full 55-criterion table, with what verifies e
 | 1.4.3 | `A11Y-002`, `FND-006`, `FND-007` |
 | 1.4.4 | `A11Y-005` |
 | 1.4.11 | `A11Y-012`, `A11Y-013`, `A11Y-018`, `FND-006`, `FND-022` |
+| 1.4.13 | `CMP-046` |
 | 2.1.1 | `A11Y-020`, `A11Y-021`, `A11Y-022`, `A11Y-023`, `CMP-053`, `CMP-054`, `CMP-088` |
 | 2.1.2 | `CMP-035`, `CMP-038`, `CMP-042`, `CMP-055` |
 | 2.2.1 | `CMP-011`, `CMP-012` |
@@ -438,4 +439,4 @@ Only criteria some rule cites. The full 55-criterion table, with what verifies e
 | 3.3.2 | `A11Y-006`, `A11Y-007`, `CMP-066`, `CMP-067`, `COPY-013`, `PAT-006` |
 | 3.3.3 | `COPY-018` |
 | 4.1.2 | `A11Y-006`, `A11Y-007`, `A11Y-009`, `A11Y-010`, `A11Y-011`, `CMP-002`, `CMP-028`, `CMP-026`, `CMP-031`, `CMP-033`, `CMP-036`, `CMP-041`, `CMP-045`, `CMP-047`, `CMP-052`, `CMP-057`, `CMP-058`, `CMP-063`, `CMP-066`, `CMP-067`, `CMP-068`, `CMP-074`, `FND-015`, `FND-016`, `PAT-006` |
-| 4.1.3 | `CMP-010`, `CMP-081`, `PAT-016`, `PAT-018` |
+| 4.1.3 | `CMP-010`, `PAT-016`, `PAT-018` |

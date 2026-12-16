@@ -250,22 +250,22 @@ may time out is a judgment the manual procedure records.
 
 ### CMP-012 · A message on a timer pauses while it is hovered or focused
 
-**Rule.** A flash message that dismisses itself pauses its timer while the pointer is over it or focus is
-inside it, and resumes with the time that was left.
-**Why.** A reader who is still reading, or a keyboard user who has moved into the message to reach its
-close button, should not have it taken away mid-read. This is a courtesy and a mitigation, not a way of
-meeting WCAG 2.2.1: that criterion lists turn off, adjust and extend, and its Understanding document does
-not mention pausing on hover or focus. CMP-011 is what decides whether a message may time out at all.
+**Rule.** A flash message that dismisses itself pauses its timer while the pointer is over it or
+focus is inside it.
+**Why.** A reader who is still reading, or a keyboard user who has moved into the message to
+reach its close button, should not have it taken away mid-read. This is a courtesy and a
+mitigation, not a way of meeting WCAG 2.2.1: that criterion lists turn off, adjust and extend,
+and its Understanding document does not mention pausing on hover or focus. CMP-011 decides
+whether a message may time out at all.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#pause-on-hover`
 - audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#pause-on-focus`
 **Decide.** Nothing: holds as written.
-**Default.** `<rfg-flash-message>` pauses on `mouseenter` and `focusin`, and resumes on `mouseleave` and
-`focusout`.
-**Refs.** WCAG 2.2.1 (for what it does and does not require).
-**Status.** Beta.
-**Evidence.** No published standard or guide I checked requires a pause on hover or focus. The previous
-statement of this rule cited WCAG 2.2.1 as its reason; reading the criterion showed it does not.
+**Default.** `<rfg-flash-message>` pauses on `mouseenter` and `focusin`, resumes on `mouseleave` and
+`focusout`, and resumes with the time that was left, not the full duration.
+**Refs.** [React Aria, Toast](https://react-aria.adobe.com/Toast); [Radix UI, Toast](https://www.radix-ui.com/primitives/docs/components/toast); WCAG 2.2.1 (for what it does and does not require).
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. React Aria: "Timers automatically pause when the user focuses or hovers over a toast." Radix: "Pauses closing on hover, focus and window blur." Both are component libraries' documented behavior, not a standard; no standard requires it (WCAG 2.2.1 does not, see Why). Neither page says what happens to the time left when the timer resumes, so resuming with the time that was left is this system's choice and sits in the Default. Radix also pauses on window blur, which this rule does not require.
 
 ### CMP-013 · A callout sits where its scope begins
 
@@ -415,10 +415,9 @@ number as well would say the position twice.
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-numbered-step>` draws the number in an `aria-hidden` disc and sits inside the `<li>`
 of an `<ol>`, so the list supplies the semantics.
-**Refs.** [W3C WAI, Decorative images](https://www.w3.org/WAI/tutorials/images/decorative/); WCAG 1.1.1, 1.3.1.
+**Refs.** [W3C WAI, Decorative images](https://www.w3.org/WAI/tutorials/images/decorative/); [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/); WCAG 1.1.1, 1.3.1.
 **Status.** Beta.
-**Evidence.** The source is about images, and this applies it by analogy to a drawn numeral. Whether a
-given screen reader would announce the number twice was not measured.
+**Evidence.** Sources read 2026-12-16. WAI, of images: "information provided by the image might already be given using adjacent text", and then it should be ignored by assistive technologies; this is the closest published guidance and it is about images, so this rule applies it by analogy to a drawn numeral. WAI-ARIA 1.2 says "Some states are managed by the user agent, such as aria-posinset and aria-setsize" and gives `aria-hidden` as "Indicates whether the element is exposed to an accessibility API", which is what supports the list carrying the position and the disc leaving the tree. What is still not shown: that a given screen reader announces the number twice when the disc is not hidden. That is a screen-reader test, not a source, and [the screen-reader sheet](screen-reader-sheet.md) has none for it yet. What would settle it: adding that test and running it.
 
 ## Icon tile and avatar
 
@@ -922,10 +921,9 @@ because it is not interactive.
 - audit: `bin/design/adapters/storybook/behavior-checks/tooltip.js#tooltip-not-focusable`
 **Decide.** Nothing: holds as written.
 **Default.** `<rfg-tooltip>` draws a plain text bubble.
-**Refs.** [WAI-ARIA Authoring Practices, Tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/).
-**Status.** Beta.
-**Evidence.** The Authoring Practices page for this pattern is marked "work in progress; it does not yet have
-task force consensus".
+**Refs.** [WAI-ARIA Authoring Practices, Tooltip pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/); [MDN, ARIA tooltip role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tooltip_role); WCAG 1.4.13.
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. Authoring Practices: "Tooltip widgets do not receive focus." and "A hover that contains focusable elements can be made using a non-modal dialog." MDN: "Because the tooltip itself never receives focus and is not in the tabbing order, a tooltip cannot contain interactive elements like links, inputs, or buttons." The Authoring Practices page is marked "NOTE: This design pattern is work in progress; it does not yet have task force consensus", so the first and second quotes are a draft's; MDN's statement is the same conclusion in a maintained reference, and the WAI-ARIA 1.2 definition of the role (a contextual popup that displays a description for an element) says nothing that conflicts. The rule follows from those; no source gives it as a numbered requirement.
 
 ### CMP-047 · An icon-only control is named by an `aria-label`, and its tooltip repeats the name
 
@@ -1535,20 +1533,22 @@ box loses a value.
 **Evidence.** Convention only. React Aria's TagGroup documentation names no keys for removal and says nothing about announcing a removal, so it is no source here.
 ### CMP-081 · Each change is announced without moving focus
 
-**Rule.** Adding a value, removing one, and refusing a duplicate are each said to assistive technology in a polite
-status region, in words that name the value: "Added …", "Removed …", "… is already added".
-**Why.** WCAG 4.1.3: a status message must be exposed to assistive technology without receiving focus. A refused
-duplicate that changes nothing on screen is silent to a person who cannot see the chips unless it is announced.
+**Rule.** Adding a value, removing one, and refusing a duplicate are each announced to assistive
+technology through a status region (`role="status"`), without moving focus.
+**Why.** WCAG 4.1.3 asks that a status message be exposed to assistive technology without
+receiving focus, and defines one as a change in content that gives information on the success or
+results of an action, or on the existence of errors. Adding, removing and refusing a value are
+each the result of an action. A refused duplicate changes nothing on screen, so a person who
+cannot see the chips learns of it only if it is announced.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-announce`
 **Decide.** The words.
-**Default.** A visually hidden `role="status"` with `aria-live="polite"`. Before this rule a refused duplicate
-was silent.
-**Refs.** WCAG 4.1.3; [Understanding SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
-**Status.** Beta.
-**Evidence.** That an add or remove is a "status message" in the sense of 4.1.3 is our reading. The check reads
-the region's text. It does not run a screen reader.
-
+**Default.** A visually hidden `role="status"` (which has an implicit `aria-live` of `polite`),
+saying "Added …", "Removed …" and "… already added", each naming the value. Before this rule a
+refused duplicate was silent.
+**Refs.** [WCAG 2.2, Success Criterion 4.1.3](https://www.w3.org/TR/WCAG22/#status-messages); [Understanding SC 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html); [Technique ARIA22](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22); [WAI-ARIA 1.2, status role](https://www.w3.org/TR/wai-aria-1.2/#status).
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. WCAG 2.2 defines a status message as "change in content that is not a change of context, and that provides information to the user on the success or results of an action, on the waiting state of an application, on the progress of a process, or on the existence of errors". Understanding 4.1.3: "status messages can be programmatically determined through role or properties such that they can be presented to the user by assistive technologies without receiving focus". WAI-ARIA 1.2: "Authors SHOULD ensure an element with role status does not receive focus as a result of change in status." and "Elements with the role status have an implicit aria-live value of polite". Whether adding or removing a tag counts as a status message is a reading of the definition, not something a source says of tag inputs. The check reads the region's text; it does not run a screen reader, so that a particular reader speaks it is not shown. The words in the Default are this system's.
 ### CMP-082 · The values submit as one field, joined by a separator
 
 **Rule.** The component submits under the field's `name`, as one string of the values joined by a separator, a comma unless the host sets another.

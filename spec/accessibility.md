@@ -120,22 +120,28 @@ a screen reader user knows what it does.
 
 ### A11Y-007 · Native label association is not enough on custom controls
 
-**Rule.** `<label for>` names a native form control only. On a custom element (a Web Component, or
-anything using an ARIA input role instead of a native control) set `aria-label` directly. Also use
-`aria-label` on a control whose checked or selected state is set by script after an asynchronous
-action, even on a native control.
-**Why.** Label association is browser behavior tied to real form elements. A native label's
-click-to-toggle can also race a script-driven state change, leaving the control and its label
-disagreeing about what is checked.
+**Rule.** A `<label for>` names a control only when the control is a labelable element in the
+same tree as the label: a `button`, `input`, `meter`, `output`, `progress`, `select`,
+`textarea` or a form-associated custom element. Any other control that takes input (an
+element given an ARIA widget role, a custom element that is not form-associated, a control in
+a shadow root whose label is outside it) gets its name from `aria-labelledby` pointing at its
+visible label, or from `aria-label` when no label is visible. When the name is set with
+`aria-label` beside visible text, the two say the same words (A11Y-008).
+**Why.** The HTML standard defines the `for` target as a labelable element in the label's own
+tree, so a label outside a shadow root cannot reach a control inside it, and an element with
+only an ARIA role is not labelable. Such a control has no name until one is set, and WCAG
+4.1.2 requires one. `aria-labelledby` is preferred over `aria-label` when visible text exists
+because it reuses that text; its cost is that a click on the labeling text does not activate
+the control the way a native label's does.
 **Verify.**
 - axe: `label`
 - audit: `bin/design/adapters/storybook/behavior-checks/field.js#label-for`
-**Decide.** Nothing: holds as written.
-**Default.** `components/field.js` renders its label into light DOM so `<label for>` can reach the
-input, and `components/button.js` sets `aria-label` on its inner control.
-**Refs.** WCAG 4.1.2, 3.3.2.
-**Evidence.** The first sentence is HTML behavior. The second, and the rule's clause about script-set state, come from one product's experience and have no published source I could find.
-**Status.** Beta.
+**Decide.** Nothing: holds written.
+**Default.** `components/field.js` renders its label into light DOM so `<label for>` can reach
+the input, and `components/button.js` sets `aria-label` on its inner control.
+**Refs.** [HTML Standard, the label element](https://html.spec.whatwg.org/multipage/forms.html#the-label-element) and [labelable elements](https://html.spec.whatwg.org/multipage/forms.html#category-label); [WAI-ARIA Authoring Practices, Providing accessible names and descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/); WCAG 4.1.2, 3.3.2.
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. HTML Standard: the `for` value "must be the ID of a labelable element in the same tree as the label element", and "Form-associated custom elements are labelable elements". Authoring Practices: "HTML `label` cannot be used to label a `span` element"; for a custom control, "use `aria-labelledby` if a visible label is present", "Use `aria-label` if a visible label is not present"; it also lists, as a cost of `aria-labelledby`, that "browsers do not automatically make clicking on the labeling element activate the labeled element". An earlier version of this rule also required `aria-label` on a native control whose checked state a script sets after an asynchronous action, and said a native label races that change. No source supports it and it is removed; if the race is real it needs a reproduction, and then a rule of its own.
 
 ### A11Y-008 · The accessible name contains the visible label
 
@@ -182,21 +188,27 @@ button.
 
 ### A11Y-011 · Disable a control only when pressing it would cost something
 
-**Rule.** A control that leads nowhere is disabled when pressing it costs something (a page reload,
-a navigation to where you already are). If pressing it costs nothing and is harmless, leave it live.
-A no-op is tolerable only when the state it would lead to is visible some other way.
-**Why.** A disabled control that gates a task makes a person reason about why. A harmless no-op, such
-as "Today" on a calendar already showing today, costs less than that. A no-op with no visible
-confirmation is worse than either.
+**Rule.** Prefer a control that can always be pressed, and that says what is missing when it
+is, to one that is disabled. A disabled control has poor contrast and, when natively disabled,
+takes no keyboard focus, so a person using a keyboard or a screen reader may never find it or
+learn why it is off. Disable a control only where there is evidence that disabling makes the
+interface easier to understand.
+**Why.** GOV.UK and GitHub Primer both say to avoid disabled buttons, for contrast and for
+discoverability. A control left live costs a person one press and an explanation; a disabled
+one makes them work out the reason alone.
 **Verify.**
 - manual: [list the no-op controls and what pressing each costs](manual-checks.md#a11y-011)
-**Decide.** Which of your controls are no-ops and which cost something.
-**Default.** Disable "reset" and a pagination end; leave "Today" live.
-**Refs.** WCAG 4.1.2, 3.2.2.
-**Status.** Beta.
-**Evidence.** "Disable only when pressing would cost something" is a judgment; no standard states the threshold. What would settle it: A cited usability study, or recast as a Decide slot.
-
-## Focus
+**Decide.** Which controls are no-ops, and which of them cost something when pressed (the
+evidence this system uses to disable).
+**Default.** This system's own line, not research: disable a control that leads nowhere when
+pressing it would cost something (a page reload, navigation to where you already are), with the
+reason in text; leave a control live when pressing it costs nothing and is harmless. Disable
+"reset" and the ends of pagination; leave "Today" live. A no-op is tolerable only when its
+state would otherwise lead to something visible. A disabled link-shaped control is
+`aria-disabled` on a real link and stays focusable (`components/pagination.js`).
+**Refs.** [GOV.UK Design System, Button](https://design-system.service.gov.uk/components/button/); [GitHub Primer, Button accessibility](https://primer.style/product/components/button/accessibility/); WCAG 4.1.2, 3.2.2.
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-16. GOV.UK: "Disabled buttons have poor contrast and can confuse some users, so avoid them if possible." and "Only use disabled buttons if research shows it makes the user interface easier to understand." Primer: "There are rare cases where it's ok to disable a Button, but it should generally be avoided." and, of a native disabled button, "they won't be discovered as they won't take keyboard focus." The Rule is what those two say. The cost-of-pressing line in the Default (reload, navigation, "Today") is this system's judgment: neither source states it, and GOV.UK asks for research before disabling at all, which this system has not done. What would settle it: a usability test of the reset and pagination controls disabled against live.
 
 ### A11Y-012 · Focus is always visible
 

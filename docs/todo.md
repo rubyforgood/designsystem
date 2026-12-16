@@ -23,7 +23,7 @@ Each is detailed in its own section below where it has one.
   no rule says "heard". See [Screen-reader sheet](#screen-reader-sheet-written-not-run).
 - **Release hold:** the 0.2.0 version bump and the adopter notice stay held until the chapters are done.
 - **Owner decisions** in this file: CMP-086, 023, 082, 043, 075, 080, FND-017 and COPY-016.
-- **Rules without a published source:** about 40 are Beta or Experimental with an Evidence line; the 42 still without a source are in the table below.
+- **Rules without a published source:** about 40 are Beta or Experimental with an Evidence line; 37 still without a source are in the table below (5 of the original 42 were sourced on 2026-12-16 and moved to Stable: A11Y-007, A11Y-011, CMP-012, CMP-046, CMP-081; CMP-020 gained sources and stays Beta).
 - **Selection across pages** needs a rule decision (see Selection and pinned columns).
 - **A candidate Components rule:** a narrowing applied by clicking in the results is still a filter.
 - **Not yet assigned in Patterns:** the rich text editor, and a "building a form page" skeleton.
@@ -52,8 +52,6 @@ them is forgotten.
 
   | Rule | Status | Title |
   |---|---|---|
-  | A11Y-007 | Beta | Native label association is not enough on custom controls |
-  | A11Y-011 | Beta | Disable a control only when pressing it would cost something |
   | COPY-008 | Beta | A button label is the verb that will happen |
   | COPY-009 | Beta | A label does not repeat what is already on screen |
   | COPY-013 | Beta | Instructional copy describes the whole control under it |
@@ -65,7 +63,6 @@ them is forgotten.
   | FND-019 | Beta | Directional glyphs share one frame of reference |
   | FND-020 | Experimental | A generic form verb carries no glyph |
   | CMP-001 | Beta | Variant is what the action means; size is where it sits |
-  | CMP-012 | Beta | A message on a timer pauses while it is hovered or focused |
   | CMP-014 | Beta | An empty collection says why it is empty and what to do next |
   | CMP-015 | Beta | An empty state does not repeat an action that is already on screen |
   | CMP-016 | Beta | A figure and its label are a name–value group, label first |
@@ -78,7 +75,6 @@ them is forgotten.
   | CMP-032 | Beta | Pagination says what is shown and how much there is |
   | CMP-034 | Beta | Break a list into pages when showing it whole would hurt |
   | CMP-039 | Beta | Use a modal only when the interruption is worth it |
-  | CMP-046 | Beta | A tooltip holds nothing you can interact with |
   | CMP-059 | Experimental | A disclosure's label does not change when it opens |
   | CMP-061 | Beta | The revealed field comes right after the control that reveals it |
   | CMP-062 | Beta | A revealed field is visibly tied to the answer that revealed it |
@@ -88,7 +84,6 @@ them is forgotten.
   | CMP-078 | Beta | An empty result still leaves a valid list |
   | CMP-079 | Experimental | Enter, a comma or Tab adds a value; a duplicate is refused |
   | CMP-080 | Experimental | A chip can be removed with the keyboard |
-  | CMP-081 | Beta | Each change is announced without moving focus |
   | CMP-082 | Beta | The values submit as one comma-separated field |
   | CMP-083 | Experimental | A preset is a complete answer |
   | CMP-084 | Experimental | The current preset is marked |
