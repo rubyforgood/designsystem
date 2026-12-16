@@ -1,0 +1,182 @@
+# 0.2.0: release notes and adopter notice (draft)
+
+Drafted 2026-12-16. **Nothing here is published or sent.** The version is still 0.1.10, no tag exists, and no app has been told. This
+file holds two texts to review and edit: the [release notes](#release-notes) that go on the GitHub release, and the
+[notice to adopting apps](#notice-to-adopting-apps) that goes out before the tag, because [GOV-010](../spec/governance.md) says apps are told
+before a breaking release ships. The row-by-row ledger the notes draw from is [`unreleased.md`](unreleased.md); each row there names the commit.
+
+Figures below were read from the repository on 2026-12-16 and should be re-read at release time: 115 commits since `v0.1.10`; 290 rules (115
+Stable, 112 Beta, 63 Experimental; 206 checked by an audit, 1 on one stack only, 83 by a written manual procedure); 29 components; 57 audit
+scripts.
+
+## Before this ships
+
+These are for whoever cuts the release; they are not part of either text.
+
+1. **The npm package leaves out `spec/`.** `package.json` `files` lists `design.md` but not `spec/`, and `design.md` is now an index whose
+   links go into `spec/` (14 of them). `npm pack --dry-run` shows no `spec/` file. An app that installs from npm gets an index that points at
+   nothing, and `bin/design/fixture-tests.js` and `spec-lint.py` read `spec/` too. Decide whether `spec/` ships (it is the point of the
+   release) and add it to `files`; check the doc-link audit still passes against the packed tree.
+2. **Version pins.** `package.json` (`0.1.10`), `README.md` line 111 (the CDN URL) and line 202 (the "current version"). The release
+   workflow fails a tag that does not match `package.json`.
+3. **CI.** The `checks` run on the commit you tag must be green, including the Firefox and WebKit jobs. At the time of drafting, runs from
+   `3159e73` onward were still going.
+4. **Still held for good reasons.** No chapter has had a human cold read ([`cold-read.md`](cold-read.md)); the screen-reader sheet T1 to T7 has
+   not been run; nobody has tried the package in a real app ([`trial-in-an-app.md`](trial-in-an-app.md)); Safari and Firefox have been run in
+   CI only. The notes below say so. If you would rather wait for any of these, the notes need no change except the "Not verified" section.
+5. **Commit hashes in `unreleased.md`** were filled in as each change landed; spot-check a few against `git log` before linking them.
+
+## Release notes
+
+### 0.2.0
+
+The spec is rewritten, the component layer has been through a long round of fixes, and the audit suite has grown. It is a minor release and
+**it contains breaking changes** (see [Breaking changes](#breaking-changes)). While the major version is 0, a minor release may break an app
+and a patch release never does; pin an exact version.
+
+#### The spec is now chapters of numbered rules
+
+`design.md` was a long document written around one app (Human Essentials). It is now an index, and the content lives in nine chapters under
+[`spec/`](../spec/README.md): Accessibility, Foundations, Components, Patterns, Copy, Responsive, Auditing, Adopting and Governance. Every
+rule has a stable ID (`A11Y-007`, `CMP-075`), and the same fields: the **Rule** (what holds on any app), the **Why**, how it is **Verified**,
+what **you decide**, this system's **Default**, the **Refs**, a **Status** and, where the rule is weak, the **Evidence**.
+
+- **290 rules.** 115 are Stable (a published source or a repeatable measurement supports the whole rule), 112 Beta (a source supports part, or
+  it is one product's practice), 63 Experimental (this system's own choice; no source found). The status is on every rule; weigh Experimental
+  ones as choices.
+- **Sourced in this release.** Of 42 rules that had no published source, 17 were read against one and rewritten to say only what it says,
+  and are now Stable (for example A11Y-007, A11Y-011, CMP-012, CMP-034, CMP-039, COPY-008, FND-010); 16 more gained a source or a precedent for
+  part of the rule and kept their status. Where a source did not cover part of a rule, that part
+  moved to the rule's Default and is labeled as this system's own judgment. Each quoted sentence was checked against the page it came from.
+  The other 21 have no direct source; [`todo.md`](todo.md) lists them.
+- **Rule IDs are stable and never reused.** A rule that is replaced is marked Retired and names its successor.
+- **The Human Essentials-specific `design.md`** and its mockups moved to `archive/human-essentials/`, which is historical and not part of the
+  package. If your docs link into old `design.md` section anchors, those anchors are gone; link to the rule ID instead.
+- **206 of the 290 rules have an audit** (and 83 a written manual procedure); [`spec/coverage.md`](../spec/coverage.md) says which, and
+  [`spec/fixtures/`](../spec/fixtures/) holds the pages that test the audits against known-good and known-bad examples.
+
+#### Breaking changes
+
+Seven components behave differently. Each line says what to change in an app.
+
+| Component | What changed | What an app changes |
+| --- | --- | --- |
+| `<rfg-callout>` | No live-region role by default. | A callout inserted after the page loads, and meant to be announced, sets `role="status"` or `role="alert"`. `role="none"` still works. |
+| `<rfg-error-summary>` | Its messages are links to their fields, and it takes focus (the host passes `autofocus`). | Pass `autofocus` on the host. The list's line height is 1.75 so stacked links meet the 24px target size. |
+| `<rfg-segmented-control>` | A radio group (`radiogroup`/`radio`, `aria-checked`, one Tab stop, arrow keys with wrap), where it was `aria-pressed` buttons. | A test or style that looked for `aria-pressed="true"` looks for `aria-checked="true"`. |
+| `<rfg-combobox>` | Focusing the text box no longer opens the list. A click, typing or Down Arrow opens it (CMP-075). | A test that focuses the box and then expects the list clicks the box or presses Down Arrow. |
+| `<rfg-date-range-picker>` | Renders into light DOM, not a shadow root; the trigger is the secondary small button. | A test or script that reached the trigger or panel through `.shadowRoot` queries the element directly. |
+| `<rfg-conditional-reveal>` | Sets no margin on itself (CMP-098). | A host that relied on the old top margin adds its own. |
+| `<rfg-table>` | Free text in `.clamp` is limited to three lines with a "Full text" button; the one-line cut is now the opt-in `.clip` class; `.notes` only lets text wrap. | A column that used `.notes` to clip now wraps; add `.clip` where the full text is on the record's own page. |
+
+Two of these follow rules whose status is Beta (CMP-026 for the segmented control, CMP-098 for the conditional reveal's margin); their Evidence
+lines say what is weak, and [`unreleased.md`](unreleased.md) explains the choice. An app that prefers `aria-pressed` toggle semantics should read
+CMP-026 before it upgrades.
+
+#### Visible changes that are not breaking
+
+An app that already styles its own inputs sees no change from the form-field items: those rules carry no specificity, so any rule the app
+writes wins. An app that did not now gets styled inputs.
+
+- **Fields.** `<rfg-field>` gives its control a default look (system typeface, border, radius, focus ring, danger border on error) and keeps the
+  control's own `aria-describedby`. A text input and a select are both 34px in every engine we ran; in Safari a wrapped `<select>` was 22px
+  and ignored padding. In forced-colors mode the browser's own select is kept.
+- **Overlays on small screens (new).** A popover panel is never larger than the screen: it is held to the room on the side it landed on and
+  scrolls inside its own box, which also applies to menus and comboboxes. A panel that used to run off the bottom of a 320 by 640 screen no
+  longer does. The date range picker's presets and custom range stack below 30rem (the panel was 344px, 32px wider than a 320px screen).
+- **Filter bar.** Row gap is the field gap (16px, was 12px) and the folded "Filters" trigger is 34px tall (was 40px) to line up with fields.
+  A bar whose own controls have another height will see the trigger off center by the difference.
+- **Tag input.** A live region announces adds, removals and refusals; a duplicate is refused with "is already added"; pasted text with commas
+  becomes separate values; a new `separator` attribute (comma by default) sets how values are joined on submit. Nothing changes for an app
+  that does not set it.
+- **Date range picker.** An inverted range is still swapped and now says so in a status message.
+- **Menu, combobox, popover, modal, table.** Tab closes a menu and moves focus out; the combobox sets `aria-expanded` on the text box and
+  closes on Tab; an unlabeled popover and a modal with no heading warn in the console; a table wider than its box scrolls from the keyboard.
+- **Stats.** Each `<dt>` comes before its `<dd>`, as the HTML content model requires; the figure is still drawn above its label.
+- **Tokens.** New `--color-{success,warning,info,danger}-text` (the 700 step), used by icon tiles, callouts and flash messages so warning icons
+  meet 3:1 on their tint. Other token additions are in [`tokens/README.md`](../tokens/README.md).
+- **Flash message.** No behavior change; the component's README and stories no longer say WCAG 2.2.1 requires pausing on hover and focus (it
+  does not; CMP-012 says what it is).
+
+The complete list, with a commit for each row, is [`unreleased.md`](unreleased.md).
+
+#### Audits
+
+The audit suite grew from the Rails-coupled set into 57 scripts that run against any app through a small adapter. New or reworked:
+`clipped-text-audit.js` (RSP-011), `short-viewport-audit.js` (RSP-010) and `overlay-fit-audit.js` (RSP-009) check text cut off with no ellipsis,
+fixed chrome eating a short viewport, and overlays that do not fit a small screen; each has fixtures, mutants and a pinned outcome on the
+reference app. There is a Storybook behavior check per component (about 1,250 checks) and a sweep that opens
+every overlay at 320 by 640. The behavior checks and the spec fixtures now run in Chromium, Firefox and WebKit in CI. `viewportSize` in ten
+audits was passed to Playwright under the wrong option name (`viewport`), so width settings had no effect; that is fixed. If you run the
+audits against your app through your own adapter, see [`spec/adopting.md`](../spec/adopting.md).
+
+#### Plugin
+
+The Claude Code plugin is at 0.1.1 (the version was raised in the governance close-out commit, `8b479f0`). Its skills are a separate install; a
+release of the package does not update them.
+
+#### Not verified
+
+Said plainly so no one reads more into the release than is there:
+
+- No chapter has had a human cold read. A fresh reader (a subagent) read Auditing, Adopting and Governance; Components, Patterns, Copy,
+  Responsive and Accessibility have not been read cold.
+- The screen-reader sheet (T1 to T7, [`spec/screen-reader-sheet.md`](../spec/screen-reader-sheet.md)) has not been run, so no rule says a screen
+  reader *announces* something. Rules that depend on it say so in their Evidence (CMP-020, CMP-081 among them).
+- The package has not been tried in a real app. [`trial-in-an-app.md`](trial-in-an-app.md) is the procedure.
+- Firefox and WebKit are tested in CI (Playwright's builds), not in Firefox or Safari themselves. On macOS WebKit two behavior checks fail
+  (modal focus return, table scroll) that pass on Linux WebKit; they are not component defects we could find.
+- Several audits read a page at rest, so a script that clips text later is not seen; `overlay-fit-audit.js` only reaches overlays a click on a
+  recognizable control opens.
+
+#### Upgrading
+
+```bash
+npm install @rubyforgood/design-system@0.2.0   # pin the exact version
+```
+
+Read the [breaking changes](#breaking-changes) table, run your tests, and if you use the audits, re-run them: new audits may report things
+the old set did not. To stay put, pin `0.1.10`.
+
+## Notice to adopting apps
+
+*Draft message. Fill the brackets; send to each app's maintainers through the channel you use for them (this file does not know who they are).*
+
+**Subject:** Ruby for Good design system 0.2.0: seven breaking changes, upgrade window opens [date]
+
+Hello [team],
+
+The design system is moving from 0.1.10 to **0.2.0** on [date]. This is a minor release, and under our policy a minor release in the 0.x line
+may break an app, so this note goes out first. Until you choose to upgrade, nothing changes for you: pin the exact version
+(`@rubyforgood/design-system@0.1.10`) and you stay where you are.
+
+**What breaks.** Seven components behave differently:
+
+1. `<rfg-callout>` no longer has a live-region role by default. If a callout is added after the page loads and should be announced, set
+   `role="status"` or `role="alert"`.
+2. `<rfg-error-summary>` messages are links to their fields, and it takes focus.
+3. `<rfg-segmented-control>` is a radio group (`aria-checked`, arrow keys), not `aria-pressed` buttons.
+4. `<rfg-combobox>` does not open on focus; a click, typing or Down Arrow opens it. Tests that focus and then expect the list click the box
+   first.
+5. `<rfg-date-range-picker>` renders in light DOM, so anything reaching into `.shadowRoot` for it should query the element directly.
+6. `<rfg-conditional-reveal>` sets no margin of its own.
+7. `<rfg-table>` limits free text in `.clamp` to three lines; `.notes` only wraps, and `.clip` is the opt-in one-line cut.
+
+The release notes have a table with the change to make for each.
+
+**What else you will notice.** Form fields get a default look (any rule you already write for inputs wins), selects are the same height as
+inputs in Safari too, popovers and menus no longer run off small screens, and the filter bar's gap and trigger height changed. None of that
+should need code.
+
+**The spec changed shape.** `design.md` is now an index and the rules live in `spec/` with stable IDs (for example `CMP-075`). If your docs
+link to an old `design.md` section, link to the rule ID. Each rule says whether a published source supports it (Stable), partly supports it
+(Beta) or it is this system's own choice (Experimental); please read the Experimental ones as choices, not requirements.
+
+**What we have not checked, so you know.** No human has read every chapter cold, the screen-reader checks have not been run, and the package
+has not been tried in a real app yet. We would value one app trying it first: [if you are willing, name the app and the date].
+
+**What we need from you.** By [date], tell us either that you will pin 0.1.10 for now or that you will try 0.2.0 and when. If something in
+the breaking list affects you and the fix is not obvious, reply here or open an issue at
+https://github.com/rubyforgood/designsystem/issues.
+
+[sender]
