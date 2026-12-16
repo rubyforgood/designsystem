@@ -192,13 +192,18 @@ or is not clipped. Silent clipping is the failure.
 edge, with no ellipsis and no scrollbar, is unreachable and gives no sign that anything is missing. A deliberate ellipsis (a row's title)
 says so.
 **Verify.**
+- audit: `bin/design/clipped-text-audit.js#clipped-text-says-so`
 - manual: [procedure](manual-checks.md#rsp-011)
 **Decide.** Where truncation is allowed, and how the full text is reached ([CMP-091](components.md#cmp-091--a-date-stays-on-one-line-and-long-free-text-is-limited-in-height)).
 **Default.** An ellipsis with a tooltip or a Full text control, never a bare clip.
 **Refs.** [WCAG 2.2, Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
 **Status.** Beta.
-**Evidence.** The criterion's sentence is read. One app's audit finds a leaf element with text whose parent clips it and has neither an
-ellipsis nor a line clamp; that audit is not ported.
+**Evidence.** The criterion's sentence was read. The audit reports a box that clips its own overflow with text drawn past
+the edge and neither an ellipsis nor a line clamp; it does not check that the full text can be reached (a tooltip, a title, a
+control that expands), which stays the manual procedure. One app's earlier audit looked only at a leaf element inside a parent
+that clips; this one asks every clipping box where its text is drawn, with fixtures for a cut sideways, a cut downward, a cut by an
+ancestor, and for the look-alikes that are not cuts (an ellipsis, a line clamp, a box that fits, a collapsed panel, text for a
+screen reader alone). It reads the page at rest, so text clipped only after a script runs, or a carousel's off-screen slide, is not read.
 
 ### RSP-012 · A navigation that collapses can be opened, and closed it is out of the tab order
 

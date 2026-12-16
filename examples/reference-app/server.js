@@ -70,6 +70,8 @@ function layout(role, title, body) {
   .btn { display: inline-block; padding: 8px 14px; border: 1px solid #888; background: #fff; color: #111; text-decoration: none; border-radius: 6px; }
   .btn-primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
   @media (max-width: 600px) { .layout { display: block; } .sidebar { width: auto; border-right: 0; } }
+  /* A name is cut with an ellipsis at 14rem, so a long one says it was cut (RSP-011); the clipped-text audit has a box to read. */
+  .title { display: block; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pin { position: sticky; left: 0; background: #fff; width: 1%; min-width: 140px; white-space: nowrap; }
   .scroll { overflow-x: auto; scroll-padding-left: 170px; }
   .scroll table { min-width: 2000px; }
@@ -149,7 +151,7 @@ function dashboardPage(role, q = {}) {
   const tableRows = rows.map((r) => `
     <tr>
       ${selectOn ? `<td><input type="checkbox" aria-label="Select ${r.name}"></td>` : ""}
-      <td${pin}>${r.name}</td>
+      <td${pin}><span class="title">${r.name}</span></td>
       <td>${r.status}</td>
       ${extraCells(r)}
       <td>

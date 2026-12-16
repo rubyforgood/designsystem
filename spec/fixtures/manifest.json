@@ -3090,6 +3090,9 @@
           "contains": "image-alt"
         }
       ]
-    }
+    },
+
+    {"audit":"clipped-text-audit.js","checks":["clipped-text-says-so"],"rules":["RSP-011"],"runs":[{"page":"RSP-011/fail-nowrap.html","expect":"fail","contains":"cuts \"Quarterly volunteer"},{"page":"RSP-011/fail-height.html","expect":"fail","contains":"(downward)"},{"page":"RSP-011/fail-ancestor.html","expect":"fail","contains":"cuts \"Distribution center"},{"page":"RSP-011/pass.html","expect":"pass"}]}
+
   ]
 }

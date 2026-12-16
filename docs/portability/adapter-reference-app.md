@@ -401,6 +401,12 @@ In the engines (2026-12-11, CI on Linux): `reflow-audit.js` reported the dashboa
 because the heading and its two buttons (`.head`) did not fit on one line. I did not identify the font, and did not run Firefox on a machine of my own; the likely cause is the wider fallback for `sans-serif` there.
 The reference app's `.head` now wraps. That is a real finding about the page, not about the audit.
 
+## Added 2026-12-16: clipped text (RSP-011)
+`clipped-text-audit.js`, written for this repository from the Rails-coupled check in `responsive-audit.js`, first read 0 clipping boxes on both pages and
+reported nothing, which says nothing about the app: it had no box that clips text. The reference app's dashboard now cuts a name with an ellipsis at 14rem
+(`.title`), so the audit reads 3 boxes at 320 px and reports none; a copy without the ellipsis and with a 5rem box was reported (`span.title cuts "Second item"`).
+`known-outcomes.js` holds it (38 entries).
+
 ## Added 2026-12-11: the adapter check (ADP-006)
 `adapter-check.js` reports on the reference adapter: 3 screens, `member@example.org` visits 2 and `admin@example.org` visits 1, and a sign-in that loads
 `/dashboard`; no findings. Its 14 inline controls (a missing function, no screens, a repeated or relative path, a role that visits nothing, a screen no

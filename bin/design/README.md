@@ -844,6 +844,12 @@ edge and sits in nothing that scrolls or clips, then does a sideways wheel gestu
 each control against WCAG 2.5.8 at 1280 and 375 px with the inline, spacing and label exceptions applied. `wcag-audit.js` takes `WIDTH` (default
 1280) so the scan can be run once per layout (RSP-008).
 
+`clipped-text-audit.js` (RSP-011) loads each page at 320 px wide (`WIDTHS` or `CLIPPED_WIDTHS` for others) and, for every box that clips its own
+overflow, asks each text node inside it where the text is drawn. A box with text drawn past its clipped edge, and with neither `text-overflow: ellipsis`
+(sideways) nor a line clamp (downward), is a finding. A box with no room (a collapsed panel) and text a screen reader alone reads (a pixel wide) are not.
+It says how many boxes it read, so a page with none does not read as clean about them. It does not check the second half of the rule, that the full text
+can be reached; that stays manual.
+
 `live-results-audit.js` (PAT-049 to PAT-051, PAT-053, PAT-054) changes a select on a list that updates in place and reads what the
 page does: the status region says how many results there are now, focus stays on the select, the status element is the same one
 as before and is outside the replaced results, the results are not a live region, the address carries the new value, and the export

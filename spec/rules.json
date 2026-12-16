@@ -7071,12 +7071,20 @@
     },
     {
       "file": "spec/responsive.md",
-      "fixture_tested": false,
+      "fixture_tested": true,
       "id": "RSP-011",
       "status": "Beta",
-      "tier": "manual",
+      "tier": "automated",
       "title": "Text is not cut off with no way to read the rest",
       "verify": [
+        {
+          "check": "clipped-text-says-so",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "bin/design/clipped-text-audit.js",
+          "run": true,
+          "stack": null
+        },
         {
           "check": null,
           "kind": "manual",

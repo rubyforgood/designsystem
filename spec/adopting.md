@@ -128,7 +128,7 @@ inherits whatever is wrong with it.
 **Default.** `adapter-check.js`, then `wcag-audit.js`, which needs nothing from the adapter beyond the contract; the pinned-outcome harness is `known-outcomes.js`, which an adopter writes for their own app or a reference app.
 **Refs.** None.
 **Status.** Experimental.
-**Evidence.** The skill's advice from one app's migration. This repository's reference app follows it: `known-outcomes.js` pins 37 audits and runs in CI. It has not been tried by a second adopter.
+**Evidence.** The skill's advice from one app's migration. This repository's reference app follows it: `known-outcomes.js` pins 38 audits and runs in CI. It has not been tried by a second adopter.
 
 ### ADP-009 · Fix the pattern, not the page
 

@@ -184,7 +184,14 @@ const PROFILES = {
     pass: /none -- no page scrolls sideways/,
     fail: /pages that do not reflow \([1-9]/,
   },
-  // target-size-audit.js measures each control against WCAG 2.5.8 with its exceptions. "N page view(s) read" is the count loaded and "M target(s) measured" the controls it looked at.
+  // clipped-text-audit.js finds text a box cuts off with no ellipsis or clamp. "N page view(s) read" is the count loaded and "M clipping box(es)" the boxes with text it read; a page with no clipping box says so and is not counted as a pass about anything.
+"clipped-text-audit.js": {
+examined: (out) => (out.match(/(\d+) page view\(s\) read/) || [])[1],
+looked: (out) => (out.match(/(\d+) clipping box/) || [])[1],
+pass: /none -- every box that clips text/,
+fail: /text cut off with nothing to say so \([1-9]/,
+},
+// target-size-audit.js measures each control against WCAG 2.5.8 with its exceptions. "N page view(s) read" is the count loaded and "M target(s) measured" the controls it looked at.
   "target-size-audit.js": {
     examined: (out) => (out.match(/(\d+) page view\(s\) read/) || [])[1],
     looked: (out) => (out.match(/(\d+) target\(s\) measured/) || [])[1],
@@ -279,7 +286,13 @@ const MUTANTS = [
   { audit: "detail-list-audit.js", check: "detail-term-has-value", find: "if (r.termsAlone.length) findings.push(", replace: "if (false) findings.push(" },
   { audit: "reflow-audit.js", check: "reflow-page-scroll", find: "if (scrolled > 0) findings.push(", replace: "if (false) findings.push(" },
   { audit: "reflow-audit.js", check: "reflow-content-cut-off", find: "if (spill.length) findings.push(", replace: "if (false) findings.push(" },
-  { audit: "target-size-audit.js", check: "target-size-minimum", find: "if (r.small.length) findings.push(", replace: "if (false) findings.push(" },
+  { audit: "clipped-text-audit.js", check: "clipped-text-says-so", find: "for (const c of r.cut) findings.push(", replace: "for (const c of []) findings.push(" },
+{ audit: "clipped-text-audit.js", check: "clipped-text-says-so", find: "if (ellipsis || clamp) continue;", replace: "if (false) continue;" },
+{ audit: "clipped-text-audit.js", check: "clipped-text-says-so", find: "if (b.width < 4 || b.height < 4) continue;", replace: "if (false) continue;" },
+{ audit: "clipped-text-audit.js", check: "clipped-text-says-so", find: "if (r.width <= 1 || r.height <= 1) continue;", replace: "if (false) continue;" },
+{ audit: "clipped-text-audit.js", check: "clipped-text-says-so", find: "if (clipX && (r.right > right + SLACK || r.left < left - SLACK))", replace: "if (false)" },
+{ audit: "clipped-text-audit.js", check: "clipped-text-says-so", find: "if (clipY && (r.bottom > bottom + SLACK || r.top < top - SLACK))", replace: "if (false)" },
+{ audit: "target-size-audit.js", check: "target-size-minimum", find: "if (r.small.length) findings.push(", replace: "if (false) findings.push(" },
   { audit: "target-size-audit.js", check: "target-size-minimum", find: '.filter(({ el }) => !el.closest("p, li"))', replace: "" },
   { audit: "target-size-audit.js", check: "target-size-minimum", find: "for (const l of el.labels || [])", replace: "for (const l of [])" },
   { audit: "target-size-audit.js", check: "target-size-minimum", find: "return all.some((o) => separate(o.el, t.el) && circleHitsBox(c, o.r)) || undersized.some((o) => separate(o.el, t.el) && Math.hypot(c.x - center(o.r).x, c.y - center(o.r).y) < 24);", replace: "return true;" },
