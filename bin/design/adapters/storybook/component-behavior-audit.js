@@ -48,8 +48,8 @@ const STORIES = fs
   // Firefox hands Tab to its own toolbar when it runs off the last control on a page, so the control never blurs; Chromium
   // and WebKit wrap to the first control. A one-pixel control at the end of every page gives Tab somewhere to go in Firefox,
   // so the checks that press Tab out of a control see it leave. Not added in the other engines, whose runs are unchanged.
-  // (A hypothesis from the CI log of 2026-12-15, not yet confirmed: Firefox could not be run in the sandbox it was found in.)
-  if (process.env.BROWSER === "firefox") {
+  // TAB_END=1 adds it in any engine, to try it. (A hypothesis from the CI log of 2026-12-15, not yet confirmed: Firefox could not be run in the sandbox it was found in.)
+  if (process.env.BROWSER === "firefox" || process.env.TAB_END === "1") {
     await page.addInitScript(() => {
       document.addEventListener("DOMContentLoaded", () => {
         const end = document.createElement("button");
@@ -58,7 +58,13 @@ const STORIES = fs
         end.style.cssText = "position:fixed;bottom:0;right:0;width:1px;height:1px;padding:0;border:0;opacity:0;";
         document.body.append(end);
         // A popover or menu moves its panel to the end of the body when it opens; stay after it.
-        new MutationObserver(() => { if (document.body.lastElementChild !== end) document.body.append(end); }).observe(document.body, { childList: true });
+        // Once a frame at most, so two scripts that each want to be last cannot loop.
+        let queued = false;
+        new MutationObserver(() => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(() => { queued = false; if (document.body.lastElementChild !== end) document.body.append(end); });
+        }).observe(document.body, { childList: true });
       });
     });
   }
