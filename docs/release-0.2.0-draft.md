@@ -1,29 +1,31 @@
 # 0.2.0: release notes and adopter notice (draft)
 
-Drafted 2026-12-16. **Nothing here is published or sent.** The version is still 0.1.10, no tag exists, and no app has been told. This
+Drafted 2026-12-16 and refreshed 2026-12-17 (button states, pagination, the pack check). **Nothing here is published or sent.** The version is still 0.1.10, no tag exists, and no app has been told. This
 file holds two texts to review and edit: the [release notes](#release-notes) that go on the GitHub release, and the
 [notice to adopting apps](#notice-to-adopting-apps) that goes out before the tag, because [GOV-010](../spec/governance.md) says apps are told
 before a breaking release ships. The row-by-row ledger the notes draw from is [`unreleased.md`](unreleased.md); each row there names the commit.
 
-Figures below were read from the repository on 2026-12-16 and should be re-read at release time: 115 commits since `v0.1.10`; 290 rules (115
-Stable, 112 Beta, 63 Experimental; 206 checked by an audit, 1 on one stack only, 83 by a written manual procedure); 29 components; 57 audit
+Figures below were read from the repository on 2026-12-17 and should be re-read at release time: 125 commits since `v0.1.10`; 290 rules (115
+Stable, 112 Beta, 63 Experimental; 206 checked by an audit, 1 on one stack only, 83 by a written manual procedure); 29 components; 58 audit
 scripts.
 
 ## Before this ships
 
 These are for whoever cuts the release; they are not part of either text.
 
-1. **`spec/` now ships (done 2026-12-16).** `package.json` `files` gained `spec/`, `docs/architecture/decisions/` and `docs/owner-decisions.md`
+1. **`spec/` now ships (done 2026-12-16), and CI keeps it so (2026-12-17).** `package.json` `files` gained `spec/`, `docs/architecture/decisions/` and `docs/owner-decisions.md`
    (rules cite the ADRs and the owner decisions). I packed the tree with `npm pack`, extracted it, and checked: 324 `spec/` files are in it,
    `fixture-tests.js` runs from it (the clipped-text fixtures pass 4 of 4), and the package is 3.5 MB packed. Links that still point outside the
    package, from `design.md` and `spec/`: the archive (`archive/human-essentials/design.md`, excluded on purpose), `plugin/skills/` (a separate
    install), `docs/todo.md`, and one story file under `components/patterns/`. They work on GitHub and not from an installed copy. Also,
    `bin/design/spec-lint.py` ships but cannot run from an installed copy, because it checks the rules' `components/*.js` sources, which the
-   package leaves out; it is a maintainer tool.
+   package leaves out; it is a maintainer tool. `bin/design/package-links-check.js` now runs in `checks.yml`: it packs (dry run) and fails if a link in `design.md` or
+   `spec/*.md` names a file the package leaves out, or if its list of known exceptions (the five targets above) goes stale. It was run against a
+   package with `spec/` removed and failed, as it should.
 2. **Version pins.** `package.json` (`0.1.10`), `README.md` line 111 (the CDN URL) and line 202 (the "current version"). The release
    workflow fails a tag that does not match `package.json`.
-3. **CI.** The `checks` run on the commit you tag must be green, including the Firefox and WebKit jobs. At the time of drafting, runs from
-   `3159e73` onward were still going.
+3. **CI.** The `checks` run on the commit you tag must be green, including the Firefox and WebKit jobs. At the last look (2026-12-17) `checks` and the Storybook deploy were green on `223a09f`, the first run with the pack check; runs on
+   later commits were still going. Read it again on the commit you tag.
 4. **Still held for good reasons.** No chapter has had a human cold read ([`cold-read.md`](cold-read.md)); the screen-reader sheet T1 to T7 has
    not been run; nobody has tried the package in a real app ([`trial-in-an-app.md`](trial-in-an-app.md)); Safari and Firefox have been run in
    CI only. The notes below say so. If you would rather wait for any of these, the notes need no change except the "Not verified" section.
@@ -89,6 +91,7 @@ writes wins. An app that did not now gets styled inputs.
   longer does. The date range picker's presets and custom range stack below 30rem (the panel was 344px, 32px wider than a 320px screen).
 - **Disabled buttons.** A disabled `<rfg-button>` looks the same in every variant: a flat neutral fill, muted text and a hairline border, no hover change. Before, it was the variant's own color at 55% opacity (white text on a faint fill, about 1.8:1), so a disabled danger button still read as red. The label is now 4.35:1. An app that overrides a variant's `.control` colors for its own disabled state sees its override win only if it is more specific than `rfg-button[disabled] .control`.
 - **Pagination.** The disabled First, Prev, Next and Last are drawn like a disabled button (a flat neutral fill, label 4.35:1) and no longer faded with opacity (2.88:1 against white).
+- **`ghost_danger` hover.** The label on hover is `--color-danger-text` (4.91:1 on the pink tint), where it was `--color-danger` (3.69:1 on that tint). Rest is unchanged.
 - **Danger button hover.** `variant="danger"` is still filled with the danger tone at rest. On hover it goes to the 700 step of that hue (`--color-danger-text`), as primary goes from `brand-600` to `brand-700`, where it used to dim with `filter: brightness(0.92)`. White on the hover fill is about 6:1. `ghost_danger` is unchanged.
 - **Filter bar.** Row gap is the field gap (16px, was 12px) and the folded "Filters" trigger is 34px tall (was 40px) to line up with fields.
   A bar whose own controls have another height will see the trigger off center by the difference.
@@ -111,7 +114,7 @@ The complete list, with a commit for each row, is [`unreleased.md`](unreleased.m
 The audit suite grew from the Rails-coupled set into 58 scripts that run against any app through a small adapter. New or reworked:
 `clipped-text-audit.js` (RSP-011), `short-viewport-audit.js` (RSP-010) and `overlay-fit-audit.js` (RSP-009) check text cut off with no ellipsis,
 fixed chrome eating a short viewport, and overlays that do not fit a small screen; each has fixtures, mutants and a pinned outcome on the
-reference app. There is a Storybook behavior check per component (about 1,250 checks) and a sweep that opens
+reference app. There is a Storybook behavior check per component (about 1,260 checks, each with a mutant that must be noticed: 196 of them) and a sweep that opens
 every overlay at 320 by 640. The behavior checks and the spec fixtures now run in Chromium, Firefox and WebKit in CI. `viewportSize` in ten
 audits was passed to Playwright under the wrong option name (`viewport`), so width settings had no effect; that is fixed. If you run the
 audits against your app through your own adapter, see [`spec/adopting.md`](../spec/adopting.md).
@@ -130,6 +133,8 @@ Said plainly so no one reads more into the release than is there:
 - The screen-reader sheet (T1 to T7, [`spec/screen-reader-sheet.md`](../spec/screen-reader-sheet.md)) has not been run, so no rule says a screen
   reader *announces* something. Rules that depend on it say so in their Evidence (CMP-020, CMP-081 among them).
 - The package has not been tried in a real app. [`trial-in-an-app.md`](trial-in-an-app.md) is the procedure.
+- The new disabled look is measured (4.35:1) and rendered in Chromium, and its CSS has a forced-colors rule (`GrayText`) that has not been run in a
+  forced-colors browser. Nobody has judged the disabled, danger and pagination changes by eye in Safari or Firefox.
 - Firefox and WebKit are tested in CI (Playwright's builds), not in Firefox or Safari themselves. On macOS WebKit two behavior checks fail
   (modal focus return, table scroll) that pass on Linux WebKit; they are not component defects we could find.
 - Several audits read a page at rest, so a script that clips text later is not seen; `overlay-fit-audit.js` only reaches overlays a click on a
@@ -171,8 +176,9 @@ may break an app, so this note goes out first. Until you choose to upgrade, noth
 The release notes have a table with the change to make for each.
 
 **What else you will notice.** Form fields get a default look (any rule you already write for inputs wins), selects are the same height as
-inputs in Safari too, popovers and menus no longer run off small screens, and the filter bar's gap and trigger height changed. None of that
-should need code.
+inputs in Safari too, popovers and menus no longer run off small screens, and the filter bar's gap and trigger height changed. Buttons look different in three small ways: a disabled button is one flat gray in every
+variant, a danger button is a step darker on hover, and a quiet destructive (`ghost_danger`) button's hover label is darker. None of that
+should need code, though a screenshot test of those states will change.
 
 **The spec changed shape.** `design.md` is now an index and the rules live in `spec/` with stable IDs (for example `CMP-075`). If your docs
 link to an old `design.md` section, link to the rule ID. Each rule says whether a published source supports it (Stable), partly supports it

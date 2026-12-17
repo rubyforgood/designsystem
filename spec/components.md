@@ -33,6 +33,7 @@ principle in Nielsen Norman Group's ten usability heuristics ("Consistency and s
 - audit: `bin/design/adapters/storybook/behavior-checks/button.js#variant-fill`
 - audit: `bin/design/adapters/storybook/behavior-checks/button.js#danger-rest`
 - audit: `bin/design/adapters/storybook/behavior-checks/button.js#danger-hover`
+- audit: `bin/design/adapters/storybook/behavior-checks/button.js#ghost-danger-hover`
 - audit: `bin/design/adapters/storybook/behavior-checks/button.js#disabled-flat`
 - audit: `bin/design/adapters/storybook/behavior-checks/button.js#disabled-same`
 - audit: `bin/design/adapters/storybook/behavior-checks/button.js#disabled-contrast`

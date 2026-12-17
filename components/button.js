@@ -181,9 +181,11 @@ const STYLES = css`
     background: transparent;
     color: var(--color-neutral-700);
   }
+  /* The label on hover is the -text step, not --color-danger: --color-danger on this 15% tint is
+     under 4:1, and the label is text. */
   rfg-button[variant="ghost_danger"] .control:hover {
     background: color-mix(in oklch, var(--color-danger) 15%, white);
-    color: var(--color-danger);
+    color: var(--color-danger-text);
   }
 
   /* Destructive variants get their own focus-ring color — found missing, not assumed present,

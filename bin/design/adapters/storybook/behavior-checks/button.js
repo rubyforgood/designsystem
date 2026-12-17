@@ -54,25 +54,31 @@ const variantCheck = async () => {
   return out;
 };
 
-// ghost_danger: transparent and neutral at rest, danger-colored text and a danger tint on hover.
+// ghost_danger: transparent and neutral at rest; on hover a danger tint with the tone's text step as the label,
+// which keeps 4.5:1 on that tint (--color-danger itself does not).
 const runGhostDanger = async (page) => {
   const out = await page.evaluate(variantCheck);
   await page.locator("rfg-button .control").hover();
   const s = await page.evaluate(() => {
     const probe = document.createElement("span");
-    probe.style.color = "var(--color-danger)";
+    probe.style.color = "var(--color-danger-text)";
     probe.style.backgroundColor = "color-mix(in oklch, var(--color-danger) 15%, white)";
     document.body.append(probe);
     const want = getComputedStyle(probe);
     const r = { color: want.color, bg: want.backgroundColor };
     probe.remove();
     const cs = getComputedStyle(document.querySelector("rfg-button .control"));
-    return { want: r, color: cs.color, bg: cs.backgroundColor };
+    const cv = document.createElement("canvas").getContext("2d");
+    const rgb = (x) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#fff"; cv.fillStyle = x; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+    const lum = (a) => { const f = a.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const l1 = lum(rgb(cs.color)), l2 = lum(rgb(cs.backgroundColor));
+    return { want: r, color: cs.color, bg: cs.backgroundColor, ratio: (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05) };
   });
+  // CHECK ghost-danger-hover
   out.push({
-    name: "hovering a ghost_danger button turns it danger-tinted with danger text",
-    ok: s.color === s.want.color && s.bg === s.want.bg,
-    detail: `color ${s.color}, background ${s.bg}`,
+    name: "hovering a ghost_danger button turns it danger-tinted with the tone's text step, 4.5:1 or better",
+    ok: s.color === s.want.color && s.bg === s.want.bg && s.ratio >= 4.5,
+    detail: `color ${s.color}, background ${s.bg}, ${s.ratio.toFixed(2)}:1`,
   });
   return out;
 };

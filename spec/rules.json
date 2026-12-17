@@ -1232,6 +1232,14 @@
           "stack": null
         },
         {
+          "check": "ghost-danger-hover",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/button.js",
+          "run": true,
+          "stack": null
+        },
+        {
           "check": "disabled-flat",
           "fixture_tested": false,
           "kind": "audit",
