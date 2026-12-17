@@ -150,19 +150,15 @@ const STYLES = css`
     background: var(--color-neutral-50);
   }
 
-  /* Danger reads as a secondary button with a danger-colored label, and fills with danger only on
-     hover and press, as GitHub's Primer does. A destructive action is rare and is usually behind a
-     confirmation, so it does not need to shout at rest. The label is --color-danger-text, which is
-     about 6:1 on white; the hover fill is white on --color-danger, 4.51:1. */
+  /* Danger is filled with the danger tone, as primary is with brand, and goes one step darker on
+     hover the same way (--color-danger-text is the 700 step of the same hue, as brand-700 is of
+     brand-600). White on the rest fill is 4.51:1 and on the hover fill about 6:1. */
   rfg-button[variant="danger"] .control {
-    background: white;
-    color: var(--color-danger-text);
-    border-color: var(--color-neutral-200);
-  }
-  rfg-button[variant="danger"] .control:hover {
     background: var(--color-danger);
     color: white;
-    border-color: var(--color-danger);
+  }
+  rfg-button[variant="danger"] .control:hover {
+    background: var(--color-danger-text);
   }
 
   rfg-button[variant="ghost"] .control {

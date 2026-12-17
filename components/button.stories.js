@@ -91,7 +91,7 @@ export const Danger = {
     docs: {
       description: {
         story:
-          "A secondary button with a danger-colored label, filled with danger on hover and press. A destructive action is rare and usually sits behind a confirmation, so it does not shout at rest. Use `ghost_danger` for a destructive action repeated on every row.",
+          "Filled with the danger tone, the way Primary is filled with brand, and one step darker on hover. For a destructive action that is rare and usually sits behind a confirmation. Use `ghost_danger` for a destructive action repeated on every row.",
       },
     },
   },
@@ -223,7 +223,7 @@ export const CompactIconOnlyDanger = {
     docs: {
       description: {
         story:
-          "Use `ghost_danger`, not `danger`, for a small repeated destructive icon such as Delete in each row: it draws no bordered box to repeat down a table.",
+          "Use `ghost_danger`, not filled `danger`, for a small repeated destructive icon such as Delete in each row.",
       },
     },
   },

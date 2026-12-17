@@ -39,7 +39,7 @@ const variantCheck = async () => {
   const variant = host.getAttribute("variant") || "primary";
   const want = {
     primary: { bg: token("backgroundColor", "var(--color-brand-600)"), border: null },
-    danger: { bg: token("backgroundColor", "white"), border: token("borderTopColor", "var(--color-neutral-200)") },
+    danger: { bg: token("backgroundColor", "var(--color-danger)"), border: null },
     secondary: { bg: token("backgroundColor", "white"), border: token("borderTopColor", "var(--color-neutral-200)") },
     ghost: { bg: "rgba(0, 0, 0, 0)", border: null },
     ghost_danger: { bg: "rgba(0, 0, 0, 0)", border: null },
@@ -77,8 +77,8 @@ const runGhostDanger = async (page) => {
   return out;
 };
 
-// danger: a white button with a danger-colored label at rest, filled with danger and a white label on
-// hover. Both pairs keep 4.5:1, since the label is text.
+// danger: filled with the danger tone and a white label, and one step darker (the -text step, as primary
+// goes from brand-600 to brand-700) on hover. The label is text, so both pairs keep 4.5:1.
 const runDanger = async (page) => {
   const out = await page.evaluate(variantCheck);
   const read = () => page.evaluate(() => {
@@ -89,21 +89,21 @@ const runDanger = async (page) => {
     const ratio = (a, b) => { const x = lum(rgb(a)), y = lum(rgb(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
     const cs = getComputedStyle(document.querySelector("rfg-button .control"));
     return { color: cs.color, bg: cs.backgroundColor, ratio: ratio(cs.color, cs.backgroundColor),
-      ink: resolve("color", "var(--color-danger-text)"), danger: resolve("backgroundColor", "var(--color-danger)"), white: resolve("color", "white") };
+      rest: resolve("backgroundColor", "var(--color-danger)"), step: resolve("backgroundColor", "var(--color-danger-text)"), white: resolve("color", "white") };
   });
   const rest = await read();
   // CHECK danger-rest
   out.push({
-    name: "a danger button rests with a danger-colored label on white, not a danger fill",
-    ok: rest.color === rest.ink && rest.bg !== rest.danger && rest.ratio >= 4.5,
+    name: "a danger button rests filled with the danger tone and a white label, 4.5:1 or better",
+    ok: rest.bg === rest.rest && rest.color === rest.white && rest.ratio >= 4.5,
     detail: `label ${rest.color} on ${rest.bg}, ${rest.ratio.toFixed(2)}:1`,
   });
   await page.locator("rfg-button .control").hover();
   const hover = await read();
   // CHECK danger-hover
   out.push({
-    name: "hovering a danger button fills it with danger and a white label, 4.5:1 or better",
-    ok: hover.bg === hover.danger && hover.color === hover.white && hover.ratio >= 4.5,
+    name: "hovering a danger button darkens it to the tone's text step, with the label 4.5:1 or better",
+    ok: hover.bg === hover.step && hover.bg !== hover.rest && hover.color === hover.white && hover.ratio >= 4.5,
     detail: `label ${hover.color} on ${hover.bg}, ${hover.ratio.toFixed(2)}:1`,
   });
   return out;

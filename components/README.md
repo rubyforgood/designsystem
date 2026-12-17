@@ -101,10 +101,9 @@ than a third point on the padding-based sm/md scale, which can't land on an exac
 (`essentials_row_icon_action`/`essentials_row_icon_link` map `tone: :danger` to
 `variant: :ghost_danger`).
 
-`variant="danger"` is a white button with a neutral border and a danger-colored label, the same shape as
-`secondary`. It fills with danger, with a white label, only on hover and press, as GitHub's Primer does:
-a destructive action is rare and usually sits behind a confirmation, so it does not shout at rest. The
-label is 6.03:1 on white at rest, and white on the hover fill is 4.53:1. Before 0.2.0 it was filled at rest.
+`variant="danger"` is filled with the danger tone and a white label, as `primary` is filled with brand. On hover it goes one
+step darker, `--color-danger-text` (the 700 step of the same hue), the way primary goes from `brand-600` to `brand-700`; before
+0.2.0 it dimmed with `filter: brightness(0.92)`, which no token controls.
 
 **Known gap**, named rather than silently omitted: `aria-labelledby` (an id reference) can't cross
 from the host's light DOM into this element's shadow DOM the way `aria-label` (a plain string)

@@ -51,7 +51,7 @@ prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.m
 | `<rfg-table>` | A table wider than its box can be scrolled from the keyboard: the scroll box is a named stop while it overflows. | `8bc5b56` |
 | `<rfg-stats>` | Each `<dt>` comes before its `<dd>`, as the HTML content model requires; the column is reversed in CSS so the figure is still drawn above its label. | `89a9a46` |
 | `<rfg-button>` | A disabled button looks the same in every variant: flat neutral fill, muted label (4.35:1), hairline border, no hover change; it was the variant's color at 55% opacity, about 1.8:1. | `e8ecc3c` |
-| `<rfg-button>` | `variant="danger"` is a white button with a danger-colored label (6.03:1) and fills with danger on hover and press (4.53:1); it was filled at rest. | `28f077c` |
+| `<rfg-button>` | `variant="danger"` is a white button with a danger-colored label (6.03:1) and fills with danger on hover and press (4.53:1); it was filled at rest. | `28f077c`, **superseded**: reverted the same day, see the next row |
 | `<rfg-pagination>` | A disabled First, Prev, Next or Last is drawn like a disabled button (flat neutral fill, 4.35:1 label) instead of at 60% opacity (2.88:1). | `843f8f7` |
 | Tokens | New `--color-{success,warning,info,danger}-text` (the 700 step); `icon-tile`, `callout` and `flash-message` color their icons with them, so warning icons meet 3:1 on their tint. | `93e3b1c` |
 | `<rfg-flash-message>` | No behavior change: the claim that WCAG 2.2.1 requires pausing on hover and focus was wrong and is corrected in the component, its README and its stories. | `6b588cb` |
