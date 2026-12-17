@@ -62,6 +62,19 @@ const STYLES = `
     cursor: text;
   }
 
+  /* A disabled combobox looks like a disabled button: a flat neutral fill, a muted label and a
+     hairline edge. The edge is not held to 3:1 because WCAG exempts inactive controls; the label
+     is neutral-500 on neutral-100, 4.35:1, the same floor the button holds. */
+  .rfg-combobox-box[data-disabled] {
+    background: var(--color-neutral-100);
+    border-color: var(--color-neutral-200);
+    cursor: not-allowed;
+  }
+  .rfg-combobox-box[data-disabled] .rfg-combobox-input {
+    color: var(--color-neutral-500);
+    cursor: not-allowed;
+  }
+
   .rfg-combobox-box:focus-within {
     outline: 2px solid var(--color-brand-600);
     outline-offset: 1px;
@@ -456,7 +469,7 @@ export class RfgCombobox extends RfgPopover {
     return html`
       <span class="rfg-combobox-select-position"></span>
       ${this.label ? html`<label class="rfg-combobox-label" for=${this._inputId()}>${this.label}</label>` : null}
-      <div class="rfg-combobox-box" @click=${this._selectEl?.disabled ? nothing : () => this._openFromClick()}>
+      <div class="rfg-combobox-box" ?data-disabled=${this._selectEl?.disabled} @click=${this._selectEl?.disabled ? nothing : () => this._openFromClick()}>
         ${chips}
         <input
           id=${this._inputId()}

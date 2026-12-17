@@ -83,13 +83,14 @@ export class RfgFlashMessage extends LitElement {
       background: none;
       border: none;
       cursor: pointer;
-      color: inherit;
-      opacity: 0.7;
+      /* A muted solid color, not the message's text color faded with opacity: opacity fades the
+         focus ring along with the glyph (2.75:1 measured, under the 3:1 a focus indicator needs). */
+      color: var(--color-neutral-700);
       padding: 0;
       display: inline-flex;
     }
     .dismiss:hover {
-      opacity: 1;
+      color: var(--color-neutral-900);
     }
     .dismiss:focus-visible {
       outline: 2px solid var(--color-brand-600);

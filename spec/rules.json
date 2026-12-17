@@ -364,6 +364,14 @@
           "ref": "wcag-manual.js",
           "run": true,
           "stack": null
+        },
+        {
+          "check": "dismiss-focus-ring",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/flash-message.js",
+          "run": true,
+          "stack": null
         }
       ],
       "wcag": [
@@ -4845,6 +4853,14 @@
         },
         {
           "check": "icon-contrast",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/flash-message.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "dismiss-glyph",
           "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/flash-message.js",

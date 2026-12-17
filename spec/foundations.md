@@ -382,6 +382,7 @@ text covers the icon.
 - audit: `bin/design/adapters/storybook/behavior-checks/icon-tile.js#icon-contrast`
 - audit: `bin/design/adapters/storybook/behavior-checks/callout.js#icon-contrast`
 - audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#icon-contrast`
+- audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#dismiss-glyph`
 - manual: [measure icon and text separately](manual-checks.md#fnd-022)
 **Decide.** Nothing: holds as written.
 **Default.** `components/icon-tile.js`, `callout.js` and `flash-message.js` color the icon with the tone's

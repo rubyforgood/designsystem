@@ -210,6 +210,8 @@ looks the same in every variant: a flat neutral fill, muted text and a hairline 
 not the variant's color faded with opacity. Its label measures 4.35:1 and the audit holds it at 3:1 or
 better, a floor this system chose, since WCAG exempts inactive controls from contrast. The audits that
 hold that look are under [CMP-001](components.md#cmp-001--variant-is-what-the-action-means-size-is-where-it-sits).
+A disabled `<rfg-combobox>` is drawn the same way (a flat neutral fill, a muted label, a hairline edge and a not-allowed cursor);
+`combobox.js#combobox-disabled-look` holds it. Until 2026-12 it looked exactly like an enabled field.
 **Refs.** [GOV.UK Design System, Button](https://design-system.service.gov.uk/components/button/); [GitHub Primer, Button accessibility](https://primer.style/product/components/button/accessibility/); WCAG 4.1.2, 3.2.2.
 **Status.** Stable.
 **Evidence.** Sources read 2026-12-16. GOV.UK: "Disabled buttons have poor contrast and can confuse some users, so avoid them if possible." and "Only use disabled buttons if research shows it makes the user interface easier to understand." Primer: "There are rare cases where it's ok to disable a Button, but it should generally be avoided." and, of a native disabled button, "they won't be discovered as they won't take keyboard focus." The Rule is what those two say. The cost-of-pressing line in the Default (reload, navigation, "Today") is this system's judgment: neither source states it, and GOV.UK asks for research before disabling at all, which this system has not done. What would settle it: a usability test of the reset and pagination controls disabled against live. How disabled buttons look is not settled across systems. Atlassian's DESIGN.md has one disabled recipe, "button-disabled", with "backgroundColor: transparent", "'text-disabled': '#080F214A'" and "'border-disabled': '#0515240F'", and gives primary and danger no disabled entry of their own. Carbon's disabled-states pattern says disabled is "most commonly styled by a decrease in opacity with no hover state change", which is what this system did before. USWDS says "Form elements with the `disabled` or `aria-disabled` attribute now get consistent styling and have proper color contrast." and "Disabled styles do not replace disabled behavior." (read 2026-12-16 from the pages as served). The one neutral treatment follows Atlassian's single recipe; the 3:1 floor on the label is this system's own, and no source read here requires it on a disabled control.
@@ -221,9 +223,11 @@ removes the indicator without replacing it with an equally visible one.
 **Why.** A keyboard user who cannot see where focus is cannot use the page.
 **Verify.**
 - audit: `wcag-manual.js#focus-visible`
+- audit: `bin/design/adapters/storybook/behavior-checks/flash-message.js#dismiss-focus-ring`
 **Decide.** The indicator's look.
 **Default.** A 2px outline, offset 2px, in `--color-brand-600` (as in `components/button.js`). No
-dedicated focus token yet.
+dedicated focus token yet. A control is not faded with `opacity`, which fades its ring with it: the flash message's close button was
+at 0.7 and its ring measured 2.75:1, under 3:1, until 2026-12; `flash-message.js#dismiss-focus-ring` holds it.
 **Refs.** WCAG 2.4.7, 1.4.11.
 **Status.** Stable.
 **Evidence.** Measured 2026-12-11 in Playwright's WebKit, on macOS and on Linux: a native-appearance `<button>` reports `box-shadow: none` whatever rule sets it, even a plain

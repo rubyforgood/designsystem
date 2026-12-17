@@ -125,7 +125,50 @@ const runAutoFocus = async (page) => {
   return [{ name: "focusing pauses the auto-dismiss timer", ok: got.length === 0, detail: `${got.length} dismissal(s) after ${ms + 500}ms focused` }];
 };
 
+// The close button is a control, so WCAG 1.4.11 (the glyph, 3:1) and 2.4.7/2.4.13 (a focus ring, 3:1) apply
+// to what is painted. It was once faded with `opacity: 0.7`, which faded the focus ring with it: 2.75:1.
+// Focus arrives by Tab so :focus-visible matches, and the ring is read from the real computed style.
+const runDismissLook = async (page) => {
+  await page.evaluate(() => document.querySelector("rfg-flash-message").updateComplete);
+  await page.keyboard.press("Tab");
+  const r = await page.evaluate(() => {
+    const host = document.querySelector("rfg-flash-message");
+    const btn = host.shadowRoot.querySelector("button.dismiss");
+    const box = host.shadowRoot.querySelector(".flash");
+    const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const rgb = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+    const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const ratio = (a, b) => { const x = lum(rgb(a)), y = lum(rgb(b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    // Opacity compounds up the tree, across the shadow boundary, and fades everything the button paints.
+    let opacity = 1;
+    for (let n = btn; n; n = n.parentElement || (n.getRootNode() instanceof ShadowRoot ? n.getRootNode().host : null)) opacity *= parseFloat(getComputedStyle(n).opacity);
+    const cs = getComputedStyle(btn);
+    const fill = getComputedStyle(box).backgroundColor;
+    return {
+      focused: host.shadowRoot.activeElement === btn,
+      opacity,
+      ringWidth: parseFloat(cs.outlineWidth), ringStyle: cs.outlineStyle,
+      ring: cs.outlineStyle === "none" ? 0 : ratio(cs.outlineColor, fill),
+      glyph: ratio(cs.color, fill),
+    };
+  });
+  const out = [];
+  // CHECK dismiss-focus-ring
+  out.push({
+    name: "the close button's focus ring is a full-strength 2px line, 3:1 or better against the message",
+    ok: r.focused && r.opacity === 1 && r.ringStyle !== "none" && r.ringWidth >= 2 && r.ring >= 3,
+    detail: `focused=${r.focused} opacity ${r.opacity}, ring ${r.ringWidth}px ${r.ringStyle}, ${r.ring.toFixed(2)}:1`,
+  });
+  // CHECK dismiss-glyph
+  out.push({ name: "the close button's glyph is 3:1 or better against the message, with no opacity fade", ok: r.opacity === 1 && r.glyph >= 3, detail: `opacity ${r.opacity}, ${r.glyph.toFixed(2)}:1` });
+  return out;
+};
+
 module.exports = [
+  { id: "components-flash-message--success", tag: "rfg-flash-message", run: runDismissLook },
+  { id: "components-flash-message--warning", tag: "rfg-flash-message", run: runDismissLook },
+  { id: "components-flash-message--danger", tag: "rfg-flash-message", run: runDismissLook },
+  { id: "components-flash-message--info", tag: "rfg-flash-message", run: runDismissLook },
   { id: "components-flash-message--info", tag: "rfg-flash-message", run: runManual },
   { id: "components-flash-message--success", tag: "rfg-flash-message", check },
   { id: "components-flash-message--warning", tag: "rfg-flash-message", check },

@@ -221,7 +221,29 @@ const disabled = async (page) => {
   await page.waitForTimeout(100);
   const s = await state(page);
   // CHECK combobox-disabled-closed
-  return [{ name: "a click on a disabled combobox leaves the list closed", ok: !s.open && s.expanded === "false", detail: `open=${s.open} aria-expanded=${s.expanded}` }];
+  const out = [{ name: "a click on a disabled combobox leaves the list closed", ok: !s.open && s.expanded === "false", detail: `open=${s.open} aria-expanded=${s.expanded}` }];
+  // It also looks disabled, the way a disabled button does: a flat neutral fill, a muted label that still reads (the 3:1 floor
+  // the button holds), a not-allowed cursor, and no opacity fade. Until 2026-12 it looked exactly like an enabled field.
+  const look = await page.evaluate(() => {
+    const box = document.querySelector("rfg-combobox .rfg-combobox-box");
+    const input = box.querySelector(".rfg-combobox-input");
+    const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+    const lum = (c) => { const f = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const bs = getComputedStyle(box), is = getComputedStyle(input);
+    const fill = rgba(bs.backgroundColor), label = rgba(is.color);
+    const a = lum(fill), b = lum(label);
+    let opacity = 1;
+    for (let n = box; n; n = n.parentElement) opacity *= parseFloat(getComputedStyle(n).opacity);
+    return { fillAlpha: fill[3], fill: bs.backgroundColor, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), cursor: bs.cursor, inputCursor: is.cursor, opacity, enabledLabel: !!input.disabled === false };
+  });
+  // CHECK combobox-disabled-look
+  out.push({
+    name: "a disabled combobox looks disabled: opaque neutral fill, label 3:1 or better against it, not-allowed cursor, no fade",
+    ok: look.fillAlpha === 255 && look.fill !== "rgb(255, 255, 255)" && look.ratio >= 3 && look.cursor === "not-allowed" && look.inputCursor === "not-allowed" && look.opacity === 1,
+    detail: `fill ${look.fill}, label ${look.ratio.toFixed(2)}:1, cursor ${look.cursor}/${look.inputCursor}, opacity ${look.opacity}`,
+  });
+  return out;
 };
 
 module.exports = [
