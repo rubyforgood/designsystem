@@ -54,6 +54,7 @@ prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.m
 | `<rfg-button>` | `variant="danger"` is a white button with a danger-colored label (6.03:1) and fills with danger on hover and press (4.53:1); it was filled at rest. | `28f077c`, **superseded**: reverted the same day, see the next row |
 | `<rfg-pagination>` | A disabled First, Prev, Next or Last is drawn like a disabled button (flat neutral fill, 4.35:1 label) instead of at 60% opacity (2.88:1). | `843f8f7` |
 | `<rfg-button>` | `variant="danger"` is still filled at rest; on hover it goes to `--color-danger-text` (the 700 step, 6.03:1), as primary goes from `brand-600` to `brand-700`, instead of `filter: brightness(0.92)`. | `6ece3dd` |
+| `<rfg-button>` | A `ghost_danger` button's hover label is `--color-danger-text` (4.91:1 on its tint), not `--color-danger` (3.69:1). | `f765c6e` |
 | Tokens | New `--color-{success,warning,info,danger}-text` (the 700 step); `icon-tile`, `callout` and `flash-message` color their icons with them, so warning icons meet 3:1 on their tint. | `93e3b1c` |
 | `<rfg-flash-message>` | No behavior change: the claim that WCAG 2.2.1 requires pausing on hover and focus was wrong and is corrected in the component, its README and its stories. | `6b588cb` |
 
