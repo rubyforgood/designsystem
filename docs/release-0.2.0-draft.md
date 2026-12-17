@@ -88,6 +88,7 @@ writes wins. An app that did not now gets styled inputs.
   scrolls inside its own box, which also applies to menus and comboboxes. A panel that used to run off the bottom of a 320 by 640 screen no
   longer does. The date range picker's presets and custom range stack below 30rem (the panel was 344px, 32px wider than a 320px screen).
 - **Disabled buttons.** A disabled `<rfg-button>` looks the same in every variant: a flat neutral fill, muted text and a hairline border, no hover change. Before, it was the variant's own color at 55% opacity (white text on a faint fill, about 1.8:1), so a disabled danger button still read as red. The label is now 4.35:1. An app that overrides a variant's `.control` colors for its own disabled state sees its override win only if it is more specific than `rfg-button[disabled] .control`.
+- **Pagination.** The disabled First, Prev, Next and Last are drawn like a disabled button (a flat neutral fill, label 4.35:1) and no longer faded with opacity (2.88:1 against white).
 - **Danger button.** `variant="danger"` is now a white button with a neutral border and a danger-colored label (6.03:1), and fills with danger, with a white label (4.53:1), on hover and press. Before, it was filled at rest. This follows GitHub's Primer. An app that screenshot-tests a danger button sees it change. `ghost_danger` is unchanged.
 - **Filter bar.** Row gap is the field gap (16px, was 12px) and the folded "Filters" trigger is 34px tall (was 40px) to line up with fields.
   A bar whose own controls have another height will see the trigger off center by the difference.
@@ -107,7 +108,7 @@ The complete list, with a commit for each row, is [`unreleased.md`](unreleased.m
 
 #### Audits
 
-The audit suite grew from the Rails-coupled set into 57 scripts that run against any app through a small adapter. New or reworked:
+The audit suite grew from the Rails-coupled set into 58 scripts that run against any app through a small adapter. New or reworked:
 `clipped-text-audit.js` (RSP-011), `short-viewport-audit.js` (RSP-010) and `overlay-fit-audit.js` (RSP-009) check text cut off with no ellipsis,
 fixed chrome eating a short viewport, and overlays that do not fit a small screen; each has fixtures, mutants and a pinned outcome on the
 reference app. There is a Storybook behavior check per component (about 1,250 checks) and a sweep that opens

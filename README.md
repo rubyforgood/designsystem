@@ -191,7 +191,7 @@ Early, and honest about it. As of 2026-12-11:
   [`spec/coverage.md`](spec/coverage.md) lists what no audit verifies. Rules that rest on no published source are Beta or Experimental and say why in an Evidence line. No chapter has been read cold by someone who did not write it yet.
   The version that described one app specifically is archived ([ADR 17](docs/architecture/decisions/0017-archive-the-human-essentials-docs.md),
   [ADR 18](docs/architecture/decisions/0018-rewrite-the-spec-as-chapters-with-stable-rule-ids.md)).
-- **The audits** are 57 scripts behind an adapter seam. Two adapters run in CI beside the Rails one: the reference app, where
+- **The audits** are 58 scripts behind an adapter seam. Two adapters run in CI beside the Rails one: the reference app, where
   [`known-outcomes.js`](bin/design/adapters/reference-app/known-outcomes.js) pins 37 outcomes, and the built Storybook site. The scripts that check the
   checks (fixtures with a mutant for each check, the pinned outcomes, the behavior checks) are described in [Auditing](spec/auditing.md). Engine
   coverage is Chromium; Firefox and WebKit runs exist and are not yet blocking (see [`docs/todo.md`](docs/todo.md)).

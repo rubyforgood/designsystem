@@ -57,6 +57,14 @@ jobs:
       - name: Doc link audit notices a dead link and leaves a live one
         run: ruby bin/design/doc-link-audit.rb --selftest
 
+      # design.md and spec/ link to chapters, ADRs and decisions; an installed copy has only what `npm pack` publishes. This packs
+      # (dry run) and checks those links against the packed files, so dropping `spec/` from package.json `files` fails here.
+      - name: Package ships what design.md and spec/ link to
+        run: node bin/design/package-links-check.js
+
+      - name: Package link check notices a missing target and a stale exception
+        run: node bin/design/package-links-check.js --selftest
+
       # This repo is US English only. British spellings were written across 146 files before
       # anyone noticed; this keeps them from coming back.
       - name: Spelling audit (US English)

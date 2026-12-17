@@ -94,10 +94,13 @@ export class RfgPagination extends LitElement {
       background: var(--color-brand-600);
       color: white;
     }
-    /* Measured 2.88:1 against white (vs. 7.56:1 live) — plainly inactive, still legible; WCAG
-       1.4.3 exempts an inactive control from the 4.5:1 minimum. */
-    a[aria-disabled="true"] {
-      opacity: 0.6;
+    /* The same treatment as a disabled <rfg-button>: a flat neutral fill and a muted label (4.35:1),
+       not the live link faded with opacity (2.88:1 against white). WCAG 1.4.3 exempts an inactive
+       control, so the 3:1 floor that behavior-checks/pagination.js holds is this system's own. */
+    a[aria-disabled="true"],
+    a[aria-disabled="true"]:hover {
+      background: var(--color-neutral-100);
+      color: var(--color-neutral-500);
       cursor: not-allowed;
     }
   `;

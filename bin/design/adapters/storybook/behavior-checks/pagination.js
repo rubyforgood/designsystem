@@ -69,6 +69,22 @@ const check = async () => {
     ok: wrong.length === 0,
     detail: wrong.map(([re]) => re.source).join(",") || "all correct",
   });
+  // A disabled end is drawn flat, not faded: opaque, a neutral fill, and a label that keeps 3:1 against it
+  // (WCAG exempts inactive controls, so the floor is this system's own; <rfg-button> holds the same one).
+  const off = ends.filter(([, d]) => d).map(([re]) => byLabel(re)).filter(Boolean);
+  if (off.length) {
+    const cv = document.createElement("canvas").getContext("2d");
+    const rgb = (s) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#fff"; cv.fillStyle = s; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+    const lum = (c) => { const f = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const ratio = (x, y) => { const a = lum(rgb(x)), b = lum(rgb(y)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+    const looks = off.map((a) => { const s = getComputedStyle(a); return { opacity: s.opacity, fill: s.backgroundColor, ratio: ratio(s.color, s.backgroundColor) }; });
+    // CHECK disabled-end-flat
+    out.push({
+      name: "a disabled end is opaque with a neutral fill, and its label is 3:1 or better against it",
+      ok: looks.every((l) => l.opacity === "1" && l.fill !== "rgba(0, 0, 0, 0)" && l.ratio >= 3),
+      detail: looks.map((l) => `opacity ${l.opacity}, ${l.ratio.toFixed(2)}:1`).join("; "),
+    });
+  }
   // Live links point where hrefFor says.
   const hrefWrong = [];
   if (host.hrefFor) {
