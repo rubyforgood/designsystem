@@ -34,7 +34,12 @@ async function dateSupport(page) {
   return page.evaluate(() => {
     const i = document.createElement("input");
     i.type = "date";
-    return { native: i.type === "date", segments: CSS.supports("selector(::-webkit-datetime-edit-month-field)") };
+    const ua = navigator.userAgent;
+    // WebKit on Linux (the build CI runs) draws an empty date field with no text in it at all: observed in CI on 2026-12-18, a
+    // 1.00:1 reading where Chromium, Firefox and WebKit on macOS read 4.76 or 17.83. Named narrowly so that an empty field
+    // going blank in any other engine still fails.
+    const blankWhenEmpty = /Linux/.test(navigator.platform) && /AppleWebKit/.test(ua) && !/Chrome|Chromium|Firefox/.test(ua);
+    return { native: i.type === "date", segments: CSS.supports("selector(::-webkit-datetime-edit-month-field)"), blankWhenEmpty };
   });
 }
 
@@ -44,6 +49,7 @@ async function dateSupport(page) {
 function dateVerdict(support, empty, chosen) {
   if (!support.native) return { ok: true, note: "this engine draws no native date control, so there is nothing to style" };
   if (!support.segments) return { ok: empty >= 4.5 && chosen >= 4.5, note: "this engine draws its own date segments, out of reach of CSS: 4.5:1 as drawn" };
+  if (support.blankWhenEmpty && empty < 1.5) return { ok: chosen >= 4.5, note: "this engine draws an empty date field with no text, so there is nothing to measure until a date is chosen" };
   return { ok: empty >= 4.5 && chosen >= 4.5 && chosen - empty >= 3, note: "" };
 }
 
