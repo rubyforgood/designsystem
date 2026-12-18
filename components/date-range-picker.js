@@ -101,6 +101,26 @@ const PANEL_STYLES = css`
     }
   }
 
+  /* The native date field's segments. Safari draws an empty field as today's date in a pale periwinkle:
+     rgb(140, 162, 216) on white, 2.54:1 (measured in WebKit), which reads as a blue placeholder and is not
+     one the system chose. Chromium draws "mm/dd/yyyy" in full ink, so there an empty field looks filled in.
+     An empty field's segments are neutral-500 (4.76:1 on white), darker than a placeholder is allowed
+     to be, and lighter than a chosen date (neutral-900). data-empty is set by render(); CSS cannot see
+     whether a date field has a value. The focused segment is drawn here too: Safari's own is a pale
+     segment on the system accent, which is no better than the resting one. */
+  .rfg-drp-panel input[type="date"][data-empty]::-webkit-datetime-edit-month-field,
+  .rfg-drp-panel input[type="date"][data-empty]::-webkit-datetime-edit-day-field,
+  .rfg-drp-panel input[type="date"][data-empty]::-webkit-datetime-edit-year-field {
+    -webkit-text-fill-color: var(--color-neutral-500);
+  }
+  .rfg-drp-panel input[type="date"]::-webkit-datetime-edit-month-field:focus,
+  .rfg-drp-panel input[type="date"]::-webkit-datetime-edit-day-field:focus,
+  .rfg-drp-panel input[type="date"]::-webkit-datetime-edit-year-field:focus {
+    background-color: var(--color-brand-700);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+  }
+
   .rfg-drp-note {
     margin: 0;
     max-width: 12rem;
@@ -246,10 +266,10 @@ export class RfgDateRangePicker extends LitElement {
           </div>
           <div class="rfg-drp-custom">
             <rfg-field label="From">
-              <input type="date" .value=${this._draftStart || ""} @input=${(e) => { this._draftStart = e.target.value; this._onCustomInput(); }} />
+              <input type="date" ?data-empty=${!this._draftStart} .value=${this._draftStart || ""} @input=${(e) => { this._draftStart = e.target.value; this._onCustomInput(); }} />
             </rfg-field>
             <rfg-field label="To">
-              <input type="date" .value=${this._draftEnd || ""} @input=${(e) => { this._draftEnd = e.target.value; this._onCustomInput(); }} />
+              <input type="date" ?data-empty=${!this._draftEnd} .value=${this._draftEnd || ""} @input=${(e) => { this._draftEnd = e.target.value; this._onCustomInput(); }} />
             </rfg-field>
             <p class="rfg-drp-note" role="status">${this._swapped ? "The end date was before the start date, so the two were swapped." : ""}</p>
           </div>

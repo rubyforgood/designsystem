@@ -76,6 +76,16 @@ signal.
 better against its background. Do not fail a control that is identified by a fill, a label and
 padding, or a position, on its border alone.
 
+<a id="a11y-025"></a>
+## A11Y-025 · Placeholders and empty date fields
+
+**Look at.** Every input and textarea with a placeholder, and every native date field, empty and focused, in
+Safari and Firefox as well as Chromium.
+**How.** Open each form with the field empty. Read the placeholder against the field. Tab into a date field
+and through its segments. Measure with the browser's color picker or a screenshot, not by eye.
+**Pass.** Placeholder text and an empty date field's segments are 4.5:1 or better against the field, and
+lighter than a typed value. The focused segment is readable against its own highlight.
+
 <a id="a11y-019"></a>
 ## A11Y-019 · User-supplied URLs
 

@@ -669,6 +669,42 @@
       ]
     },
     {
+      "file": "spec/accessibility.md",
+      "fixture_tested": false,
+      "id": "A11Y-025",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "Placeholder text, and an empty date field, are drawn by the system",
+      "verify": [
+        {
+          "check": "field-placeholder-look",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "drp-empty-look",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/date-range-picker.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": null,
+          "kind": "manual",
+          "ref": "manual-checks.md#a11y-025",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "1.4.3"
+      ]
+    },
+    {
       "file": "spec/adopting.md",
       "fixture_tested": false,
       "id": "ADP-001",

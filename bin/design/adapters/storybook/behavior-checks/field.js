@@ -204,8 +204,39 @@ const runDisabled = async (page) => {
   }];
 };
 
+// Placeholder text is text (WCAG 1.4.3). Safari's own is rgb(169, 169, 169), 2.3:1 on white; Chromium's is 4.6:1, so this
+// audit, which runs in Chromium, could not see the difference by reading the browser's default. It asserts the system's color
+// instead: the placeholder is the neutral-500 token, fully opaque, and 4.5:1 or better against the control.
+const runPlaceholder = async (page) => {
+  await page.evaluate(() => document.querySelector("rfg-field").updateComplete);
+  const rows = await page.evaluate(() => {
+    const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+    const lum = (c) => { const f = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const probe = document.createElement("span");
+    probe.style.color = "var(--color-neutral-500)";
+    document.body.appendChild(probe);
+    const token = getComputedStyle(probe).color;
+    probe.remove();
+    return [...document.querySelectorAll("rfg-field")].map((f) => {
+      const c = f.querySelector("input, textarea");
+      const ph = getComputedStyle(c, "::placeholder");
+      const a = lum(rgba(ph.color)), b = lum(rgba(getComputedStyle(c).backgroundColor));
+      return { tag: c.tagName.toLowerCase(), has: !!c.placeholder, color: ph.color, isToken: ph.color === token, opacity: parseFloat(ph.opacity),
+        ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
+    });
+  });
+  // CHECK field-placeholder-look
+  return [{
+    name: "placeholder text is the neutral-500 color at full opacity, 4.5:1 or better against the control",
+    ok: rows.length === 3 && rows.every((r) => r.has && r.isToken && r.opacity === 1 && r.ratio >= 4.5),
+    detail: rows.map((r) => `${r.tag}: ${r.color}${r.isToken ? "" : " (not the token)"}, ${r.ratio.toFixed(2)}:1, opacity ${r.opacity}`).join("; "),
+  }];
+};
+
 module.exports = [
   { id: "components-field--disabled", tag: "rfg-field", run: runDisabled },
+  { id: "components-field--with-placeholder", tag: "rfg-field", run: runPlaceholder },
   { id: "components-field--default", tag: "rfg-field", run },
   { id: "components-field--with-error", tag: "rfg-field", run: runError },
   { id: "components-field--with-hint-and-error", tag: "rfg-field", run: runHint },

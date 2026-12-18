@@ -64,6 +64,8 @@ prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.m
 | `<rfg-tabs>` | `<rfg-tab-panel disabled>` draws a disabled tab: reachable with the arrow keys, never selected, neutral fill and muted label (4.35:1). New. | `f1cf61d` |
 | `<rfg-segmented-control>` | A `disabled` segment is skipped by the arrow keys and cannot be checked; before, an arrow key could check it with focus unable to follow. Drawn muted, with a not-allowed cursor. | `f1cf61d` |
 | `<rfg-tag-input>` | A `disabled` attribute (and a disabled `<fieldset>`) disables it: no typing, no remove buttons, value left out of the form, drawn disabled. New. | `f1cf61d` |
+| `<rfg-field>` | Placeholder text on an input or textarea is neutral-500 at full opacity (A11Y-025, new, Beta); it was the browser's own: Safari's is 2.3:1 on white. It is `:where()`, so an app's own `::placeholder` rule wins. | `PENDING` |
+| `<rfg-date-range-picker>` | An empty date field's segments are neutral-500 and the focused segment brand-700 with white text (A11Y-025); in Safari an empty field was today's date in pale blue, 2.54:1, and in Chromium `mm/dd/yyyy` in full ink. The two inputs carry a `data-empty` attribute while empty. | `PENDING` |
 | Tokens | New `--color-{success,warning,info,danger}-text` (the 700 step); `icon-tile`, `callout` and `flash-message` color their icons with them, so warning icons meet 3:1 on their tint. | `93e3b1c` |
 | `<rfg-flash-message>` | No behavior change: the claim that WCAG 2.2.1 requires pausing on hover and focus was wrong and is corrected in the component, its README and its stories. | `6b588cb` |
 

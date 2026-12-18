@@ -101,6 +101,14 @@ const STYLES = css`
     opacity: 1;
     cursor: not-allowed;
   }
+  /* Placeholder text is text: 4.5:1 (WCAG 1.4.3). Left to the browser it is not: Safari draws it
+     rgb(169, 169, 169) on white, 2.3:1 (measured in WebKit), where Chromium's is 4.6:1, so an audit that runs in
+     Chromium alone never sees it. neutral-500 is 4.76:1 on white and still reads as lighter than a typed
+     value. Opacity is set back to 1 because Firefox fades its placeholder with it. Still :where(). */
+  :where(.rfg-field > input, .rfg-field > textarea)::placeholder {
+    color: var(--color-neutral-500);
+    opacity: 1;
+  }
   :where(.rfg-field > [aria-invalid="true"]) {
     border-color: var(--color-danger);
   }

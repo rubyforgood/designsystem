@@ -442,6 +442,33 @@ without one, so tab order stops following the page.
 **Refs.** WCAG 2.4.3, 1.3.2.
 **Status.** Stable.
 
+### A11Y-025 · Placeholder text, and an empty date field, are drawn by the system
+
+**Rule.** Placeholder text is text: it meets the 4.5:1 minimum against its control, and the app sets its
+color itself instead of taking the browser's. An empty native date field is drawn by the browser and
+differs most between engines, so it is styled too: its empty segments meet 4.5:1 and are visibly lighter
+than a chosen date, and the focused segment is a fill with white text, not the system accent with a pale
+segment on it.
+**Why.** WCAG 1.4.3 has no exemption for placeholder text, and a placeholder that cannot be read is the
+only hint some people get. The defaults are not alike: Safari draws a placeholder `rgb(169, 169, 169)`,
+2.3:1 on white, and Chromium `#757575`, 4.6:1, so a suite that runs in Chromium alone passes both.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-placeholder-look`
+- audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-empty-look`
+- manual: [look at placeholders and empty date fields in Safari and Firefox](manual-checks.md#a11y-025)
+**Decide.** Whether to style the date field at all. The picker's two fields are the only ones this system
+styles, because only a component can tell CSS whether the field is empty (`data-empty`); a date input an
+app places in `<rfg-field>` itself keeps the browser's look, which in Safari is the failing one. An app
+that uses native date fields sets the same two rules and the attribute.
+**Default.** Placeholder: `--color-neutral-500`, opacity 1 (4.76:1 on white), set in `components/field.js`.
+An empty date field: `-webkit-text-fill-color: var(--color-neutral-500)` on its month, day and year
+segments while `data-empty` is set; the focused segment is `--color-brand-700` with white text
+(`components/date-range-picker.js`). The checks run in Chromium and read the rendered pixels of the
+first segment, since the segments are out of reach of `getComputedStyle`.
+**Refs.** WCAG 1.4.3.
+**Status.** Beta.
+**Evidence.** WCAG 2.2 Understanding 1.4.3, read 2026-12-18: "This success criterion applies to text in the page, including placeholder text", and its exceptions (large text, inactive components, decoration, invisible text, logotypes) do not name it. Measured 2026-12-18 in Playwright's WebKit on macOS: an empty date field's segments were `rgb(140, 162, 216)` on white, 2.54:1; a search input's placeholder was `rgb(169, 169, 169)`, 2.3:1; with the rules above they are 4.76:1. A user reported the pale blue in Safari the same day. Not verified: Playwright's WebKit is a custom build, not Safari itself, and Firefox would not launch here, so Firefox's look is unmeasured. WebKit did not re-style a segment's `:not(:focus)` when focus moved, which is why the focused segment has its own rule instead of an exclusion from the empty one.
+
 ## WCAG 2.2 AA coverage
 
 WCAG 2.2 Level A and AA is **55 success criteria**: 31 at A and 24 at AA. WCAG 2.1 had 50, and 2.2

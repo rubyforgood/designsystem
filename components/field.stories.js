@@ -123,3 +123,21 @@ export const Disabled = {
     </div>
   `,
 };
+
+export const WithPlaceholder = {
+  name: "With a placeholder",
+  parameters: { docs: { description: { story: "Placeholder text is 4.5:1 (neutral-500) in every browser. Safari's own is 2.3:1. It is an example of the format, not the label: the label stays above the control." } } },
+  render: () => html`
+    <div style="display: grid; gap: 1rem; max-width: 26rem;">
+      <rfg-field label="Search">
+        <input type="search" placeholder="Title or description" />
+      </rfg-field>
+      <rfg-field label="Email address">
+        <input type="email" placeholder="name@example.org" />
+      </rfg-field>
+      <rfg-field label="Notes">
+        <textarea placeholder="Anything the next person should know"></textarea>
+      </rfg-field>
+    </div>
+  `,
+};
