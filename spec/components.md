@@ -511,6 +511,7 @@ behavior the role promises.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/tabs.js#tab-semantics`
 - audit: `bin/design/adapters/storybook/behavior-checks/tabs.js#tab-keys`
+- audit: `bin/design/adapters/storybook/behavior-checks/tabs.js#tab-strip-first`
 **Decide.** Whether a tab activates when it receives focus, or only on Space or Enter.
 **Default.** `<rfg-tabs>` with `<rfg-tab-panel>` children activates on focus (the Authoring Practices
 recommend this "as long as their associated tab panels are displayed without noticeable latency"), with a

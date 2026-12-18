@@ -1855,6 +1855,14 @@
           "ref": "bin/design/adapters/storybook/behavior-checks/tabs.js",
           "run": true,
           "stack": null
+        },
+        {
+          "check": "tab-strip-first",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tabs.js",
+          "run": true,
+          "stack": null
         }
       ],
       "wcag": []
@@ -7063,6 +7071,14 @@
           "fixture_tested": true,
           "kind": "audit",
           "ref": "reflow-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "page-no-sideways-scroll",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/reflow-sweep.js",
           "run": true,
           "stack": null
         }

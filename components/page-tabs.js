@@ -29,7 +29,10 @@ export class RfgPageTabs extends LitElement {
     /* Fixed height regardless of content — same "the strip does not move" rule tabs.js follows. */
     nav {
       display: flex;
-      gap: 1rem;
+      /* Tabs that do not fit on one line wrap to the next, so the page never scrolls sideways at 320 (RSP-002); a
+         strip that scrolled inside itself would clip each tab's focus ring above and below it. */
+      flex-wrap: wrap;
+      gap: 0 1rem;
       border-bottom: 1px solid var(--color-neutral-200);
     }
 

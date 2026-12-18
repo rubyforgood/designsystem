@@ -136,7 +136,32 @@ const runDisabled = async (page) => {
   return out;
 };
 
+// The tab strip comes before the panels, in the document and on the screen. It came after them, so the selected panel's
+// content was drawn above its own tabs and read before them, until 2026-12 (found by looking at a 320px screenshot).
+const runOrder = async (page) => {
+  await page.evaluate(() => document.querySelector("rfg-tabs").updateComplete);
+  const r = await page.evaluate(() => {
+    const host = document.querySelector("rfg-tabs");
+    const strip = host.querySelector(".tablist");
+    const panels = [...host.querySelectorAll("rfg-tab-panel")];
+    const shown = panels.find((p) => !p.hidden);
+    return {
+      domFirst: panels.every((p) => !!(strip.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      stripBottom: strip.getBoundingClientRect().bottom,
+      panelTop: shown ? shown.getBoundingClientRect().top : null,
+    };
+  });
+  // CHECK tab-strip-first
+  return [{
+    name: "the tab strip comes before the panels in the document, and the shown panel is drawn below it",
+    ok: r.domFirst && r.panelTop !== null && r.panelTop >= r.stripBottom - 1,
+    detail: `strip first in DOM=${r.domFirst}, strip bottom ${Math.round(r.stripBottom)}px, panel top ${r.panelTop === null ? "none" : Math.round(r.panelTop) + "px"}`,
+  }];
+};
+
 module.exports = [
   { id: "components-tabs-panel--default", tag: "rfg-tabs", run },
+  { id: "components-tabs-panel--default", tag: "rfg-tabs", run: runOrder },
+  { id: "components-tabs-panel--with-a-disabled-tab", tag: "rfg-tabs", run: runOrder },
   { id: "components-tabs-panel--with-a-disabled-tab", tag: "rfg-tabs", run: runDisabled },
 ];

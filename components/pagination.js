@@ -68,6 +68,9 @@ export class RfgPagination extends LitElement {
     .controls {
       display: flex;
       gap: 0.25rem;
+      /* The page links and the ends wrap onto a second line on a narrow screen: ten of them are 436px wide, and
+         the page must not scroll sideways at 320 (RSP-002). */
+      flex-wrap: wrap;
     }
 
     a,

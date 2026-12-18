@@ -67,3 +67,15 @@ export const WithADisabledTab = {
     </rfg-tabs>
   `,
 };
+
+export const ManyTabs = {
+  name: "Many tabs",
+  parameters: { docs: { description: { story: "More tabs than fit on one line wrap onto the next, so the page does not scroll sideways on a phone." } } },
+  render: () => html`
+    <rfg-tabs label="Settings sections">
+      ${["Details", "Members", "Billing", "Integrations", "Notifications", "Security", "Audit log"].map(
+        (label) => html`<rfg-tab-panel label=${label}><p style="font-family: var(--font-sans); font-size: 0.875rem; margin: 0;">${label} settings.</p></rfg-tab-panel>`,
+      )}
+    </rfg-tabs>
+  `,
+};

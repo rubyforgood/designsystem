@@ -33,8 +33,9 @@ dimensions, "Except for parts of the content which require two-dimensional layou
 phone who has to scroll sideways along each line cannot read it as a column.
 **Verify.**
 - audit: `reflow-audit.js#reflow-page-scroll`
+- audit: `bin/design/adapters/storybook/behavior-checks/reflow-sweep.js#page-no-sideways-scroll`
 **Decide.** Nothing: holds as written.
-**Default.** None shipped; the layout is the adopter's.
+**Default.** The page layout is the adopter's. The components that draw a row of links or tabs (`<rfg-page-tabs>`, `<rfg-tabs>`, `<rfg-pagination>`) wrap it onto a second line when it does not fit, and the Storybook sweep reads every story at 320.
 **Refs.** [WCAG 2.2, Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
 **Status.** Stable.
 **Evidence.** The audit does what a person does, a sideways wheel gesture, and reads `scrollX`. Other measures answer a different

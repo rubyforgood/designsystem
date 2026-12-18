@@ -43,7 +43,10 @@ export class RfgTabPanel extends HTMLElement {
 const STYLES = css`
   .rfg-tabs .tablist {
     display: flex;
-    gap: 0.25rem;
+    /* Tabs that do not fit on one line wrap to the next, so the page never scrolls sideways at 320 (RSP-002). A strip
+       that scrolled inside itself would clip each tab's focus ring above and below it. */
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
     border-bottom: 1px solid var(--color-neutral-200);
   }
 
@@ -60,9 +63,6 @@ const STYLES = css`
     color: var(--color-neutral-500);
     cursor: pointer;
     white-space: nowrap;
-  }
-  .rfg-tabs .tab + .tab {
-    margin-left: 1rem;
   }
   .rfg-tabs .tab:hover {
     color: var(--color-neutral-900);
@@ -112,7 +112,18 @@ export class RfgTabs extends LitElement {
   };
 
   // Light DOM, not shadow — see the file header comment for why.
+  // The tab strip is drawn before the panels. Rendering into this element appends to its children, and the panels
+  // are already children, so without an anchor the strip came out below the visible panel's content. The anchor is
+  // a hidden node placed first; the template is rendered before it.
   createRenderRoot() {
+    let anchor = this.querySelector(":scope > .rfg-tabs-anchor");
+    if (!anchor) {
+      anchor = document.createElement("span");
+      anchor.className = "rfg-tabs-anchor";
+      anchor.hidden = true;
+      this.prepend(anchor);
+    }
+    this.renderOptions.renderBefore = anchor;
     return this;
   }
 
