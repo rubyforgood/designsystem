@@ -55,6 +55,18 @@ const STYLES = css`
     background: var(--color-neutral-50);
   }
 
+  /* A disabled segment keeps the group's fill rules (the neutral fill here means "checked", so a disabled
+     segment does not take it): a muted label, no hover change and a not-allowed cursor. The label is
+     neutral-500 (4.76:1 on white), against neutral-700 on an enabled one. */
+  rfg-segmented-control .rfg-segmented-group > button:disabled,
+  rfg-segmented-control .rfg-segmented-group > button:disabled:hover {
+    color: var(--color-neutral-500);
+    cursor: not-allowed;
+  }
+  rfg-segmented-control .rfg-segmented-group > button:disabled:not([aria-checked="true"]):hover {
+    background: none;
+  }
+
   rfg-segmented-control .rfg-segmented-group > button[aria-checked="true"] {
     background: var(--color-neutral-100);
     color: var(--color-neutral-900);
@@ -134,9 +146,12 @@ export class RfgSegmentedControl extends LitElement {
     // Not a one-time capture — the same real case `<rfg-button>` already hit: a Turbo-equivalent
     // swap can replace this element's content in place rather than recreating it.
     this._observer = new MutationObserver((mutations) => {
-      if (mutations.some((m) => m.type === "childList")) this._syncContent();
+      // Child-list changes of this element only: the segments are moved into the group div it renders, and reacting to
+      // that (a child-list change below it) would redraw forever. The subtree is observed for `disabled` alone.
+      if (mutations.some((m) => m.type === "childList" && m.target === this)) this._syncContent();
+      else if (mutations.some((m) => m.attributeName === "disabled")) this.requestUpdate();
     });
-    this._observer.observe(this, { childList: true });
+    this._observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] });
   }
 
   disconnectedCallback() {
@@ -174,16 +189,20 @@ export class RfgSegmentedControl extends LitElement {
       this._keysWired = true;
       this._groupEl.addEventListener("keydown", (e) => this._onKeydown(e));
     }
+    // The one Tab stop is the checked segment, or the first enabled one when the checked segment is disabled
+    // (a disabled button cannot take focus, and the group would be unreachable by Tab).
+    const checkedButton = this._buttons.find((b) => b.getAttribute("value") === this.value);
+    const stop = checkedButton && !checkedButton.disabled ? checkedButton : this._buttons.find((b) => !b.disabled);
     for (const button of this._buttons) {
       button.setAttribute("type", "button");
       const checked = button.getAttribute("value") === this.value;
       button.setAttribute("role", "radio");
       button.setAttribute("aria-checked", String(checked));
-      // Roving tabindex: the checked segment is the one Tab stop, and arrow keys move among the rest.
-      button.setAttribute("tabindex", checked ? "0" : "-1");
+      // Roving tabindex: one Tab stop, and arrow keys move among the rest.
+      button.setAttribute("tabindex", button === stop ? "0" : "-1");
       if (this._wired.has(button)) continue;
       this._wired.add(button);
-      button.addEventListener("click", () => this._select(button.getAttribute("value")));
+      button.addEventListener("click", () => { if (!button.disabled) this._select(button.getAttribute("value")); });
     }
   }
 
@@ -193,7 +212,15 @@ export class RfgSegmentedControl extends LitElement {
     const from = this._buttons.indexOf(event.target.closest("button"));
     if (from < 0) return;
     event.preventDefault();
-    const next = this._buttons[(from + step + this._buttons.length) % this._buttons.length];
+    // A disabled segment is skipped, as a native disabled radio is: it cannot take focus, so checking it would
+    // change the value with nothing to show for it. Wraps, and stops if every other segment is disabled.
+    const n = this._buttons.length;
+    let next = null;
+    for (let k = 1; k < n; k++) {
+      const candidate = this._buttons[(from + step * k + n * k) % n];
+      if (!candidate.disabled) { next = candidate; break; }
+    }
+    if (!next) return;
     this._select(next.getAttribute("value"));
     next.focus();
   }

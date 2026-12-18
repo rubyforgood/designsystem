@@ -49,3 +49,21 @@ export default {
 };
 
 export const Default = {};
+
+export const WithADisabledTab = {
+  name: "With a disabled tab",
+  parameters: { docs: { description: { story: "Add `disabled` to a `<rfg-tab-panel>` to draw its tab disabled: the same neutral fill and muted label a disabled button has. It stays reachable with the arrow keys (it is `aria-disabled`, not removed from the tab list, as the Authoring Practices ask of tabs), but it cannot be selected and has no panel to show. Say why in the panel beside it or in a hint, since a disabled tab does not explain itself." } } },
+  render: () => html`
+    <rfg-tabs label="Project views">
+      <rfg-tab-panel label="Details">
+        <p style="font-family: var(--font-sans); font-size: 0.875rem; margin: 0;">Website redesign. Owner: Maya Chen. Status: Active.</p>
+      </rfg-tab-panel>
+      <rfg-tab-panel label="Tasks">
+        <p style="font-family: var(--font-sans); font-size: 0.875rem; margin: 0;">12 open tasks, 30 completed.</p>
+      </rfg-tab-panel>
+      <rfg-tab-panel label="History" disabled>
+        <p style="font-family: var(--font-sans); font-size: 0.875rem; margin: 0;">Not shown while the tab is disabled.</p>
+      </rfg-tab-panel>
+    </rfg-tabs>
+  `,
+};

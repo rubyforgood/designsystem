@@ -1862,6 +1862,35 @@
     {
       "file": "spec/components.md",
       "fixture_tested": false,
+      "id": "CMP-103",
+      "status": "Stable",
+      "tier": "automated",
+      "title": "A disabled tab stays focusable and cannot be selected",
+      "verify": [
+        {
+          "check": "tab-disabled-inert",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tabs.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "tab-disabled-look",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tabs.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": [
+        "4.1.2"
+      ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
       "id": "CMP-028",
       "status": "Stable",
       "tier": "automated",
@@ -1960,6 +1989,33 @@
       "wcag": [
         "4.1.2"
       ]
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-104",
+      "status": "Beta",
+      "tier": "automated",
+      "title": "A disabled segment is skipped by the arrow keys and cannot be checked",
+      "verify": [
+        {
+          "check": "segment-disabled-skipped",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/segmented-control.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "segment-disabled-look",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/segmented-control.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
     },
     {
       "file": "spec/components.md",
@@ -3403,6 +3459,33 @@
         },
         {
           "check": "tag-separator",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
+          "run": true,
+          "stack": null
+        }
+      ],
+      "wcag": []
+    },
+    {
+      "file": "spec/components.md",
+      "fixture_tested": false,
+      "id": "CMP-105",
+      "status": "Experimental",
+      "tier": "automated",
+      "title": "A disabled tag input is not editable and is not submitted",
+      "verify": [
+        {
+          "check": "tag-disabled",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",
+          "run": true,
+          "stack": null
+        },
+        {
+          "check": "tag-disabled-look",
           "fixture_tested": false,
           "kind": "audit",
           "ref": "bin/design/adapters/storybook/behavior-checks/tag-input.js",

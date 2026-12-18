@@ -159,7 +159,45 @@ const separator = async (page) => {
   return out;
 };
 
+// A disabled tag input (CMP-105): nothing can be typed or removed, its value is left out of the form (as a native disabled
+// input's is), and it is drawn disabled like a disabled button.
+const disabled = async (page) => {
+  await page.evaluate(() => document.querySelector("rfg-tag-input").updateComplete);
+  const r = await page.evaluate(() => {
+    const t = document.querySelector("rfg-tag-input");
+    const input = t.shadowRoot.querySelector("input");
+    const form = t.closest("form");
+    const box = t.shadowRoot.querySelector(".box");
+    const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+    const lum = (c) => { const f = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const bs = getComputedStyle(box), is = getComputedStyle(input);
+    const fill = rgba(bs.backgroundColor), label = rgba(is.color);
+    const a = lum(fill), b = lum(label);
+    return {
+      inputDisabled: input.disabled, matches: t.matches(":disabled"), chips: t.shadowRoot.querySelectorAll(".chip").length,
+      removeButtons: t.shadowRoot.querySelectorAll(".chip button").length,
+      form: form ? [...new FormData(form).keys()] : null,
+      fill: bs.backgroundColor, fillAlpha: fill[3], ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), cursor: bs.cursor,
+    };
+  });
+  // CHECK tag-disabled
+  const out = [{
+    name: "a disabled tag input has a disabled text box, no remove buttons, matches :disabled, and leaves its value out of the form",
+    ok: r.inputDisabled && r.matches && r.chips > 0 && r.removeButtons === 0 && Array.isArray(r.form) && !r.form.includes("tags"),
+    detail: `input disabled=${r.inputDisabled} :disabled=${r.matches} chips=${r.chips} remove buttons=${r.removeButtons} form keys=${JSON.stringify(r.form)}`,
+  }];
+  // CHECK tag-disabled-look
+  out.push({
+    name: "a disabled tag input is drawn disabled: an opaque neutral fill (not white), a text color 3:1 or better against it, a not-allowed cursor",
+    ok: r.fillAlpha === 255 && r.fill !== "rgb(255, 255, 255)" && r.ratio >= 3 && r.cursor === "not-allowed",
+    detail: `fill ${r.fill}, text ${r.ratio.toFixed(2)}:1, cursor ${r.cursor}`,
+  });
+  return out;
+};
+
 module.exports = [
+  { id: "components-tag-input--disabled", tag: "rfg-tag-input", run: disabled },
   { id: "components-tag-input--default", tag: "rfg-tag-input", run },
   { id: "components-tag-input--in-a-real-form", tag: "rfg-tag-input", run: form },
   { id: "components-tag-input--with-another-separator", tag: "rfg-tag-input", run: separator },

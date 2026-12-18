@@ -79,3 +79,12 @@ export const InARealForm = {
     </form>
   `,
 };
+
+export const Disabled = {
+  parameters: { docs: { description: { story: "`disabled` draws the control like a disabled button (a flat neutral fill, muted text, a not-allowed cursor), takes away the text box and the remove buttons, and leaves its value out of the form, as a native input does. A `<fieldset disabled>` around it disables it too." } } },
+  render: () => html`
+    <form @submit=${(e) => { e.preventDefault(); console.log([...new FormData(e.target).entries()]); }}>
+      <rfg-tag-input name="tags" label="Tags" hint="Locked while the project is archived." disabled .values=${["design", "research"]}></rfg-tag-input>
+    </form>
+  `,
+};

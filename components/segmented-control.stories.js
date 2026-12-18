@@ -67,3 +67,15 @@ export const NoInitialValue = {
     </rfg-segmented-control>
   `,
 };
+
+export const WithADisabledSegment = {
+  name: "With a disabled segment",
+  parameters: { docs: { description: { story: "A `disabled` segment `<button>` is drawn with a muted label and a not-allowed cursor, and does not take the neutral fill (that fill means the segment is checked). The arrow keys skip it, as they skip a native disabled radio, and a click does nothing." } } },
+  render: () => html`
+    <rfg-segmented-control label="Calendar layout" value="grid">
+      <button type="button" value="grid">Grid</button>
+      <button type="button" value="list" disabled>List</button>
+      <button type="button" value="agenda">Agenda</button>
+    </rfg-segmented-control>
+  `,
+};

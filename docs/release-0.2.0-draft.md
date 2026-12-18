@@ -5,8 +5,8 @@ file holds two texts to review and edit: the [release notes](#release-notes) tha
 [notice to adopting apps](#notice-to-adopting-apps) that goes out before the tag, because [GOV-010](../spec/governance.md) says apps are told
 before a breaking release ships. The row-by-row ledger the notes draw from is [`unreleased.md`](unreleased.md); each row there names the commit.
 
-Figures below were read from the repository on 2026-12-17 and should be re-read at release time: 125 commits since `v0.1.10`; 290 rules (115
-Stable, 112 Beta, 63 Experimental; 206 checked by an audit, 1 on one stack only, 83 by a written manual procedure); 29 components; 58 audit
+Figures below were read from the repository on 2026-12-18 and should be re-read at release time: 131 commits since `v0.1.10`; 293 rules (116
+Stable, 113 Beta, 64 Experimental; 209 checked by an audit, 1 on one stack only, 83 by a written manual procedure); 29 components; 58 audit
 scripts.
 
 ## Before this ships
@@ -46,8 +46,8 @@ and a patch release never does; pin an exact version.
 rule has a stable ID (`A11Y-007`, `CMP-075`), and the same fields: the **Rule** (what holds on any app), the **Why**, how it is **Verified**,
 what **you decide**, this system's **Default**, the **Refs**, a **Status** and, where the rule is weak, the **Evidence**.
 
-- **290 rules.** 115 are Stable (a published source or a repeatable measurement supports the whole rule), 112 Beta (a source supports part, or
-  it is one product's practice), 63 Experimental (this system's own choice; no source found). The status is on every rule; weigh Experimental
+- **293 rules.** 116 are Stable (a published source or a repeatable measurement supports the whole rule), 113 Beta (a source supports part, or
+  it is one product's practice), 64 Experimental (this system's own choice; no source found). The status is on every rule; weigh Experimental
   ones as choices.
 - **Sourced in this release.** Of 42 rules that had no published source, 17 were read against one and rewritten to say only what it says,
   and are now Stable (for example A11Y-007, A11Y-011, CMP-012, CMP-034, CMP-039, COPY-008, FND-010); 16 more gained a source or a precedent for
@@ -57,7 +57,7 @@ what **you decide**, this system's **Default**, the **Refs**, a **Status** and, 
 - **Rule IDs are stable and never reused.** A rule that is replaced is marked Retired and names its successor.
 - **The Human Essentials-specific `design.md`** and its mockups moved to `archive/human-essentials/`, which is historical and not part of the
   package. If your docs link into old `design.md` section anchors, those anchors are gone; link to the rule ID instead.
-- **206 of the 290 rules have an audit** (and 83 a written manual procedure); [`spec/coverage.md`](../spec/coverage.md) says which, and
+- **209 of the 293 rules have an audit** (and 83 a written manual procedure); [`spec/coverage.md`](../spec/coverage.md) says which, and
   [`spec/fixtures/`](../spec/fixtures/) holds the pages that test the audits against known-good and known-bad examples.
 
 #### Breaking changes
@@ -95,6 +95,7 @@ writes wins. An app that did not now gets styled inputs.
 - **Disabled combobox.** A combobox over a disabled `<select>` is drawn disabled: a flat neutral fill, a muted label (4.35:1), a hairline edge and a not-allowed cursor. It used to look exactly like an enabled field.
 - **Disabled form fields.** A disabled input, select or textarea inside `<rfg-field>` is drawn disabled: a flat neutral fill, a muted label (4.35:1), a hairline edge and a not-allowed cursor, at full opacity. The browser's own look was a 30% gray wash with a near-black label (input, textarea) or the enabled look at 0.7 opacity (select). The rule is written with `:where()`, so an app's own rule for disabled inputs still wins.
 - **Combobox options.** An option the pointer is over is highlighted, as the keyboard's highlight already was. It had a pointer cursor and no hover look.
+- **Disabled tab, segment and tag input (new).** `<rfg-tab-panel disabled>` draws its tab disabled and keeps it reachable with the arrow keys (as the Authoring Practices ask of tabs); it cannot be selected. A `disabled` segment of the segmented control is skipped by the arrow keys; before, an arrow key could check it with focus unable to follow, changing the value with nothing on screen to show it. `<rfg-tag-input disabled>` takes no typing, drops the remove buttons and leaves its value out of the form. Nothing changes for an app that sets none of these.
 - **`ghost_danger` hover.** The label on hover is `--color-danger-text` (4.91:1 on the pink tint), where it was `--color-danger` (3.69:1 on that tint). Rest is unchanged.
 - **Danger button hover.** `variant="danger"` is still filled with the danger tone at rest. On hover it goes to the 700 step of that hue (`--color-danger-text`), as primary goes from `brand-600` to `brand-700`, where it used to dim with `filter: brightness(0.92)`. White on the hover fill is about 6:1. `ghost_danger` is unchanged.
 - **Filter bar.** Row gap is the field gap (16px, was 12px) and the folded "Filters" trigger is 34px tall (was 40px) to line up with fields.
@@ -118,7 +119,7 @@ The complete list, with a commit for each row, is [`unreleased.md`](unreleased.m
 The audit suite grew from the Rails-coupled set into 58 scripts that run against any app through a small adapter. New or reworked:
 `clipped-text-audit.js` (RSP-011), `short-viewport-audit.js` (RSP-010) and `overlay-fit-audit.js` (RSP-009) check text cut off with no ellipsis,
 fixed chrome eating a short viewport, and overlays that do not fit a small screen; each has fixtures, mutants and a pinned outcome on the
-reference app. There is a Storybook behavior check per component (about 1,280 checks, each with a mutant that must be noticed: 202 of them) and a sweep that opens
+reference app. There is a Storybook behavior check per component (about 1,300 checks, each with a mutant that must be noticed: 208 of them) and a sweep that opens
 every overlay at 320 by 640. The behavior checks and the spec fixtures now run in Chromium, Firefox and WebKit in CI. `viewportSize` in ten
 audits was passed to Playwright under the wrong option name (`viewport`), so width settings had no effect; that is fixed. If you run the
 audits against your app through your own adapter, see [`spec/adopting.md`](../spec/adopting.md).

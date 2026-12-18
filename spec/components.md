@@ -518,6 +518,30 @@ roving tabindex and Home and End.
 **Refs.** [WAI-ARIA Authoring Practices, Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).
 **Status.** Stable.
 
+### CMP-103 · A disabled tab stays focusable and cannot be selected
+
+**Rule.** A tab that is not available is marked `aria-disabled="true"`, stays reachable with the arrow keys, and is
+never selected: not by an arrow key, not by a click. It is drawn disabled, and has no panel to show. Do not use the
+native `disabled` attribute on it, which removes it from the arrow-key sequence.
+**Why.** The Authoring Practices' guidance on the focusability of disabled controls lists "Tab elements in a set of Tabs"
+among the elements that stay focusable, and says this "can be accomplished by applying the state `aria-disabled="true"`".
+A person who uses a screen reader finds a control by moving focus onto it, so a tab that focus skips is a tab they never
+learn exists.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tabs.js#tab-disabled-inert`
+- audit: `bin/design/adapters/storybook/behavior-checks/tabs.js#tab-disabled-look`
+**Decide.** Whether to say why a tab is off, which a disabled tab does not do by itself (see
+[A11Y-011](accessibility.md#a11y-011--disable-a-control-only-when-pressing-it-would-cost-something)).
+**Default.** `<rfg-tab-panel disabled>`. Its tab is drawn like a disabled button: a flat neutral fill (which tells it from
+an unselected tab, whose label is already the lightest text token), a muted label at 4.35:1, a not-allowed cursor and no
+hover change. With automatic activation, an arrow key moves focus onto a disabled tab without selecting it. If the selected
+panel is the one disabled, the first enabled tab is selected.
+**Refs.** [WAI-ARIA Authoring Practices, Developing a keyboard interface: focusability of disabled controls](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#focusabilityofdisabledcontrols); [CMP-025](components.md#cmp-025--panel-tabs-follow-the-tabs-pattern); WCAG 4.1.2.
+**Status.** Stable.
+**Evidence.** Sources read 2026-12-18. The quoted phrases were checked against the downloaded page. The page does not say what an
+arrow key does on a disabled tab in a set with automatic activation; moving focus without selecting is this system's reading,
+and the audit holds it.
+
 ### CMP-028 · A tab that goes to another URL is a link, not an ARIA tab
 
 **Rule.** If activating a "tab" loads another page, make it a plain link inside a `<nav>` and mark the
@@ -592,6 +616,30 @@ Authoring Practices while writing this rule showed that it did not match.
 **Evidence.** Segmented controls are not a pattern the Authoring Practices name. Radio group is the
 documented one-of-several pattern, and published design systems and issue trackers lean the same way but
 not unanimously: some ship `aria-pressed` for a view switch, and some keep a single Tab stop per segment.
+
+### CMP-104 · A disabled segment is skipped by the arrow keys and cannot be checked
+
+**Rule.** A segment that is not available is a native `disabled` button. The arrow keys skip it, a click on it does
+nothing, and it is never the checked one by those means. It is drawn muted, with a not-allowed cursor and no hover change.
+**Why.** A native disabled radio is skipped by the arrow keys (measured 2026-12-18 in Chromium: from the first of three,
+with the middle one disabled, Right Arrow lands on and checks the third). A segmented control is a radio group
+([CMP-026](components.md#cmp-026--a-control-that-chooses-one-of-several-options-is-a-radio-group)), so it follows. Before
+this rule a disabled segment could be checked by an arrow key with focus unable to follow, changing the value with nothing
+on screen to show it.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/segmented-control.js#segment-disabled-skipped`
+- audit: `bin/design/adapters/storybook/behavior-checks/segmented-control.js#segment-disabled-look`
+**Decide.** Whether a segment is better left out than disabled.
+**Default.** `<rfg-segmented-control>` skips a disabled segment, wrapping, and does nothing if every other segment is disabled.
+If the checked segment is disabled, the first enabled one is the Tab stop. A disabled segment keeps the group's own fills
+(the neutral fill here means "checked"): its label is neutral-500, where an enabled one is neutral-700.
+**Refs.** [CMP-026](components.md#cmp-026--a-control-that-chooses-one-of-several-options-is-a-radio-group); [A11Y-011](accessibility.md#a11y-011--disable-a-control-only-when-pressing-it-would-cost-something).
+**Status.** Beta.
+**Evidence.** Sources read 2026-12-18. The Authoring Practices' guidance on the focusability of disabled controls says to
+take a disabled element out of the focus order with the `disabled` attribute when people can infer it from the focusable
+elements near it, and to keep it focusable with `aria-disabled` when it must stay discoverable; I read that as a paraphrase and
+do not quote it. It does not name radio buttons or segmented controls, so which side this falls on is a judgment: the
+neighbors are visible and the label is still drawn, so this system takes the native radio behavior.
 
 ## Breadcrumbs
 
@@ -1519,6 +1567,25 @@ refused duplicate was silent.
 **Refs.** [ADR 14](../docs/architecture/decisions/0014-add-an-installable-component-layer.md).
 **Status.** Experimental.
 **Evidence.** A compatibility choice for the app it was extracted from, not a rule that generalizes: I know of no source that says a multi-value control should submit one joined string, and did not search for one on 2026-12-16. Moved from Beta to Experimental on 2026-12-16 to match the definition of the status (a choice this system made).
+### CMP-105 · A disabled tag input is not editable and is not submitted
+
+**Rule.** A tag input with `disabled` takes no typing, has no remove buttons, and leaves its value out of the form, as a
+native disabled input does. It is drawn disabled. A `<fieldset disabled>` around it disables it too.
+**Why.** A control that looks editable and is not, or that looks locked and still submits, misleads whoever uses it.
+The element is form-associated, so the platform already leaves a disabled one out of the form's data; the component has to
+make the rest of it match.
+**Verify.**
+- audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-disabled`
+- audit: `bin/design/adapters/storybook/behavior-checks/tag-input.js#tag-disabled-look`
+**Decide.** Nothing: holds as written.
+**Default.** `<rfg-tag-input disabled>`: a flat neutral fill, a muted label and a hairline edge, chips in neutral that stay
+readable, and no remove buttons (they would do nothing). Its `formDisabledCallback` follows a disabled `<fieldset>`.
+**Refs.** [CMP-079](components.md#cmp-079--enter-the-separator-or-tab-adds-a-value-a-duplicate-is-refused); [A11Y-011](accessibility.md#a11y-011--disable-a-control-only-when-pressing-it-would-cost-something).
+**Status.** Experimental.
+**Evidence.** House practice: no published tag input source I read says what disabled should do. What the audit holds is
+measured here (2026-12-18, Chromium): a disabled form-associated element is left out of `FormData`, and the text box is
+disabled. Whether a disabled one should keep its chips visible is a choice; it does here, since the values are content.
+
 ## Date range picker
 
 One trigger showing the current range, and a popover with presets beside two native date fields.

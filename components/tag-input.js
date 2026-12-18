@@ -13,7 +13,7 @@
 // select2 got clicked expecting a dropdown to open, and nothing did. This element has no
 // select-like chrome (no chevron, no dropdown affordance) at all; it's a text input with chips,
 // and looks like one.
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, nothing } from "lit";
 
 /**
  * A free-form list of short values — the spec's Tag input rules. Type a word and press
@@ -37,6 +37,8 @@ export class RfgTagInput extends LitElement {
     values: { type: Array },
     /** What joins the values in the form's value, and what pasted text is split on. Default `,`. Typing it as a single character also commits (CMP-082). */
     separator: { type: String },
+    /** Disables the whole control, as a native input's `disabled` does: no typing, no removing, left out of the form's value. A disabled `<fieldset>` around it sets this too. */
+    disabled: { type: Boolean, reflect: true },
     /** @ignore */
     _draft: { state: true },
     _status: { state: true },
@@ -89,6 +91,29 @@ export class RfgTagInput extends LitElement {
       font-size: 0.8125rem;
     }
 
+    /* Disabled: the same flat neutral fill, muted label and hairline edge a disabled button has, a not-allowed
+       cursor, and no remove buttons (they would be controls that do nothing). A chip is drawn in neutral so it does
+       not look live. The chip's text is content, so it stays readable (neutral-700 on neutral-200); the empty box's
+       text and the label are the muted neutral-500. */
+    :host([disabled]) .box {
+      background: var(--color-neutral-100);
+      border-color: var(--color-neutral-200);
+      cursor: not-allowed;
+    }
+    :host([disabled]) .chip {
+      background: var(--color-neutral-200);
+      color: var(--color-neutral-700);
+      padding-right: 0.625rem;
+    }
+    :host([disabled]) input {
+      background: none;
+      color: var(--color-neutral-500);
+      cursor: not-allowed;
+    }
+    :host([disabled]) label {
+      color: var(--color-neutral-500);
+    }
+
     /* 24×24 remove target — WCAG 2.5.8, measured against a real prior incident (9×21). */
     .chip button {
       width: 1.5rem;
@@ -136,11 +161,17 @@ export class RfgTagInput extends LitElement {
 
   constructor() {
     super();
+    this.disabled = false;
     this.values = [];
     this.separator = ",";
     this._draft = "";
     this._status = "";
     this._internals = this.attachInternals();
+  }
+
+  // Called by the browser when an ancestor <fieldset disabled> starts or stops disabling this control.
+  formDisabledCallback(disabled) {
+    this.disabled = disabled;
   }
 
   willUpdate(changed) {
@@ -218,17 +249,20 @@ export class RfgTagInput extends LitElement {
           (v, i) => html`
             <span class="chip">
               ${v}
-              <button type="button" aria-label="Remove ${v}" @click=${() => this._removeAt(i)}>
-                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                  <path d="M4 4l8 8M12 4l-8 8" />
-                </svg>
-              </button>
+              ${this.disabled
+                ? nothing
+                : html`<button type="button" aria-label="Remove ${v}" @click=${() => this._removeAt(i)}>
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M4 4l8 8M12 4l-8 8" />
+                    </svg>
+                  </button>`}
             </span>
           `,
         )}
         <input
           id=${id ?? "tag-input"}
           type="text"
+          ?disabled=${this.disabled}
           .value=${this._draft}
           aria-describedby=${this.hint ? "tag-input-hint" : undefined}
           @input=${(e) => (this._draft = e.target.value)}

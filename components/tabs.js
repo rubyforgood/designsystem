@@ -19,7 +19,7 @@
 // cross the shadow boundary. Rendering the tabs themselves into light DOM puts both ends of every
 // ID reference in one scope. The cost is no style encapsulation; styles are scoped by the
 // `.rfg-tabs` wrapper class instead of `:host`.
-import { LitElement, html, css } from "lit";
+import { LitElement, html, css, nothing } from "lit";
 
 // Plain custom element, not Lit — it has no shadow DOM and no styling of its own, just the ARIA
 // role/tabindex a tabpanel needs. Its content is the host's own light-DOM markup, rendered
@@ -27,7 +27,8 @@ import { LitElement, html, css } from "lit";
 // rendering anything itself.
 /**
  * A single panel inside `<rfg-tabs>`. Takes its tab label from a `label` attribute, read by
- * the parent `<rfg-tabs>` to build the tablist.
+ * the parent `<rfg-tabs>` to build the tablist. Add `disabled` to draw its tab disabled: still reachable
+ * with the arrow keys, but it cannot be selected.
  *
  * @element rfg-tab-panel
  * @slot - The panel's content, shown when its tab is selected.
@@ -65,6 +66,18 @@ const STYLES = css`
   }
   .rfg-tabs .tab:hover {
     color: var(--color-neutral-900);
+  }
+  /* A disabled tab: the same neutral fill and muted label a disabled button has, a not-allowed cursor and
+     no hover change. The fill is what tells it from an unselected tab, whose label is already neutral-500
+     (the lightest text token), so a lighter label would fall under 3:1. neutral-500 on neutral-100 is
+     4.35:1, the floor a disabled button holds. It stays focusable (aria-disabled, not the disabled
+     attribute): the Authoring Practices list tabs among the controls that do. */
+  .rfg-tabs .tab[aria-disabled="true"],
+  .rfg-tabs .tab[aria-disabled="true"]:hover {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-500);
+    cursor: not-allowed;
+    border-radius: var(--radius-control) var(--radius-control) 0 0;
   }
   .rfg-tabs .tab[aria-selected="true"] {
     color: var(--color-brand-700);
@@ -112,8 +125,13 @@ export class RfgTabs extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this._syncPanels();
-    this._observer = new MutationObserver(() => this._syncPanels());
-    this._observer.observe(this, { childList: true });
+    // Panels added or removed (direct children only), and a panel's own `disabled` attribute (a disabled tab). The
+    // subtree is observed for the attribute alone: this element renders into itself, so its own redraws are child-list
+    // changes below it, and reacting to those would redraw forever.
+    this._observer = new MutationObserver((mutations) => {
+      if (mutations.some((m) => (m.type === "childList" && m.target === this) || m.type === "attributes")) this._syncPanels();
+    });
+    this._observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] });
   }
 
   disconnectedCallback() {
@@ -125,6 +143,11 @@ export class RfgTabs extends LitElement {
     // :scope > rfg-tab-panel would also match the <style> tag's siblings fine, but excludes it
     // explicitly by tag name anyway since <style> isn't an rfg-tab-panel.
     this._panels = [...this.querySelectorAll(":scope > rfg-tab-panel")];
+    // The selected tab is never a disabled one: if it is (the first panel set disabled, or a selected one disabled later), move to the first enabled.
+    if (this._disabled(this._selected)) {
+      const first = this._panels.findIndex((_, i) => !this._disabled(i));
+      if (first >= 0) this._selected = first;
+    }
     this._applySelection();
   }
 
@@ -143,10 +166,23 @@ export class RfgTabs extends LitElement {
     return `rfg-tabs-${this._uid}`;
   }
 
+  _disabled(i) {
+    return !!this._panels[i]?.hasAttribute("disabled");
+  }
+
+  // Focus moves to any tab, a disabled one included; only an enabled tab is selected (a disabled one has nothing to show).
   _select(i) {
-    this._selected = i;
-    this._applySelection();
+    if (!this._disabled(i)) {
+      this._selected = i;
+      this._applySelection();
+    }
     this.querySelectorAll(".tab")[i]?.focus();
+  }
+
+  // A click on a disabled tab does nothing: no selection, no focus move.
+  _click(i) {
+    if (this._disabled(i)) return;
+    this._select(i);
   }
 
   _onKeydown(e, i) {
@@ -174,8 +210,9 @@ export class RfgTabs extends LitElement {
                 id="${this._idBase()}-tab-${i}"
                 aria-controls="${this._idBase()}-panel-${i}"
                 aria-selected=${i === this._selected}
+                aria-disabled=${this._disabled(i) ? "true" : nothing}
                 tabindex=${i === this._selected ? "0" : "-1"}
-                @click=${() => this._select(i)}
+                @click=${() => this._click(i)}
                 @keydown=${(e) => this._onKeydown(e, i)}
               >
                 ${panel.getAttribute("label")}
