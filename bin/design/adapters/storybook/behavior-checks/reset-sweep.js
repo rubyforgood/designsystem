@@ -40,7 +40,14 @@ const snapshot = (page, PROPS) => page.evaluate((PROPS) => {
   const hosts = [...root.querySelectorAll("*")].filter((e) => e.localName.startsWith("rfg-"));
   const declared = new Map(); // element -> Set of longhand property names
   const note = (e, rule) => { const set = declared.get(e) || new Set(); for (const n of rule.style) set.add(n); declared.set(e, set); };
-  const stripState = (s) => s.replace(/:(hover|focus-visible|focus|active|focus-within|disabled|checked)/g, "");
+  // Hover, focus and press are momentary, so a rule written for them is read as a rule for the element. :disabled is not: it is
+  // true or false for each element in the story, so a rule for it is matched against the elements that really are disabled
+  // (stripping it made a disabled-look rule read as a background on every enabled input too).
+  // A selector list split at its own commas only. A comma inside :where(...), :not(...) or [...] belongs to that function, and
+  // splitting there left pieces the browser auto-closes into other selectors (":where(a > input:not([type=x])" is read as a
+  // complete selector), so a rule for a disabled input read as a rule for every input.
+  const topLevel = (list) => { const out = []; let depth = 0, start = 0; for (let i = 0; i < list.length; i++) { const ch = list[i]; if (ch === "(" || ch === "[") depth++; else if (ch === ")" || ch === "]") depth--; else if (ch === "," && depth === 0) { out.push(list.slice(start, i)); start = i + 1; } } out.push(list.slice(start)); return out; };
+  const stripState = (s) => s.replace(/:(hover|focus-visible|focus|active|focus-within|checked)/g, "");
   const flat = (rules) => rules.flatMap((r) => (r.cssRules && !r.selectorText ? flat([...r.cssRules]) : [r]));
   for (const h of hosts) {
     if (!h.shadowRoot) continue;
@@ -59,7 +66,7 @@ const snapshot = (page, PROPS) => page.evaluate((PROPS) => {
     try { rules = flat([...sh.cssRules]); } catch { continue; }
     for (const r of rules) {
       if (!r.selectorText || !/rfg-/.test(r.selectorText)) continue;
-      for (const sel of r.selectorText.split(",").filter((x) => /rfg-/.test(x))) { try { for (const e of root.querySelectorAll(stripState(sel.trim()))) if (!e.localName.startsWith("rfg-")) note(e, r); } catch {} }
+      for (const sel of topLevel(r.selectorText).filter((x) => /rfg-/.test(x))) { try { for (const e of root.querySelectorAll(stripState(sel.trim()))) if (!e.localName.startsWith("rfg-")) note(e, r); } catch {} }
     }
   }
   const out = [];

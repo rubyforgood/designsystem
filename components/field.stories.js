@@ -103,3 +103,23 @@ export const MixedRequiredAndOptional = {
     </div>
   `,
 };
+
+export const Disabled = {
+  name: "Disabled",
+  parameters: { docs: { description: { story: "A disabled control is drawn like a disabled button: a flat neutral fill, a muted label and a hairline edge. It is the native `disabled` attribute, so it leaves the tab order and is not submitted. If the user needs to know why, say so in the hint." } } },
+  render: () => html`
+    <div style="display: grid; gap: 1rem; max-width: 26rem;">
+      <rfg-field label="Project name" hint="Set when the project was created.">
+        <input type="text" value="Website redesign" disabled />
+      </rfg-field>
+      <rfg-field label="Status">
+        <select disabled>
+          <option>Active</option>
+        </select>
+      </rfg-field>
+      <rfg-field label="Notes">
+        <textarea disabled>Locked while the project is archived.</textarea>
+      </rfg-field>
+    </div>
+  `,
+};

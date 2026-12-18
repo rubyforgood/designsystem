@@ -179,7 +179,33 @@ const runSelect = async (page) => {
   return out;
 };
 
+// A disabled control is drawn disabled, like a disabled button. Left to the browser, an input and a textarea were a 30% gray
+// wash over white with a near-black label, and a select was the enabled look at 0.7 opacity: easy to mistake for enabled.
+const runDisabled = async (page) => {
+  await page.evaluate(() => document.querySelector("rfg-field").updateComplete);
+  const rows = await page.evaluate(() => {
+    const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+    const lum = (c) => { const f = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    return [...document.querySelectorAll("rfg-field")].map((f) => {
+      const c = f.querySelector("input, select, textarea");
+      const s = getComputedStyle(c);
+      const fill = rgba(s.backgroundColor), label = rgba(s.color);
+      const a = lum(fill), b = lum(label);
+      return { tag: c.tagName.toLowerCase(), disabled: c.disabled, fillAlpha: fill[3], fill: s.backgroundColor, white: fill[0] === 255 && fill[1] === 255 && fill[2] === 255,
+        ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), cursor: s.cursor, opacity: parseFloat(s.opacity) };
+    });
+  });
+  // CHECK field-disabled-look
+  return [{
+    name: "a disabled input, select and textarea are drawn disabled: opaque neutral fill (not white), label 3:1 or better, not-allowed cursor, no fade",
+    ok: rows.length === 3 && rows.every((r) => r.disabled && r.fillAlpha === 255 && !r.white && r.ratio >= 3 && r.cursor === "not-allowed" && r.opacity === 1),
+    detail: rows.map((r) => `${r.tag}: ${r.fill}, ${r.ratio.toFixed(2)}:1, ${r.cursor}, opacity ${r.opacity}`).join("; "),
+  }];
+};
+
 module.exports = [
+  { id: "components-field--disabled", tag: "rfg-field", run: runDisabled },
   { id: "components-field--default", tag: "rfg-field", run },
   { id: "components-field--with-error", tag: "rfg-field", run: runError },
   { id: "components-field--with-hint-and-error", tag: "rfg-field", run: runHint },

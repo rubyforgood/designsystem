@@ -246,7 +246,38 @@ const disabled = async (page) => {
   return out;
 };
 
+// Pointing at an option highlights it, as the keyboard's highlight does. The options had cursor: pointer and no hover look, so a
+// mouse user got no sign of which row a click would pick. The label stays 4.5:1 against the hovered row.
+const optionHover = async (page) => {
+  await prepare(page);
+  await page.locator(INPUT).click();
+  await page.waitForSelector('[role="option"]');
+  const opts = page.locator('[role="option"]');
+  const target = opts.nth(2);
+  await target.hover();
+  await page.waitForTimeout(150);
+  const r = await page.evaluate(() => {
+    const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+    const lum = (c) => { const f = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const all = [...document.querySelectorAll('[role="option"]')];
+    const hovered = all.find((o) => o.matches(":hover"));
+    if (!hovered) return { none: true };
+    const others = all.filter((o) => o !== hovered && o.dataset.active !== "true");
+    const hs = getComputedStyle(hovered);
+    const a = lum(rgba(hs.backgroundColor)), b = lum(rgba(hs.color));
+    return { hoverBg: hs.backgroundColor, otherBg: others.length ? getComputedStyle(others[0]).backgroundColor : "", alpha: rgba(hs.backgroundColor)[3], ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
+  });
+  // CHECK combobox-option-hover
+  return [{
+    name: "an option the pointer is over is highlighted, and its label is 4.5:1 or better against the highlight",
+    ok: !r.none && r.alpha === 255 && r.hoverBg !== r.otherBg && r.ratio >= 4.5,
+    detail: r.none ? "no option matched :hover" : `hovered ${r.hoverBg} vs others ${r.otherBg}, ${r.ratio.toFixed(2)}:1`,
+  }];
+};
+
 module.exports = [
+ { id: "components-combobox--single-select", tag: "rfg-combobox", run: optionHover },
  { id: "components-combobox--disabled", tag: "rfg-combobox", run: disabled },
   { id: "components-combobox--single-select", tag: "rfg-combobox", run: single },
   { id: "components-combobox--long-list", tag: "rfg-combobox", run: filter },

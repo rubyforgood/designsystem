@@ -93,6 +93,8 @@ writes wins. An app that did not now gets styled inputs.
 - **Pagination.** The disabled First, Prev, Next and Last are drawn like a disabled button (a flat neutral fill, label 4.35:1) and no longer faded with opacity (2.88:1 against white).
 - **Flash message close button.** It is no longer faded with `opacity: 0.7`. It is a solid `--color-neutral-700` (`--color-neutral-900` on hover), so its focus ring is full strength: 4.6 to 4.7:1 on the four tones, where the faded ring measured 2.75:1.
 - **Disabled combobox.** A combobox over a disabled `<select>` is drawn disabled: a flat neutral fill, a muted label (4.35:1), a hairline edge and a not-allowed cursor. It used to look exactly like an enabled field.
+- **Disabled form fields.** A disabled input, select or textarea inside `<rfg-field>` is drawn disabled: a flat neutral fill, a muted label (4.35:1), a hairline edge and a not-allowed cursor, at full opacity. The browser's own look was a 30% gray wash with a near-black label (input, textarea) or the enabled look at 0.7 opacity (select). The rule is written with `:where()`, so an app's own rule for disabled inputs still wins.
+- **Combobox options.** An option the pointer is over is highlighted, as the keyboard's highlight already was. It had a pointer cursor and no hover look.
 - **`ghost_danger` hover.** The label on hover is `--color-danger-text` (4.91:1 on the pink tint), where it was `--color-danger` (3.69:1 on that tint). Rest is unchanged.
 - **Danger button hover.** `variant="danger"` is still filled with the danger tone at rest. On hover it goes to the 700 step of that hue (`--color-danger-text`), as primary goes from `brand-600` to `brand-700`, where it used to dim with `filter: brightness(0.92)`. White on the hover fill is about 6:1. `ghost_danger` is unchanged.
 - **Filter bar.** Row gap is the field gap (16px, was 12px) and the folded "Filters" trigger is 34px tall (was 40px) to line up with fields.
@@ -116,7 +118,7 @@ The complete list, with a commit for each row, is [`unreleased.md`](unreleased.m
 The audit suite grew from the Rails-coupled set into 58 scripts that run against any app through a small adapter. New or reworked:
 `clipped-text-audit.js` (RSP-011), `short-viewport-audit.js` (RSP-010) and `overlay-fit-audit.js` (RSP-009) check text cut off with no ellipsis,
 fixed chrome eating a short viewport, and overlays that do not fit a small screen; each has fixtures, mutants and a pinned outcome on the
-reference app. There is a Storybook behavior check per component (about 1,270 checks, each with a mutant that must be noticed: 199 of them) and a sweep that opens
+reference app. There is a Storybook behavior check per component (about 1,280 checks, each with a mutant that must be noticed: 202 of them) and a sweep that opens
 every overlay at 320 by 640. The behavior checks and the spec fixtures now run in Chromium, Firefox and WebKit in CI. `viewportSize` in ten
 audits was passed to Playwright under the wrong option name (`viewport`), so width settings had no effect; that is fixed. If you run the
 audits against your app through your own adapter, see [`spec/adopting.md`](../spec/adopting.md).
@@ -180,7 +182,7 @@ The release notes have a table with the change to make for each.
 **What else you will notice.** Form fields get a default look (any rule you already write for inputs wins), selects are the same height as
 inputs in Safari too, popovers and menus no longer run off small screens, and the filter bar's gap and trigger height changed. Buttons look different in three small ways: a disabled button is one flat gray in every
 variant, a danger button is a step darker on hover, and a quiet destructive (`ghost_danger`) button's hover label is darker. None of that
-should need code, though a screenshot test of those states will change. A disabled combobox is now drawn disabled, and the flash message's close button is a solid gray instead of a faded one.
+should need code, though a screenshot test of those states will change. A disabled combobox or form field is now drawn disabled, a combobox option highlights under the pointer, and the flash message's close button is a solid gray instead of a faded one.
 
 **The spec changed shape.** `design.md` is now an index and the rules live in `spec/` with stable IDs (for example `CMP-075`). If your docs
 link to an old `design.md` section, link to the rule ID. Each rule says whether a published source supports it (Stable), partly supports it

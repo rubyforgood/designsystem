@@ -169,6 +169,7 @@ const STYLES = `
     color: var(--color-neutral-900);
     cursor: pointer;
   }
+  .rfg-combobox-option:hover,
   .rfg-combobox-option[data-active="true"] {
     background: var(--color-neutral-100);
   }

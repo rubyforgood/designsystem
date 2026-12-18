@@ -88,6 +88,19 @@ const STYLES = css`
     outline: 2px solid var(--color-brand-600);
     outline-offset: 2px;
   }
+  /* A disabled control is drawn like a disabled button: a flat neutral fill, a muted label and a hairline
+     edge, at full opacity. Left to the browser it was a 30% gray wash over white with the label still
+     near black (input and textarea), or the whole select faded to 0.7 opacity, so a disabled field
+     looked almost the same as an enabled one. The label is neutral-500 on neutral-100, 4.35:1. WCAG
+     exempts inactive controls from contrast, so that floor is this system's own. Still :where(), so an
+     app's own rule for disabled inputs wins. background-color, not the shorthand, keeps the select's arrow. */
+  :where(.rfg-field > input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"]), .rfg-field > select, .rfg-field > textarea):disabled {
+    background-color: var(--color-neutral-100);
+    color: var(--color-neutral-500);
+    border-color: var(--color-neutral-200);
+    opacity: 1;
+    cursor: not-allowed;
+  }
   :where(.rfg-field > [aria-invalid="true"]) {
     border-color: var(--color-danger);
   }

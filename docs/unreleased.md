@@ -57,6 +57,8 @@ prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.m
 | `<rfg-button>` | A `ghost_danger` button's hover label is `--color-danger-text` (4.91:1 on its tint), not `--color-danger` (3.69:1). | `f765c6e` |
 | `<rfg-flash-message>` | The close button is a solid `--color-neutral-700` (`-900` on hover), not faded with `opacity: 0.7`; its focus ring was 2.75:1 and is now 4.6 to 4.7:1. | `259607d` |
 | `<rfg-combobox>` | A combobox over a disabled `<select>` is drawn disabled: neutral fill, muted label (4.35:1), hairline edge, not-allowed cursor. It looked like an enabled field. | `259607d` |
+| `<rfg-combobox>` | An option the pointer is over is highlighted, as the keyboard's highlight was. It had a pointer cursor and no hover look. | `PENDING` |
+| `<rfg-field>` | A disabled input, select or textarea is drawn disabled (flat neutral fill, label 4.35:1, not-allowed cursor, full opacity), not the browser's 30% wash or a select at 0.7 opacity. Written in `:where()`, so an app's own rule wins. | `PENDING` |
 | Tokens | New `--color-{success,warning,info,danger}-text` (the 700 step); `icon-tile`, `callout` and `flash-message` color their icons with them, so warning icons meet 3:1 on their tint. | `93e3b1c` |
 | `<rfg-flash-message>` | No behavior change: the claim that WCAG 2.2.1 requires pausing on hover and focus was wrong and is corrected in the component, its README and its stories. | `6b588cb` |
 
