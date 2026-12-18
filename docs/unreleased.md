@@ -59,9 +59,9 @@ prefers toggle semantics can read the Evidence in [CMP-026](../spec/components.m
 | `<rfg-combobox>` | A combobox over a disabled `<select>` is drawn disabled: neutral fill, muted label (4.35:1), hairline edge, not-allowed cursor. It looked like an enabled field. | `259607d` |
 | `<rfg-combobox>` | An option the pointer is over is highlighted, as the keyboard's highlight was. It had a pointer cursor and no hover look. | `8a72ad5` |
 | `<rfg-field>` | A disabled input, select or textarea is drawn disabled (flat neutral fill, label 4.35:1, not-allowed cursor, full opacity), not the browser's 30% wash or a select at 0.7 opacity. Written in `:where()`, so an app's own rule wins. | `8a72ad5` |
-| `<rfg-tabs>` | `<rfg-tab-panel disabled>` draws a disabled tab: reachable with the arrow keys, never selected, neutral fill and muted label (4.35:1). New. | `PENDING` |
-| `<rfg-segmented-control>` | A `disabled` segment is skipped by the arrow keys and cannot be checked; before, an arrow key could check it with focus unable to follow. Drawn muted, with a not-allowed cursor. | `PENDING` |
-| `<rfg-tag-input>` | A `disabled` attribute (and a disabled `<fieldset>`) disables it: no typing, no remove buttons, value left out of the form, drawn disabled. New. | `PENDING` |
+| `<rfg-tabs>` | `<rfg-tab-panel disabled>` draws a disabled tab: reachable with the arrow keys, never selected, neutral fill and muted label (4.35:1). New. | `f1cf61d` |
+| `<rfg-segmented-control>` | A `disabled` segment is skipped by the arrow keys and cannot be checked; before, an arrow key could check it with focus unable to follow. Drawn muted, with a not-allowed cursor. | `f1cf61d` |
+| `<rfg-tag-input>` | A `disabled` attribute (and a disabled `<fieldset>`) disables it: no typing, no remove buttons, value left out of the form, drawn disabled. New. | `f1cf61d` |
 | Tokens | New `--color-{success,warning,info,danger}-text` (the 700 step); `icon-tile`, `callout` and `flash-message` color their icons with them, so warning icons meet 3:1 on their tint. | `93e3b1c` |
 | `<rfg-flash-message>` | No behavior change: the claim that WCAG 2.2.1 requires pausing on hover and focus was wrong and is corrected in the component, its README and its stories. | `6b588cb` |
 
