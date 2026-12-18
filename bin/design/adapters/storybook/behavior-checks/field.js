@@ -1,3 +1,4 @@
+const { darkestPixel, dateSupport, dateVerdict } = require("../date-segment");
 // Behavior checks for <rfg-field>. `run` drives the story from Node (Playwright) and returns
 // [{ name, ok, detail }]. See ../component-behavior-audit.js. The field wraps the host's own native
 // control and promises: the label is connected to the control (clicking it focuses the control),
@@ -234,9 +235,36 @@ const runPlaceholder = async (page) => {
   }];
 };
 
+// An empty native date field is drawn by the system (A11Y-025). Its segments are out of reach of getComputedStyle, so this
+// reads their pixels: empty is neutral-500 (4.76:1 on white), a chosen date neutral-900, and typing a date makes the first
+// the second, which is what the input listener on the control is for.
+const runDate = async (page) => {
+  await page.evaluate(() => document.querySelector("rfg-field").updateComplete);
+  const support = await dateSupport(page);
+  const inputs = page.locator('rfg-field input[type="date"]');
+  const read = async (i) => (support.native ? darkestPixel(page, inputs.nth(i)) : 0);
+  const empty = await read(0);
+  const chosen = await read(1);
+  await inputs.nth(0).fill("2026-10-05");
+  await page.waitForTimeout(100);
+  await inputs.nth(1).focus();
+  await page.waitForTimeout(100);
+  const typed = await read(0);
+  const verdict = dateVerdict(support, empty, chosen);
+  // Typing a date must draw it as a chosen one: only where the segments are styled does that differ from an empty field's look.
+  const typedOk = !support.native || !support.segments || typed - empty >= 3;
+  // CHECK field-date-empty-look
+  return [{
+    name: "an empty date field is drawn empty (4.5:1 or better, lighter than a chosen date), and typing a date draws it as chosen",
+    ok: verdict.ok && typedOk,
+    detail: `empty ${empty.toFixed(2)}:1, chosen ${chosen.toFixed(2)}:1, after typing ${typed.toFixed(2)}:1${verdict.note ? "; " + verdict.note : ""}`,
+  }];
+};
+
 module.exports = [
   { id: "components-field--disabled", tag: "rfg-field", run: runDisabled },
   { id: "components-field--with-placeholder", tag: "rfg-field", run: runPlaceholder },
+  { id: "components-field--with-a-date-field", tag: "rfg-field", run: runDate },
   { id: "components-field--default", tag: "rfg-field", run },
   { id: "components-field--with-error", tag: "rfg-field", run: runError },
   { id: "components-field--with-hint-and-error", tag: "rfg-field", run: runHint },

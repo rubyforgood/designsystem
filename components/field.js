@@ -109,6 +109,26 @@ const STYLES = css`
     color: var(--color-neutral-500);
     opacity: 1;
   }
+  /* A native date field's segments. Safari draws an empty field as today's date in a pale periwinkle:
+     rgb(140, 162, 216) on white, 2.54:1 (measured in WebKit), which reads as a blue placeholder and is not
+     one the system chose. Chromium draws "mm/dd/yyyy" in full ink, so there an empty field looks filled in.
+     An empty field's segments are neutral-500 (4.76:1 on white), darker than a placeholder is allowed to be
+     and lighter than a chosen date (neutral-900). data-empty is kept by this element (see _syncEmpty):
+     CSS cannot see whether a date field has a value. The focused segment is drawn here too: Safari's own is
+     a pale segment on the system accent, no better than the resting one. Still :where(), so an app's own
+     rule wins; the focused rule is more specific than the empty one by its pseudo-class, so it wins over it. */
+  :where(.rfg-field > input[type="date"][data-empty])::-webkit-datetime-edit-month-field,
+  :where(.rfg-field > input[type="date"][data-empty])::-webkit-datetime-edit-day-field,
+  :where(.rfg-field > input[type="date"][data-empty])::-webkit-datetime-edit-year-field {
+    -webkit-text-fill-color: var(--color-neutral-500);
+  }
+  :where(.rfg-field > input[type="date"])::-webkit-datetime-edit-month-field:focus,
+  :where(.rfg-field > input[type="date"])::-webkit-datetime-edit-day-field:focus,
+  :where(.rfg-field > input[type="date"])::-webkit-datetime-edit-year-field:focus {
+    background-color: var(--color-brand-700);
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+  }
   :where(.rfg-field > [aria-invalid="true"]) {
     border-color: var(--color-danger);
   }
@@ -162,6 +182,7 @@ export class RfgField extends LitElement {
 
   constructor() {
     super();
+    this._onValue = () => this._syncEmpty();
     this.required = false;
     this.optional = false;
   }
@@ -169,8 +190,10 @@ export class RfgField extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this._syncControl();
-    this._observer = new MutationObserver(() => this._syncControl());
-    this._observer.observe(this, { childList: true, subtree: true });
+    // `value` is watched for a script that sets the attribute; one that sets the property is seen only by
+    // what it dispatches (input, change) or by the component that owns the field calling _syncEmpty.
+    this._observer = new MutationObserver(() => { this._syncControl(); this._syncEmpty(); });
+    this._observer.observe(this, { childList: true, subtree: true, attributes: true, attributeFilter: ["value"] });
   }
 
   disconnectedCallback() {
@@ -187,7 +210,12 @@ export class RfgField extends LitElement {
     // mutation sequence, not assumed from reading the code.
     const found = this.querySelector("input, select, textarea");
     if (!found || found === this._control) return;
+    this._control?.removeEventListener("input", this._onValue);
+    this._control?.removeEventListener("change", this._onValue);
     this._control = found;
+    found.addEventListener("input", this._onValue);
+    found.addEventListener("change", this._onValue);
+    this._syncEmpty();
     // Whatever the host already pointed the control at (a note of its own, say) is kept. This
     // element adds its hint and error ids to those and takes away only its own.
     this._hostDescribedBy = (found.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
@@ -207,6 +235,13 @@ export class RfgField extends LitElement {
     if (this._control && marker && this._control.nextSibling !== marker) {
       marker.before(this._control);
     }
+  }
+
+  // A date field carries data-empty while it has no value, so that the CSS above can draw an empty one differently from a
+  // chosen date. A partly typed date has no value yet and counts as empty.
+  _syncEmpty() {
+    const c = this._control;
+    if (c && c.type === "date") c.toggleAttribute("data-empty", !c.value);
   }
 
   _applyToControl() {

@@ -1,4 +1,5 @@
 const { fieldEdge } = require("../field-edge");
+const { darkestPixel, dateSupport, dateVerdict } = require("../date-segment");
 // Behavior checks for <rfg-date-range-picker>. Each `run` drives the story page from Node with
 // real Playwright input and returns [{ name, ok, detail }]. See ../component-behavior-audit.js.
 // What components/README.md and the story promise: choosing a preset applies it at once (rfg-change
@@ -211,48 +212,25 @@ const swapNote = async (page) => {
   return out;
 };
 
-// A native date field draws its segments inside the browser, out of reach of getComputedStyle, so this reads the pixels of
-// the first segment. Safari draws an empty field as today's date in a pale periwinkle, 2.54:1 on white; Chromium draws
-// "mm/dd/yyyy" in full ink, which makes an empty field look filled in. The system's answer: an empty field's segments are
-// neutral-500 (4.76:1), a chosen date's are neutral-900. Measured here in Chromium: the rule is the same one Safari reads,
-// but Safari's own paint is not exercised by this audit.
-const darkestPixel = async (page, locator) => {
-  const box = await locator.boundingBox();
-  const shot = (await locator.screenshot()).toString("base64");
-  const pad = await locator.evaluate((e) => { const c = getComputedStyle(e); return parseFloat(c.borderLeftWidth) + parseFloat(c.paddingLeft); });
-  return page.evaluate(async ({ shot, pad, width }) => {
-    const img = new Image();
-    img.src = "data:image/png;base64," + shot;
-    await img.decode();
-    const k = img.width / width;
-    const cv = document.createElement("canvas");
-    cv.width = img.width; cv.height = img.height;
-    const cx = cv.getContext("2d", { willReadFrequently: true });
-    cx.drawImage(img, 0, 0);
-    const x0 = Math.floor(pad * k), x1 = Math.floor((pad + 20) * k), y0 = Math.floor(img.height * 0.3), y1 = Math.floor(img.height * 0.7);
-    const d = cx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
-    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-    let lowest = 9;
-    for (let i = 0; i < d.length; i += 4) lowest = Math.min(lowest, 0.2126 * f(d[i]) + 0.7152 * f(d[i + 1]) + 0.0722 * f(d[i + 2]));
-    return 1.05 / (lowest + 0.05);
-  }, { shot, pad, width: box.width });
-};
-
+// An empty native date field is drawn by the system (A11Y-025; the rules are field.js's): neutral-500 segments, lighter than a
+// chosen date's. The picker's fields are <rfg-field>s, so they inherit that, and the picker keeps data-empty itself for a change
+// it makes by setting .value (a preset sets both dates), which fires no input event for the field to see.
 const emptyLook = async (page) => {
   await prepare(page);
   await openPanel(page);
+  const support = await dateSupport(page);
   const first = page.locator('.rfg-drp-custom input[type="date"]').first();
-  const empty = await darkestPixel(page, first);
-  await first.fill("2026-10-05");
-  await page.waitForTimeout(100);
-  await page.locator('.rfg-drp-custom input[type="date"]').nth(1).focus();
-  await page.waitForTimeout(100);
-  const chosen = await darkestPixel(page, first);
+  const empty = support.native ? await darkestPixel(page, first) : 0;
+  await page.locator(".rfg-drp-preset").first().click();
+  await page.waitForTimeout(150);
+  await openPanel(page);
+  const filledByPreset = support.native ? await darkestPixel(page, first) : 0;
+  const verdict = dateVerdict(support, empty, filledByPreset);
   // CHECK drp-empty-look
   return [{
-    name: "an empty date field's segments are 4.5:1 or better against the field, and lighter than a chosen date's",
-    ok: empty >= 4.5 && chosen >= 4.5 && chosen - empty >= 3,
-    detail: `empty ${empty.toFixed(2)}:1, chosen ${chosen.toFixed(2)}:1`,
+    name: "an empty date field is drawn empty, and one a preset fills in is drawn as a chosen date",
+    ok: verdict.ok,
+    detail: `empty ${empty.toFixed(2)}:1, after a preset ${filledByPreset.toFixed(2)}:1${verdict.note ? "; " + verdict.note : ""}`,
   }];
 };
 

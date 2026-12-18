@@ -685,6 +685,14 @@
           "stack": null
         },
         {
+          "check": "field-date-empty-look",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        },
+        {
           "check": "drp-empty-look",
           "fixture_tested": false,
           "kind": "audit",

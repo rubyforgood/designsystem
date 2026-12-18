@@ -141,3 +141,18 @@ export const WithPlaceholder = {
     </div>
   `,
 };
+
+export const WithADateField = {
+  name: "With a date field",
+  parameters: { docs: { description: { story: "A native date field is drawn by the browser. Safari draws an empty one as today's date in pale blue (2.54:1) and Chromium as `mm/dd/yyyy` in full ink, so an empty field here has neutral-500 segments (4.76:1) and a chosen date neutral-900. The field keeps a `data-empty` attribute on the control while it has no value; a script that sets `.value` itself should dispatch an `input` event." } } },
+  render: () => html`
+    <div style="display: grid; gap: 1rem; max-width: 20rem;">
+      <rfg-field label="Start date">
+        <input type="date" />
+      </rfg-field>
+      <rfg-field label="End date">
+        <input type="date" value="2026-10-05" />
+      </rfg-field>
+    </div>
+  `,
+};
