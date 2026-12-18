@@ -2,6 +2,12 @@
    paragraphs and form controls draw in the browser's default (Times, Arial), which no real page would. */
 body {
   font-family: var(--font-sans);
+  /* The system's body text, which an app following it sets on its own page: 14px on a 20px line, in neutral-900. Without
+     these a story's bare text (the card's body, a paragraph in a panel) drew in the browser's 16px pure black, which no
+     page built on the system would, and read heavier than the heading and subtitle beside it. */
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--color-neutral-900);
 }
 
 /* The page's own link style. The system ships no link color (a link is the page's to style), so without this a
