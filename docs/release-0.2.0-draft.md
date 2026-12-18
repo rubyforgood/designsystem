@@ -141,7 +141,10 @@ Said plainly so no one reads more into the release than is there:
   reader *announces* something. Rules that depend on it say so in their Evidence (CMP-020, CMP-081 among them).
 - The package has not been tried in a real app. [`trial-in-an-app.md`](trial-in-an-app.md) is the procedure.
 - The new disabled look is measured (4.35:1) and rendered in Chromium, and its CSS has a forced-colors rule (`GrayText`) that has not been run in a
-  forced-colors browser. Nobody has judged the disabled, danger and pagination changes by eye in Safari or Firefox.
+  forced-colors browser. Nobody has judged the disabled, danger and pagination changes by eye in Safari or Firefox, and the same goes for the disabled
+  tab, segment, field, combobox and tag input, the close button on a flash message, and the tab strip's new place above its panels.
+- Layout was measured at 320 (every story, in CI) and by hand, in Chromium only, at 480, 520, 600, 700, 800 and 1280: no page scrolls sideways, axe finds
+  nothing at 600 or 800, and overlays open inside the window. Widths between those, and 200% text zoom, were not read.
 - Firefox and WebKit are tested in CI (Playwright's builds), not in Firefox or Safari themselves. On macOS WebKit two behavior checks fail
   (modal focus return, table scroll) that pass on Linux WebKit; they are not component defects we could find.
 - Several audits read a page at rest, so a script that clips text later is not seen; `overlay-fit-audit.js` only reaches overlays a click on a
