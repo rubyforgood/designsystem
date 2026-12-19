@@ -44,11 +44,17 @@ const check = async () => {
       Math.abs(parseFloat(ls.paddingLeft) - 18) < 0.5 && ls.color === token("color", "--color-neutral-700"),
     detail: `margin ${ls.marginTop}/${ls.marginBottom}, padding-left ${ls.paddingLeft}, color ${ls.color}`,
   });
+  // The box is a soft danger tint with a soft border, like a danger callout; the icon carries the
+  // saturated red. A full-strength red stroke read as one more invalid field.
   const box = alert && getComputedStyle(alert);
+  const icon = alert && alert.querySelector(".icon");
   out.push({
-    name: "the box has a danger-colored border",
-    ok: !!box && parseFloat(box.borderTopWidth) >= 1 && box.borderTopColor === token("color", "--color-danger"),
-    detail: box ? `${box.borderTopWidth} ${box.borderTopColor}` : "no box",
+    name: "the box has a soft danger tint and border, and the icon is the danger color",
+    ok: !!box && parseFloat(box.borderTopWidth) >= 1 &&
+      box.borderTopColor !== token("color", "--color-danger") &&
+      box.backgroundColor !== "rgba(0, 0, 0, 0)" && box.backgroundColor !== "rgb(255, 255, 255)" &&
+      !!icon && getComputedStyle(icon).color === token("color", "--color-danger"),
+    detail: box ? `border ${box.borderTopWidth} ${box.borderTopColor}, background ${box.backgroundColor}, icon ${icon ? getComputedStyle(icon).color : "none"}` : "no box",
   });
   return out;
 };

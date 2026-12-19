@@ -37,7 +37,10 @@ export class RfgErrorSummary extends LitElement {
       align-items: flex-start;
       gap: 0.625rem;
       padding: 1rem;
-      border: 1px solid var(--color-danger);
+      /* The same tinted box and soft border as a danger callout. A full-strength red stroke made the
+         summary look like one more invalid field; the icon carries the saturated red. */
+      background: color-mix(in oklch, var(--color-danger) 6%, white);
+      border: 1px solid color-mix(in oklch, var(--color-danger) 30%, white);
       border-radius: var(--radius-control);
       font-family: var(--font-sans);
     }
