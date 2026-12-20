@@ -693,6 +693,14 @@
           "stack": null
         },
         {
+          "check": "field-other-date-types-look",
+          "fixture_tested": false,
+          "kind": "audit",
+          "ref": "bin/design/adapters/storybook/behavior-checks/field.js",
+          "run": true,
+          "stack": null
+        },
+        {
           "check": "drp-empty-look",
           "fixture_tested": false,
           "kind": "audit",
@@ -1653,7 +1661,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-015",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "manual",
       "title": "An empty state does not repeat an action that is already on screen",
       "verify": [
@@ -2876,7 +2884,7 @@
       "file": "spec/components.md",
       "fixture_tested": false,
       "id": "CMP-061",
-      "status": "Beta",
+      "status": "Stable",
       "tier": "automated",
       "title": "The revealed field comes right after the control that reveals it",
       "verify": [
@@ -4929,7 +4937,7 @@
       "file": "spec/foundations.md",
       "fixture_tested": true,
       "id": "FND-020",
-      "status": "Experimental",
+      "status": "Beta",
       "tier": "automated",
       "title": "A generic form verb carries no glyph",
       "verify": [

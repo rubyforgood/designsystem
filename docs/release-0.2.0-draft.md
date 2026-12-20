@@ -6,7 +6,7 @@ file holds two texts to review and edit: the [release notes](#release-notes) tha
 before a breaking release ships. The row-by-row ledger the notes draw from is [`unreleased.md`](unreleased.md); each row there names the commit.
 
 Figures below were read from the repository on 2026-12-18 and should be re-read at release time: 133 commits since `v0.1.10`; 294 rules (116
-Stable, 114 Beta, 64 Experimental; 210 checked by an audit, 1 on one stack only, 83 by a written manual procedure); 29 components; 58 audit
+Stable, 113 Beta, 63 Experimental; 210 checked by an audit, 1 on one stack only, 83 by a written manual procedure); 29 components; 58 audit
 scripts.
 
 ## Before this ships
@@ -46,8 +46,8 @@ and a patch release never does; pin an exact version.
 rule has a stable ID (`A11Y-007`, `CMP-075`), and the same fields: the **Rule** (what holds on any app), the **Why**, how it is **Verified**,
 what **you decide**, this system's **Default**, the **Refs**, a **Status** and, where the rule is weak, the **Evidence**.
 
-- **294 rules.** 116 are Stable (a published source or a repeatable measurement supports the whole rule), 114 Beta (a source supports part, or
-  it is one product's practice), 64 Experimental (this system's own choice; no source found). The status is on every rule; weigh Experimental
+- **294 rules.** 118 are Stable (a published source or a repeatable measurement supports the whole rule), 113 Beta (a source supports part, or
+  it is one product's practice), 63 Experimental (this system's own choice; no source found). The status is on every rule; weigh Experimental
   ones as choices.
 - **Sourced in this release.** Of 42 rules that had no published source, 17 were read against one and rewritten to say only what it says,
   and are now Stable (for example A11Y-007, A11Y-011, CMP-012, CMP-034, CMP-039, COPY-008, FND-010); 16 more gained a source or a precedent for
@@ -122,7 +122,7 @@ The complete list, with a commit for each row, is [`unreleased.md`](unreleased.m
 The audit suite grew from the Rails-coupled set into 58 scripts that run against any app through a small adapter. New or reworked:
 `clipped-text-audit.js` (RSP-011), `short-viewport-audit.js` (RSP-010) and `overlay-fit-audit.js` (RSP-009) check text cut off with no ellipsis,
 fixed chrome eating a short viewport, and overlays that do not fit a small screen; each has fixtures, mutants and a pinned outcome on the
-reference app. There is a Storybook behavior check per component (about 1,440 checks, each with a mutant that must be noticed: 217 of them) and a sweep that opens
+reference app. There is a Storybook behavior check per component (about 1,460 checks, each with a mutant that must be noticed: 222 of them) and a sweep that opens
 every overlay at 320 by 640. The behavior checks and the spec fixtures now run in Chromium, Firefox and WebKit in CI. `viewportSize` in ten
 audits was passed to Playwright under the wrong option name (`viewport`), so width settings had no effect; that is fixed. If you run the
 audits against your app through your own adapter, see [`spec/adopting.md`](../spec/adopting.md).
