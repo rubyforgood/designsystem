@@ -142,6 +142,21 @@ export const WithPlaceholder = {
   `,
 };
 
+export const WithOtherDateAndTimeFields = {
+  name: "With other date and time fields",
+  parameters: { docs: { description: { story: "A date-and-time, a time and a month field get the same treatment as a date field: neutral-500 while empty, neutral-900 once they have a value. A week field is not covered (Safari draws it as plain text; Chromium's has a literal \"Week\" ahead of its segments)." } } },
+  render: () => html`
+    <div style="display: grid; gap: 1rem; max-width: 20rem;">
+      <rfg-field label="Starts at"><input type="datetime-local" /></rfg-field>
+      <rfg-field label="Ends at"><input type="datetime-local" value="2026-10-05T14:30" /></rfg-field>
+      <rfg-field label="Doors open"><input type="time" /></rfg-field>
+      <rfg-field label="Doors close"><input type="time" value="14:30" /></rfg-field>
+      <rfg-field label="Billing month"><input type="month" /></rfg-field>
+      <rfg-field label="Last billed"><input type="month" value="2026-10" /></rfg-field>
+    </div>
+  `,
+};
+
 export const WithADateField = {
   name: "With a date field",
   parameters: { docs: { description: { story: "A native date field is drawn by the browser. Safari draws an empty one as today's date in pale blue (2.54:1) and Chromium as `mm/dd/yyyy` in full ink, so an empty field here has neutral-500 segments (4.76:1) and a chosen date neutral-900. The field keeps a `data-empty` attribute on the control while it has no value; a script that sets `.value` itself should dispatch an `input` event." } } },

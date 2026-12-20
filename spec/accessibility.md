@@ -445,17 +445,18 @@ without one, so tab order stops following the page.
 ### A11Y-025 · Placeholder text, and an empty date field, are drawn by the system
 
 **Rule.** Placeholder text is text: it meets the 4.5:1 minimum against its control, and the app sets its
-color itself instead of taking the browser's. An empty native date field is drawn by the browser and
+color itself instead of taking the browser's. An empty native date or time field is drawn by the browser and
 differs most between engines, so it is styled too, where the browser lets CSS reach its segments (Chromium
 and Safari): its empty segments meet 4.5:1 and are visibly lighter than a chosen date, and the focused
 segment is a fill with white text, not the system accent with a pale segment on it. Where it does not
-(Firefox), the date field meets 4.5:1 as the browser draws it.
+(Firefox), the field meets 4.5:1 as the browser draws it.
 **Why.** WCAG 1.4.3 has no exemption for placeholder text, and a placeholder that cannot be read is the
 only hint some people get. The defaults are not alike: Safari draws a placeholder `rgb(169, 169, 169)`,
 2.3:1 on white, and Chromium `#757575`, 4.6:1, so a suite that runs in Chromium alone passes both.
 **Verify.**
 - audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-placeholder-look`
 - audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-date-empty-look`
+- audit: `bin/design/adapters/storybook/behavior-checks/field.js#field-other-date-types-look`
 - audit: `bin/design/adapters/storybook/behavior-checks/date-range-picker.js#drp-empty-look`
 - manual: [look at placeholders and empty date fields in Safari and Firefox](manual-checks.md#a11y-025)
 **Decide.** Whether to style the date field at all, and how an app keeps it current. CSS cannot see whether
@@ -463,18 +464,20 @@ a date field has a value, so the control carries a `data-empty` attribute while 
 keeps it as the user types and when the attribute `value` changes; a script that sets the property `.value`
 fires no event, so it dispatches `input` (or sets the attribute itself), as `<rfg-date-range-picker>`
 does when a preset fills its dates. A date input outside `<rfg-field>` keeps the browser's look, which in
-Safari is the failing one; such an app sets the same rules and the attribute. Only `type="date"` is
-covered: Safari draws `datetime-local`, `month`, `week` and `time` the same way and they are not styled.
+Safari is the failing one; such an app sets the same rules and the attribute. Covered: `type="date"`,
+`datetime-local`, `time` and `month`. `week` is not: Safari draws it as a plain text box, and Chromium puts a
+literal "Week" ahead of its segments, which a segment rule does not reach.
 **Default.** Placeholder: `--color-neutral-500`, opacity 1 (4.76:1 on white), on an input or textarea in
-`<rfg-field>`. An empty date field: `-webkit-text-fill-color: var(--color-neutral-500)` on its month, day
-and year segments while `data-empty` is set; the focused segment is `--color-brand-700` with white text
+`<rfg-field>`. An empty date field: `-webkit-text-fill-color: var(--color-neutral-500)` on its date and time
+segments (month, day, year, hour, minute, second, millisecond and am/pm; WebKit names the last one
+`meridiem`, Chromium `ampm`, and both are set) while `data-empty` is set; the focused segment is `--color-brand-700` with white text
 (both in `components/field.js`, written with `:where()` so an app's own rule wins). The checks run in
-Chromium, Firefox and WebKit and read the rendered pixels of the first segment, since the segments are out of
+Chromium, Firefox and WebKit and read the rendered pixels of the first segment (and, for the time and month fields, the last: a segment the stylesheet missed was pale at one end only), since the segments are out of
 reach of `getComputedStyle`; they ask the engine whether it has a native date control and whether CSS reaches its
 segments, and an engine with no native control, or one that draws an empty field blank, is reported as having nothing to measure, not as a pass.
 **Refs.** WCAG 1.4.3.
 **Status.** Beta.
-**Evidence.** WCAG 2.2 Understanding 1.4.3, read 2026-12-18: "This success criterion applies to text in the page, including placeholder text", and its exceptions (large text, inactive components, decoration, invisible text, logotypes) do not name it. Measured 2026-12-18 in Playwright's WebKit on macOS: an empty date field's segments were `rgb(140, 162, 216)` on white, 2.54:1; a search input's placeholder was `rgb(169, 169, 169)`, 2.3:1; with the rules above they are 4.76:1. A user reported the pale blue in Safari the same day. Not verified: Playwright's WebKit is a custom build, not Safari itself, and Firefox would not launch here, so Firefox's look is unmeasured. WebKit did not re-style a segment's `:not(:focus)` when focus moved, which is why the focused segment has its own rule instead of an exclusion from the empty one. A stale `data-empty` on a field that has a value draws the typed date pale in both Chromium and WebKit (seen 2026-12-18), so the attribute must be kept current. CI's Firefox run, 2026-12-18: an empty date field is drawn in full ink (17.83:1) and `::-webkit-datetime-edit-*` has no effect, so the lighter look is Chromium's and Safari's only. CI's Linux WebKit run found no text at all in an empty date field (1.00:1) while a filled one read 17.83:1, though the engine reports a native date control and reachable segments: that build draws an empty date field blank. The check allows that for WebKit on Linux only, so an empty field going blank in any other engine still fails; what that build shows a user was not looked at.
+**Evidence.** WCAG 2.2 Understanding 1.4.3, read 2026-12-18: "This success criterion applies to text in the page, including placeholder text", and its exceptions (large text, inactive components, decoration, invisible text, logotypes) do not name it. Measured 2026-12-18 in Playwright's WebKit on macOS: an empty date field's segments were `rgb(140, 162, 216)` on white, 2.54:1; a search input's placeholder was `rgb(169, 169, 169)`, 2.3:1; with the rules above they are 4.76:1. A user reported the pale blue in Safari the same day. The other types, 2026-12-20: in WebKit on macOS an empty `datetime-local` or `time` field read 2.38:1 and a `month` field was a plain text box with no segments; in Chromium all were drawn in full ink, and the am/pm segment stayed pale blue in WebKit until the stylesheet also named `-webkit-datetime-edit-meridiem-field` (the first-segment reading did not see it, so the checks read the last segment too). Not verified: Playwright's WebKit is a custom build, not Safari itself, and Firefox would not launch here, so Firefox's look is unmeasured. WebKit did not re-style a segment's `:not(:focus)` when focus moved, which is why the focused segment has its own rule instead of an exclusion from the empty one. A stale `data-empty` on a field that has a value draws the typed date pale in both Chromium and WebKit (seen 2026-12-18), so the attribute must be kept current. CI's Firefox run, 2026-12-18: an empty date field is drawn in full ink (17.83:1) and `::-webkit-datetime-edit-*` has no effect, so the lighter look is Chromium's and Safari's only. CI's Linux WebKit run found no text at all in an empty date field (1.00:1) while a filled one read 17.83:1, though the engine reports a native date control and reachable segments: that build draws an empty date field blank. The check allows that for WebKit on Linux only, so an empty field going blank in any other engine still fails; what that build shows a user was not looked at.
 
 ## WCAG 2.2 AA coverage
 

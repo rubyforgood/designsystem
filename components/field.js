@@ -14,6 +14,9 @@
 // and a `<slot>`. Both ends of the label/control association need to be in one scope.
 import { LitElement, html, css } from "lit";
 
+// The input types whose empty look the stylesheet below sets (see the segment rules).
+const DATE_TIME_TYPES = new Set(["date", "datetime-local", "time", "month"]);
+
 const STYLES = css`
   .rfg-field label {
     display: block;
@@ -109,22 +112,37 @@ const STYLES = css`
     color: var(--color-neutral-500);
     opacity: 1;
   }
-  /* A native date field's segments. Safari draws an empty field as today's date in a pale periwinkle:
-     rgb(140, 162, 216) on white, 2.54:1 (measured in WebKit), which reads as a blue placeholder and is not
+  /* A native date or time field's segments. Safari draws an empty one as today's date or the current time in a pale
+     periwinkle: rgb(140, 162, 216) on white, 2.54:1 (measured in WebKit), which reads as a blue placeholder and is not
      one the system chose. Chromium draws "mm/dd/yyyy" in full ink, so there an empty field looks filled in.
      An empty field's segments are neutral-500 (4.76:1 on white), darker than a placeholder is allowed to be
-     and lighter than a chosen date (neutral-900). data-empty is kept by this element (see _syncEmpty):
+     and lighter than a chosen value (neutral-900). data-empty is kept by this element (see _syncEmpty):
      CSS cannot see whether a date field has a value. The focused segment is drawn here too: Safari's own is
      a pale segment on the system accent, no better than the resting one. Still :where(), so an app's own
-     rule wins; the focused rule is more specific than the empty one by its pseudo-class, so it wins over it. */
-  :where(.rfg-field > input[type="date"][data-empty])::-webkit-datetime-edit-month-field,
-  :where(.rfg-field > input[type="date"][data-empty])::-webkit-datetime-edit-day-field,
-  :where(.rfg-field > input[type="date"][data-empty])::-webkit-datetime-edit-year-field {
+     rule wins; the focused rule is more specific than the empty one by its pseudo-class, so it wins over it.
+     The am/pm segment is -webkit-datetime-edit-ampm-field in Chromium and ...-meridiem-field in WebKit; both are set.
+     Types: date, datetime-local, time and month. Safari draws month as a plain text box, which has no segments, and
+     week the same way; Chromium draws week with a literal "Week" ahead of its segments, which this does not cover. */
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[data-empty])::-webkit-datetime-edit-month-field,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[data-empty])::-webkit-datetime-edit-day-field,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[data-empty])::-webkit-datetime-edit-year-field,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[data-empty])::-webkit-datetime-edit-hour-field,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[data-empty])::-webkit-datetime-edit-minute-field,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[data-empty])::-webkit-datetime-edit-second-field,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[data-empty])::-webkit-datetime-edit-millisecond-field,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[data-empty])::-webkit-datetime-edit-meridiem-field,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"])[data-empty])::-webkit-datetime-edit-ampm-field {
     -webkit-text-fill-color: var(--color-neutral-500);
   }
-  :where(.rfg-field > input[type="date"])::-webkit-datetime-edit-month-field:focus,
-  :where(.rfg-field > input[type="date"])::-webkit-datetime-edit-day-field:focus,
-  :where(.rfg-field > input[type="date"])::-webkit-datetime-edit-year-field:focus {
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"]))::-webkit-datetime-edit-month-field:focus,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"]))::-webkit-datetime-edit-day-field:focus,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"]))::-webkit-datetime-edit-year-field:focus,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"]))::-webkit-datetime-edit-hour-field:focus,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"]))::-webkit-datetime-edit-minute-field:focus,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"]))::-webkit-datetime-edit-second-field:focus,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"]))::-webkit-datetime-edit-millisecond-field:focus,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"]))::-webkit-datetime-edit-meridiem-field:focus,
+  :where(.rfg-field > input:is([type="date"], [type="datetime-local"], [type="time"], [type="month"]))::-webkit-datetime-edit-ampm-field:focus {
     background-color: var(--color-brand-700);
     color: #fff;
     -webkit-text-fill-color: #fff;
@@ -237,11 +255,11 @@ export class RfgField extends LitElement {
     }
   }
 
-  // A date field carries data-empty while it has no value, so that the CSS above can draw an empty one differently from a
-  // chosen date. A partly typed date has no value yet and counts as empty.
+  // A date or time field carries data-empty while it has no value, so that the CSS above can draw an empty one differently
+  // from a chosen one. A partly typed value is "" and counts as empty.
   _syncEmpty() {
     const c = this._control;
-    if (c && c.type === "date") c.toggleAttribute("data-empty", !c.value);
+    if (c && DATE_TIME_TYPES.has(c.type)) c.toggleAttribute("data-empty", !c.value);
   }
 
   _applyToControl() {

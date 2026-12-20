@@ -78,7 +78,18 @@ const run = async (page) => {
   await page.mouse.move(t.x, t.y);
   await page.waitForTimeout(50);
   const g = await bubble(page);
-  if (g) await page.mouse.move((g.rect.left + g.rect.right) / 2, (g.rect.top + g.rect.bottom) / 2, { steps: 20 });
+  if (g) {
+    // Stop in the gap itself for 60ms (well under the 150ms grace period), then finish onto the bubble.
+    // Moving in 20 small steps made the crossing's length depend on how fast the engine delivers mouse
+    // events: Firefox in CI sometimes took longer than the grace period, and the bubble was hidden by
+    // the time the pointer arrived, which is the component working as designed.
+    const tr = await page.locator(TRIGGER).first().boundingBox();
+    const above = g.rect.bottom <= tr.y;
+    const gapY = above ? (g.rect.bottom + tr.y) / 2 : (tr.y + tr.height + g.rect.top) / 2;
+    await page.mouse.move(t.x, gapY);
+    await page.waitForTimeout(60);
+    await page.mouse.move((g.rect.left + g.rect.right) / 2, (g.rect.top + g.rect.bottom) / 2);
+  }
   await page.waitForTimeout(300);
   const stayed = !!g && !!(await bubble(page));
   // CHECK tooltip-hoverable-gradual

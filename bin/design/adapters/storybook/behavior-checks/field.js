@@ -261,7 +261,43 @@ const runDate = async (page) => {
   }];
 };
 
+// The same look for the other types the stylesheet covers: each is an empty field and a chosen one in a story. Each type is
+// judged by what this engine does with it (Safari draws month as a text box, Firefox has no month input at all).
+const TYPES = [["datetime-local", "2026-10-05T14:30"], ["time", "14:30"], ["month", "2026-10"]];
+const runOtherTypes = async (page) => {
+  await page.evaluate(() => document.querySelector("rfg-field").updateComplete);
+  const out = [];
+  for (const [type, value] of TYPES) {
+    const support = await dateSupport(page, type);
+    const inputs = page.locator(`rfg-field input[type="${type}"]`);
+    // The first segment and the last (am/pm, year): a segment the stylesheet missed would be pale at one end only.
+    const read = async (i) => (support.native ? Math.min(await darkestPixel(page, inputs.nth(i), 2), 99) : 0);
+    const readEnd = async (i) => (support.native ? darkestPixel(page, inputs.nth(i), 2, true) : 0);
+    const emptyEnd = await readEnd(0);
+    const chosenEnd = await readEnd(1);
+    const empty = await read(0);
+    const chosen = await read(1);
+    await inputs.nth(0).fill(value);
+    await page.waitForTimeout(100);
+    await inputs.nth(1).focus();
+    await page.waitForTimeout(100);
+    const typed = await read(0);
+    const typedEnd = await readEnd(0);
+    const verdict = dateVerdict(support, empty, chosen);
+    const verdictEnd = dateVerdict(support, emptyEnd, chosenEnd);
+    const typedOk = !support.native || !support.segments || (typed - empty >= 3 && typedEnd - emptyEnd >= 3);
+    // CHECK field-other-date-types-look
+    out.push({
+      name: `an empty ${type} field is drawn empty (4.5:1 or better, lighter than a chosen value), and typing a value draws it as chosen`,
+      ok: verdict.ok && verdictEnd.ok && typedOk,
+      detail: `first segment: empty ${empty.toFixed(2)}:1, chosen ${chosen.toFixed(2)}:1, after typing ${typed.toFixed(2)}:1; last segment: empty ${emptyEnd.toFixed(2)}:1, chosen ${chosenEnd.toFixed(2)}:1, after typing ${typedEnd.toFixed(2)}:1${verdict.note ? "; " + verdict.note : ""}`,
+    });
+  }
+  return out;
+};
+
 module.exports = [
+  { id: "components-field--with-other-date-and-time-fields", tag: "rfg-field", run: runOtherTypes },
   { id: "components-field--disabled", tag: "rfg-field", run: runDisabled },
   { id: "components-field--with-placeholder", tag: "rfg-field", run: runPlaceholder },
   { id: "components-field--with-a-date-field", tag: "rfg-field", run: runDate },
