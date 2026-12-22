@@ -13,18 +13,18 @@ const TONES = new Set(["brand", "neutral", "info", "success", "warning", "danger
 const SIZES = new Set(["sm", "md"]);
 
 /**
- * The icon half of the spec's Icon tile and avatar rules — reuses `<rfg-button>`'s
- * size vocabulary rather than inventing a second scale. Deliberately a separate element from
- * `<rfg-avatar>`, so the two visual vocabularies can't blur together by accident.
+ * A rounded square holding an icon, used beside a heading. It uses the same sizes as
+ * `<rfg-button>`. It is a separate element from `<rfg-avatar>` on purpose, so icons and people
+ * never look alike by accident.
  *
  * @element rfg-icon-tile
  * @slot - The icon content (an inline SVG).
  */
 export class RfgIconTile extends LitElement {
   static properties = {
-    /** Reuses the system's shared semantic tone vocabulary. */
+    /** One of the shared tones (`brand`, `neutral`, `info`, `success`, `warning`, `danger`), the same ones callouts and status pills use. */
     tone: { type: String, reflect: true },
-    /** Reuses `<rfg-button>`'s size vocabulary rather than a tile-specific scale. */
+    /** `sm` or `md`, the same sizes as `<rfg-button>`. */
     size: { type: String, reflect: true },
   };
 

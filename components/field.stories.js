@@ -159,7 +159,7 @@ export const WithOtherDateAndTimeFields = {
 
 export const WithADateField = {
   name: "With a date field",
-  parameters: { docs: { description: { story: "A native date field is drawn by the browser. Safari draws an empty one as today's date in pale blue (2.54:1) and Chromium as `mm/dd/yyyy` in full ink, so an empty field here has neutral-500 segments (4.76:1) and a chosen date neutral-900. The field keeps a `data-empty` attribute on the control while it has no value; a script that sets `.value` itself should dispatch an `input` event." } } },
+  parameters: { docs: { description: { story: "Browsers draw an empty date field differently: Safari shows today's date in pale blue (2.54:1, hard to read) and Chromium shows `mm/dd/yyyy` in full black. Here an empty field is medium gray (neutral-500, 4.76:1) and a chosen date is near-black, so the two look different everywhere. The field marks the input with a `data-empty` attribute while it has no value. If your own script sets `.value`, also dispatch an `input` event so the mark updates." } } },
   render: () => html`
     <div style="display: grid; gap: 1rem; max-width: 20rem;">
       <rfg-field label="Start date">

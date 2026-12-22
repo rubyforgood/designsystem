@@ -114,9 +114,9 @@ function ensureCellStylesInjected() {
 }
 
 /**
- * The Portable core of the spec's Table rules: a scroll-not-squeeze container and
- * top-aligned cells. The host provides the actual `<table>` markup; this element only wraps,
- * scrolls, and supplies shared classes the host's own cells opt into.
+ * A wrapper that scrolls a wide table sideways instead of squeezing it, and top-aligns its cells.
+ * You provide the `<table>` itself; this element wraps and scrolls it and supplies shared classes
+ * for your own cells to use.
  *
  * @element rfg-table
  * @slot - The host's own `<table>` markup (caption, thead, tbody).

@@ -16,9 +16,10 @@ import { LitElement, html, css } from "lit";
 const TONES = new Set(["info", "success", "warning", "danger"]);
 
 /**
- * A one-time, per-event notice ("that worked") — the spec's Callout and flash message rules.
- * Severity decides the ARIA role; an auto-dismiss timer, if used, pauses on hover/focus (a courtesy
- * to a reader still reading, not a WCAG 2.2.1 mechanism).
+ * A short, one-time notice that something just happened ("Saved"). Its tone sets how it is
+ * announced: warnings and errors interrupt, info and success wait politely. An optional
+ * auto-dismiss timer pauses while the pointer or focus is on the message, as a courtesy to someone
+ * still reading it.
  *
  * @element rfg-flash-message
  * @slot icon - Optional decorative icon content.
@@ -31,7 +32,7 @@ export class RfgFlashMessage extends LitElement {
     tone: { type: String, reflect: true },
     /** Shows a manual close control, independent of the auto-dismiss timer. */
     dismissible: { type: Boolean },
-    /** Milliseconds before auto-dismiss; a judgment call for the host, since it depends on whether the message's content stays needed that long, not its tone. */
+    /** How long, in milliseconds, before it dismisses itself. Leave it unset for a message that must stay until someone closes it. The right time depends on how long the message stays useful, not on its tone. */
     dismissAfter: { type: Number, attribute: "dismiss-after" },
     /** @ignore */
     _remaining: { state: true },

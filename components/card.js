@@ -17,9 +17,9 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * The surface everything sits on — the spec's Card rules: hairline border, rounded,
- * single elevation step — plus an optional title/subtitle/actions header and footer. The
- * header and footer regions render only when there's something to put in them.
+ * A box that holds related content, with a hairline border, rounded corners and a single shadow.
+ * An optional title, subtitle and actions go in a header, and optional content in a footer; each
+ * appears only when it has something in it.
  *
  * @element rfg-card
  * @slot - The card body.

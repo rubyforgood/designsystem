@@ -137,13 +137,13 @@ function ensureMenuStylesInjected() {
 }
 
 /**
- * A kebab/overflow menu: a trigger that opens a list of `role="menuitem"` controls — the spec's Menu rules.
- * Extends `<rfg-popover role="menu">` for positioning, Escape,
- * outside-click and the portal-to-body fix; adds arrow-key navigation and close-on-select.
+ * A three-dots (overflow) menu: a button that opens a list of actions. Built on `<rfg-popover>`,
+ * so it closes on Escape or an outside click and stays on screen. It adds arrow-key navigation and
+ * closes when you choose an item.
  *
  * @element rfg-menu
  * @slot trigger - The element that opens the menu (typically an icon-only `<rfg-button size="xs">`), marked `slot="trigger"`.
- * @slot - The menu's items — real `<a role="menuitem">`/`<button role="menuitem">`/disabled `<span role="menuitem" aria-disabled="true">` elements, any markup. They get a default look (8px 12px, 14px regular, gray hover); an item inside a `<form>` spans the menu. An app's own classes override it.
+ * @slot - The menu's items — real `<a role="menuitem">`/`<button role="menuitem">`/disabled `<span role="menuitem" aria-disabled="true">` elements, with any content inside. They get a default look (8px 12px padding, 14px regular text, gray hover); an item inside a `<form>` spans the menu. Your own classes override it.
  * @fires rfg-open - Dispatched when the menu opens.
  * @fires rfg-close - Dispatched when the menu closes.
  */

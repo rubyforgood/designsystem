@@ -111,9 +111,9 @@ function placeInOrder(nodes, marker) {
 }
 
 /**
- * A connected row of real `<button>`s that choose one of a few views without navigating: a radio
- * group (`role="radiogroup"`, `role="radio"` and `aria-checked` on each segment, one Tab stop, and
- * arrow keys that move and check). Dispatches `rfg-change`; the host decides what the choice means.
+ * A row of connected buttons for choosing one of a few views without leaving the page. It works as
+ * a radio group: one Tab stop, and the arrow keys move and select. It sends `rfg-change`; what the
+ * choice means is up to you.
  *
  * @element rfg-segmented-control
  * @slot - The segment buttons — real `<button type="button" value="...">` elements, any count.

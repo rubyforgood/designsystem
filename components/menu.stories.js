@@ -113,7 +113,7 @@ export const UnderACssReset = {
     docs: {
       description: {
         story:
-          "An account menu on a page with Tailwind's preflight (in `@layer base`), and a sign-out button inside a `<form>`, as Rails' `button_to` renders it. The items keep their padding and the form's item spans the menu.",
+          "An account menu on a page that uses a CSS reset (Tailwind's preflight), with a sign-out button inside a `<form>`, as Rails' `button_to` produces. The items keep their padding, and the form's item spans the menu.",
       },
     },
   },

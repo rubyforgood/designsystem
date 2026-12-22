@@ -173,9 +173,9 @@ const STYLES = css`
 `;
 
 /**
- * Wraps a host-provided native control with the label/required-marker/error conventions
- * around it — the spec's Field and error summary rules. Renders
- * into light DOM so a `<label for>` can reach a light-DOM `<input id>`.
+ * Wraps a native input, select or textarea with a label, a required or optional marker, a hint
+ * and an error message. It draws in the page itself (not in a shadow root), so a `<label for>` can
+ * reach the input by its `id`.
  *
  * @element rfg-field
  * @slot - The native control to wrap (an `<input>`, `<select>`, `<textarea>` — anything).

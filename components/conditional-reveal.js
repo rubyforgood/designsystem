@@ -18,16 +18,15 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * Reveals a field that only applies to one answer in a set, directly below/after the control
- * that reveals it — the spec's Conditional reveal rules. Deliberately doesn't touch
- * the trigger's own ARIA at all; the host wires its own trigger to `shown`.
+ * Shows a field that only applies to one answer, right below the control that reveals it. It sets
+ * no accessibility attributes on that control: you wire your own control to the `shown` property.
  *
  * @element rfg-conditional-reveal
  * @slot - The revealed content.
  */
 export class RfgConditionalReveal extends LitElement {
   static properties = {
-    /** Whether the content is revealed. Read directly on first render, not defaulted hidden-then-corrected after mount. */
+    /** Whether the content is shown. It is applied on first render, so a field that starts shown never flashes hidden first. */
     shown: { type: Boolean, reflect: true },
   };
 

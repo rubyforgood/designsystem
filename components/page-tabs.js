@@ -8,9 +8,9 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * Each tab is its own URL, styled as a `<nav>` of real links, not the ARIA tablist pattern —
- * The spec's Tabs rules, the page-tabs half. The host sets `aria-current="page"` on
- * whichever link is current. See `<rfg-tabs>` for the panel-tabs half.
+ * Tabs where each tab is its own page: a `<nav>` of real links, not the ARIA tablist pattern. Set
+ * `aria-current="page"` on the link for the current page. For tabs that swap panels on one page,
+ * use `<rfg-tabs>`.
  *
  * @element rfg-page-tabs
  * @slot - The tab links (`<a>` elements), with `aria-current="page"` set by the host on the current one.

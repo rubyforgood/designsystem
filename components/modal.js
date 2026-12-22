@@ -14,9 +14,9 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * Wraps native `<dialog>` + `showModal()` rather than reimplementing focus trapping, Escape
- * handling, background inertness and top-layer stacking by hand — the spec's Modal rules.
- * Public API mirrors the native element: `.show()`/`.close()`.
+ * A dialog that sits over the page and blocks everything behind it. It uses the browser's native
+ * `<dialog>`, so focus stays inside, Escape closes it, and the page behind can't be reached. Open
+ * and close it with `.show()` and `.close()`.
  *
  * @element rfg-modal
  * @slot - The dialog body.

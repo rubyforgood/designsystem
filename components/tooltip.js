@@ -67,9 +67,10 @@ function ensureStylesInjected() {
 }
 
 /**
- * Names and shows a bubble for an icon-only (or any) control on hover and focus — the spec's
- * tooltip rules: never `title`, hoverable and dismissible (WCAG 1.4.13), the
- * bubble `aria-hidden` since the control's own `aria-label` already carries the same string.
+ * A small label that names a control, usually an icon-only button, when you hover or focus it. It
+ * never uses the `title` attribute. It stays open while the pointer moves onto it and closes on
+ * Escape (WCAG 1.4.13). The bubble is hidden from screen readers, because the control's own
+ * `aria-label` already says the same words.
  *
  * @element rfg-tooltip
  * @slot - The trigger element the tooltip is attached to (typically an icon-only `<rfg-button>`).

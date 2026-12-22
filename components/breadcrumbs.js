@@ -12,9 +12,9 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * Breadcrumb trail following the W3C ARIA APG breadcrumb pattern — the spec's breadcrumb
- * rule under "Conditional reveal". An ordered list because order carries hierarchy: ancestor
- * links, and the current page as plain text carrying `aria-current="page"`.
+ * The trail of pages above the current one, as a list of links. The last entry, the current page,
+ * is plain text marked `aria-current="page"`. Follows the W3C ARIA Authoring Practices breadcrumb
+ * pattern.
  *
  * @element rfg-breadcrumbs
  */

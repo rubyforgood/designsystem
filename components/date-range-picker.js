@@ -118,8 +118,8 @@ function ensurePanelStylesInjected() {
 }
 
 /**
- * One trigger showing the current range, a popover of presets and two native date inputs —
- * The spec's Date range picker rules. No calendar widget; composes `<rfg-popover>`.
+ * One button showing the current date range. It opens a panel of presets (such as "Last 30 days")
+ * and two date fields for a custom range. There is no calendar. Built on `<rfg-popover>`.
  *
  * @element rfg-date-range-picker
  * @fires rfg-change - `{ start, end, label }`, dispatched on commit; the host decides how to turn it into its own query params.

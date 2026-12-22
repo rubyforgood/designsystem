@@ -16,10 +16,10 @@
 import { LitElement, html, css, nothing } from "lit";
 
 /**
- * A free-form list of short values — the spec's Tag input rules. Type a word and press
- * Enter; comma and Tab also commit; Backspace on an empty box removes the last chip.
- * Duplicates are refused case-insensitively. Form-associated (`ElementInternals`), so the
- * native form control stays the actual source of truth and the thing that submits.
+ * A box for a free-form list of short values. Type a word and press Enter to add it; a comma or
+ * Tab also adds it, and Backspace in an empty box removes the last one. Duplicates are refused
+ * whatever their capitalization. It is a real form control, so its value is submitted with the
+ * form.
  *
  * @element rfg-tag-input
  * @fires rfg-change - `{ values }`, dispatched whenever the chip list changes.
@@ -35,7 +35,7 @@ export class RfgTagInput extends LitElement {
     hint: { type: String },
     /** The committed chip values. */
     values: { type: Array },
-    /** What joins the values in the form's value, and what pasted text is split on. Default `,`. Typing it as a single character also commits (CMP-082). */
+    /** What joins the values in the form's value, and what pasted text is split on. Default `,`. Typing it as a single character also commits. */
     separator: { type: String },
     /** Disables the whole control, as a native input's `disabled` does: no typing, no removing, left out of the form's value. A disabled `<fieldset>` around it sets this too. */
     disabled: { type: Boolean, reflect: true },

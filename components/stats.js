@@ -9,9 +9,9 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * A figure/label pair as a real description list (`<dt>`/`<dd>`) — the spec's Stats rules —
- * never a generic `<div>` pair or a heading on the value. The summary band reads
- * as one band, not N separate cards.
+ * A row of figures, each with a label, marked up as a description list (`<dt>`/`<dd>`), not as
+ * loose `<div>`s or a heading on the number. The row reads as one summary, not several separate
+ * cards.
  *
  * @element rfg-stats
  */
@@ -26,7 +26,7 @@ export class RfgStats extends LitElement {
     // Reflected so the stylesheet's `:host([count="n"])` selectors (below) can pick the right
     // column mapping — can't be done as an inline `style`, since the per-count rules need
     // `@media`, which an inline style attribute can't contain at all.
-    /** Derived from `figures.length`; reflected only so the stylesheet's `:host([count="n"])` selectors can pick the right column mapping. Not meant to be set directly. */
+    /** Set automatically from the number of figures. It is an attribute only so the stylesheet can choose the right column layout. Don't set it yourself. */
     count: { type: Number, reflect: true },
   };
 

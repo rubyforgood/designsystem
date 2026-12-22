@@ -194,10 +194,9 @@ function ensureStylesInjected() {
 }
 
 /**
- * A searchable, single- or multi-select dropdown wrapping a native `<select>`/`<select
- * multiple>` — the real control stays the thing that submits; this only reflects and edits it.
- * Extends `<rfg-popover role="listbox">` for Escape, outside-click, positioning and the
- * portal-to-body fix.
+ * A searchable dropdown, for one choice or several, that wraps a native `<select>`. The `<select>`
+ * stays the real control and is what the form submits; the combobox only shows and edits its value.
+ * Built on `<rfg-popover>`, so it closes on Escape or an outside click and stays inside the viewport.
  *
  * @element rfg-combobox
  * @slot - The `<select>`/`<select multiple>` to wrap — its `multiple` attribute decides the mode.

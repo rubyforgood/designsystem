@@ -137,7 +137,7 @@ export const DisabledEveryVariant = {
     docs: {
       description: {
         story:
-          "Every disabled variant draws the same flat neutral fill with muted text and a hairline border, so a disabled Danger button no longer reads as red. The label keeps at least 3:1 against the fill (it measures 4.35:1). WCAG exempts inactive controls from contrast, so that floor is this system's own.",
+          "Every disabled variant draws the same flat neutral fill, with muted text and a hairline border, so a disabled Danger button doesn't look red. The label keeps at least 3:1 against the fill (it measures 4.35:1). WCAG exempts inactive controls from contrast, so that floor is this system's own choice.",
       },
     },
   },

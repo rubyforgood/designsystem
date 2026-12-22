@@ -16,16 +16,16 @@ import { LitElement, html, css } from "lit";
 const TONES = new Set(["neutral", "info", "success", "warning", "danger", "brand"]);
 
 /**
- * Communicates state, never an action — the spec's Status pill rules. Never focusable,
- * never looks pressable. Tones reuse the system's shared semantic vocabulary.
+ * A small label showing a state ("Active", "Overdue"), never an action. It can't be focused and
+ * doesn't look clickable. Its colors come from the shared tones.
  *
  * @element rfg-status-pill
- * @slot icon - Optional icon (rare — see the spec).
+ * @slot icon - An optional icon; rarely needed.
  * @slot - The pill's label.
  */
 export class RfgStatusPill extends LitElement {
   static properties = {
-    /** Reuses the system's shared semantic tone vocabulary rather than a pill-specific palette. */
+    /** One of the shared tones (`neutral`, `info`, `success`, `warning`, `danger`, `brand`), the same ones callouts and icon tiles use. */
     tone: { type: String, reflect: true },
     /** @ignore */
     _hasIcon: { state: true },

@@ -19,9 +19,10 @@ function initialsFor(name) {
 }
 
 /**
- * Circular initials avatar — the spec's Icon tile and avatar rules, the avatar half.
- * Carries an accessible name by default, computed from `name`, since an avatar is sometimes
- * the only visible indicator of who it represents.
+ * A circle showing a person's initials. It has an accessible name by default, taken from `name`,
+ * because an avatar is sometimes the only thing that shows who someone is. If you put it inside a
+ * control that already announces the person's name, set `aria-hidden="true"` on the avatar so the
+ * name isn't read twice.
  *
  * @element rfg-avatar
  */
@@ -29,7 +30,7 @@ export class RfgAvatar extends LitElement {
   static properties = {
     /** The person's full name — used to compute initials and the default accessible name. */
     name: { type: String },
-    /** Reuses the shared sm/md size vocabulary. */
+    /** `sm` or `md`, the same sizes as buttons. */
     size: { type: String, reflect: true },
   };
 

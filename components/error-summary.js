@@ -14,9 +14,9 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * Sits above a form, `role="alert"`, naming every failing field in one place. Each message is a
- * link to its field (the host writes them), the wording matches the message beside the field, and
- * `focus()` (or the `autofocus` attribute) moves keyboard focus to the summary after a failed submit.
+ * A box at the top of a form that lists every field that failed, announced to screen readers.
+ * Each message is a link to its field (you write them), in the same words as the message beside the
+ * field. After a failed submit, call `focus()` or set `autofocus` to move keyboard focus to it.
  *
  * @element rfg-error-summary
  * @slot - The message list: a `<ul>` of `<li>`, each holding a link to its field.

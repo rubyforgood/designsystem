@@ -33,9 +33,9 @@ function isSet(field) {
 const CONTROLS = "input, select, textarea, button";
 
 /**
- * Filters submit as a real GET request — the spec's Filter bar rules. A bar whose
- * controls fit on one line shows them; only a bar that doesn't fold composes
- * `<rfg-disclosure>` for the folded case.
+ * A row of filters that submits as a normal GET request. Up to two controls are shown in the
+ * row; with more, they fold behind a "Filters" button, since a button in front of one or two
+ * controls is a click that buys nothing.
  *
  * @element rfg-filter-bar
  * @slot search - Always-visible fields, first in the row, one wrapper element per field: a search

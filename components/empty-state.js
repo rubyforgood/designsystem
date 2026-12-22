@@ -13,16 +13,16 @@ import { LitElement, html, css } from "lit";
 const KINDS = new Set(["cold-start", "no-results", "all-clear"]);
 
 /**
- * Never a bare empty collection (table headers and nothing else) — the spec's Empty
- * states rules. Distinguishes the actual *cause* of emptiness, so each case gets its own
- * message and next step.
+ * What to show instead of an empty list or table. It says why nothing is there (never used,
+ * nothing matched, or all done) and what to do next, so each case gets its own message and not
+ * just column headers.
  *
  * @element rfg-empty-state
  * @slot - An optional action (e.g. a `<rfg-button>`) appropriate to `kind`.
  */
 export class RfgEmptyState extends LitElement {
   static properties = {
-    /** `cold-start` | `no-results` | `all-clear` — documents intent for the host and future audits; doesn't itself change rendering. */
+    /** Why it is empty: `cold-start` (nothing created yet), `no-results` (a search or filter matched nothing) or `all-clear` (nothing left to do). It labels the situation for you and for audits; it doesn't change how the box looks. */
     kind: { type: String, reflect: true },
     /** The empty state's heading text. */
     heading: { type: String },

@@ -108,25 +108,22 @@ function placeInOrder(nodes, marker) {
 }
 
 /**
- * An anchored floating panel (account menu, filter) sharing one interaction contract —
- * The spec's Popover rules: Escape closes and returns focus, outside click closes
- * without moving focus, it repositions to stay in the viewport (`@floating-ui/dom`), and it
- * portals to `<body>` while open so a `position: sticky`/`fixed` ancestor's own stacking context
- * can't trap it. Unlike `<rfg-modal>`, this does **not** trap focus or make the rest of the page
- * inert.
+ * A floating panel anchored to a button, such as an account menu or a filter. Escape closes it and
+ * returns focus to the button; clicking outside closes it without moving focus; it moves to stay
+ * inside the viewport (`@floating-ui/dom`). While open, the panel is moved to the end of the page
+ * (`<body>`) so a sticky or fixed parent can't trap it behind other content. Unlike `<rfg-modal>`,
+ * it doesn't trap focus or block the rest of the page.
  *
  * @element rfg-popover
  * @slot trigger - The element that opens the panel (typically a `<rfg-button>`), marked `slot="trigger"`.
  * @slot - The panel content: anything with no `slot` attribute at all.
  *
- * Any OTHER explicitly slotted child -- any element carrying a `slot` attribute, whatever its
- * value -- is treated as trigger-area content: placed beside `slot="trigger"`, in the author's
- * own order, and never moved into the (collapsed) panel. This is for a `<label>` or a hint that
- * has to stay visible whether or not the panel is open -- a filter picker's own label and "Up to
- * 4, leave empty for everything"-style hint, say. Only the element actually marked `slot="trigger"`
- * gets the click/aria wiring; the rest just rides along positionally. Found integrating into Human
- * Essentials: a plain, unslotted `<label for="...">` sitting next to the trigger silently landed
- * inside the panel instead, hidden with it until opened.
+ * Any other element with a `slot` attribute is treated as part of the area beside the trigger: it
+ * stays in place, in your order, and is never moved into the panel. Use it for a `<label>` or a
+ * hint that must stay visible while the panel is closed, such as a filter's label and its "Up to
+ * 4, leave empty for everything" hint. Only the element marked `slot="trigger"` opens the panel.
+ * A plain `<label>` with no `slot` attribute goes into the panel, so it is hidden until the panel
+ * opens.
  * @fires rfg-open - Dispatched when the panel opens.
  * @fires rfg-close - Dispatched when the panel closes.
  */
@@ -143,15 +140,10 @@ export class RfgPopover extends LitElement {
     /** The panel's ARIA role, and what `aria-haspopup` on the trigger names — `dialog` (default), `menu`, or `listbox`. */
     role: { type: String },
     /**
-     * Skips portalling the panel to `<body>` while open. Set this when nothing in the ancestor
-     * chain creates a stacking context the panel would otherwise need to escape (no
-     * `position: sticky`/`fixed` ancestor) — portalling has a real cost this element cannot see
-     * from inside itself: anything watching the panel's *own* subtree for changes (a framework's
-     * own behavior layer attached to this element, tracking its descendants) stops seeing it the
-     * moment it becomes a `<body>` child instead, since that is a different subtree entirely.
-     * Found integrating this into a real app: Stimulus controllers attached to this element, with
-     * `static targets` resolving inside the panel, silently lost every target the instant the
-     * panel portalled out from under them.
+     * Keeps the panel in place while it is open, instead of moving it to the end of the page. Set
+     * this when your page's scripts (for example Stimulus controllers) need to find things inside the
+     * panel, which they can't once it has moved. Don't set it if a parent is sticky or fixed: the
+     * panel can then be trapped behind other content.
      */
     noPortal: { type: Boolean, attribute: "no-portal" },
     /** @ignore */
@@ -321,6 +313,10 @@ export class RfgPopover extends LitElement {
   // where it came from. `position: fixed` already positions relative to the viewport regardless
   // of DOM nesting, so moving the element changes nothing about the positioning math below —
   // only the ancestor chain stacking contexts resolve against, which is the entire point.
+  //
+  // The cost, found integrating this into Human Essentials: anything watching this element's own
+  // subtree stops seeing the panel once it is a `<body>` child. Stimulus controllers on this element,
+  // with `static targets` inside the panel, silently lost every target. That is what `no-portal` is for.
   _portal() {
     if (!this._panelEl || this._placeholder || this.noPortal) return;
     this._placeholder = document.createComment("rfg-popover-panel");

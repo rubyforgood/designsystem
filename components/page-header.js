@@ -10,9 +10,8 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * Owns the page's only `<h1>` — the spec's Page header rules; the host should not also
- * render its own `<h1>` elsewhere on the page. Alignment is derived from whether `subtitle`
- * is set, rather than kept in sync by hand.
+ * The page title, as the page's only `<h1>`, with an optional subtitle, back link and actions.
+ * Don't add another `<h1>` elsewhere on the page.
  *
  * @element rfg-page-header
  * @slot actions - Page-level actions, shown beside the title.
@@ -21,7 +20,7 @@ export class RfgPageHeader extends LitElement {
   static properties = {
     /** The page's `<h1>` text. */
     heading: { type: String },
-    /** When set, aligns the header row with `items-start`; absent, uses `items-end` so an action sits on the heading's own baseline. */
+    /** A line under the title. With a subtitle, the actions line up with the top of the title; without one, they line up with its baseline. */
     subtitle: { type: String },
     /** Renders a breadcrumb-style back link above the `<h1>`. */
     backHref: { type: String, attribute: "back-href" },

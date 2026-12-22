@@ -72,7 +72,7 @@ export const LargerThanASmallScreen = {
   parameters: {
     docs: {
       description: {
-        story: "A panel 30rem wide and about 43rem tall. On a 320 by 640 screen the panel is held to the screen's size and scrolls inside its own box, so the Apply button at the bottom can still be reached (RSP-009).",
+        story: "A panel 30rem wide and about 43rem tall. On a 320 by 640 screen the panel is held to the size of the screen and scrolls inside its own box, so the Apply button at the bottom can still be reached.",
       },
     },
   },

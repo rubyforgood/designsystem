@@ -288,15 +288,14 @@ function placeInOrder(nodes, marker) {
 }
 
 /**
- * A button that renders as a real `<button>` or a real `<a>`, never a styled `<div>` —
- * The spec's "Buttons" and "Where a button goes" sections. Renders into light DOM so the
- * control participates in native form submission and is matchable by tag/attribute CSS
- * selectors (rails-ujs, Capybara's default finders).
+ * A real `<button>`, or a real `<a>` when you give it an `href`; never a styled `<div>`. It draws in
+ * the page itself (not in a shadow root), so it submits forms natively and your own CSS and scripts
+ * can find it by tag or attribute.
  *
  * @element rfg-button
  * @slot icon - Decorative icon content, marked with `slot="icon"`; sized and positioned ahead of the label.
  * @slot - The button's label (default slot).
- * @cssprop [--rfg-button-xs-size=1.75rem] - The fixed width/height of `size="xs"`, a compact icon-only control. What this should be is app-specific (e.g. matched to a menu-trigger's own height elsewhere on the page) rather than a portable fact, so it's a token, not a hardcoded number.
+ * @cssprop [--rfg-button-xs-size=1.75rem] - The fixed width and height of `size="xs"`, a compact icon-only button. What it should be depends on your app (for example, matching the height of a menu trigger nearby), so it is a token, not a fixed number.
  */
 export class RfgButton extends LitElement {
   createRenderRoot() {
@@ -304,13 +303,13 @@ export class RfgButton extends LitElement {
   }
 
   static properties = {
-    /** What the action means — not decided per-button. See the spec's Buttons table. */
+    /** What the action means; it decides how the button looks. See the spec's Buttons table. */
     variant: { type: String, reflect: true },
     /** What context the button appears in: `sm` inside a table row or dense toolbar, `md` for page/section actions, `xs` for a fixed-size icon-only control (see `--rfg-button-xs-size`). */
     size: { type: String, reflect: true },
     /** Switches the component to link mode: a real `<a>`, for navigation (a GET), never a state-changing action. */
     href: { type: String },
-    /** Native `disabled` in button mode. In link mode, renders "inert on arrival" instead — a focusable `aria-disabled` control. */
+    /** Disables the button. A link can't be natively disabled, so a disabled link stays focusable and is marked `aria-disabled`, and does nothing when activated. */
     disabled: { type: Boolean, reflect: true },
     /** Visually-hidden text explaining why a disabled link is unavailable — only meaningful alongside `href` and `disabled`. */
     reason: { type: String },

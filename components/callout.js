@@ -19,9 +19,9 @@ import { LitElement, html, css, nothing } from "lit";
 const TONES = new Set(["info", "success", "warning", "danger"]);
 
 /**
- * A notice about the page/record's *persistent* state ("this is how things are here") —
- * The spec's Callout and flash message rules — distinct from `<rfg-flash-message>`'s one-time, per-event
- * notice. No auto-dismiss, on purpose. Placement is deliberately not this element's job.
+ * A notice about the current state of the page or a record ("this is how things are here"). It
+ * stays until the situation changes: it has no auto-dismiss, on purpose. For a one-time notice that
+ * something just happened, use `<rfg-flash-message>`. Where it goes on the page is up to you.
  *
  * @element rfg-callout
  * @slot icon - Optional decorative icon content.

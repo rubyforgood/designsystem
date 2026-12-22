@@ -11,8 +11,8 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * A real, focusable, toggleable `<button>` with real ARIA state — the spec's Disclosure rules.
- * The trigger's accessible name describes what it controls, never its current state.
+ * A button that shows or hides a section, with the right ARIA state. Its label says what it
+ * controls ("More filters") and does not change when it opens.
  *
  * @element rfg-disclosure
  * @slot - The panel content, shown when `open`.

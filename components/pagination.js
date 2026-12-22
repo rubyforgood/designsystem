@@ -23,9 +23,9 @@
 import { LitElement, html, css, nothing } from "lit";
 
 /**
- * States the range, not the page number ("Showing 31–45 of 272") — the spec's Pagination rules.
- * Real `<a>` links so a paginated view stays a shareable URL; the control set
- * doesn't change width as pages run out.
+ * Page links that say what is showing ("Showing 31–45 of 272") instead of only a page number.
+ * The links are real `<a>` elements, so every page has its own shareable URL, and the control keeps
+ * the same width as pages run out.
  *
  * @element rfg-pagination
  * @fires rfg-navigate - `{ page }`, dispatched when no `hrefFor` is supplied (a degraded mode, not the default path).

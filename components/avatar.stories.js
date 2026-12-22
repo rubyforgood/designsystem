@@ -36,7 +36,7 @@ export default {
     size: {
       control: "select",
       options: ["sm", "md"],
-      description: "Reuses the shared sm/md size vocabulary.",
+      description: "`sm` or `md`, the same sizes as buttons.",
     },
   },
   args: { name: "Maya Chen", size: "md" },

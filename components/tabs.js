@@ -26,9 +26,8 @@ import { LitElement, html, css, nothing } from "lit";
 // in-place; a shadow root here would add an unnecessary boundary for something that isn't
 // rendering anything itself.
 /**
- * A single panel inside `<rfg-tabs>`. Takes its tab label from a `label` attribute, read by
- * the parent `<rfg-tabs>` to build the tablist. Add `disabled` to draw its tab disabled: still reachable
- * with the arrow keys, but it cannot be selected.
+ * One panel inside `<rfg-tabs>`. Its tab's label comes from the `label` attribute. Add `disabled`
+ * to draw its tab as disabled: the arrow keys still reach it, but it can't be selected.
  *
  * @element rfg-tab-panel
  * @slot - The panel's content, shown when its tab is selected.
@@ -94,9 +93,9 @@ const STYLES = css`
 `;
 
 /**
- * Panels swap in place at the same URL, using the full ARIA Tabs pattern — the spec's
- * "Tabs" section, the panel-tabs half. Roving tabindex, automatic activation, Home/End. See
- * `<rfg-page-tabs>` for the URL-backed half.
+ * Tabs that swap panels in place on one page, following the ARIA Tabs pattern: the arrow keys
+ * move between tabs, Home and End jump to the first and last, and a tab is selected as soon as it
+ * gets focus. For tabs where each tab is its own page, use `<rfg-page-tabs>`.
  *
  * @element rfg-tabs
  * @slot - `<rfg-tab-panel>` children, each with a `label` attribute naming its tab.

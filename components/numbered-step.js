@@ -14,9 +14,8 @@
 import { LitElement, html, css } from "lit";
 
 /**
- * A visual step number disc beside an ordered-list item — the spec's Numbered step rules.
- * Decorative and hidden from assistive tech, since the position is already carried
- * by the list's own `<ol>` semantics. Renders as a flex row meant to sit inside an `<li>`.
+ * A numbered circle beside an item in an ordered list. It is decorative and hidden from screen
+ * readers, because the list already says each item's position. Put it inside an `<li>`.
  *
  * @element rfg-numbered-step
  * @slot - The step's content.
