@@ -90,16 +90,35 @@ wired in here — running it would produce a permanently-green, permanently-unin
 which is worse than not running it at all (a false signal of coverage). It's the right audit to
 revisit once a *page* is assembled from more than one component (Phase 5+), not before.
 
+## Added 2026-12-23: the words the stories show (`copy-audit.js`)
+
+A copy review of the stories by hand found two "Submit" buttons and a "can't be blank" error that no audit had been
+pointed at: `copy-audit.js` had only ever run against Rails pages and the reference app. It now runs against every
+story in CI, from the same copied-beside-the-adapter file as the other two. Measured on 2026-12-23, 134 stories:
+
+- **First run: 269 findings, 268 of them not ours.** Storybook keeps hidden panels in the iframe (its "No Preview" and
+  "failed to render" text, which says "Please check the Storybook config"), and the audit read them. The adapter's
+  `visit()` now removes `.sb-wrapper` before the audit reads, which took the strings read from 6,712 to 738.
+- **The one real finding** was a "We keep email addresses private." sample with no sender (COPY-011), now reworded.
+- **A blind spot, closed.** The extractor never looked inside shadow roots, so words a web component draws itself
+  (breadcrumbs, pagination, stats) were not read. It walks open shadow roots now. Fixtures `COPY-008/shadow-*.html` and
+  `COPY-018/shadow-*.html` fail with that walk removed.
+- **A new check, `error-wording` (COPY-018):** the text each invalid control is described by, and the links in an
+  alert, must not read like a framework default or blame the person. The wording list is the one in
+  `form-flow-audit.js`, repeated because each audit is a single file; `error-wording-sync-check.js` fails CI if the two
+  differ.
+
 ## Reproducing this
 
 ```bash
 npm run build-storybook
 node bin/design/adapters/storybook/serve.js 4300 &
 npm install --no-save --prefix /tmp/axe axe-core   # wcag-audit.js's hardcoded path, see its own header
-cp bin/design/wcag-audit.js bin/design/keyboard-audit.js bin/design/adapters/storybook/
+cp bin/design/wcag-audit.js bin/design/keyboard-audit.js bin/design/copy-audit.js bin/design/adapters/storybook/
 cd bin/design/adapters/storybook
 BASE_URL=http://127.0.0.1:4300 node wcag-audit.js
 BASE_URL=http://127.0.0.1:4300 node keyboard-audit.js
+BASE_URL=http://127.0.0.1:4300 node copy-audit.js
 BASE_URL=http://127.0.0.1:4300 node component-behavior-audit.js
 ```
 

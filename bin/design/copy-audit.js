@@ -49,6 +49,15 @@ const CONTROL_TAGS = new Set(["button", "label", "legend", "option", "summary"])
 
 const VERBOSE = process.argv.includes("--verbose");
 
+// COPY-018. A message that states a fault about the attribute ("Name can't be blank", "Email is invalid")
+// instead of an instruction ("Enter a project name"), or blames or apologizes. The same two patterns as
+// form-flow-audit.js, which is the source of the list: each audit here is one self-contained file that is
+// copied beside an adapter, so the list is repeated rather than shared. error-wording-sync-check.js fails
+// CI if the two drift apart.
+const FRAMEWORK_DEFAULT = /\b(?:can['\u2019]t|cannot|can not) be (?:blank|empty)\b|\bmust exist\b|\bis (?:invalid|required|not a number|not included in the list|too (?:short|long))\b|\bmust be filled out\b/i;
+const BLAMING = /\b(?:valid|invalid|oops|sorry|you forgot|illegal|forbidden|prohibited)\b/i;
+const badWording = (t) => FRAMEWORK_DEFAULT.test(t) || BLAMING.test(t);
+
 // WCAG 2.4.4 Link Purpose. Unmodified from copy-audit.rb.
 const VAGUE_LINK = /^[\s"'(]*(?:click here|here|this link|read more|learn more|more info(?:rmation)?|see more|more|details|click|link|this|go here|continue)[\s"'.,!)]*$/i;
 
@@ -108,6 +117,8 @@ const CHECKS = {
   "generic button label": (t, kind) => kind === "button" && GENERIC_BUTTONS.has(t.toLowerCase().replace(/[.!\s]+$/g, "")),
   // CHECK question-title
   "page title is a question": (t, kind) => kind === "title" && /\?\s*$/.test(t),
+  // CHECK error-wording
+  "framework error wording": (t, kind) => kind === "error" && badWording(t),
   // CHECK first-person-plural
   "first-person plural": (t) => COPY.firstPerson !== "allow" && (FIRST_PLURAL.test(t) || FIRST_PLURAL_US.test(t)) && !ALLOWED_FIRST_PERSON.some((re) => re.test(t)),
   // CHECK emoji-status
@@ -152,6 +163,13 @@ const PROBES = [
   ["Need help?", "page title is a question", true, "title"],
   ["Help", "page title is a question", false, "title"],
   ["Still need help?", "page title is a question", false, "copy"],
+  ["Name can't be blank", "framework error wording", true, "error"],
+  ["Name can\u2019t be blank", "framework error wording", true, "error"],
+  ["Email is invalid", "framework error wording", true, "error"],
+  ["Oops, something went wrong", "framework error wording", true, "error"],
+  ["Enter a project name", "framework error wording", false, "error"],
+  ["Name must be 35 characters or less", "framework error wording", false, "error"],
+  ["Name can't be blank", "framework error wording", false, "copy"],
   ["We will email you", "first-person plural", COPY.firstPerson !== "allow" && !ALLOWED_FIRST_PERSON.some((re) => re.test("We will email you"))],
   ["Contact us", "first-person plural", COPY.firstPerson !== "allow"],
   ["Visit the US office", "first-person plural", false],
@@ -198,37 +216,58 @@ for (const [items, controlsOk, expected] of PAGE_PROBES) {
 const EXTRACT = () => {
   const out = [];
   const skip = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, {
-    acceptNode: (el) => skip.has(el.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
-  });
-  let node;
-  while ((node = walker.nextNode())) {
-    const direct = [...node.childNodes]
-      .filter((n) => n.nodeType === 3)
-      .map((n) => n.textContent)
-      .join(" ")
-      .replace(/\s+/g, " ")
-      .trim();
-    if (direct) out.push({ tag: node.tagName.toLowerCase(), text: direct, kind: "copy" });
+  const clean = (t) => (t || "").replace(/\s+/g, " ").trim();
+  // The document and every open shadow root in it. A web component draws its own words inside its shadow
+  // root, where document.querySelectorAll and a walk from document.body never reach.
+  const roots = [document];
+  for (let i = 0; i < roots.length; i++) {
+    for (const el of roots[i].querySelectorAll("*")) if (el.shadowRoot) roots.push(el.shadowRoot);
   }
-  for (const b of document.querySelectorAll("button, input[type=submit], input[type=button], [role=button]")) {
-    const text = ((b.tagName === "INPUT" ? b.value : b.textContent) || "").replace(/\s+/g, " ").trim();
+  const all = (selector) => roots.flatMap((r) => [...r.querySelectorAll(selector)]);
+  for (const root of roots) {
+    const walker = document.createTreeWalker(root === document ? document.body : root, NodeFilter.SHOW_ELEMENT, {
+      acceptNode: (el) => skip.has(el.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    let node;
+    while ((node = walker.nextNode())) {
+      // Each element's own direct text, not its descendants' -- avoids double-counting a <p> and the
+      // <span> inside it as two findings over the same words.
+      const direct = clean([...node.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" "));
+      if (direct) out.push({ tag: node.tagName.toLowerCase(), text: direct, kind: "copy" });
+    }
+  }
+  for (const b of all("button, input[type=submit], input[type=button], [role=button]")) {
+    const text = clean(b.tagName === "INPUT" ? b.value : b.textContent);
     if (text) out.push({ tag: b.tagName.toLowerCase(), text, kind: "button" });
   }
-  for (const h of document.querySelectorAll("h1")) {
-    const text = (h.textContent || "").replace(/\s+/g, " ").trim();
+  for (const h of all("h1")) {
+    const text = clean(h.textContent);
     // A single-question form page makes its label or legend the h1 (GOV.UK's question-pages pattern,
     // so a screen reader announces the question once). That h1 is a prompt, not a page title.
     if (h.closest("label, legend") || h.querySelector("label, legend")) continue;
     if (text) out.push({ tag: "h1", text, kind: "title" });
   }
-  for (const a of document.querySelectorAll("a")) {
-    const text = (a.textContent || "").replace(/\s+/g, " ").trim();
+  for (const a of all("a")) {
+    const text = clean(a.textContent);
     if (text) out.push({ tag: "a", text, kind: "link", named: (a.getAttribute("aria-label") || "").trim(), described: a.hasAttribute("aria-describedby") });
   }
-  for (const el of document.querySelectorAll("[aria-label]")) {
+  for (const el of all("[aria-label]")) {
     const text = (el.getAttribute("aria-label") || "").trim();
     if (text) out.push({ tag: el.tagName.toLowerCase(), text, kind: "copy" });
+  }
+  // The words of each error message (COPY-018): what an invalid control is described by, and the links in
+  // an alert (an error summary's items, which are the host's own when the alert is in a shadow root).
+  for (const c of all('[aria-invalid="true"]')) {
+    for (const id of (c.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean)) {
+      const el = c.getRootNode().getElementById ? c.getRootNode().getElementById(id) : null;
+      if (el && clean(el.textContent)) out.push({ tag: el.tagName.toLowerCase(), text: clean(el.textContent), kind: "error" });
+    }
+  }
+  for (const alert of all('[role="alert"]')) {
+    const host = alert.getRootNode().host;
+    for (const link of (host || alert).querySelectorAll("a")) {
+      if (clean(link.textContent)) out.push({ tag: "a", text: clean(link.textContent), kind: "error" });
+    }
   }
   return out;
 };

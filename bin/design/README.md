@@ -245,7 +245,7 @@ the scheme are caught, and `https://example.com/javascript:x` and the same text 
 It is the rendered half of rule A11Y-019; write-time validation is manual. It exits 1 on a finding. On the
 reference app (3 screens) it reports nothing, which is a weak result because the app is small.
 
-`copy-audit.js` reads the rendered text of every screen (rules COPY-001 to COPY-008, 010, 011 and 012). It checks its own probe table
+`copy-audit.js` reads the rendered text of every screen (rules COPY-001 to COPY-008, 010, 011, 012 and 018), including the text a web component draws inside an open shadow root, and the words of each error message: what an invalid control is described by, and the links in an alert. COPY-018's wording list is also in `form-flow-audit.js`, because each audit is one self-contained file; `error-wording-sync-check.js` fails CI if the two differ. It runs against the Storybook adapter in CI, so the words the stories show are held to the same rules. It checks its own probe table
 at start-up and exits if a check is wrong, and it prints how many text strings it read, because a count of zero
 findings over zero strings is what a broken run looks like. Its house-style decisions are an optional `COPY`
 adapter export: `allowPlease`, `acronyms`, `genericButtons`, `allowLinks`, `myInControls`, `firstPerson`,

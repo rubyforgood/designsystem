@@ -49,6 +49,10 @@ jobs:
       - name: Seam check
         run: ruby bin/design/seam-check.rb
 
+      # COPY-018's wording list is written in two self-contained audits; this fails if they drift apart.
+      - name: Error-wording lists match
+        run: node bin/design/error-wording-sync-check.js
+
       # design.md and docs/**/*.md cross-reference each other with #anchor links, and code links into spec/ the same way (GOV-015); this
       # catches a renamed heading or a typo'd fragment before a reader does.
       - name: Doc link audit
@@ -160,7 +164,7 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:4300
         run: |
-          cp ../../wcag-audit.js ../../keyboard-audit.js .
+          cp ../../wcag-audit.js ../../keyboard-audit.js ../../copy-audit.js .
           node wcag-audit.js
           node keyboard-audit.js | tee /tmp/keyboard-audit.out
           # keyboard-audit.js itself always exits 0 (see the comment above). The first grep fails on
@@ -168,6 +172,12 @@ jobs:
           # on any finding.
           grep -qE "^[1-9][0-9]* screens checked" /tmp/keyboard-audit.out
           grep -q "^no keyboard findings" /tmp/keyboard-audit.out
+          # The words the stories show, read from the rendered page (shadow roots included): generic button
+          # labels, framework-default error messages, politeness filler, "we" with no sender and the rest of
+          # copy-audit.js. Exits 1 on any finding, and the check on pages and strings read keeps it from
+          # passing without having looked.
+          node copy-audit.js | tee /tmp/copy-audit.out
+          grep -qE "^[1-9][0-9]* page\(s\) checked, [1-9][0-9]* text strings read, 0 finding\(s\)" /tmp/copy-audit.out
 
       # Behavior axe and the keyboard audit can't see: <rfg-table>'s cell styles actually apply,
       # and <rfg-filter-bar>'s controls actually submit. Both shipped broken in v0.1.0. Exits 1 on

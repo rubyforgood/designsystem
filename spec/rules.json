@@ -4434,6 +4434,14 @@
           "stack": null
         },
         {
+          "check": "error-wording",
+          "fixture_tested": true,
+          "kind": "audit",
+          "ref": "copy-audit.js",
+          "run": true,
+          "stack": null
+        },
+        {
           "check": null,
           "kind": "manual",
           "ref": "manual-checks.md#copy-018",

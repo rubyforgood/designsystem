@@ -49,6 +49,9 @@ async function visit(page, urlPath, { timeout = 30000 } = {}) {
   if (!res || res.status() >= 400) return null;
   await page.waitForLoadState("load", { timeout: 3000 }).catch(() => {});
   await page.waitForTimeout(120);
+  // Storybook's own hidden panels ("No Preview", "The component failed to render", loading text) share
+  // the iframe with the story. They are not the component's words, and the copy audit reads every one.
+  await page.evaluate(() => document.querySelectorAll(".sb-wrapper").forEach((el) => el.remove())).catch(() => {});
   res.landed = new URL(page.url()).pathname;
   return res;
 }

@@ -1094,6 +1094,15 @@
           },
           "expect": "fail",
           "contains": "Proceed"
+        },
+        {
+          "page": "COPY-008/shadow-fail.html",
+          "expect": "fail",
+          "contains": "Submit"
+        },
+        {
+          "page": "COPY-008/shadow-pass.html",
+          "expect": "pass"
         }
       ]
     },
@@ -3103,6 +3112,21 @@
     {"audit":"overlay-fit-audit.js","checks":["overlay-fits-bottom"],"rules":["RSP-009"],"runs":[{"page":"RSP-009/fail-above.html","expect":"fail","contains":"below the bottom of the screen"},{"page":"RSP-009/pass.html","expect":"pass"}]},
 
     {"audit":"overlay-fit-audit.js","checks":["overlay-controls-reachable"],"rules":["RSP-009"],"runs":[{"page":"RSP-009/fail-clipped-control.html","expect":"fail","contains":"sit past its edge with nothing inside it that scrolls"},{"page":"RSP-009/pass.html","expect":"pass"}]}
-
+,
+    {
+      "rules": [
+        "COPY-018"
+      ],
+      "audit": "copy-audit.js",
+      "checks": [
+        "error-wording"
+      ],
+      "runs": [
+        { "page": "COPY-018/words-fail.html", "expect": "fail", "contains": "can't be blank" },
+        { "page": "COPY-018/words-pass.html", "expect": "pass" },
+        { "page": "COPY-018/shadow-fail.html", "expect": "fail", "contains": "Email is invalid" },
+        { "page": "COPY-018/shadow-pass.html", "expect": "pass" }
+      ]
+    }
   ]
 }

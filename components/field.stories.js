@@ -75,7 +75,7 @@ export const WithHintAndError = {
     },
   },
   render: () => html`
-    <p id="email-note" style="font-family: var(--font-sans); font-size: 0.875rem; margin: 0 0 0.75rem;">We keep email addresses private.</p>
+    <p id="email-note" style="font-family: var(--font-sans); font-size: 0.875rem; margin: 0 0 0.75rem;">Email addresses are kept private.</p>
     <rfg-field label="Email" required hint="For example, name@example.org" error="Enter an email address in the correct format">
       <input type="email" aria-describedby="email-note" />
     </rfg-field>

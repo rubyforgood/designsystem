@@ -70,7 +70,7 @@ Evidence line saying what is weak; run `python3 bin/design/spec-lint.py --write`
   by actually running the check, not assumed from reading the code.
 - `bin/design/adapters/storybook/` — a third audit adapter (alongside Rails and
   `examples/reference-app/`), pointed at the built Storybook site rather than a whole app. Only
-  `wcag-audit.js` and `keyboard-audit.js` are wired into CI here; `button-audit.js` audits
+  `wcag-audit.js`, `keyboard-audit.js` and `copy-audit.js` (the words the stories show) are wired into CI here; `button-audit.js` audits
   page-header button-group composition, which doesn't exist on an isolated component story, so
   running it there is a vacuous pass by construction, not a check — see
   `docs/portability/adapter-storybook.md` for the measured outcomes, including a real

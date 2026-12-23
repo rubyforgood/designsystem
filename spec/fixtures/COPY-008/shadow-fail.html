@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><!-- Fixture for COPY-008 (fail): a button drawn inside a shadow root is labeled Submit. -->
+<title>Copy fixture</title></head>
+<body>
+<main>
+<h1>Copy fixture</h1>
+<x-field></x-field>
+<script>
+customElements.define("x-field", class extends HTMLElement {
+  connectedCallback() {
+    this.attachShadow({ mode: "open" }).innerHTML =
+      '<label for="n">Email</label><input id="n" type="text" aria-invalid="true" aria-describedby="n-err">' +
+      '<p id="n-err">Enter an email address in the correct format</p><button type="button">Submit</button>';
+  }
+});
+</script>
+</main>
+</body>
+</html>

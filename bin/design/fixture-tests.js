@@ -397,6 +397,10 @@ const MUTANTS = [
   { audit: "copy-audit.js", check: "mixed-voice", find: "return mine && yours ?", replace: "return false ?", also: [["if (got !== expected) {", "if (false) {"]] },
   { audit: "copy-audit.js", check: "vague-link", find: "    !x.described && !(x.named && !VAGUE_LINK.test(x.named)),", replace: "    true,", also: [["if (actual !== expected) {", "if (false) {"]] },
   { audit: "copy-audit.js", check: "question-title", find: "if (h.closest(\"label, legend\") || h.querySelector(\"label, legend\")) continue;", replace: ";", also: [["if (actual !== expected) {", "if (false) {"]] },
+  { audit: "copy-audit.js", check: "error-wording", find: "\"framework error wording\": (t, kind) => kind === \"error\" && badWording(t),", replace: "\"framework error wording\": () => false,", also: [["if (actual !== expected) {", "if (false) {"]] },
+  // Reading open shadow roots: a button or an error message a web component draws inside its own root.
+  { audit: "copy-audit.js", check: "generic-button-label", find: "if (el.shadowRoot) roots.push(el.shadowRoot);", replace: ";", also: [["if (actual !== expected) {", "if (false) {"]] },
+  { audit: "copy-audit.js", check: "error-wording", find: "if (el.shadowRoot) roots.push(el.shadowRoot);", replace: ";", also: [["if (actual !== expected) {", "if (false) {"]] },
   { audit: "foundations-audit.js", check: "inline-declaration", find: 'if (!prop.startsWith("--")) { inline.push(', replace: "if (false) { inline.push(" },
   { audit: "foundations-audit.js", check: "one-typeface", find: "if (m.families.length > 1) problems.push(", replace: "if (false) problems.push(" },
   { audit: "foundations-audit.js", check: "font-origin", find: "new URL(req.url()).origin !== ORIGIN) {", replace: "false) {" },

@@ -320,6 +320,7 @@ forgot", "illegal", "forbidden" and "prohibited" among the words to avoid. A fra
 about the attribute, not the person, and stacks: a blank email can get "can't be blank" and "is invalid".
 **Verify.**
 - audit: `form-flow-audit.js#error-wording`
+- audit: `copy-audit.js#error-wording`
 - manual: [read every message against its label](manual-checks.md#copy-018)
 **Decide.** The verbs ("Enter" for a field you type in, "Select" or "Choose" for one you pick from, used the same
 way everywhere), and whether your house style keeps "please" ([COPY-006](#copy-006--a-house-style-on-please-is-chosen-and-enforced)).
