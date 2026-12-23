@@ -47,7 +47,7 @@ export default {
 export const Warning = {};
 export const Info = { args: { tone: "info", heading: "", body: "This project is shared with the Northwind workspace." } };
 export const Success = { args: { tone: "success", heading: "", body: "All tasks in this project are complete." } };
-export const Danger = { args: { tone: "danger", heading: "This project is archived." } };
+export const Danger = { args: { tone: "danger", heading: "This project is archived.", body: "Restore it from the archive to make changes." } };
 
 export const Announced = {
   name: "Inserted after load",

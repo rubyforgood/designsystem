@@ -39,7 +39,7 @@ export default {
   `,
 };
 
-export const NoResults = {};
+export const NoResults = { name: "No results" };
 
 export const ColdStart = {
   name: "Nothing created yet",

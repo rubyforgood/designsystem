@@ -62,7 +62,7 @@ export const Optional = { args: { optional: true } };
 
 export const WithError = {
   name: "With an error",
-  args: { required: true, error: "Project name can't be blank" },
+  args: { required: true, error: "Enter a project name" },
 };
 
 export const WithHintAndError = {

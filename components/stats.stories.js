@@ -42,9 +42,10 @@ export default {
   render: () => html`<rfg-stats heading="Totals" subtitle="13 projects, from June 19, 2026 to September 19, 2026" .figures=${FIGURES_2}></rfg-stats>`,
 };
 
-export const TwoFigures = {};
+export const TwoFigures = { name: "Two figures" };
 
 export const FourFigures = {
+  name: "Four figures",
   render: () => html`<rfg-stats heading="Totals" .figures=${FIGURES_4}></rfg-stats>`,
 };
 

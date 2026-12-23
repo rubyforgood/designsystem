@@ -44,6 +44,7 @@ export const Default = {};
 // A page with a CSS reset, like Tailwind's preflight. The page's own rules beat ::slotted, so
 // before v0.1.8 the tabs lost their padding, color and underline here (seen in SkillRx's Jobs).
 export const UnderACssReset = {
+  name: "Under a CSS reset",
   render: () => html`
     <style>
       *, ::before, ::after { margin: 0; padding: 0; border: 0 solid; }

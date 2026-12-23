@@ -85,7 +85,7 @@ export const FocusedOnArrival = {
 };
 
 // What a host does after a failed submit, in a few lines: mark each failing field, put the summary
-// above the form, and move focus to it. The behavior check clicks Submit and follows the result.
+// above the form, and move focus to it. The behavior check clicks Create project and follows the result.
 async function showErrors(e) {
   e.preventDefault();
   const form = e.currentTarget;
@@ -119,7 +119,7 @@ export const AfterASubmit = {
   parameters: {
     docs: {
       description: {
-        story: "Press Submit with the fields empty. The summary is inserted above the form and takes focus, and each item links to its field. This is the sequence a host runs after a failed submit.",
+        story: "Press Create project with the fields empty. The summary is inserted above the form and takes focus, and each item links to its field. This is the sequence a host runs after a failed submit.",
       },
     },
   },
@@ -128,7 +128,7 @@ export const AfterASubmit = {
       <form novalidate style="display: grid; gap: var(--spacing-field-gap);" @submit=${showErrors}>
         <rfg-field label="Project name" required data-message="Enter a project name"><input id="after-name" type="text" /></rfg-field>
         <rfg-field label="Due date" required data-message="Enter a due date"><input id="after-due" type="text" /></rfg-field>
-        <rfg-button type="submit" style="justify-self: start;">Submit</rfg-button>
+        <rfg-button type="submit" style="justify-self: start;">Create project</rfg-button>
       </form>
     </div>
   `,

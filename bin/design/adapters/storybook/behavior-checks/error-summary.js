@@ -109,11 +109,11 @@ const linksCheck = async () => {
   return out;
 };
 
-// The whole sequence, run for real: press Submit on an empty form, and the summary appears, takes
+// The whole sequence, run for real: press Create project on an empty form, and the summary appears, takes
 // focus, uses the words beside each field, and each of its links moves focus to its field.
 const submitFlow = async (page) => {
   await page.waitForSelector("rfg-field");
-  await page.getByRole("button", { name: "Submit" }).click();
+  await page.getByRole("button", { name: "Create project" }).click();
   await page.waitForSelector("rfg-error-summary");
   await page.waitForTimeout(150);
   const s = await page.evaluate(() => {

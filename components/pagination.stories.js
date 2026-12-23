@@ -33,13 +33,15 @@ export default {
   render: () => html`<rfg-pagination total="272" page="3" page-size="15" entry-name="project" .hrefFor=${(p) => `#page=${p}`}></rfg-pagination>`,
 };
 
-export const MiddleOfManyPages = {};
+export const MiddleOfManyPages = { name: "Middle of many pages" };
 
 export const FirstPage = {
+  name: "First page",
   render: () => html`<rfg-pagination total="272" page="1" page-size="15" entry-name="project" .hrefFor=${(p) => `#page=${p}`}></rfg-pagination>`,
 };
 
 export const LastPage = {
+  name: "Last page",
   render: () => html`<rfg-pagination total="272" page="19" page-size="15" entry-name="project" .hrefFor=${(p) => `#page=${p}`}></rfg-pagination>`,
 };
 

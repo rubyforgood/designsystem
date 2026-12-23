@@ -75,7 +75,7 @@ export const InARealForm = {
   render: () => html`
     <form @submit=${(e) => { e.preventDefault(); console.log([...new FormData(e.target).entries()]); }}>
       <rfg-tag-input name="tags" label="Tags" .values=${["design"]}></rfg-tag-input>
-      <div style="margin-top: 0.75rem;"><rfg-button type="submit">Submit</rfg-button></div>
+      <div style="margin-top: 0.75rem;"><rfg-button type="submit">Save</rfg-button></div>
     </form>
   `,
 };

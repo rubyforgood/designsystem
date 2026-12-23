@@ -46,7 +46,7 @@ export default {
     },
     message: { control: "text" },
   },
-  args: { tone: "info", dismissible: true, message: "Your changes have been saved." },
+  args: { tone: "info", dismissible: true, message: "Reports refresh once an hour." },
 };
 
 export const Info = {};
@@ -61,7 +61,7 @@ export const Success = {
     `,
 };
 export const Warning = { args: { tone: "warning", message: "This project has no owner yet." } };
-export const Danger = { args: { tone: "danger", message: "Could not save — check the highlighted fields." } };
+export const Danger = { args: { tone: "danger", message: "Couldn't save. Check the highlighted fields." } };
 export const NotDismissible = {
   name: "Not dismissible",
   args: { dismissible: false, message: "Session expires in 5 minutes." },

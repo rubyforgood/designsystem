@@ -44,7 +44,7 @@ export default {
   `,
 };
 
-export const SingleSelect = {};
+export const SingleSelect = { name: "Single select" };
 
 export const SingleSelectPreSelected = {
   name: "With a value selected",
